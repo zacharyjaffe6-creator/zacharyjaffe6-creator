@@ -2,3 +2,6 @@ node_modules/
 .motion/
 out/
 work/*/frames/
+output/*.mp4
+!output/ELZAK-final-*.mp4
+work/elzak/qa/*/f*.png

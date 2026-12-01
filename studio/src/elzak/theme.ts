@@ -84,7 +84,7 @@ export const type = {
   title: 52,
   body: 38,
   small: 30,
-  micro: 24, // micro-labels MAJUSCULES
+  micro: 26, // micro-labels MAJUSCULES
 } as const;
 
 /** Rayons [site, mis à l'échelle ×2.2 pour 1080 px] */
