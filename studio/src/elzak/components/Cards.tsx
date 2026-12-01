@@ -93,7 +93,7 @@ export const ServiceCard: React.FC<{kind: ServiceKind; w: number; h: number; t?:
     body = (
       <div style={{borderRadius: 18, border: `3px solid ${g}`, overflow: 'hidden'}}>
         <div style={{height: 26, background: g, display: 'flex', alignItems: 'center', gap: 6, padding: '0 12px'}}>{[0, 1, 2].map((i) => <div key={i} style={{width: 8, height: 8, borderRadius: 4, background: '#C4C2D3'}} />)}</div>
-        <div style={{height: 78, background: `linear-gradient(135deg, ${color.violet600}, ${color.accent})`, padding: 14}}><Bar w="52%" h={14} bg="#fff" /><Bar w="34%" h={10} bg="#ffffff88" style={{marginTop: 9}} /></div>
+        <div style={{height: 78, background: `linear-gradient(135deg, ${color.violet600}, ${color.accent})`, padding: 14}}><Bar w={`${46 + 10 * Math.sin(t / 14)}%`} h={14} bg="#fff" /><Bar w="34%" h={10} bg="#ffffff88" style={{marginTop: 9}} /></div>
         <div style={{display: 'flex', gap: 10, padding: 12}}><Bar w="40%" h={10} /><Bar w="26%" h={10} /><Pill bg={color.text} fg="#fff" size={14} style={{marginLeft: 'auto'}}>Réserver</Pill></div>
       </div>
     );
@@ -104,7 +104,7 @@ export const ServiceCard: React.FC<{kind: ServiceKind; w: number; h: number; t?:
           <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12}}>
             <div style={{width: 34, height: 34, borderRadius: 17, background: ['#D9D6F7', '#F3E3F7', '#CFD9FA'][i]}} />
             <div style={{flex: 1}}><Bar w={`${64 - i * 10}%`} h={11} bg="#CFCEDA" /><Bar w="40%" h={9} style={{marginTop: 7}} /></div>
-            <Pill bg={i === 0 ? '#EEEDFE' : '#F1F1F5'} fg={i === 0 ? color.accent : color.text2} size={13}>{['Client', 'Relance', 'Devis'][i]}</Pill>
+            <Pill bg={i === 0 ? '#EEEDFE' : '#F1F1F5'} fg={i === 0 ? color.accent : color.text2} size={13}>{i === 0 ? ['Client', 'Relance', 'Devis'][Math.floor(t / 42) % 3] : ['Client', 'Relance', 'Devis'][i]}</Pill>
           </div>
         ))}
       </div>
@@ -132,7 +132,7 @@ export const ServiceCard: React.FC<{kind: ServiceKind; w: number; h: number; t?:
       <div style={{display: 'flex', gap: 14}}>
         <div style={{width: 54, display: 'flex', flexDirection: 'column', gap: 10}}>{[0, 1, 2, 3].map((i) => <div key={i} style={{height: 22, borderRadius: 8, background: i === 1 ? color.accent : g}} />)}</div>
         <div style={{flex: 1}}>
-          <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: h * 0.34}}>{[0.45, 0.7, 0.55, 0.9, 0.62, 0.8].map((v, i) => <div key={i} style={{flex: 1, height: `${v * 100}%`, borderRadius: 8, background: i === 3 ? color.accent : '#D9D6F7'}} />)}</div>
+          <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: h * 0.34}}>{[0.45, 0.7, 0.55, 0.9, 0.62, 0.8].map((v, i) => <div key={i} style={{flex: 1, height: `${Math.min(1, v * (0.86 + 0.14 * Math.sin(t / 9 + i * 1.3))) * 100}%`, borderRadius: 8, background: i === Math.floor(t / 30) % 6 ? color.accent : '#D9D6F7'}} />)}</div>
           <div style={{display: 'flex', gap: 10, marginTop: 12}}><Bar w="34%" h={30} bg={g} style={{borderRadius: 10}} /><Bar w="34%" h={30} bg={g} style={{borderRadius: 10}} /></div>
         </div>
       </div>

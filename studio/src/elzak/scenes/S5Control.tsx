@@ -54,7 +54,7 @@ export const S5Control: React.FC = () => {
             <div style={{marginTop: 8, fontSize: 28, color: done ? color.accent : color.mute, fontWeight: 500}}>{done ? 'Approuvé par vous' : 'En attente de votre accord'}</div>
           </div>
           <div style={{position: 'absolute', left: 48, top: 760, width: 804, height: 180, borderRadius: 36, background: color.paper, padding: '0 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: box, transform: `translateY(${(1 - box) * 30}px)`}}>
-            <div><div style={{fontSize: 33, fontWeight: 600, color: color.text, letterSpacing: '-0.01em'}}>Deux actions à valider</div><div style={{marginTop: 8, fontSize: 25, color: color.mute, fontWeight: 500}}>Rien ne part sans votre accord.</div></div>
+            <div style={{maxWidth: 330}}><div style={{fontSize: 33, fontWeight: 600, color: color.text, letterSpacing: '-0.01em', lineHeight: 1.1}}>Deux actions à valider</div><div style={{marginTop: 8, fontSize: 25, color: color.mute, fontWeight: 500, lineHeight: 1.25}}>Rien ne part sans votre accord.</div></div>
             <div style={{display: 'flex', gap: 14, alignItems: 'center'}}>
               <Pill bg="#E7E7EE" fg={color.text} size={28}>Modifier</Pill>
               <div style={{transform: `scale(${1 - press * 0.07})`}}><Pill bg={done ? color.accent : color.text} fg="#fff" size={28}>{done ? 'Approuvé ✓' : 'Approuver'}</Pill></div>

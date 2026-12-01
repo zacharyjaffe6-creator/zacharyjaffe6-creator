@@ -22,7 +22,7 @@ export const ANTENNA = antennaPos(LOCKUP.left, LOCKUP.top, LOCKUP.w);
 
 /** Repères géométriques partagés entre scènes et point signal. */
 export const GEO = {
-  s2Slot: {x: 796, y: 714}, // coin haut-droit de la carte centrale du carrousel
+  s2Slot: {x: 796, y: 774}, // coin haut-droit de la carte centrale du carrousel
   frame: {x: 145, y: 650, w: 790, h: 742}, // cadre de repérage de la scène 3
   hub: {x: 540, y: 1055}, // nœud central de la scène 4
   approve: {x: 800, y: 1350}, // centre du bouton « Approuver » de la scène 5

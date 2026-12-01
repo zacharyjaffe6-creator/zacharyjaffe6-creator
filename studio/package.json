@@ -1,7 +1,13 @@
 {
   "name": "motion-studio",
   "private": true,
-  "scripts": { "studio": "remotion studio", "render": "remotion render" },
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "elzak:studio": "remotion studio src/index.ts",
+    "elzak:sound": "../.motion/venv/bin/python scripts/elzak_sound.py public/elzak/audio/elzak-sound.raw.wav",
+    "elzak:render": "remotion render src/index.ts ElzakAd-vertical ../output/ELZAK-30s-1080x1920-master.mp4 --codec h264 --crf 14 --pixel-format yuv420p --color-space bt709 --audio-codec aac --audio-bitrate 256k --concurrency=4 --browser-executable=/opt/pw-browsers/headless_shell_as_downloaded/chrome-headless-shell"
+  },
   "dependencies": {
     "remotion": "4.0.532",
     "@remotion/cli": "4.0.532",
@@ -9,5 +15,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "devDependencies": { "typescript": "^5.6.0", "@types/react": "^19.0.0" }
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/react": "^19.0.0"
+  }
 }

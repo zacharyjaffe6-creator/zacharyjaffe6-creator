@@ -31,3 +31,16 @@ Nappe discrète ; tick du point signal ; glissés sur les mots géants ; deux no
 ## Points à confirmer avec vous
 - La mascotte apparaît à la scène 5 et dans le logo : confirmé ou à retirer de la scène 5 ?
 - Signature finale : garder « Studio numérique · Sion, Valais » (texte du site) ou votre formule « les outils numériques et les employés IA de demain » ? (le site n'emploie pas « employés IA »).
+
+
+---
+## Version produite (rendu final, 31 s · 930 images)
+Ajustements faits pendant la production, après les passes de contrôle (`qa-report.md`) :
+- **Durée 31 s** (au lieu de 30) : la signature finale a besoin de ~1,5 s de tenue pour être lue.
+- Scène 2 : titre « **Des outils qui / ne se parlent pas.** » (plus court que prévu, tient sur 2 lignes à 92 px) ; mots géants « Dispersé. Répété. Perdu. » en défilement continu derrière un carrousel de 6 outils.
+- Scène 4 : « **Faits pour vous. / Reliés entre eux.** » ; cinq cartes de services, fils tracés depuis le nœud central, puis cartes « activées » à tour de rôle (l'outil qui travaille avec les autres).
+- Scène 6 : trois propositions de propriété en typographie cinétique (« Votre code. Vos données. Vos accès. À vous. »), puis le point signal devient l'antenne de la mascotte → lockup ELZAK. Pas de cartes dans cette scène (la typographie suffit).
+- Tags de scène : « 01 · Comprendre », « 02 · Construire », « 03 · L'IA sous contrôle ».
+- Mascotte : présente uniquement dans la scène 5 (Super Agent, avec clignement / réflexion / saut du site) et le lockup final ; la pilule de navigation affiche la marque dans toutes les scènes.
+- **Aucun chiffre de résultat**, aucun client. « Démonstration illustrative · données fictives » en scènes 4 et 5 ; « Prototype » sur Super Agent.
+- Question ouverte maintenue : signature finale « Studio numérique · Sion, Valais » (texte du site). Votre formule « les employés IA de demain » n'est pas utilisée (le site ne l'emploie pas).

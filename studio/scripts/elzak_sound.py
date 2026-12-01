@@ -99,6 +99,10 @@ for i, fq in enumerate((587.3, 659.3, 740.0, 880.0, 987.8)):
 for i, f in enumerate(range(420 + 12, 420 + 12 + 6 * 7, 7)):
     add(band_sweep(0.14, 1500, 900, 0.07, atk=0.01), t_of(396 + 26 + i * 7), 1.0, -0.5 + 0.2 * i, 0.1)
 
+for i in range(0, 14):
+    f = 396 + 118 + i * 14
+    if f < 596: add(plink((587.3, 659.3, 740.0, 880.0, 987.8)[i % 5], 0.13), t_of(f), 1.0, -0.5 + 0.25 * (i % 5), 0.5)
+
 # --- Scène 5 : frappe douce, étapes qui se remplissent, « Approuver » = deux notes montantes, accord de validation
 for i in range(0, 14):
     add(tick(3200 + 120 * (i % 3), 0.07), t_of(600 + 20 + i * 2.1), 1.0, 0.2, 0.05)
