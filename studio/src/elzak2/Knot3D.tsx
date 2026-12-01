@@ -100,7 +100,7 @@ const Rig: React.FC<{cam: [number, number, number]; look: [number, number, numbe
 
 const Studio: React.FC = () => {
   const {gl, scene} = useThree();
-  (scene as any).environmentIntensity = 0.2;
+  (scene as any).environmentIntensity = 0.09;
   const env = useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
     const tex = pm.fromScene(new RoomEnvironment(), 0.03).texture;
@@ -119,7 +119,7 @@ const Thread: React.FC<{p: number; twangT: number; rot: number; tilt: number}> =
   return (
     <group rotation={[tilt * (1 - p), 0, 0]}>
       <mesh geometry={geo}>
-        <meshPhysicalMaterial color="#0B0A12" roughness={0.45} metalness={0.0} clearcoat={0.7} clearcoatRoughness={0.14} />
+        <meshPhysicalMaterial color="#0C0B13" roughness={0.68} metalness={0.0} clearcoat={0.16} clearcoatRoughness={0.5} sheen={0.3} sheenRoughness={0.6} sheenColor="#4A3FC8" />
       </mesh>
     </group>
   );

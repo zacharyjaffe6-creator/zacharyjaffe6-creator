@@ -38,7 +38,7 @@ const ellipsePath = () => {
 };
 const ELL = ellipsePath();
 
-export const Plan10Propriete: React.FC = () => {
+export const Plan10Propriete: React.FC<{composite?: boolean}> = ({composite}) => {
   const f = useCurrentFrame();
   // caméra : poussée lente sur tout le plan
   const cam = L(1, 1.09, P(f, 0, B(4), [0.3, 0, 0.7, 1])) * [B(0), B(1), B(2)].reduce((a, l) => a * (f >= l ? 1 + 0.012 * Math.exp(-(f - l) / 3) : 1), 1);
@@ -50,7 +50,7 @@ export const Plan10Propriete: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <PaperBg />
+      {!composite && <PaperBg />}
       <AbsoluteFill style={{transform: `translate(${sk[0]}px, ${sk[1]}px) scale(${cam})`, transformOrigin: '50% 45%'}}>
         {WORDS.map((w) => {
           const land = B(w.k);
@@ -89,14 +89,14 @@ export const Plan10Propriete: React.FC = () => {
         </svg>
       </AbsoluteFill>
       {/* le violet du plan 9 qui s'en va */}
-      {f < 10 && (
+      {!composite && f < 10 && (
         <HBlur x={clamp(speed(slabX, f) * 0.55, 0, 90)} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateX(${slabX(f)}px)`}}>
           <AbsoluteFill style={{background: gradient.violetBody}}>
             <AbsoluteFill style={{background: gradient.violetFlare, transform: 'scale(1.5)', transformOrigin: '0 0'}} />
           </AbsoluteFill>
         </HBlur>
       )}
-      <Chrome index="10 / 12" label="la propriété" start={LEAD + 2} />
+      {!composite && <Chrome index="10 / 12" label="la propriété" start={LEAD + 2} />}
     </AbsoluteFill>
   );
 };

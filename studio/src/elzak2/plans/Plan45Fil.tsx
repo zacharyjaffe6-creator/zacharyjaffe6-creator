@@ -24,7 +24,7 @@ const camZ = (f: number) => {
 };
 const pullP = (f: number) => P(f, PULL0, PULL1 - PULL0, [0.32, 0, 0.55, 1]);
 
-export const Plan45Fil: React.FC = () => {
+export const Plan45Fil: React.FC<{composite?: boolean}> = ({composite}) => {
   const f = useCurrentFrame();
   const p = pullP(f);
   const z = camZ(f);
@@ -76,12 +76,12 @@ export const Plan45Fil: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <PaperBg />
+      {!composite && <PaperBg />}
       <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: `${DOT.x}px ${DOT.y}px`}}>
         {/* 3D : nœud → droite (deux couches pour une profondeur de champ optique) */}
         {alive && (
-          <AbsoluteFill style={{opacity: knotOpacity}}>
-            <HBlur x={blurX} y={0} style={{position: 'absolute', inset: 0}}>
+          <AbsoluteFill style={{opacity: knotOpacity, transform: `translateX(${1300 * (1 - P(f, 0, 10, OUT))}px)`}}>
+            <HBlur x={Math.max(blurX, speed((ff) => 1300 * (1 - P(ff, 0, 10, OUT)), f) * 0.5)} y={0} style={{position: 'absolute', inset: 0}}>
               <AbsoluteFill style={{WebkitMaskImage: mSharp, maskImage: mSharp}}>
                 <KnotCanvas p={p} twangT={twangT} rot={rot} tilt={tilt} cam={cam} look={look} />
               </AbsoluteFill>
@@ -154,7 +154,7 @@ export const Plan45Fil: React.FC = () => {
           </>
         )}
       </AbsoluteFill>
-      <Chrome index={label.split(' — ')[0]} label={label.split(' — ')[1]} start={0} />
+      {!composite && <Chrome index={label.split(' — ')[0]} label={label.split(' — ')[1]} start={0} />}
     </AbsoluteFill>
   );
 };

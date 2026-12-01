@@ -21,25 +21,25 @@ const LINES: Ln[] = [
   mk('Encore une relance.', T(2)),
   mk('Encore un fichier perdu.', T(3)),
   // rafale : le registre s'emballe
-  mk('Encore un mail.', T(3) + 3),
-  mk('Encore une facture.', T(3) + 6),
-  mk('Encore un tableur à remplir.', T(3) + 8),
-  mk('Encore un doublon.', T(3) + 10),
-  mk('Encore un export.', T(3) + 11),
-  mk('Encore une relance.', T(3) + 12),
-  mk('Encore un appel.', T(3) + 13),
-  mk('Encore une saisie.', T(3) + 14),
-  mk('Encore un mot de passe.', T(3) + 15),
-  mk('Encore un justificatif.', T(3) + 16),
-  mk('Encore un rappel.', T(3) + 17),
-  mk('Encore un fichier perdu.', T(3) + 18),
-  mk('Encore une relance.', T(3) + 19),
+  mk('Encore un mail.', T(3) + 2),
+  mk('Encore une facture.', T(3) + 3),
+  mk('Encore un tableur à remplir.', T(3) + 4),
+  mk('Encore un doublon.', T(3) + 5),
+  mk('Encore un export.', T(3) + 6),
+  mk('Encore une relance.', T(3) + 7),
+  mk('Encore un appel.', T(3) + 8),
+  mk('Encore une saisie.', T(3) + 9),
+  mk('Encore un mot de passe.', T(3) + 9.5),
+  mk('Encore un justificatif.', T(3) + 10),
+  mk('Encore un rappel.', T(3) + 10.5),
+  mk('Encore un fichier perdu.', T(3) + 11),
+  mk('Encore une relance.', T(3) + 11.5),
 ];
-const WHIP = T(3) + 24; // début de la sortie en traînée
+const WHIP = T(3) + 12; // début de la sortie en traînée (elle chevauche l'entrée du plan 2)
 const entryX = (f: number) => L(1500, 0, P(f, 0, 9, OUT));
 const outX = (f: number) => -1700 * P(f, WHIP, 9, IN);
 
-export const Plan1Encore: React.FC = () => {
+export const Plan1Encore: React.FC<{composite?: boolean}> = ({composite}) => {
   const f = useCurrentFrame();
   const count = LINES.filter((l) => f >= l.f).length;
   // caméra : recul lent pendant la formation du mur
@@ -67,7 +67,7 @@ export const Plan1Encore: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <PaperBg />
+      {!composite && <PaperBg />}
       <AbsoluteFill style={{transform: `translate(${hit[0]}px, ${hit[1]}px) scale(${cam})`, transformOrigin: '56px 214px'}}>
         <div style={{position: 'absolute', inset: 0, perspective: 1700, perspectiveOrigin: '50% 0%'}}>
           <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 0%', transform: `rotateX(${L(0, 8, P(f, T(1), 60, INOUT))}deg)`}}>
@@ -98,8 +98,9 @@ export const Plan1Encore: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
-      <Chrome index="01 / 12" label="Encore." />
+      {!composite && <Chrome index="01 / 12" label="Encore." />}
     </AbsoluteFill>
   );
 };
 export const PLAN1_FRAMES = WHIP + 14;
+export const PLAN1_WHIP = WHIP;

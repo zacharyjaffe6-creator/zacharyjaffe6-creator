@@ -91,3 +91,16 @@ export const shake = (f: number, land: number, amp = 9): [number, number] => {
   const a = amp * Math.exp(-k / 2.4);
   return [a * Math.cos(k * 2.3), a * Math.sin(k * 3.1 + 1)];
 };
+
+import {gradient} from '../elzak/theme';
+/** Fond violet ELZAK : dégradé profond + flare + glow + grain (jamais plat). */
+export const VioletBg: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: gradient.violetBody}}>
+      <AbsoluteFill style={{background: gradient.violetFlare, transform: `translate(${Math.sin(f / 40) * 30}px, ${Math.cos(f / 52) * 24}px) scale(1.5)`, transformOrigin: '0 0'}} />
+      <AbsoluteFill style={{background: gradient.violetGlow, opacity: 0.5}} />
+      <Grain opacity={0.07} blend="overlay" />
+    </AbsoluteFill>
+  );
+};

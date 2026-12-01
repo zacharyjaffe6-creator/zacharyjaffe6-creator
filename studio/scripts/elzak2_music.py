@@ -7,7 +7,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 
 SR, FPS = 44100, 30
 BEAT, LEAD = 18, 6
-TOTAL_F = LEAD + 52 * BEAT + 12
+TOTAL_F = LEAD + 43 * BEAT + 168
 DUR = TOTAL_F / FPS
 N = int(SR * DUR)
 rng = np.random.default_rng(11)
@@ -73,6 +73,7 @@ def clack(f=1900, amp=0.35): return S(tone(f, 0.12, amp, 0.0008, harm=(1, 0.5, 0
 def tick(f=3200, amp=0.2): return tone(f, 0.09, amp, 0.0006, harm=(1, 0.4), curve=11)
 def hat(open_=False, amp=0.12): return noise(0.22 if open_ else 0.05, 7000, 16000, amp, 0.0005, 5 if open_ else 12)
 def clap(amp=0.3): return S(noise(0.14, 900, 4200, amp, 0.001, 7), tone(190, 0.1, amp * 0.5, 0.001, harm=(1,), curve=9))
+def plink(f, amp=0.2): return tone(f, 0.5, amp, 0.002, harm=(1, 0.3, 0.1), curve=5)
 def glass(f, amp=0.2, dur=1.4): return S(tone(f, dur, amp, 0.002, harm=(1, 0.28, 0.09), curve=4), tone(f * 2.76, dur * 0.4, amp * 0.18, 0.002, harm=(1,), curve=6))
 
 def pluck(f, dur=1.6, amp=0.5):   # corde pincée (Karplus-Strong) : la droite qui se tend
@@ -92,15 +93,14 @@ def padwave(dur, freqs, amp):
 def bass(f, dur=0.34, amp=0.42):
     return tone(f, dur, amp, 0.004, harm=(1, 0.5, 0.2), curve=4.5)
 
-# ======================== PARTITION ========================
+# ======================== PARTITION (film complet, 948 images) ========================
 D2, F2, A2, D3, F3, A3, E4 = 73.42, 87.31, 110.0, 146.83, 174.61, 220.0, 329.63
 def groove(b0, b1, full=True, kick_amp=0.78):
     for b in range(b0, b1):
         t = tb(b)
         add(kick(kick_amp), t, 1.0, 0.0, 0.05)
         i = int(t * SR); n = int(0.28 * SR); duck[i:i + n] *= np.minimum(1, 0.28 + np.linspace(0, 1, n) ** 0.7 * 0.9)[: max(0, min(n, N - i))]
-        for h in (0.5,):
-            add(hat(amp=0.1), t + h * BEAT / FPS, 1.0, 0.25, 0.1)
+        add(hat(amp=0.1), t + 0.5 * BEAT / FPS, 1.0, 0.25, 0.1)
         if b % 2 == 1: add(clap(0.26), t, 1.0, 0.0, 0.25)
         if b % 4 == 3: add(hat(True, 0.12), t + 0.5 * BEAT / FPS, 1.0, -0.2, 0.15)
         root = (D2, D2, F2, A2)[b % 4]
@@ -111,63 +111,105 @@ def pad(b0, b1, amp=0.2):
     dur = (b1 - b0) * BEAT / FPS
     p = padwave(dur, [D3, F3, A3, E4], amp)
     fade = np.minimum(1, np.minimum(np.arange(len(p)) / SR / 0.6, (dur - np.arange(len(p)) / SR) / 0.5))
-    i = int(tb(b0) * SR); seg = (p * fade)
-    m = min(len(seg), N - i)
-    d = duck[i:i + m]
+    i = int(tb(b0) * SR); seg = p * fade; m = min(len(seg), N - i); d = duck[i:i + m]
     L[i:i + m] += seg[:m] * d; R[i:i + m] += seg[:m] * d
     WL[i:i + m] += seg[:m] * d * 0.5; WR[i:i + m] += seg[:m] * d * 0.5
 
-# ---- ACTE I : le bruit
-add(sweep(0.30, 500, 6000, 0.22, rise=True), tf(0), 1.0, 0.0, 0.1)          # entrée en traînée du mot géant
-add(boom(0.95, 1.1, 58), tb(0), 1.0, 0.0, 0.2); add(clack(1800, 0.45), tb(0), 1.0, 0.0, 0.2)
-for b in range(1, 12): add(tick(3300 if b % 2 else 2300, 0.11), tb(b), 1.0, 0.3 if b % 2 else -0.3, 0.05)
-for b in (4, 8, 12): add(tone(55, 0.7, 0.35, 0.01, harm=(1,), curve=4), tb(b), 1.0, 0.0, 0.1)
-# plan 1 : registre qui s'emballe (images = LINES de Plan1Encore)
-fr1 = [tb(1), tb(2), tb(3)] + [tb(3) + f / FPS for f in (3, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)]
-for k, t in enumerate(fr1): add(clack(1500 + 90 * k, 0.55 + 0.03 * min(k, 8)), t, 1.0, -0.3 + 0.04 * k, 0.12)
+def whip(f0, d=9, amp=0.5, rev=False):   # traînée visuelle ↔ souffle de bruit filtré
+    t = tf(f0); dur = d / FPS + 0.12
+    add(sweep(dur, 700, 7000, amp, rise=True) if rev else sweep(dur, 6500, 600, amp, atk=0.01, curve=3), t, 1.0, 0.0, 0.2)
+
+# ---- ACTE I : le bruit ------------------------------------------------------------
+# P1 : mot géant qui entre en traînée (0→8), impact sur T0, registre qui s'emballe, whip de sortie (72)
+whip(0, 8, 0.55, rev=True)
+add(boom(0.95, 1.1, 58), tb(0), 1.0, 0.0, 0.2); add(clack(1800, 0.5), tb(0), 1.0, 0.0, 0.2)
+for k, f in enumerate([18, 36, 54] + [54 + x for x in (2, 3, 4, 5, 6, 7, 8, 9, 9.5, 10, 10.5, 11, 11.5)]):
+    add(clack(1500 + 90 * k, 0.55 + 0.03 * min(k, 8)), tb(0) + f / FPS, 1.0, -0.3 + 0.04 * k, 0.12)
 add(sweep(1.0, 400, 3500, 0.45, rise=True), tb(3) - 0.1, 1.0, 0.0, 0.15)
-add(sweep(0.4, 6000, 700, 0.6, atk=0.01, curve=3), tf(LEAD + 3 * BEAT + 24), 1.0, 0.0, 0.2)   # whip de sortie
-# plan 2-3 : bruit blanc de roues puis badges (génériques)
-add(sweep(1.3, 600, 5000, 0.14, rise=True), tb(4) - 0.05, 1.0, 0.0, 0.1)
-add(boom(0.8, 0.9, 62), tb(6), 1.0, 0.0, 0.2)
-for k in range(3): add(clack(1700 + 300 * k, 0.28), tb(8 + k), 1.0, -0.4 + 0.4 * k, 0.3)
-# plan 4 : nœud, riser, silence, tirage
-add(sweep(0.0 + 3 * BEAT / FPS, 350, 8000, 1.0, rise=True), tb(12), 1.0, 0.0, 0.2)       # riser b12 → b15
+whip(LEAD + 3 * BEAT + 12, 9, 0.6)
+# P2 : odomètre – entrée T4, cliquetis qui s'emballent, impact T6, whip de sortie
+add(boom(0.85, 0.9, 64), tb(4), 1.0, 0.0, 0.2); add(clack(1700, 0.35), tb(4), 1.0, 0.0, 0.2)
+t = 0.0; step = 7.0
+while t < 36:
+    add(tick(2600 + 15 * t, 0.2), tb(4) + t / FPS, 1.0, -0.3 + 0.6 * (t / 36), 0.05); t += step; step = max(1.4, step * 0.86)
+add(sweep(1.2, 500, 5200, 0.2, rise=True), tb(4), 1.0, 0.0, 0.1)
+add(boom(1.0, 1.4, 54), tb(6), 1.0, 0.0, 0.3); add(clack(2100, 0.45), tb(6), 1.0, 0.0, 0.2)
+for b in range(4, 8): add(tone(55, 0.5, 0.3, 0.01, harm=(1,), curve=4), tb(b), 1.0, 0.0, 0.1)
+whip(LEAD + 4 * BEAT - 8 + 62, 9, 0.55)
+# P3 : trois badges (T8, T9, T10), lignes, fils qui s'emmêlent ; tension montante
+for k, f in enumerate((0, 18, 36)):
+    add(boom(0.55, 0.45, 80 - 8 * k), tb(8) + f / FPS, 1.0, 0.0, 0.15); add(clack(1700 + 300 * k, 0.45), tb(8) + f / FPS, 1.0, -0.4 + 0.4 * k, 0.3)
+    add(plink((659.3, 783.99, 987.8)[k], 0.16), tb(8) + (f + 4) / FPS, 1.0, -0.3 + 0.3 * k, 0.4)
+add(sweep(2.2, 300, 5500, 0.3, rise=True), tb(8), 1.0, 0.0, 0.2)
+whip(LEAD + 8 * BEAT - 8 + 66, 9, 0.5)
+# P4 : nœud, riser, silence T15, tirage
+add(sweep(3 * BEAT / FPS, 350, 8000, 1.0, rise=True), tb(12), 1.0, 0.0, 0.2)
 add(tone(110, 3 * BEAT / FPS, 0.34, 0.05, harm=(1, 0.5), curve=0.3, glide=440), tb(12), 1.0, 0.0, 0.1)
-# T15 : silence (le riser s'arrête net) ; seul un filet de tension pendant le tirage
 add(tone(300, BEAT / FPS, 0.08, 0.05, harm=(1,), curve=0.5, glide=1500), tb(15), 1.0, 0.0, 0.2)
-# plan 5 : le drop
+# P5 : le drop
 add(boom(1.0, 1.5, 55), tb(16), 1.0, 0.0, 0.25)
-add(pluck(146.83, 1.8, 0.55), tb(16), 1.0, 0.1, 0.3)                                          # la droite qui vibre (twang)
-add(pluck(293.66, 1.0, 0.18), tb(16) + 0.02, 1.0, -0.2, 0.3)
+add(pluck(146.83, 1.8, 0.55), tb(16), 1.0, 0.1, 0.3); add(pluck(293.66, 1.0, 0.18), tb(16) + 0.02, 1.0, -0.2, 0.3)
 groove(16, 20); pad(16, 20, 0.22)
-add(sweep(0.5, 1200, 9000, 0.12, atk=0.05, curve=3), tb(16) + 0.0, 1.0, 0.0, 0.2)
-add(glass(2349.3, 0.26, 1.6), tb(18), 1.0, 0.15, 0.6); add(tick(3800, 0.3), tb(18), 1.0, 0.0, 0.4)   # le point final tombe
-add(sweep(0.6, 200, 9000, 0.34, rise=True), tb(19) - 0.02, 1.0, 0.0, 0.2)                    # plongée dans le point
+add(sweep(0.5, 1200, 9000, 0.12, atk=0.05, curve=3), tb(16), 1.0, 0.0, 0.2)
+add(glass(2349.3, 0.26, 1.6), tb(18), 1.0, 0.15, 0.6); add(tick(3800, 0.3), tb(18), 1.0, 0.0, 0.4)
+add(sweep(0.6, 200, 9000, 0.34, rise=True), tb(19) - 0.02, 1.0, 0.0, 0.2)
 add(tone(90, 0.6, 0.45, 0.2, harm=(1,), curve=0.4, glide=30), tb(19), 1.0, 0.0, 0.1)
-# plans 6-9 : groupe + arpège (génériques, pour la suite)
+# ---- ACTE II : le signal (violet) -------------------------------------------------
 groove(20, 36); pad(20, 36, 0.18)
-for b in range(20, 36):
-    add(glass((587.3, 740.0, 880.0, 1108.7)[b % 4], 0.12, 0.7), tb(b) + 0.25 * BEAT / FPS, 1.0, -0.4 + 0.2 * (b % 5), 0.4)
-add(glass(659.3, 0.3, 1.2), tb(34), 1.0, -0.1, 0.5); add(glass(987.8, 0.34, 1.8), tb(34) + 0.08, 1.0, 0.1, 0.6)  # « Approuver »
-# plan 10 : la propriété
-add(sweep(0.30, 5000, 600, 0.3, atk=0.01, curve=3), tf(LEAD + 36 * BEAT - 8), 1.0, 0.0, 0.2)   # sortie du violet en traînée
+# P6 : règle (entrée sur T20), tic de règle qui ralentit, cotes T21 / T22, titre T22
+for k in range(14): add(tick(3600 - 90 * k, 0.12), tb(20) + (k * 1.1 + 0.4 * k * k / 14) / FPS, 1.0, -0.4 + 0.06 * k, 0.1)
+add(glass(1568, 0.16, 0.9), tb(20) + 0.04, 1.0, 0.0, 0.5)
+for f in (18, 30, 36, 48): add(tick(2800, 0.22), tb(20) + f / FPS, 1.0, 0.3, 0.2)
+add(boom(0.5, 0.5, 92), tb(22), 1.0, 0.0, 0.2)
+whip(LEAD + 20 * BEAT + 66, 9, 0.5)
+# P7 : le cadre se remplit (T24) puis trois morphs (T25, T26, T27)
+add(boom(0.6, 0.6, 70), tb(24), 1.0, 0.0, 0.2); add(glass(659.3, 0.2, 1.0), tb(24), 1.0, -0.2, 0.5)
+for k, fq in enumerate((783.99, 987.8, 1174.7)):
+    add(sweep(0.3, 1500, 600, 0.22, atk=0.01, curve=3), tb(25 + k) - 0.05, 1.0, 0.0, 0.1)
+    add(boom(0.45, 0.4, 84), tb(25 + k), 1.0, 0.0, 0.1); add(glass(fq, 0.2, 1.0), tb(25 + k), 1.0, -0.1 + 0.1 * k, 0.5)
+whip(LEAD + 24 * BEAT + 66, 9, 0.5)
+# P8 : trois panneaux (entrée en traînée sur T28), liaisons, impulsions
+whip(LEAD + 28 * BEAT - 8, 9, 0.5, rev=True)
+add(boom(0.7, 0.6, 66), tb(28), 1.0, 0.0, 0.2)
+for k, f in enumerate((0, 4, 8, 22, 40)): add(tick(2400 + 200 * k, 0.2), tb(29) + f / FPS, 1.0, -0.4 + 0.2 * k, 0.3)
+add(glass(1318.5, 0.2, 1.0), tb(30) - 0.06, 1.0, -0.3, 0.5); add(glass(1568, 0.2, 1.0), tb(31) - 0.06, 1.0, 0.3, 0.5)
+add(clack(1900, 0.4), tb(29) - 0.1, 1.0, 0.0, 0.2); add(boom(0.6, 0.5, 74), tb(30), 1.0, 0.0, 0.1)
+whip(LEAD + 28 * BEAT - 8 + 66, 9, 0.5)
+# P9 : titre T32, 5 étapes (plinks montants), carte, Approuver sur T34 (deux notes), coche, whip de sortie
+add(boom(0.6, 0.6, 70), tb(32), 1.0, 0.0, 0.2)
+for k, (f, fq) in enumerate(((4, 523.3), (14, 587.3), (24, 659.3), (32, 783.99))): add(plink(fq, 0.2), tb(32) + f / FPS, 1.0, -0.3 + 0.2 * k, 0.4)
+add(tone(220, 5 * BEAT / FPS * 0.9, 0.12, 0.3, harm=(1, 0.5), curve=0.5, glide=330), tb(32), 1.0, 0.0, 0.1)
+add(glass(659.3, 0.34, 1.2), tb(34), 1.0, -0.1, 0.5); add(glass(987.8, 0.38, 1.9), tb(34) + 0.09, 1.0, 0.1, 0.6)
+add(sweep(0.3, 1200, 5200, 0.2, atk=0.02, curve=2), tb(34) + 10 / FPS, 1.0, 0.0, 0.3)
+add(tick(3600, 0.3), tb(34) + 12 / FPS, 1.0, 0.2, 0.3)
+add(sweep(0.30, 5000, 600, 0.45, atk=0.01, curve=3), tf(LEAD + 36 * BEAT - 8), 1.0, 0.0, 0.2)   # sortie du violet
+# ---- ACTE III : la signature ------------------------------------------------------
+# P10 : la propriété
 groove(36, 40, full=True, kick_amp=0.9); pad(36, 40, 0.18)
 for k in range(3):
-    add(sweep(0.18, 4000, 900, 0.22, atk=0.005, curve=5), tb(36 + k) - 0.24, 1.0, -0.3 + 0.3 * k, 0.1)  # traînée d'entrée du mot
+    add(sweep(0.18, 4000, 900, 0.22, atk=0.005, curve=5), tb(36 + k) - 0.24, 1.0, -0.3 + 0.3 * k, 0.1)
     add(boom(0.55, 0.45, 80 - 8 * k), tb(36 + k), 1.0, 0.0, 0.15); add(clack(2100 + 200 * k, 0.4), tb(36 + k), 1.0, 0.0, 0.2)
-add(boom(1.0, 1.6, 52), tb(39), 1.0, 0.0, 0.3); add(noise(1.6, 3500, 14000, 0.28, 0.002, 2.6), tb(39), 1.0, 0.0, 0.5)   # « À vous. » : impact + cymbale
-add(sweep(17 / FPS, 900, 5200, 0.34, atk=0.04, curve=1.2), tb(39) + 2 / FPS, 1.0, 0.0, 0.2)   # l'ellipse qui se trace
-# plans 11-13 : rupture, accord final
+add(boom(1.0, 1.6, 52), tb(39), 1.0, 0.0, 0.3); add(noise(1.6, 3500, 14000, 0.28, 0.002, 2.6), tb(39), 1.0, 0.0, 0.5)
+add(sweep(17 / FPS, 900, 5200, 0.34, atk=0.04, curve=1.2), tb(39) + 2 / FPS, 1.0, 0.0, 0.2)
+for k, f in enumerate((8, 12, 16)): add(tick(2800, 0.14), tb(39) + f / FPS, 1.0, -0.4 + 0.4 * k, 0.2)
+# P11 : rupture (tout s'arrête), point qui apparaît puis monte
+add(glass(2093, 0.16, 2.2), tb(40) + 2 / FPS, 1.0, 0.0, 0.7)
+add(tone(55, 2.0, 0.3, 0.2, harm=(1,), curve=1.2), tb(40), 1.0, 0.0, 0.3)
+add(tone(500, 30 / FPS, 0.1, 0.1, harm=(1, 0.3), curve=0.4, glide=2400), tb(40) + 24 / FPS, 1.0, 0.0, 0.5)
+# P12 : tracé au crayon, mascotte, wordmark, tagline, accord final
+for k in range(4): add(noise(0.16, 1800, 6500, 0.1, 0.01, 4), tb(43) + (2 + k * 5) / FPS, 1.0, -0.3 + 0.2 * k, 0.15)
 for fq, g, pn in ((D3, 0.5, 0), (A3, 0.34, -0.2), (D3 * 2, 0.34, 0.2), (F3 * 2, 0.26, -0.1), (A3 * 2, 0.22, 0.25), (D3 * 4, 0.2, 0.1)):
-    add(tone(fq, 4.2, 0.5, 0.18, harm=(1, 0.3, 0.1), curve=1.4), tb(43), g, pn, 0.55)
-add(glass(2093, 0.22, 2.2), tb(44), 1.0, 0.0, 0.6)
+    add(tone(fq, 5.0, 0.5, 0.2, harm=(1, 0.3, 0.1), curve=1.3), tb(43), g, pn, 0.55)
+add(glass(1568, 0.22, 2.4), tb(43) + 18 / FPS, 1.0, 0.0, 0.6)
+add(sweep(0.6, 1800, 9000, 0.14, atk=0.1, curve=2), tb(43) + 26 / FPS, 1.0, 0.0, 0.3)
+add(glass(2093, 0.22, 2.4), tb(44) + 8 / FPS, 1.0, 0.1, 0.6); add(tick(3600, 0.25), tb(43) + 44 / FPS, 1.0, 0.0, 0.4)
 
 # ---- bus final
 ir_n = int(1.7 * SR); d = np.exp(-4.0 * np.linspace(0, 1, ir_n)); sos = butter(2, 5200, btype='low', fs=SR, output='sos')
 irL = sosfilt(sos, rng.standard_normal(ir_n) * d); irR = sosfilt(sos, rng.standard_normal(ir_n) * d)
 Lm = L + fftconvolve(WL, irL)[:N] * 0.022; Rm = R + fftconvolve(WR, irR)[:N] * 0.022
 pk = max(np.abs(Lm).max(), np.abs(Rm).max()); Lm, Rm = Lm / pk * 0.8, Rm / pk * 0.8
+fade = int(0.9 * SR); Lm[-fade:] *= np.linspace(1, 0, fade); Rm[-fade:] *= np.linspace(1, 0, fade)
 
 def wavout(path, a, b):
     i0, i1 = int(a * SR), int(b * SR)

@@ -4,7 +4,8 @@ import {Fonts} from './fx';
 import {Plan1Encore, PLAN1_FRAMES} from './plans/Plan1Encore';
 import {Plan45Fil, PLAN45_FRAMES} from './plans/Plan45Fil';
 import {Plan10Propriete, PLAN10_FRAMES} from './plans/Plan10Propriete';
-import {FPS, H, W} from './grid';
+import {ElzakV2} from './ElzakV2';
+import {FPS, H, W, TOTAL} from './grid';
 
 const Wrap: React.FC<{C: React.FC; audio: string}> = ({C, audio}) => (
   <AbsoluteFill>
@@ -21,5 +22,6 @@ export const Elzak2Compositions: React.FC = () => (
     <Composition id="Test1-Encore" component={P1} durationInFrames={PLAN1_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Test45-Fil" component={P45} durationInFrames={PLAN45_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Test10-Propriete" component={P10} durationInFrames={PLAN10_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="ElzakV2" component={ElzakV2} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
   </>
 );
