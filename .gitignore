@@ -5,3 +5,5 @@ work/*/frames/
 output/*.mp4
 !output/ELZAK-30s-*.mp4
 work/elzak/qa/*/f*.png
+output/seg/
+output/draft-*.mp4
