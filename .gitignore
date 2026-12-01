@@ -1,0 +1,4 @@
+node_modules/
+.motion/
+out/
+work/*/frames/
