@@ -141,7 +141,7 @@ for k, f in enumerate((0, 18, 36)):
     add(boom(0.55, 0.45, 80 - 8 * k), tb(8) + f / FPS, 1.0, 0.0, 0.15); add(clack(1700 + 300 * k, 0.45), tb(8) + f / FPS, 1.0, -0.4 + 0.4 * k, 0.3)
     add(plink((659.3, 783.99, 987.8)[k], 0.16), tb(8) + (f + 4) / FPS, 1.0, -0.3 + 0.3 * k, 0.4)
 add(sweep(2.2, 300, 5500, 0.3, rise=True), tb(8), 1.0, 0.0, 0.2)
-whip(LEAD + 8 * BEAT - 8 + 66, 9, 0.5)
+whip(LEAD + 8 * BEAT - 8 + 72, 9, 0.5)
 # P4 : nœud, riser, silence T15, tirage
 add(sweep(3 * BEAT / FPS, 350, 8000, 1.0, rise=True), tb(12), 1.0, 0.0, 0.2)
 add(tone(110, 3 * BEAT / FPS, 0.34, 0.05, harm=(1, 0.5), curve=0.3, glide=440), tb(12), 1.0, 0.0, 0.1)

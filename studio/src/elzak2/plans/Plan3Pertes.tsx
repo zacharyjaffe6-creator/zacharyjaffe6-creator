@@ -13,7 +13,7 @@ const BOUT = [0.34, 1.5, 0.64, 1] as const; // overshoot
 type Loss = {k: number; x: number; y: number; Icon: React.FC<{size?: number}>; label: string[]; line: string; lx: number; ly: number; align: 'left' | 'right'};
 const LOSSES: Loss[] = [
   {k: 0, x: 130, y: 470, Icon: IconInbox, label: ['Des demandes', 'oubliées'], line: '235,470 235,380 330,330 470,330', lx: 490, ly: 296, align: 'left'},
-  {k: 1, x: 640, y: 880, Icon: IconFiles, label: ['Des informations', 'dispersées'], line: '640,990 560,990 500,960 420,960', lx: 60, ly: 920, align: 'right'},
+  {k: 1, x: 640, y: 880, Icon: IconFiles, label: ['Des informations', 'dispersées'], line: '640,990 615,990 600,962 592,962', lx: 60, ly: 920, align: 'right'},
   {k: 2, x: 150, y: 1290, Icon: IconPlug, label: ['Des outils qui', 'ne se parlent pas'], line: '255,1500 255,1580 340,1630 470,1630', lx: 490, ly: 1594, align: 'left'},
 ];
 const SCRIBBLES = [
@@ -22,7 +22,7 @@ const SCRIBBLES = [
   'M-40 300 C 300 700, 600 100, 900 500 S 1100 900, 1200 700',
   'M-60 1100 C 250 1500, 600 900, 880 1200 S 1000 1700, 1200 1500',
 ];
-const outX = (f: number) => -1700 * P(f, B(3) + 4, 9, IN);
+const outX = (f: number) => -1700 * P(f, B(3) + 10, 9, IN); // chevauche l'entrée du nœud (plan 4)
 
 export const Plan3Pertes: React.FC<{composite?: boolean}> = ({composite}) => {
   const f = useCurrentFrame();

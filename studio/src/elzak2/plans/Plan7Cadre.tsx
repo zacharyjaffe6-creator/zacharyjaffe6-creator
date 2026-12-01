@@ -37,8 +37,8 @@ export const Plan7Cadre: React.FC<{composite?: boolean}> = () => {
   };
   const content = (k: number) => {
     const local = f - B(k);
-    const inP = k === 0 ? P(f, 6, 14, OUT) : P(f, B(k) + 1, 12, OUT);
-    const outP = k < 3 ? P(f, B(k + 1), 8, IN) : 0;
+    const inP = k === 0 ? P(f, 6, 14, OUT) : P(f, B(k) + 3, 12, OUT);
+    const outP = k < 3 ? P(f, B(k + 1), 5, IN) : 0;
     const vis = k === cur || (k === cur - 1 && outP < 1);
     if (!vis) return null;
     const node = [<SiteUI key="s" />, <CrmUI key="c" />, <AutoUI key="a" lines={P(f, B(2) + 4, 24, [0.4, 0, 0.2, 1])} />, <AssistantUI key="as" />][k];

@@ -50,7 +50,7 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
           {/* titre */}
           <div style={{position: 'absolute', left: 72, top: 230, fontFamily: font.display, fontSize: 130, lineHeight: 0.92, letterSpacing: '-0.055em', whiteSpace: 'nowrap'}}>
             {['L’IA prépare.', 'Vous validez.'].map((t, i) => {
-              const e = P(f, B(0) + i * 8, 22, OUT);
+              const e = P(f, B(0) - 4 + i * 8, 22, OUT);
               return (
                 <div key={t} style={{height: 120, overflow: 'hidden', paddingBottom: 30, marginBottom: -30, boxSizing: 'content-box'}}>
                   <HBlur x={(1 - e) * 50} style={{transform: `translate(${(1 - e) * 200}px, ${(1 - e) * 112}%)`, opacity: clamp(e * 2.4), fontWeight: L(200, 600, e), color: i ? color.lavender : '#fff'}}>{t}</HBlur>
@@ -78,7 +78,7 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
           <svg style={{position: 'absolute', left: CX - 80, top: CY - 100, opacity: P(f, press + 8, 4)}} width={160} height={160} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5 L10 17.5 L19 7" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - P(f, press + 10, 12, [0.5, 0, 0.1, 1])} />
           </svg>
-          <div style={{position: 'absolute', left: CX - 260, top: CY + 90, width: 520, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 26, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, press + 18, 10)}}>{copy.validated}</div>
+          <div style={{position: 'absolute', left: CX - 200, top: CY + 66, width: 400, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 21, letterSpacing: '0.1em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, press + 18, 10)}}>{copy.validated}</div>
           {/* la mascotte regarde par-dessus la carte */}
           <div style={{position: 'absolute', left: 790, top: 1112, opacity: P(f, 26, 10)}}>
             <Mascot width={140} id="p9" blink={blink} think={f > 20 && f < press ? 0.5 + 0.5 * Math.sin(f / 3) : 0} hop={hop} />

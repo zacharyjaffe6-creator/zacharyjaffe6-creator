@@ -14,7 +14,7 @@ export const H = 1920;
 export const PLANS = {
   p1: {zero: 0, dur: 86},
   p2: {zero: T(4) - 8, dur: 74},
-  p3: {zero: T(8) - 8, dur: 80},
+  p3: {zero: T(8) - 8, dur: 90},
   p45: {zero: T(12), dur: 144},
   p6: {zero: T(20), dur: 72},
   p7: {zero: T(24), dur: 72},
