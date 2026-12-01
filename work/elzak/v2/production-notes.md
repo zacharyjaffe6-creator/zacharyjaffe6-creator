@@ -25,11 +25,24 @@ Acte I sans grosse caisse (tics, impacts, souffles qui montent) → riser (T12�
 ## Problèmes techniques rencontrés et résolus
 Scintillement de couches avec Chromium complet en rendu parallèle → `chrome-headless-shell` · nœud « feutre plat » puis chromé → matière encre satinée à reflet violet (demande : moins chromé) · `copy` importé du mauvais module (plan 9) · **délai de 30 s dépassé sur le passage 3D du rendu complet → rendu en 3 tronçons avec `--timeout=240000`**, assemblés sans réencodage · tronçons temporaires suivis par Git par erreur → retirés du suivi (restent dans l'historique d'un commit).
 
-## Limites connues (pour la session de corrections artistiques)
-- Plan 7 : pendant le fondu entre outils, deux titres se chevauchent ~2 images.
-- Plan 1 : de T1 à T3, le bas du cadre reste vide (le mur se forme vers le bas).
-- Plan 8 : les panneaux en perspective restent assez petits dans le cadre ; plan 11 : 2 s d'un point seul (volontaire, à juger).
-- Les micro-libellés d'interface (≈ 26–30 px) sont petits sur téléphone ; les titres restent ≥ 92 px.
+## Passe de finition (corrections effectuées, et seulement celles-ci)
+- **Plan 7** : fondu entre outils sans collision. Le contenu sortant s'efface en 3 images (courbe OUT) et le suivant n'entre que 3 images après le temps de bascule. Vérifié image par image sur les 3 fondus (images 17–26, 35–44, 53–62 du plan) : jamais deux titres visibles en même temps. Typographie, placement et timing général inchangés ; la carte « Automatisation » est un peu plus haute (830 au lieu de 790 px) pour son texte agrandi.
+- **Plan 1** : le registre est recentré verticalement de T1 à T3 (décalage de caméra 440 px, qui revient à 0 pendant la rafale et la sortie en traînée). Même texte, même rythme, aucun élément ajouté.
+- **Plan 8** : panneaux agrandis de 10 % (perspective, proportions, animations et titre inchangés) ; positions et liaisons recalculées pour rester symétriques.
+- **Micro-libellés** : agrandis de 2 à 4 px (26–30 → 30–32 px) dans les interfaces des plans 7 et 8, les cotes du plan 6 (28 → 32 px, graduations 24 → 28), la mention « Démonstration illustrative » (24 → 26 px), « ÉTAPE n / 5 » (30 px) et la signature du plan 12 (30 px). Simplifié : « Validé par une personne » (plan 9) passe sur deux lignes à 30 px au lieu d'une ligne de 21 px ; la mention du bas du plan 9 est coupée en deux lignes.
+- **Non touchés** : moteur V2, fil mat, bandeau, plans 10 et 4→5, transitions, musique et sound design (l'audio du rendu final est identique, au bit près, à la version validée), V3.
+
+## Vérifications du rendu final
+- Master et web : 948 images, 1080×1920, 30 i/s, yuv420p, 31,6 s, lecture complète sans erreur de décodage. Niveau −16,0 / −16,1 LUFS ; crête −1,1 / −1,5 dBTP.
+- Synchronisation mesurée sur le master : +9 à +24 ms sur les 8 événements vérifiables (identique à la version validée).
+- Revue à 1 image/seconde (32 images) : aucun texte coupé, aucun chevauchement, raccords entre les 12 plans propres.
+- Scintillement : 3 images signalées (657, 675, 693), ce sont les secousses d'impact volontaires du plan 10.
+- V3 : aucune différence git sur ses sources, ses documents et ses vidéos.
+
+## Limites connues (non traitées : non signalées)
+- Plan 11 : 2 s d'un point seul (volontaire, à juger).
+- Quelques libellés secondaires d'interface restent petits (≈ 30 px) sur téléphone : ils illustrent l'interface sans porter le message.
+- Pendant les fondus du plan 7, la carte est vide pendant 3 images (fondu sortant puis entrant).
 - Mascotte sur fond encre : contour bleu nuit peu contrasté, compensé par la tête blanche et la lueur violette.
 - Musique synthétisée : propre et calée, pas équivalente à un morceau composé ; non écoutée sur enceintes.
 - La profondeur de champ du nœud est un effet optique (centre net, périphérie floue).
