@@ -7,3 +7,4 @@ output/*.mp4
 work/elzak/qa/*/f*.png
 output/seg/
 output/draft-*.mp4
+!output/ELZAK-V2-*.mp4

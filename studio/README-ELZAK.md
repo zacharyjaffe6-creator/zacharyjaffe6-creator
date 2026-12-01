@@ -41,3 +41,7 @@ Documents de marque : `../work/elzak/{brand-audit,brandbook,motion-language,stor
 ## Conformité de marque
 - Aucune valeur inventée : tout ce qui est coloré/typographié vient de elzak.ch (voir `brand-audit.md`).
 - Les interfaces montrées sont des illustrations ; toujours afficher « Démonstration illustrative · données fictives ». Jamais de chiffres de résultats ni de clients inventés.
+
+
+## V2 (film actuel) — `src/elzak2/`
+Voir `../work/elzak/v2/production-notes.md`. Rendu : `npm run v2:render` (3 tronçons + musique + exports). Aperçu : `npm run v2:studio` (composition `ElzakV2`). La V3 (`src/elzak/`, composition `ElzakAd-vertical`) reste la version de sauvegarde et n'est pas modifiée.
