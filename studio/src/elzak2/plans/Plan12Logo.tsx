@@ -41,7 +41,7 @@ export const Plan12Logo: React.FC<{composite?: boolean}> = () => {
         <div style={{position: 'absolute', left: 0, right: 0, top: LOCKUP.top + LOCKUP.w * 1.125 + 56, textAlign: 'center', opacity: wm, filter: `blur(${(1 - wm) * 12}px)`}}>
           <Wordmark size={112} tracking={L(0, 0.08, wm)} />
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: LOCKUP.top + LOCKUP.w * 1.125 + 56 + 150, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight, opacity: tag, transform: `translateY(${(1 - tag) * 14}px)`}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: LOCKUP.top + LOCKUP.w * 1.125 + 56 + 150, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 30, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight, opacity: tag, transform: `translateY(${(1 - tag) * 14}px)`}}>
           Studio numérique · Sion, Valais
         </div>
       </AbsoluteFill>

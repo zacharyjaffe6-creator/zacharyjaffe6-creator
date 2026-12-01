@@ -12,18 +12,18 @@ export const SiteUI: React.FC = () => (
   <div style={I}>
     <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 26}}>
       {[0, 1, 2].map((i) => <div key={i} style={{width: 16, height: 16, borderRadius: 8, background: '#D6D4E4'}} />)}
-      <div style={{marginLeft: 12, flex: 1, height: 56, borderRadius: 28, background: color.paper, display: 'flex', alignItems: 'center', padding: '0 26px', fontSize: 28, fontWeight: 500, color: color.text2}}>atelier-rochat.ch</div>
+      <div style={{marginLeft: 12, flex: 1, height: 56, borderRadius: 28, background: color.paper, display: 'flex', alignItems: 'center', padding: '0 26px', fontSize: 30, fontWeight: 500, color: color.text2}}>atelier-rochat.ch</div>
     </div>
     <div style={{borderRadius: 40, padding: '48px 44px', height: 360, background: `linear-gradient(135deg, ${color.violet600}, ${color.accent})`, color: '#fff'}}>
       <div style={{...H, color: '#fff', fontSize: 78, lineHeight: 0.96}}>Menuiserie<br />sur mesure</div>
-      <div style={{fontSize: 30, fontWeight: 500, marginTop: 22, color: color.lavender}}>Cuisines, escaliers, agencements — à Sion</div>
+      <div style={{fontSize: 32, fontWeight: 500, marginTop: 22, color: color.lavender}}>Cuisines, escaliers, agencements — à Sion</div>
       <Pill bg="#fff" fg={color.ink} size={30} style={{marginTop: 26}}>Demander un devis</Pill>
     </div>
     <div style={{display: 'flex', gap: 20, marginTop: 26}}>
       {[['Cuisines', 'Sur plan'], ['Escaliers', 'Bois et métal'], ['Agencements', 'Magasins, bureaux']].map(([a, b]) => (
         <div key={a} style={{flex: 1, borderRadius: 32, background: color.paper, padding: '26px 24px', height: 190}}>
-          <div style={{fontSize: 34, fontWeight: 600, letterSpacing: '-0.015em'}}>{a}</div>
-          <div style={{fontSize: 26, fontWeight: 500, color: color.mute, marginTop: 8}}>{b}</div>
+          <div style={{fontSize: 36, fontWeight: 600, letterSpacing: '-0.015em'}}>{a}</div>
+          <div style={{fontSize: 30, fontWeight: 500, color: color.mute, marginTop: 8}}>{b}</div>
         </div>
       ))}
     </div>
@@ -42,16 +42,16 @@ export const CrmUI: React.FC = () => {
     <div style={I}>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14}}>
         <div style={{...H, fontSize: 60}}>Clients · Relances</div>
-        <Pill bg="#EEEDFE" fg={color.accent} size={28}>Sur mesure</Pill>
+        <Pill bg="#EEEDFE" fg={color.accent} size={30}>Sur mesure</Pill>
       </div>
       {rows.map(([a, b, c, d, e, f]) => (
         <div key={b} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '28px 0', borderTop: '3px solid #EEEDF3'}}>
           <div style={{width: 90, height: 90, borderRadius: 45, background: '#E7E5FB', color: color.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 32}}>{a}</div>
           <div style={{flex: 1}}>
             <div style={{fontSize: 42, fontWeight: 600, letterSpacing: '-0.015em'}}>{b}</div>
-            <div style={{fontSize: 30, fontWeight: 500, color: color.mute, marginTop: 4}}>{c}</div>
+            <div style={{fontSize: 32, fontWeight: 500, color: color.mute, marginTop: 4}}>{c}</div>
           </div>
-          <Pill bg={e} fg={f} size={28}>{d}</Pill>
+          <Pill bg={e} fg={f} size={30}>{d}</Pill>
         </div>
       ))}
     </div>
@@ -68,7 +68,7 @@ export const AutoUI: React.FC<{lines?: number}> = ({lines = 1}) => {
     <div style={I}>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 30}}>
         <div style={{...H, fontSize: 60}}>Automatisation</div>
-        <Pill bg="#E4F6EC" fg="#1E8A55" size={28}>Active</Pill>
+        <Pill bg="#E4F6EC" fg="#1E8A55" size={30}>Active</Pill>
       </div>
       <div style={{position: 'relative'}}>
         <div style={{position: 'absolute', left: 43, top: 80, bottom: 80, width: 5, background: `linear-gradient(180deg, ${color.accent} ${lines * 100}%, #E3E2EC ${lines * 100}%)`, borderRadius: 3}} />
@@ -79,8 +79,8 @@ export const AutoUI: React.FC<{lines?: number}> = ({lines = 1}) => {
             </div>
             <div style={{flex: 1, borderRadius: 34, background: color.paper, padding: '24px 30px'}}>
               <div style={{fontSize: 40, fontWeight: 600, letterSpacing: '-0.015em'}}>{a}</div>
-              <div style={{fontSize: 29, fontWeight: 500, color: color.mute, marginTop: 4}}>{b}</div>
-              {i === 2 && <Pill bg={color.ink} fg="#fff" size={26} style={{marginTop: 16}}>Validation requise</Pill>}
+              <div style={{fontSize: 32, fontWeight: 500, color: color.mute, marginTop: 4}}>{b}</div>
+              {i === 2 && <Pill bg={color.ink} fg="#fff" size={30} style={{marginTop: 16}}>Validation requise</Pill>}
             </div>
           </div>
         ))}
@@ -108,35 +108,35 @@ export const AssistantUI: React.FC = () => (
 
 export const MailPanel: React.FC = () => (
   <div style={I}>
-    <div style={{fontSize: 30, fontWeight: 600, color: color.accent, marginBottom: 20}}>Messagerie</div>
+    <div style={{fontSize: 32, fontWeight: 600, color: color.accent, marginBottom: 20}}>Messagerie</div>
     {[['Maison Bonvin', 'Demande de devis — boutique en ligne', '08:42'], ['Garage du Rhône', 'Suivi du véhicule', '08:10']].map(([a, b, c], i) => (
       <div key={a} style={{padding: '20px 0', borderTop: i ? '3px solid #EEEDF3' : 'none'}}>
-        <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 28, fontWeight: 600}}><span>{a}</span><span style={{color: color.mute, fontWeight: 500}}>{c}</span></div>
-        <div style={{fontSize: 30, fontWeight: 500, color: color.text2, marginTop: 6, lineHeight: 1.2}}>{b}</div>
+        <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 32, fontWeight: 600}}><span>{a}</span><span style={{color: color.mute, fontWeight: 500, fontSize: 30}}>{c}</span></div>
+        <div style={{fontSize: 32, fontWeight: 500, color: color.text2, marginTop: 6, lineHeight: 1.2}}>{b}</div>
       </div>
     ))}
   </div>
 );
 export const FichePanel: React.FC = () => (
   <div style={I}>
-    <div style={{fontSize: 30, fontWeight: 600, color: color.accent, marginBottom: 14}}>CRM</div>
+    <div style={{fontSize: 32, fontWeight: 600, color: color.accent, marginBottom: 14}}>CRM</div>
     <div style={{...H, fontSize: 62}}>Maison Bonvin</div>
-    <div style={{fontSize: 30, fontWeight: 500, color: color.mute, margin: '8px 0 22px'}}>Boutique en ligne · devis</div>
-    <Pill bg="#EEEDFE" fg={color.accent} size={28}>À relancer</Pill>
+    <div style={{fontSize: 32, fontWeight: 500, color: color.mute, margin: '8px 0 22px'}}>Boutique en ligne · devis</div>
+    <Pill bg="#EEEDFE" fg={color.accent} size={30}>À relancer</Pill>
     {[['Dernier contact', 'Hier'], ['Prochaine étape', 'Relance jeudi']].map(([a, b]) => (
-      <div key={a} style={{display: 'flex', justifyContent: 'space-between', padding: '18px 0', borderTop: '3px solid #EEEDF3', marginTop: 18, fontSize: 28, fontWeight: 500}}><span style={{color: color.mute}}>{a}</span><span style={{fontWeight: 600}}>{b}</span></div>
+      <div key={a} style={{display: 'flex', justifyContent: 'space-between', padding: '18px 0', borderTop: '3px solid #EEEDF3', marginTop: 18, fontSize: 30, fontWeight: 500}}><span style={{color: color.mute}}>{a}</span><span style={{fontWeight: 600}}>{b}</span></div>
     ))}
   </div>
 );
 export const AgendaPanel: React.FC = () => (
   <div style={I}>
-    <div style={{fontSize: 30, fontWeight: 600, color: color.accent, marginBottom: 20}}>Agenda · Jeudi</div>
+    <div style={{fontSize: 32, fontWeight: 600, color: color.accent, marginBottom: 20}}>Agenda · Jeudi</div>
     <div style={{borderRadius: 28, background: color.accent, color: '#fff', padding: '22px 24px'}}>
-      <div style={{fontSize: 26, fontWeight: 600, color: color.lavender}}>10:00</div>
+      <div style={{fontSize: 30, fontWeight: 600, color: color.lavender}}>10:00</div>
       <div style={{fontSize: 34, fontWeight: 600, lineHeight: 1.15, marginTop: 4}}>Relance — Maison Bonvin</div>
     </div>
     <div style={{borderRadius: 28, background: color.paper, padding: '22px 24px', marginTop: 16}}>
-      <div style={{fontSize: 26, fontWeight: 600, color: color.mute}}>14:00</div>
+      <div style={{fontSize: 30, fontWeight: 600, color: color.mute}}>14:00</div>
       <div style={{fontSize: 34, fontWeight: 600, lineHeight: 1.15, marginTop: 4}}>Visite — Atelier Rochat</div>
     </div>
   </div>

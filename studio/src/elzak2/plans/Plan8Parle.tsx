@@ -15,8 +15,8 @@ const outX = (f: number) => -1800 * P(f, B(3) + 4, 9, IN);
 const PW = 372, PH = 640, PY = 440;
 const CARDS = [
   {x: 52, rot: 24, z: -80, C: MailPanel, k: 0},
-  {x: 360, rot: 0, z: 70, C: FichePanel, k: 0.5},
-  {x: 668, rot: -24, z: -80, C: AgendaPanel, k: 1},
+  {x: 354, rot: 0, z: 70, C: FichePanel, k: 0.5},
+  {x: 656, rot: -24, z: -80, C: AgendaPanel, k: 1},
 ];
 
 export const Plan8Parle: React.FC<{composite?: boolean}> = () => {
@@ -32,7 +32,7 @@ export const Plan8Parle: React.FC<{composite?: boolean}> = () => {
       <VioletBg />
       <AbsoluteFill style={{transform: `translate(${sk[0]}px, ${sk[1]}px)`}}>
         <HBlur x={bx} style={{position: 'absolute', inset: 0, transform: `translateX(${x0}px)`}}>
-          <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, perspective: 1900, perspectiveOrigin: '50% 40%'}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, perspective: 1900, perspectiveOrigin: '50% 40%', transform: 'scale(1.1)', transformOrigin: '540px 760px'}}>
             <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformStyle: 'preserve-3d', transform: `rotateY(${orbit}deg)`, transformOrigin: '540px 800px'}}>
               {CARDS.map((c, i) => {
                 const e = P(f, B(0) - 6 + i * 3, 14, BOUT);
@@ -43,21 +43,21 @@ export const Plan8Parle: React.FC<{composite?: boolean}> = () => {
                 );
               })}
               <svg style={{position: 'absolute', left: 0, top: 0, transform: 'translateZ(40px)'}} width={1080} height={1920} viewBox="0 0 1080 1920" fill="none">
-                <path {...arc('M395 650 C 395 470, 690 470, 690 650', B(1) - 2, 18)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
-                <path {...arc('M385 820 L 360 820', B(1), 8)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
-                <path {...arc('M720 820 L 690 820', B(1) + 3, 8)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
+                <path {...arc('M395 650 C 395 470, 678 470, 678 650', B(1) - 2, 18)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
+                <path {...arc('M385 820 L 354 820', B(1), 8)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
+                <path {...arc('M708 820 L 678 820', B(1) + 3, 8)} stroke={color.lavender} strokeWidth={4} strokeLinecap="round" />
                 <circle cx={395} cy={650} r={9 * P(f, B(1), 6)} fill={color.lavender} />
-                <circle cx={690} cy={650} r={9 * P(f, B(1) + 12, 6)} fill={color.lavender} />
+                <circle cx={678} cy={650} r={9 * P(f, B(1) + 12, 6)} fill={color.lavender} />
                 {(() => {
                   const p = pulsePos(B(2) - 2, 16);
                   const t = p;
-                  const cx = L(395, 690, t);
+                  const cx = L(395, 678, t);
                   const cy = 650 - Math.sin(t * Math.PI) * 135;
                   return p > 0 && p < 1 ? <circle cx={cx} cy={cy} r={11} fill="#fff" /> : null;
                 })()}
                 {(() => {
                   const p = pulsePos(B(3) - 2, 16);
-                  const cx = L(690, 395, p);
+                  const cx = L(678, 395, p);
                   const cy = 650 - Math.sin(p * Math.PI) * 135;
                   return p > 0 && p < 1 ? <circle cx={cx} cy={cy} r={11} fill="#fff" /> : null;
                 })()}

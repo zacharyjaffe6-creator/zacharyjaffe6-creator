@@ -68,7 +68,7 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
             ))}
             {ring > 0 && ring < 1 && <circle cx={CX} cy={CY} r={R + 30 + ring * 120} stroke="#fff" strokeWidth={4} opacity={(1 - ring) * 0.6} />}
           </svg>
-          <div style={{position: 'absolute', left: CX - 190, top: CY - 86, width: 380, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.14em', color: color.glowLight, opacity: P(f, 10, 8) * (1 - P(f, press + 8, 6))}}>
+          <div style={{position: 'absolute', left: CX - 190, top: CY - 86, width: 380, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 30, letterSpacing: '0.14em', color: color.glowLight, opacity: P(f, 10, 8) * (1 - P(f, press + 8, 6))}}>
             ÉTAPE {active + 1} / 5
           </div>
           <div style={{position: 'absolute', left: CX - 200, top: CY - 40, width: 400, textAlign: 'center', fontFamily: font.display, fontWeight: 600, fontSize: 74, letterSpacing: '-0.04em', color: '#fff', opacity: P(f, 10, 8) * (1 - P(f, press + 8, 6))}}>
@@ -78,7 +78,7 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
           <svg style={{position: 'absolute', left: CX - 80, top: CY - 100, opacity: P(f, press + 8, 4)}} width={160} height={160} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5 L10 17.5 L19 7" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - P(f, press + 10, 12, [0.5, 0, 0.1, 1])} />
           </svg>
-          <div style={{position: 'absolute', left: CX - 200, top: CY + 66, width: 400, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 21, letterSpacing: '0.1em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, press + 18, 10)}}>{copy.validated}</div>
+          <div style={{position: 'absolute', left: CX - 200, top: CY + 62, width: 400, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 30, lineHeight: 1.2, letterSpacing: '0.1em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, press + 18, 10)}}>Validé par<br />une personne</div>
           {/* la mascotte regarde par-dessus la carte */}
           <div style={{position: 'absolute', left: 790, top: 1112, opacity: P(f, 26, 10)}}>
             <Mascot width={140} id="p9" blink={blink} think={f > 20 && f < press ? 0.5 + 0.5 * Math.sin(f / 3) : 0} hop={hop} />
@@ -86,7 +86,7 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
           {/* carte « Deux actions à valider » */}
           <div style={{position: 'absolute', left: CARD.x, top: CARD.y + (1 - cardE) * 140, width: CARD.w, height: CARD.h, borderRadius: 56, background: '#fff', padding: '46px 50px', opacity: clamp(cardE * 2), boxShadow: '0 60px 100px -40px rgba(6,5,11,0.6)'}}>
             <div style={{fontFamily: font.sans, fontWeight: 600, fontSize: 46, letterSpacing: '-0.02em', color: color.ink}}>Deux actions à valider</div>
-            <div style={{fontFamily: font.sans, fontWeight: 500, fontSize: 30, color: color.mute, margin: '8px 0 34px'}}>Rien ne part sans votre accord.</div>
+            <div style={{fontFamily: font.sans, fontWeight: 500, fontSize: 32, color: color.mute, margin: '8px 0 34px'}}>Rien ne part sans votre accord.</div>
             <div style={{display: 'flex', gap: 20}}>
               <Pill bg="#EDEDF3" fg={color.ink} size={36}>Modifier</Pill>
               <div style={{transform: `scale(${pr})`}}><Pill bg={done ? color.accent : color.ink} fg="#fff" size={36}>{done ? 'Approuvé ✓' : 'Approuver'}</Pill></div>
@@ -94,8 +94,8 @@ export const Plan9Controle: React.FC<{composite?: boolean}> = () => {
           </div>
           {/* point-curseur magenta */}
           <div style={{position: 'absolute', left: dx - 23 * pr, top: dy - 23 * pr, width: 46 * pr, height: 46 * pr, borderRadius: '50%', background: color.signal, opacity: dotOp, boxShadow: '0 0 0 12px rgba(222,114,232,0.22)'}} />
-          <div style={{position: 'absolute', left: 0, top: 1700, width: 1080, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 24, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, 30, 12)}}>
-            {copy.prototype} · {copy.disclaimer}
+          <div style={{position: 'absolute', left: 0, top: 1700, width: 1080, textAlign: 'center', fontFamily: font.sans, fontWeight: 600, fontSize: 26, lineHeight: 1.35, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight, opacity: P(f, 30, 12)}}>
+            {copy.prototype} · Démonstration illustrative<br />Données fictives
           </div>
         </AbsoluteFill>
       </HBlur>

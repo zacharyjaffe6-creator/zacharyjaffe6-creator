@@ -11,7 +11,7 @@ import {AssistantUI, AutoUI, CrmUI, Pill, SiteUI} from './ui';
  */
 const B = (k: number) => k * BEAT; // k = 0 ↔ T24
 const TOOLS = ['Un site', 'Un CRM', 'Une automatisation', 'Un assistant'] as const;
-const HEIGHTS = [900, 1010, 790, 940];
+const HEIGHTS = [900, 1010, 830, 940];
 const outX = (f: number) => -1800 * P(f, B(3) + 7, 9, IN);
 
 export const Plan7Cadre: React.FC<{composite?: boolean}> = () => {
@@ -37,8 +37,9 @@ export const Plan7Cadre: React.FC<{composite?: boolean}> = () => {
   };
   const content = (k: number) => {
     const local = f - B(k);
+    // fondu sans collision : le contenu sortant s'efface vite (courbe OUT) et le suivant n'entre qu'une fois la sortie terminée (B+3)
     const inP = k === 0 ? P(f, 6, 14, OUT) : P(f, B(k) + 3, 12, OUT);
-    const outP = k < 3 ? P(f, B(k + 1), 5, IN) : 0;
+    const outP = k < 3 ? P(f, B(k + 1), 3, OUT) : 0;
     const vis = k === cur || (k === cur - 1 && outP < 1);
     if (!vis) return null;
     const node = [<SiteUI key="s" />, <CrmUI key="c" />, <AutoUI key="a" lines={P(f, B(2) + 4, 24, [0.4, 0, 0.2, 1])} />, <AssistantUI key="as" />][k];
@@ -73,7 +74,7 @@ export const Plan7Cadre: React.FC<{composite?: boolean}> = () => {
           <div style={{position: 'absolute', left: rr.x, top: rr.y, width: rr.w, height: H, borderRadius: rr.r, background: `rgba(255,255,255,${fill})`, border: fill < 1 ? '4px solid rgba(255,255,255,0.8)' : '4px solid transparent', boxShadow: fill > 0.5 ? '0 60px 100px -40px rgba(6,5,11,0.65)' : 'none', overflow: 'hidden'}}>
             {[0, 1, 2, 3].map((k) => content(k))}
           </div>
-          <div style={{position: 'absolute', left: 72, top: 1700, opacity: P(f, 16, 12), fontFamily: font.sans, fontWeight: 600, fontSize: 24, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight}}>Démonstration illustrative · données fictives</div>
+          <div style={{position: 'absolute', left: 72, top: 1700, opacity: P(f, 16, 12), fontFamily: font.sans, fontWeight: 600, fontSize: 26, letterSpacing: '0.14em', textTransform: 'uppercase', color: color.glowLight}}>Démonstration illustrative · données fictives</div>
         </HBlur>
       </AbsoluteFill>
     </AbsoluteFill>

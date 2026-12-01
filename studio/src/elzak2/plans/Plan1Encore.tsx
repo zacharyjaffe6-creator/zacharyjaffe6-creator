@@ -48,6 +48,8 @@ export const Plan1Encore: React.FC<{composite?: boolean}> = ({composite}) => {
   const cam = L(1.06, 1, P(f, T(0), 34, INOUT)) * L(1, 1.3, P(f, T(1) - 2, 14, OUT)) * L(1, 1 / 1.3, P(f, T(1) + 10, WHIP - T(1) - 10, INOUT)) * kick;
   // tremblement bref à l'impact (déterministe)
   const hit = shake(f, T(0), 11);
+  // composition : de T1 à T3 le registre est centré verticalement (haut et bas équilibrés) ; la caméra remonte ensuite quand le mur se remplit
+  const camY = 440 * P(f, T(1) - 2, 16, OUT) * (1 - P(f, T(3), WHIP - T(3), INOUT));
 
   // --- ligne 0 : le mot géant qui devient la première ligne ---
   const e0 = P(f, T(1) - 2, 16, OUT);
@@ -68,7 +70,7 @@ export const Plan1Encore: React.FC<{composite?: boolean}> = ({composite}) => {
   return (
     <AbsoluteFill>
       {!composite && <PaperBg />}
-      <AbsoluteFill style={{transform: `translate(${hit[0]}px, ${hit[1]}px) scale(${cam})`, transformOrigin: '56px 214px'}}>
+      <AbsoluteFill style={{transform: `translate(${hit[0]}px, ${hit[1] + camY}px) scale(${cam})`, transformOrigin: '56px 214px'}}>
         <div style={{position: 'absolute', inset: 0, perspective: 1700, perspectiveOrigin: '50% 0%'}}>
           <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 0%', transform: `rotateX(${L(0, 8, P(f, T(1), 60, INOUT))}deg)`}}>
             {/* ligne 0 */}

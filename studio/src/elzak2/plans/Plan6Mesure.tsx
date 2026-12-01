@@ -41,7 +41,7 @@ export const Plan6Mesure: React.FC<{composite?: boolean}> = () => {
             return (
               <React.Fragment key={i}>
                 <div style={{position: 'absolute', left: x, top: RULER_Y - h, width: maj ? 4 : 2, height: h, background: maj ? color.lavender : 'rgba(255,255,255,0.42)'}} />
-                {big && <div style={{position: 'absolute', left: x - 30, width: 64, textAlign: 'center', top: RULER_Y + 18, fontFamily: font.sans, fontWeight: 600, fontSize: 24, letterSpacing: '0.08em', color: color.glowLight}}>{(i / 10) * 10}</div>}
+                {big && <div style={{position: 'absolute', left: x - 30, width: 64, textAlign: 'center', top: RULER_Y + 18, fontFamily: font.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.08em', color: color.glowLight}}>{(i / 10) * 10}</div>}
               </React.Fragment>
             );
           })}
@@ -62,10 +62,10 @@ export const Plan6Mesure: React.FC<{composite?: boolean}> = () => {
           </g>
         </svg>
         <HBlur x={bx} style={{position: 'absolute', inset: 0, transform: `translateX(${outX(f)}px)`}}>
-          <div style={{position: 'absolute', left: 0, width: 1080, top: rr.y - 112, textAlign: 'center', opacity: P(f, B(1) + 8, 10), fontFamily: font.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.14em', color: color.glowLight}}>
+          <div style={{position: 'absolute', left: 0, width: 1080, top: rr.y - 112, textAlign: 'center', opacity: P(f, B(1) + 8, 10), fontFamily: font.sans, fontWeight: 600, fontSize: 32, letterSpacing: '0.14em', color: color.glowLight}}>
             <span style={{background: '#190760', padding: '0 20px'}}>VOTRE ACTIVITÉ</span>
           </div>
-          <div style={{position: 'absolute', left: rr.x + rr.w + 56 - 260, top: rr.y + rr.h / 2 - 20, width: 520, textAlign: 'center', transform: 'rotate(90deg)', opacity: P(f, B(2) + 10, 10), fontFamily: font.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.14em', color: color.glowLight}}>
+          <div style={{position: 'absolute', left: rr.x + rr.w + 56 - 260, top: rr.y + rr.h / 2 - 20, width: 520, textAlign: 'center', transform: 'rotate(90deg)', opacity: P(f, B(2) + 10, 10), fontFamily: font.sans, fontWeight: 600, fontSize: 32, letterSpacing: '0.14em', color: color.glowLight}}>
             <span style={{background: '#16065A', padding: '0 20px'}}>VOS OUTILS · VOS RÈGLES</span>
           </div>
           {/* titre */}
