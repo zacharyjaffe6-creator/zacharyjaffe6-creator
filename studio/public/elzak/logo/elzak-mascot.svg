@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none">
+  <defs>
+    <linearGradient id="gPodL" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="80" y2="210"><stop stop-color="#0E1A76"></stop><stop offset="1" stop-color="#16279B"></stop></linearGradient>
+    <linearGradient id="gPodR" gradientUnits="userSpaceOnUse" x1="240" y1="130" x2="300" y2="210"><stop stop-color="#4468DE"></stop><stop offset="1" stop-color="#2440B4"></stop></linearGradient>
+    <linearGradient id="gMag" gradientUnits="userSpaceOnUse" x1="145" y1="12" x2="180" y2="70"><stop stop-color="#F0A6F7"></stop><stop offset="1" stop-color="#C93FD4"></stop></linearGradient>
+    <filter id="soft" x="-45%" y="-45%" width="190%" height="190%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#16279B" flood-opacity=".22"></feDropShadow></filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+  </defs>
+
+  <ellipse cx="160" cy="332" rx="76" ry="9" fill="#16279B" opacity=".12"></ellipse>
+
+  <g filter="url(#soft)">
+    <rect x="18" y="132" width="58" height="76" rx="29" fill="url(#gPodL)"></rect>
+    <rect x="244" y="132" width="58" height="76" rx="29" fill="url(#gPodR)"></rect>
+  </g>
+  <rect x="258" y="150" width="11" height="28" rx="5.5" fill="#fff" opacity=".3"></rect>
+
+  <path d="M160 66V30" stroke="url(#gMag)" stroke-width="13" stroke-linecap="round"></path>
+  <circle class="antenna-dot" cx="160" cy="20" r="15.5" fill="url(#gMag)"></circle>
+
+  <path d="M47 172C47 99 94 66 160 66s113 33 113 106" stroke="#16279B" stroke-width="15" stroke-linecap="round"></path>
+
+  <path class="leg" d="M140 234c-30 25-48 40-50 76M180 234c30 25 48 40 50 76" stroke="#16279B" stroke-width="15.5" stroke-linecap="round"></path>
+
+  <g filter="url(#soft)">
+    <rect x="70" y="86" width="180" height="162" rx="66" fill="#fff" stroke="#16279B" stroke-width="15.5"></rect>
+  </g>
+  <g id="eyes">
+    <circle class="eye" cx="125" cy="167" r="17" fill="#1360EE"></circle>
+    <circle class="eye" cx="195" cy="167" r="17" fill="#1360EE"></circle>
+  </g>
+</svg>
