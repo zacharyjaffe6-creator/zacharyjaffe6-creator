@@ -43,11 +43,14 @@ const hot = (li) => {
   if (li) { li.classList.add('is-hot'); caption.textContent = li.dataset.name; caption.classList.add('on'); }
   else caption.classList.remove('on');
 };
-railItems.addEventListener('pointerover', (e) => { const li = e.target.closest('li'); if (li) hot(li); });
-railItems.addEventListener('pointerleave', () => hot(null));
+let ptype = 'mouse';
+railItems.addEventListener('pointerdown', (e) => { ptype = e.pointerType; });
+railItems.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const li = e.target.closest('li'); if (li) hot(li); });
+railItems.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hot(null); });
 railItems.addEventListener('focusin', (e) => hot(e.target.closest('li')));
 railItems.addEventListener('focusout', () => hot(null));
-railItems.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li && matchMedia('(hover:none)').matches) hot(li.classList.contains('is-hot') ? null : li); });
+railItems.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li && ptype === 'touch') hot(li); });
+addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !e.target.closest('#railItems')) hot(null); });
 
 if (!reduce) {
   const lis = [...railItems.children];

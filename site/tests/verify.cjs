@@ -1,0 +1,80 @@
+const { chromium } = require('playwright');
+const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
+(async()=>{
+  const b=await chromium.launch(); const errs=[];
+  const pg=await b.newPage({viewport:{width:1440,height:810}});
+  pg.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())}); pg.on('pageerror',e=>errs.push(String(e)));
+  const fails=[]; pg.on('requestfailed',r=>fails.push(r.url()));
+  await pg.goto('http://localhost:4173'); await pg.waitForTimeout(3800);
+  const W=i=>pg.evaluate(i=>document.querySelectorAll('#railItems li')[i].getBoundingClientRect().toJSON(),i);
+  // 1 hero
+  const items=await pg.locator('#railItems li').count(); ok('Hero: 8 vêtements',items===8,items);
+  const before=[await W(7),await W(5)];
+  await pg.locator('#railItems li').nth(7).hover({force:true}); await pg.waitForTimeout(1200);
+  const after=[await W(7),await W(5)];
+  ok('Hero: survol agrandit le vêtement',after[0].width>before[0].width*2,`${before[0].width|0}→${after[0].width|0}px`);
+  ok('Hero: légende affichée',(await pg.locator('#heroCaption.on').count())===1,await pg.textContent('#heroCaption'));
+  await pg.locator('#railItems li').nth(2).hover({force:true}); await pg.waitForTimeout(1200);
+  const w6=await W(5); ok('Hero: voisins se décalent',Math.abs(w6.x-after[1].x)>20,`${(w6.x-after[1].x)|0}px`);
+  await pg.mouse.move(700,700); await pg.waitForTimeout(900);
+  ok('Hero: légende masquée hors survol',(await pg.locator('#heroCaption.on').count())===0);
+  await pg.locator('#railItems li').nth(1).focus(); ok('Hero: focus clavier = survol',(await pg.locator('#railItems li.is-hot').count())===1);
+  await pg.mouse.move(700,700);
+  // 2 pin
+  const pin=await pg.evaluate(()=>{const e=document.querySelector('#pin');return{t:e.offsetTop,h:e.offsetHeight}});
+  const names=[],counts=[]; 
+  for(const f of [0,.25,.5,.75,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[pin.t,pin.h,f]); await pg.waitForTimeout(1500); names.push(await pg.textContent('#pinName')); counts.push(await pg.textContent('#pinCount'));}
+  ok('Collection épinglée: 5 produits défilent',new Set(names).size===5,names.join(' | '));
+  ok('Collection: compteur 01→05',counts[0].startsWith('01')&&counts[4].startsWith('05'),counts.join(','));
+  await pg.evaluate(([t,h])=>scrollTo(0,t+.5*(h-innerHeight)),[pin.t,pin.h]); await pg.waitForTimeout(1500);
+  const op=await pg.evaluate(()=>[...document.querySelectorAll('.slide')].map(s=>+s.style.opacity));
+  ok('Collection: courant opaque + fantômes fondus',op[2]>.95&&op[3]<.2&&op[1]<.2,op.join(','));
+  const sticky=await pg.evaluate(()=>document.querySelector('.pin__sticky').getBoundingClientRect().top);
+  ok('Collection: section bien épinglée',Math.abs(sticky)<2,sticky);
+  await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(800);
+  ok('Collection: état initial « 5 pairs » hors épinglage',(await pg.locator('#pin.is-on').count())===0);
+  // 3 carousels
+  for(const id of ['arrivals','tops','caps']){
+    const t=await pg.evaluate(id=>document.getElementById(id).offsetTop-120,id); await pg.evaluate(t=>scrollTo(0,t),t); await pg.waitForTimeout(1300);
+    const tr=pg.locator(`#${id} .shelf__track`); const s0=await tr.evaluate(e=>e.scrollLeft);
+    const over=await tr.evaluate(e=>e.scrollWidth>e.clientWidth);
+    await pg.locator(`#${id} .shelf__next`).click(); await pg.waitForTimeout(1000); const s1=await tr.evaluate(e=>e.scrollLeft);
+    ok(`Carrousel ${id}: flèche ›`,over?s1>s0:true,`${s0|0}→${s1|0}${over?'':' (tout tient à l\'écran)'}`);
+    if(over){const bx=await tr.boundingBox(); const back=s1>1000||id==='caps'; await pg.mouse.move(bx.x+(back?300:600),bx.y+150); await pg.mouse.down(); await pg.mouse.move(bx.x+(back?600:300),bx.y+150,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(500); const s2=await tr.evaluate(e=>e.scrollLeft); ok(`Carrousel ${id}: glisser souris`,back?s2<s1:s2>s1,`${s1|0}→${s2|0}`);}
+    const rv=await pg.locator(`#${id} .card.in`).count(); ok(`Carrousel ${id}: révélation au scroll`,rv>0,rv+' cartes');
+  }
+  // 4 feature parallax
+  const ft=await pg.evaluate(()=>document.querySelector('#feature').offsetTop);
+  const tf=[]; for(const o of [-500,-200,100]){await pg.evaluate(y=>scrollTo(0,y),ft+o); await pg.waitForTimeout(700); tf.push(await pg.evaluate(()=>document.querySelector('#featureImg').style.transform));}
+  ok('Produit mis en avant: parallaxe',new Set(tf).size===3,tf.join(' | '));
+  // 5 look
+  const lk=await pg.evaluate(()=>{const e=document.querySelector('#look');return{t:e.offsetTop,h:e.offsetHeight}});
+  const tx=[]; for(const f of [0,.5,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[lk.t,lk.h,f]); await pg.waitForTimeout(1500); tx.push(await pg.evaluate(()=>new DOMMatrix(getComputedStyle(document.querySelector('#lookTrack')).transform).m41));}
+  ok('Lookbook: scroll vertical → défilement horizontal',tx[0]>tx[1]&&tx[1]>tx[2],tx.map(x=>x|0).join(','));
+  const sc=await pg.evaluate(()=>[...document.querySelectorAll('.look__card')].map(c=>new DOMMatrix(getComputedStyle(c).transform).a));
+  ok('Lookbook: carte centrale mise en avant',Math.max(...sc)-Math.min(...sc)>.05,sc.map(x=>x.toFixed(2)).join(','));
+  await pg.evaluate(([t])=>scrollTo(0,t+50),[lk.t]); await pg.waitForTimeout(800); const y0=await pg.evaluate(()=>scrollY);
+  await pg.click('#lookNext'); await pg.waitForTimeout(1800); const y1=await pg.evaluate(()=>scrollY); await pg.click('#lookPrev'); await pg.waitForTimeout(1800); const y2=await pg.evaluate(()=>scrollY);
+  ok('Lookbook: flèches ‹ ›',y1>y0+100&&y2<y1-100,`${y0|0}→${y1|0}→${y2|0}`);
+  // 6 footer
+  await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await pg.waitForTimeout(1000);
+  await pg.fill('#mail','pasunmail'); await pg.click('#mailForm button'); ok('Footer: e-mail invalide refusé',/invalide/.test(await pg.textContent('#mailMsg')));
+  await pg.fill('#mail','test@exemple.ch'); await pg.click('#mailForm button'); ok('Footer: e-mail valide accepté (démo)',/Merci/.test(await pg.textContent('#mailMsg')));
+  // nav / anchors
+  await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
+  await pg.click('a.tiny-link'); await pg.waitForTimeout(2200); const ya=await pg.evaluate(()=>scrollY); ok('Header: lien About → footer (scroll fluide)',ya>5000,ya|0);
+  ok('Bulle de chat fixe',await pg.evaluate(()=>getComputedStyle(document.querySelector('#chat')).position==='fixed'));
+  const hs=await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth); ok('Desktop: pas de débordement horizontal',hs);
+  // mobile
+  const m=await b.newPage({viewport:{width:390,height:800},hasTouch:true,isMobile:true}); m.on('pageerror',e=>errs.push('M '+e));
+  await m.goto('http://localhost:4173'); await m.waitForTimeout(3200);
+  ok('Mobile: pas de débordement horizontal',await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),await m.evaluate(()=>document.documentElement.scrollWidth));
+  await m.locator('#railItems li').nth(6).tap({force:true}); await m.waitForTimeout(1000); ok('Mobile: tap sur vêtement',(await m.locator('#railItems li.is-hot').count())===1);
+  const sm=await m.evaluate(()=>[...document.querySelectorAll('.card')].every(c=>c.getBoundingClientRect().width>0)); ok('Mobile: cartes visibles',sm);
+  // reduced motion
+  const r=await b.newPage({viewport:{width:1280,height:720}}); await r.emulateMedia({reducedMotion:'reduce'}); await r.goto('http://localhost:4173'); await r.waitForTimeout(1500);
+  ok('Reduced-motion: contenu visible sans animation',(await r.locator('#railItems li').first().evaluate(e=>getComputedStyle(e).opacity))==='1');
+  ok('Erreurs console / requêtes échouées',errs.length===0&&fails.length===0,JSON.stringify([...errs,...fails]));
+  res.forEach(r=>console.log(r.join(' | '))); console.log(res.filter(r=>r[0]==='KO ').length+' échec(s)');
+  await b.close();
+})();
