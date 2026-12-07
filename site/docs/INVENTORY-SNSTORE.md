@@ -20,3 +20,13 @@ Hommes/enfants → Footwear (Sneakers, Boots, Loafers & Derbies, Sandals & Slide
 - Techniquement : les images sont sur `cdn.shopify.com`, **bloqué dans cette session** (non testé en téléchargement). Il faudrait autoriser ce domaine.
 - Juridiquement : ce sont des photos de revendeur sur des produits de marques tierces (New Balance, BAPE, Clarks, Supreme…). Droits d'auteur/marques non établis. Les réutiliser sur un autre site exige l'accord écrit du propriétaire de SN Store et, pour les visuels de marques, celui des marques ou l'usage de leurs presskits. Seuls les produits **« SN Zürich »** sont a priori de marque propre.
 - Mentions légales de snstore.ch : SNEAKERZH GmbH, Münstergasse 24, 8001 Zürich, UID CHE-188.398.570. **À ne reprendre dans le footer qu'après confirmation que SN Zurich est cette société.**
+
+## Écart 364 / 1 434 (vérifié le 2026-12-07)
+Le **sitemap officiel liste exactement les mêmes 364 produits** que `catalog.json` (0 produit en plus ou en moins). L'API publique de la collection « Alle Produkte » plafonne aussi à ce périmètre. Le « 1 434 » affiché par le compteur de collection n'est donc pas exposé publiquement (produits non publiés sur la boutique en ligne, autres canaux ou compteur interne) : **non vérifiable sans accès à l'admin Shopify** de SN Store.
+
+## Catégories du site (produits disponibles)
+sneakers 180 (Sneakers, Boots, Loafers & Derbies, Sandals & Slides) · vêtements 163 · casquettes 7 · accessoires 12 (Handschuhe, Socken, Home). Total 362 disponibles.
+
+## Intégration (Mission 3)
+`scripts/build-shop.py` génère `src/shop.json` (sélection par section) et télécharge 47 photos (largeur 900 px, 3,4 Mo) dans `public/img/p/`. Titres, prix (min/max, prix barré), tailles disponibles et couleurs sont ceux du catalogue, sans modification. Liens produits → pages snstore.ch. Portant (8 vêtements récents), collection épinglée (5 sneakers récentes), Neuheiten / Kleidung / Caps / Accessoires, produit mis en avant (SN Zürich), lookbook (8 produits, 2ᵉ photo).
+Droits : SN Zurich = SN Store (confirmé par le propriétaire). Les photos de marques tierces restent soumises à leurs conditions ; à valider auprès de SN Store pour tout usage hors du site de la boutique.

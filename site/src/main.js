@@ -3,11 +3,15 @@ import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
-import { garments, hero, pants, arrivals, tops, caps, looks } from './garments.js';
+import shop from './shop.json';
+const IMG = (p) => import.meta.env.BASE_URL + p;
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const money = (v) => content.currency.prefix + Number(v).toFixed(2);
+const priceHtml = (it) => (it.compare_at && it.compare_at > it.price ? `<s>${money(it.compare_at)}</s> ` : '') + (it.price_max > it.price ? 'ab ' : '') + money(it.price);
+const sizeLine = (it) => (it.sizes_available.length ? 'Verfügbar: ' + it.sizes_available.join(' · ') : (it.options.Farbe ? 'Farbe: ' + it.options.Farbe.join(' · ') : ''));
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const chf = (v) => content.currency.prefix + (v >= 1000 ? Math.round(v / 1000) : v);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* ---------- Smooth scroll ---------- */
@@ -31,12 +35,13 @@ document.querySelectorAll('a[href^="#"]').forEach((a) =>
 /* ---------- 1. Hero : portant ---------- */
 const railItems = $('#railItems');
 const caption = $('#heroCaption');
-hero.forEach(([type, c, a, name], i) => {
+shop.hero.forEach((it) => {
   const li = document.createElement('li');
   li.tabIndex = 0;
-  li.dataset.name = `${name} — ${content.currency.prefix}${content.heroPrice}`;
-  li.setAttribute('aria-label', name);
-  li.innerHTML = garments[type](c, a);
+  li.dataset.name = `${it.title} — ${money(it.price)}`;
+  li.setAttribute('aria-label', it.title);
+  li.innerHTML = `<img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" />`;
+  li.dataset.url = it.url;
   railItems.append(li);
 });
 const hot = (li) => {
@@ -50,7 +55,11 @@ railItems.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch'
 railItems.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hot(null); });
 railItems.addEventListener('focusin', (e) => hot(e.target.closest('li')));
 railItems.addEventListener('focusout', () => hot(null));
-railItems.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li && ptype === 'touch') hot(li); });
+railItems.addEventListener('click', (e) => {
+  const li = e.target.closest('li'); if (!li) return;
+  if (ptype === 'touch' && !li.classList.contains('is-hot')) return hot(li);
+  open(li.dataset.url, '_blank', 'noopener');
+});
 addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !e.target.closest('#railItems')) hot(null); });
 
 if (!reduce) {
@@ -67,11 +76,12 @@ if (!reduce) {
 /* ---------- 2. Collection épinglée ---------- */
 const pin = $('#pin');
 const slidesEl = $('#pinSlides');
+const pants = shop.pin;
 pin.style.setProperty('--n', pants.length);
-const slides = pants.map(([type, c, , ], i) => {
+const slides = pants.map((it) => {
   const d = document.createElement('div');
   d.className = 'slide';
-  d.innerHTML = garments[type](c);
+  d.innerHTML = `<img src="${IMG(it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
   slidesEl.append(d);
   return d;
 });
@@ -81,11 +91,12 @@ const pad2 = (n) => String(n).padStart(2, '0');
 function setProduct(i) {
   if (i === shown) return;
   shown = i;
-  const [, , name, price] = pants[i];
-  const box = $('#pinProduct');
-  gsap.fromTo([$('#pinName'), $('#pinPrice')], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 });
-  $('#pinName').textContent = name;
-  $('#pinPrice').textContent = chf(price);
+  const it = pants[i];
+  gsap.fromTo([$('#pinName'), $('#pinPrice'), $('#pinSizes')], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 });
+  $('#pinName').textContent = it.title;
+  $('#pinPrice').innerHTML = priceHtml(it);
+  $('#pinSizes').textContent = sizeLine(it);
+  $('#pinLink').href = it.url;
   $('#pinCount').textContent = `${pad2(i + 1)} / ${pad2(pants.length)}`;
 }
 setProduct(0);
@@ -114,17 +125,18 @@ function updatePin(vw, vh) {
 
 /* ---------- 3. Carrousels ---------- */
 const shelfData = {
-  arrivals: { eye: 'Just in', title: 'New Arrivals', items: arrivals },
-  tops: { eye: 'Category', title: 'Tops', items: tops },
-  caps: { eye: 'Category', title: 'Caps', items: caps },
+  arrivals: { eye: 'Just in', title: 'Neuheiten', items: shop.arrivals, all: 'https://snstore.ch/collections/neu' },
+  tops: { eye: 'Bekleidung', title: 'Kleidung', items: shop.tops, all: 'https://snstore.ch/collections/bekleidung' },
+  caps: { eye: 'Accessoires', title: 'Caps & Beanies', items: shop.caps, all: 'https://snstore.ch/collections/accessoires-caps-beanies' },
+  accessories: { eye: 'Accessoires', title: 'Accessoires', items: shop.accessories, all: 'https://snstore.ch/collections/accessoires' },
 };
 document.querySelectorAll('.shelf').forEach((sec) => {
-  const { eye, title, items } = shelfData[sec.dataset.shelf];
+  const { eye, title, items, all } = shelfData[sec.dataset.shelf];
   sec.setAttribute('aria-label', title);
   sec.innerHTML = `
-    <header class="shelf__head rv"><div><p class="eyebrow">${eye}</p><h2 class="shelf__title">${title}</h2></div><a class="underlined" href="#">View all</a></header>
-    <div class="shelf__track">${items.map(([t, c, n, p]) => `
-      <a class="card rv" href="#" draggable="false"><div class="card__img">${garments[t](c)}</div><p class="card__name">${n}</p><p class="price">${chf(p)}</p></a>`).join('')}</div>
+    <header class="shelf__head rv"><div><p class="eyebrow">${eye}</p><h2 class="shelf__title">${title}</h2></div><a class="underlined" href="${all}" target="_blank" rel="noopener">Alle ansehen</a></header>
+    <div class="shelf__track">${items.map((it) => `
+      <a class="card rv" href="${it.url}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" decoding="async" draggable="false" /></div><p class="card__name">${esc(it.title)}</p><p class="price">${priceHtml(it)}</p></a>`).join('')}</div>
     <button class="shelf__next" type="button" aria-label="Suivant">›</button>`;
   const track = $('.shelf__track', sec);
   $('.shelf__next', sec).addEventListener('click', () => {
@@ -142,16 +154,21 @@ document.querySelectorAll('.shelf').forEach((sec) => {
 });
 
 /* ---------- 4. Produit mis en avant ---------- */
-$('#featureImg').innerHTML = garments.jacket('#1b1c20', '#2a6b3d');
+const F = shop.feature[0];
+$('#featureImg').innerHTML = `<img src="${IMG(F.image)}" alt="${esc(F.title)}" loading="lazy" decoding="async" draggable="false" />`;
+$('#featureName').textContent = F.title;
+$('#featurePrice').innerHTML = priceHtml(F);
+$('#featureLink').href = F.url;
 const feat = $('#featureImg');
 
 /* ---------- 5. Lookbook horizontal ---------- */
 const look = $('#look'), lookTrack = $('#lookTrack');
-looks.forEach(([bg, c, t]) => {
-  const d = document.createElement('div');
+const looks = shop.look;
+looks.forEach((it) => {
+  const d = document.createElement('a');
   d.className = 'look__card';
-  d.style.background = `linear-gradient(170deg, ${bg}, ${bg} 55%, #fff6)`;
-  d.innerHTML = garments[t](c);
+  d.href = it.url; d.target = '_blank'; d.rel = 'noopener';
+  d.innerHTML = `<img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
   lookTrack.append(d);
 });
 let lookMax = 0;

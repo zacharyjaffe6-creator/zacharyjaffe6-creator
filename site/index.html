@@ -36,22 +36,23 @@
     </section>
 
     <!-- 2. Collection épinglée -->
-    <section class="pin" id="pin" aria-label="Pantalons">
+    <section class="pin" id="pin" aria-label="Sneakers">
       <div class="pin__sticky">
         <div class="pin__info">
-          <p class="eyebrow" id="pinEyebrow">Pants</p>
+          <p class="eyebrow" id="pinEyebrow">Sneakers</p>
           <h2 class="pin__title" id="pinTitle">5 pairs</h2>
           <p class="pin__hint" id="pinHint">Scroll to browse each pair</p>
           <div class="pin__product" id="pinProduct">
-            <p class="eyebrow">Pants</p>
+            <p class="eyebrow">Sneakers</p>
             <h3 class="pin__name" id="pinName"></h3>
             <p class="price" id="pinPrice"></p>
+            <p class="price pin__sizes" id="pinSizes"></p>
             <a class="underlined" href="#" id="pinLink">View product</a>
           </div>
         </div>
         <div class="pin__slides" id="pinSlides"></div>
         <p class="pin__count" id="pinCount">01 / 05</p>
-        <a class="underlined pin__all" href="#">View all</a>
+        <a class="underlined pin__all" href="https://snstore.ch/collections/footwear-sneakers" target="_blank" rel="noopener">Alle ansehen</a>
       </div>
     </section>
 
@@ -64,13 +65,14 @@
       <div class="feature__img" id="featureImg"></div>
       <div class="feature__info">
         <p class="eyebrow">Featured</p>
-        <h3 class="feature__name">SN Zurich Placeholder Piece</h3>
-        <p class="price">CHF 120</p>
-        <a class="underlined" href="#">View product</a>
+        <h3 class="feature__name" id="featureName"></h3>
+        <p class="price" id="featurePrice"></p>
+        <a class="underlined" href="#" id="featureLink" target="_blank" rel="noopener">View product</a>
       </div>
     </section>
 
     <section class="shelf" data-shelf="caps" id="caps"></section>
+    <section class="shelf" data-shelf="accessories" id="accessories"></section>
 
     <!-- 5. Lookbook horizontal épinglé -->
     <section class="look" id="look" aria-label="Look book">
