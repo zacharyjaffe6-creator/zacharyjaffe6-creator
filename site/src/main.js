@@ -2,11 +2,12 @@ import '@fontsource-variable/inter-tight';
 import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
+import { content } from './content.js';
 import { garments, hero, pants, arrivals, tops, caps, looks } from './garments.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const chf = (v) => 'CHF ' + (v >= 1000 ? Math.round(v / 1000) : v);
+const chf = (v) => content.currency.prefix + (v >= 1000 ? Math.round(v / 1000) : v);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* ---------- Smooth scroll ---------- */
@@ -33,7 +34,7 @@ const caption = $('#heroCaption');
 hero.forEach(([type, c, a, name], i) => {
   const li = document.createElement('li');
   li.tabIndex = 0;
-  li.dataset.name = `${name} — CHF 000`;
+  li.dataset.name = `${name} — ${content.currency.prefix}${content.heroPrice}`;
   li.setAttribute('aria-label', name);
   li.innerHTML = garments[type](c, a);
   railItems.append(li);
@@ -177,6 +178,17 @@ function updateLook() {
     c.style.transform = `scale(${1.04 - d * 0.14})`;
   }
 }
+
+/* ---------- Contenu de marque (src/content.js) ---------- */
+document.title = content.brand.name;
+document.querySelectorAll('.wordmark,.footer__word').forEach((el) => (el.textContent = content.brand.wordmark));
+$('.wordmark').setAttribute('aria-label', `${content.brand.name} — accueil`);
+$('.cur').lastElementChild.previousSibling.textContent = ` ${content.currency.label} `;
+$('.footer address').innerHTML = content.store.address.map((l) => l.replace(/[&<>]/g, '')).join('<br />');
+$('.footer__hours').textContent = content.store.hours;
+$('.footer__visit .underlined').href = content.store.directionsUrl;
+$('.footer__lead').textContent = content.newsletter.lead;
+$('.footer__copy').innerHTML = `© <span id="year"></span> ${content.brand.name}. ${content.copyright}`;
 
 /* ---------- Footer ---------- */
 $('#year').textContent = new Date().getFullYear();
