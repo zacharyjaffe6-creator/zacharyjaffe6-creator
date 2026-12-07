@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Génère src/shop.json (sections du site) depuis data/catalog.json et télécharge les photos utiles
 depuis cdn.shopify.com dans public/img/p/. Noms, prix, tailles, couleurs : repris tels quels du catalogue SN Store.
-Usage: python3 scripts/build-shop.py [--no-download]"""
+Usage: python3 scripts/build-shop.py            (photos locales uniquement, aucun téléchargement)
+       python3 scripts/build-shop.py --download (télécharge les photos manquantes — vérifier les droits d'abord)"""
 import json, os, sys, urllib.request, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.load(open(f'{ROOT}/data/catalog.json'))
@@ -13,28 +14,32 @@ for p in P: p['category'] = CAT[p['type']]
 av = sorted([p for p in P if p['available'] and p['images']], key=lambda p: p['published_at'], reverse=True)
 by = lambda c: [p for p in av if p['category'] == c]
 
-def pick(pool, n, per_vendor=2):
-    out, seen = [], collections.Counter()
-    for p in pool:
-        if seen[p['vendor']] < per_vendor: out.append(p); seen[p['vendor']] += 1
-        if len(out) == n: break
-    return out
-sn, ve, ca, ac = by('sneakers'), by('vetements'), by('casquettes'), by('accessoires')
-sel = {
- 'hero': pick([p for p in ve if p['is_new']], 8, 2),
- 'pin': pick([p for p in sn if p['is_new']], 5, 1),
- 'arrivals': pick([p for p in av if p['is_new']], 8, 2),
- 'tops': pick(ve, 8, 2),
- 'caps': pick(ca, 8, 3),
- 'accessories': pick(ac, 8, 3),
- 'feature': [next((p for p in av if p['vendor'] == 'SN Zürich'), ac[0])],
- 'look': pick([p for p in av if len(p['images']) > 2], 8, 1),
-}
+# Sélection SANS DOUBLON entre sections : chaque produit n'apparaît qu'une fois sur le site.
+# Par défaut, seuls les produits dont la photo est déjà présente dans public/img/p/ sont utilisés
+# (aucun téléchargement : les droits des images sont suivis dans data/image-rights.json).
+LOCAL = '--download' not in sys.argv
+has = lambda h, n: os.path.exists(f'{ROOT}/public/img/p/{h}-{n}.jpg')
+if LOCAL: av = [p for p in av if has(p['handle'], 1)]
+used = set()
+def take(cond, n, key=None):
+    pool = [p for p in av if p['handle'] not in used and cond(p)]
+    if key: pool.sort(key=key)
+    out = pool[:n]; used.update(p['handle'] for p in out); return out
+FOOT = lambda p: p['category'] == 'sneakers'
+sel = {}
+sel['feature'] = take(lambda p: p['vendor'] == 'SN Zürich', 1)
+sel['pin'] = take(FOOT, 5, key=lambda p: p['is_new'])                       # paires : d'abord les non-nouveautés
+sel['arrivals'] = take(lambda p: p['is_new'], 4, key=lambda p: not FOOT(p))  # Neuheiten : uniquement des nouveautés
+sel['hero'] = take(lambda p: p['category'] == 'vetements', 8, key=lambda p: not p['is_new'])
+sel['caps'] = take(lambda p: p['category'] == 'casquettes', 8)
+sel['accessories'] = take(lambda p: p['category'] == 'accessoires', 5)
+sel['tops'] = take(lambda p: p['category'] == 'vetements', 4)
+sel['look'] = take(lambda p: True, 8, key=lambda p: not has(p['handle'], 2))
 def item(p, section):
     imgs = p['images'][:3]
     return dict(handle=p['handle'], url=p['url'], title=p['title'], vendor=p['vendor'], type=p['type'], category=p['category'],
         price=p['price_chf'], price_max=p['price_max_chf'], compare_at=p['compare_at_chf'], options=p['options'], sizes_available=p['sizes_available'],
-        variants=p['variants'], is_new=p['is_new'], on_sale=p['on_sale'], image=f"img/p/{p['handle']}-1.jpg", image2=f"img/p/{p['handle']}-2.jpg" if section == 'look' else None,
+        variants=p['variants'], is_new=p['is_new'], on_sale=p['on_sale'], image=f"img/p/{p['handle']}-1.jpg", image2=(f"img/p/{p['handle']}-2.jpg" if (not LOCAL or has(p['handle'], 2)) else None) if section == 'look' else None,
         _src=[i['src'] for i in imgs])
 shop = {k: [item(p, k) for p in v] for k, v in sel.items()}
 shop['stats'] = {c: len(by(c)) for c in ['sneakers', 'vetements', 'casquettes', 'accessoires']}
@@ -47,7 +52,7 @@ for k, v in shop.items():
         del it['_src']
 json.dump(shop, open(f'{ROOT}/src/shop.json', 'w'), ensure_ascii=False, indent=1)
 print('stats', shop['stats'], {k: len(v) for k, v in shop.items() if k != 'stats'}, 'images', len(need))
-if '--no-download' not in sys.argv:
+if not LOCAL:
     for rel, src in need.items():
         dst = f'{ROOT}/public/{rel}'
         if os.path.exists(dst): continue

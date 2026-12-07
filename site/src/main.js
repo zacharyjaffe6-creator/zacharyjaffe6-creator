@@ -107,7 +107,9 @@ function updatePin(vw, vh) {
   pos += (target - pos) * (reduce ? 1 : 0.14);
   pin.classList.toggle('is-on', p > 0.012);
   setProduct(clamp(Math.round(pos), 0, pants.length - 1));
-  const step = vw < 820 ? vw * 0.55 : vw * 0.33;
+  // écart ≥ largeur d'une photo : les photos ne se chevauchent jamais (sinon le bord carré de la photo sortante, à demi transparente, apparaîtrait)
+  const sw = slides[0].offsetWidth || 0;
+  const step = Math.max(vw < 820 ? vw * 0.55 : vw * 0.33, sw + 24);
   slides.forEach((s, i) => {
     const d = i - pos, ad = Math.abs(d);
     let o;
@@ -116,7 +118,6 @@ function updatePin(vw, vh) {
     const sc = 1 - 0.05 * Math.min(ad, 1);
     s.style.transform = `translate3d(${d * step}px,0,0) scale(${sc})`;
     s.style.opacity = o.toFixed(3);
-    s.style.filter = ad > 0.02 ? `blur(${Math.min(ad, 1) * 5}px)` : 'none';
   });
   // légère sortie vers le haut en fin de section
   const out = clamp((scrollY - (top + range)) / vh);

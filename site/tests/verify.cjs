@@ -40,7 +40,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     const over=await tr.evaluate(e=>e.scrollWidth>e.clientWidth);
     await pg.locator(`#${id} .shelf__next`).click(); await pg.waitForTimeout(1000); const s1=await tr.evaluate(e=>e.scrollLeft);
     ok(`Carrousel ${id}: flèche ›`,over?s1>s0:true,`${s0|0}→${s1|0}${over?'':' (tout tient à l\'écran)'}`);
-    if(over){const bx=await tr.boundingBox(); const back=s1>1000||id==='caps'; await pg.mouse.move(bx.x+(back?300:600),bx.y+150); await pg.mouse.down(); await pg.mouse.move(bx.x+(back?600:300),bx.y+150,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(500); const s2=await tr.evaluate(e=>e.scrollLeft); ok(`Carrousel ${id}: glisser souris`,back?s2<s1:s2>s1,`${s1|0}→${s2|0}`);}
+    if(over){const bx=await tr.boundingBox(); const maxS=await tr.evaluate(e=>e.scrollWidth-e.clientWidth); const back=s1>=maxS-2; /* en butée : on glisse vers l'arrière */ await pg.mouse.move(bx.x+(back?300:600),bx.y+150); await pg.mouse.down(); await pg.mouse.move(bx.x+(back?600:300),bx.y+150,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(500); const s2=await tr.evaluate(e=>e.scrollLeft); ok(`Carrousel ${id}: glisser souris`,back?s2<s1:s2>s1,`${s1|0}→${s2|0}`);}
     const rv=await pg.locator(`#${id} .card.in`).count(); ok(`Carrousel ${id}: révélation au scroll`,rv>0,rv+' cartes');
   }
   // 4 feature parallax

@@ -1,4 +1,342 @@
 {
+ "feature": [
+  {
+   "handle": "sn-zuerich-crew-socks-white",
+   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
+   "title": "SN Zürich Crew Socks – White",
+   "vendor": "SN Zürich",
+   "type": "Socken",
+   "category": "accessoires",
+   "price": 7.9,
+   "price_max": 7.9,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "36-40",
+     "41-46"
+    ]
+   },
+   "sizes_available": [
+    "36-40",
+    "41-46"
+   ],
+   "variants": 2,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
+   "image2": null
+  }
+ ],
+ "pin": [
+  {
+   "handle": "new-balance-740-ps-black-grey",
+   "url": "https://snstore.ch/products/new-balance-740-ps-black-grey",
+   "title": "New Balance 740 PS – Black/Grey",
+   "vendor": "New Balance",
+   "type": "Sneakers",
+   "category": "sneakers",
+   "price": 70.0,
+   "price_max": 70.0,
+   "compare_at": 70.0,
+   "options": {
+    "Grösse": [
+     "EU 28",
+     "EU 29",
+     "EU 30",
+     "EU 31",
+     "EU 32",
+     "EU 33",
+     "EU 34.5",
+     "EU 35"
+    ]
+   },
+   "sizes_available": [
+    "EU 28",
+    "EU 29",
+    "EU 30",
+    "EU 31",
+    "EU 32",
+    "EU 33",
+    "EU 35"
+   ],
+   "variants": 8,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/new-balance-740-ps-black-grey-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "clarks-wallabee-boot-gore-tex-black-suede",
+   "url": "https://snstore.ch/products/clarks-wallabee-boot-gore-tex-black-suede",
+   "title": "Clarks Wallabee Boot GORE-TEX – Black Suede",
+   "vendor": "Clarks",
+   "type": "Boots",
+   "category": "sneakers",
+   "price": 250.0,
+   "price_max": 250.0,
+   "compare_at": 250.0,
+   "options": {
+    "Grösse": [
+     "EU 35.5",
+     "EU 36",
+     "EU 37",
+     "EU 37.5",
+     "EU 38",
+     "EU 39",
+     "EU 39.5",
+     "EU 40",
+     "EU 41",
+     "EU 41.5",
+     "EU 42"
+    ]
+   },
+   "sizes_available": [
+    "EU 37",
+    "EU 37.5",
+    "EU 38",
+    "EU 39",
+    "EU 39.5",
+    "EU 40",
+    "EU 41",
+    "EU 41.5",
+    "EU 42"
+   ],
+   "variants": 11,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/clarks-wallabee-boot-gore-tex-black-suede-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "gel-nyc-oatmeal-bisque",
+   "url": "https://snstore.ch/products/gel-nyc-oatmeal-bisque",
+   "title": "Asics Gel-NYC – Oatmeal/Bisque",
+   "vendor": "Asics",
+   "type": "Sneakers",
+   "category": "sneakers",
+   "price": 190.0,
+   "price_max": 190.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 36",
+     "EU 37",
+     "EU 37.5",
+     "EU 38",
+     "EU 39",
+     "EU 39.5",
+     "EU 40",
+     "EU 40.5",
+     "EU 41.5",
+     "EU 42",
+     "EU 42.5"
+    ]
+   },
+   "sizes_available": [
+    "EU 36"
+   ],
+   "variants": 11,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/gel-nyc-oatmeal-bisque-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "clarks-wallabee-x-supraw-pink-interest-26334191",
+   "url": "https://snstore.ch/products/clarks-wallabee-x-supraw-pink-interest-26334191",
+   "title": "Clarks Wallabee x SUPRAW – Pink Interest",
+   "vendor": "Clarks",
+   "type": "Loafers & Derbies",
+   "category": "sneakers",
+   "price": 200.0,
+   "price_max": 200.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 38",
+     "EU 40",
+     "EU 42",
+     "EU 43",
+     "EU 44"
+    ]
+   },
+   "sizes_available": [
+    "EU 38",
+    "EU 42"
+   ],
+   "variants": 5,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/clarks-wallabee-x-supraw-pink-interest-26334191-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "clarks-wallabee-x-supraw-maple-interest-26334190",
+   "url": "https://snstore.ch/products/clarks-wallabee-x-supraw-maple-interest-26334190",
+   "title": "Clarks Wallabee x SUPRAW – Maple Interest",
+   "vendor": "Clarks",
+   "type": "Loafers & Derbies",
+   "category": "sneakers",
+   "price": 200.0,
+   "price_max": 200.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 37",
+     "EU 38",
+     "EU 39.5",
+     "EU 42",
+     "EU 43",
+     "EU 44.5"
+    ]
+   },
+   "sizes_available": [
+    "EU 38",
+    "EU 43"
+   ],
+   "variants": 6,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/clarks-wallabee-x-supraw-maple-interest-26334190-1.jpg",
+   "image2": null
+  }
+ ],
+ "arrivals": [
+  {
+   "handle": "adidas-ki6669",
+   "url": "https://snstore.ch/products/adidas-ki6669",
+   "title": "Adidas Samba OG (W) – Crystal Linen/Ivory/Gum",
+   "vendor": "Adidas",
+   "type": "Sneakers",
+   "category": "sneakers",
+   "price": 150.0,
+   "price_max": 150.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 35.5",
+     "EU 37 1/3",
+     "EU 38",
+     "EU 38 2/3",
+     "EU 39 1/3",
+     "EU 40"
+    ]
+   },
+   "sizes_available": [
+    "EU 35.5",
+    "EU 37 1/3",
+    "EU 38",
+    "EU 38 2/3",
+    "EU 39 1/3",
+    "EU 40"
+   ],
+   "variants": 6,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/adidas-ki6669-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
+   "url": "https://snstore.ch/products/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
+   "title": "Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red",
+   "vendor": "Mizuno",
+   "type": "Sneakers",
+   "category": "sneakers",
+   "price": 150.0,
+   "price_max": 150.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 41",
+     "EU 42",
+     "EU 42.5",
+     "EU 43",
+     "EU 44",
+     "EU 44.5",
+     "EU 45",
+     "EU 46"
+    ]
+   },
+   "sizes_available": [
+    "EU 41",
+    "EU 42.5",
+    "EU 43",
+    "EU 44.5"
+   ],
+   "variants": 8,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
+   "url": "https://snstore.ch/products/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
+   "title": "Timberland Authentic Boat Shoe Woven – Black",
+   "vendor": "Timberland",
+   "type": "Loafers & Derbies",
+   "category": "sneakers",
+   "price": 230.0,
+   "price_max": 230.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 41.5",
+     "EU 42",
+     "EU 43",
+     "EU 43.5",
+     "EU 44",
+     "EU 45",
+     "EU 45.5"
+    ]
+   },
+   "sizes_available": [
+    "EU 41.5",
+    "EU 42",
+    "EU 43",
+    "EU 43.5",
+    "EU 44",
+    "EU 45"
+   ],
+   "variants": 7,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "new-balance-u1000479-1000-sandstone-incense",
+   "url": "https://snstore.ch/products/new-balance-u1000479-1000-sandstone-incense",
+   "title": "New Balance 1000 – Sandstone/Incense",
+   "vendor": "New Balance",
+   "type": "Sneakers",
+   "category": "sneakers",
+   "price": 170.0,
+   "price_max": 170.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "EU 36",
+     "EU 37",
+     "EU 37.5",
+     "EU 38",
+     "EU 38.5",
+     "EU 39.5",
+     "EU 40"
+    ]
+   },
+   "sizes_available": [
+    "EU 37",
+    "EU 38.5"
+   ],
+   "variants": 7,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/new-balance-u1000479-1000-sandstone-incense-1.jpg",
+   "image2": null
+  }
+ ],
  "hero": [
   {
    "handle": "thug-club-heavy-jogger-pants-white",
@@ -221,629 +559,6 @@
    "image2": null
   }
  ],
- "pin": [
-  {
-   "handle": "clarks-wallabee-x-supraw-pink-interest-26334191",
-   "url": "https://snstore.ch/products/clarks-wallabee-x-supraw-pink-interest-26334191",
-   "title": "Clarks Wallabee x SUPRAW – Pink Interest",
-   "vendor": "Clarks",
-   "type": "Loafers & Derbies",
-   "category": "sneakers",
-   "price": 200.0,
-   "price_max": 200.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 38",
-     "EU 40",
-     "EU 42",
-     "EU 43",
-     "EU 44"
-    ]
-   },
-   "sizes_available": [
-    "EU 38",
-    "EU 42"
-   ],
-   "variants": 5,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/clarks-wallabee-x-supraw-pink-interest-26334191-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "adidas-ki6669",
-   "url": "https://snstore.ch/products/adidas-ki6669",
-   "title": "Adidas Samba OG (W) – Crystal Linen/Ivory/Gum",
-   "vendor": "Adidas",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 35.5",
-     "EU 37 1/3",
-     "EU 38",
-     "EU 38 2/3",
-     "EU 39 1/3",
-     "EU 40"
-    ]
-   },
-   "sizes_available": [
-    "EU 35.5",
-    "EU 37 1/3",
-    "EU 38",
-    "EU 38 2/3",
-    "EU 39 1/3",
-    "EU 40"
-   ],
-   "variants": 6,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/adidas-ki6669-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "url": "https://snstore.ch/products/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "title": "Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red",
-   "vendor": "Mizuno",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 41",
-     "EU 42",
-     "EU 42.5",
-     "EU 43",
-     "EU 44",
-     "EU 44.5",
-     "EU 45",
-     "EU 46"
-    ]
-   },
-   "sizes_available": [
-    "EU 41",
-    "EU 42.5",
-    "EU 43",
-    "EU 44.5"
-   ],
-   "variants": 8,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
-   "url": "https://snstore.ch/products/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
-   "title": "Timberland Authentic Boat Shoe Woven – Black",
-   "vendor": "Timberland",
-   "type": "Loafers & Derbies",
-   "category": "sneakers",
-   "price": 230.0,
-   "price_max": 230.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 41.5",
-     "EU 42",
-     "EU 43",
-     "EU 43.5",
-     "EU 44",
-     "EU 45",
-     "EU 45.5"
-    ]
-   },
-   "sizes_available": [
-    "EU 41.5",
-    "EU 42",
-    "EU 43",
-    "EU 43.5",
-    "EU 44",
-    "EU 45"
-   ],
-   "variants": 7,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "new-balance-u1000479-1000-sandstone-incense",
-   "url": "https://snstore.ch/products/new-balance-u1000479-1000-sandstone-incense",
-   "title": "New Balance 1000 – Sandstone/Incense",
-   "vendor": "New Balance",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 170.0,
-   "price_max": 170.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 36",
-     "EU 37",
-     "EU 37.5",
-     "EU 38",
-     "EU 38.5",
-     "EU 39.5",
-     "EU 40"
-    ]
-   },
-   "sizes_available": [
-    "EU 37",
-    "EU 38.5"
-   ],
-   "variants": 7,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/new-balance-u1000479-1000-sandstone-incense-1.jpg",
-   "image2": null
-  }
- ],
- "arrivals": [
-  {
-   "handle": "thug-club-heavy-jogger-pants-white",
-   "url": "https://snstore.ch/products/thug-club-heavy-jogger-pants-white",
-   "title": "Thug Club Heavy Jogger Pants – White",
-   "vendor": "Thug Club",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 269.0,
-   "price_max": 269.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M"
-    ]
-   },
-   "sizes_available": [
-    "S",
-    "M"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/thug-club-heavy-jogger-pants-white-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "thug-club-heavy-jogger-pants-black",
-   "url": "https://snstore.ch/products/thug-club-heavy-jogger-pants-black",
-   "title": "Thug Club Heavy Jogger Pants – Black",
-   "vendor": "Thug Club",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 269.0,
-   "price_max": 269.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M"
-    ]
-   },
-   "sizes_available": [
-    "S",
-    "M"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/thug-club-heavy-jogger-pants-black-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "clarks-wallabee-x-supraw-pink-interest-26334191",
-   "url": "https://snstore.ch/products/clarks-wallabee-x-supraw-pink-interest-26334191",
-   "title": "Clarks Wallabee x SUPRAW – Pink Interest",
-   "vendor": "Clarks",
-   "type": "Loafers & Derbies",
-   "category": "sneakers",
-   "price": 200.0,
-   "price_max": 200.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 38",
-     "EU 40",
-     "EU 42",
-     "EU 43",
-     "EU 44"
-    ]
-   },
-   "sizes_available": [
-    "EU 38",
-    "EU 42"
-   ],
-   "variants": 5,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/clarks-wallabee-x-supraw-pink-interest-26334191-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "clarks-wallabee-x-supraw-maple-interest-26334190",
-   "url": "https://snstore.ch/products/clarks-wallabee-x-supraw-maple-interest-26334190",
-   "title": "Clarks Wallabee x SUPRAW – Maple Interest",
-   "vendor": "Clarks",
-   "type": "Loafers & Derbies",
-   "category": "sneakers",
-   "price": 200.0,
-   "price_max": 200.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 37",
-     "EU 38",
-     "EU 39.5",
-     "EU 42",
-     "EU 43",
-     "EU 44.5"
-    ]
-   },
-   "sizes_available": [
-    "EU 38",
-    "EU 43"
-   ],
-   "variants": 6,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/clarks-wallabee-x-supraw-maple-interest-26334190-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "sn-zuerich-crew-socks-white",
-   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
-   "title": "SN Zürich Crew Socks – White",
-   "vendor": "SN Zürich",
-   "type": "Socken",
-   "category": "accessoires",
-   "price": 7.9,
-   "price_max": 7.9,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "36-40",
-     "41-46"
-    ]
-   },
-   "sizes_available": [
-    "36-40",
-    "41-46"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "sn-zuerich-crew-socks-black",
-   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-black",
-   "title": "SN Zürich Crew Socks – Black",
-   "vendor": "SN Zürich",
-   "type": "Socken",
-   "category": "accessoires",
-   "price": 7.9,
-   "price_max": 7.9,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "36-40",
-     "41-46"
-    ]
-   },
-   "sizes_available": [
-    "36-40",
-    "41-46"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/sn-zuerich-crew-socks-black-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "adidas-ki6669",
-   "url": "https://snstore.ch/products/adidas-ki6669",
-   "title": "Adidas Samba OG (W) – Crystal Linen/Ivory/Gum",
-   "vendor": "Adidas",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 35.5",
-     "EU 37 1/3",
-     "EU 38",
-     "EU 38 2/3",
-     "EU 39 1/3",
-     "EU 40"
-    ]
-   },
-   "sizes_available": [
-    "EU 35.5",
-    "EU 37 1/3",
-    "EU 38",
-    "EU 38 2/3",
-    "EU 39 1/3",
-    "EU 40"
-   ],
-   "variants": 6,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/adidas-ki6669-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "url": "https://snstore.ch/products/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "title": "Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red",
-   "vendor": "Mizuno",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 41",
-     "EU 42",
-     "EU 42.5",
-     "EU 43",
-     "EU 44",
-     "EU 44.5",
-     "EU 45",
-     "EU 46"
-    ]
-   },
-   "sizes_available": [
-    "EU 41",
-    "EU 42.5",
-    "EU 43",
-    "EU 44.5"
-   ],
-   "variants": 8,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red-1.jpg",
-   "image2": null
-  }
- ],
- "tops": [
-  {
-   "handle": "thug-club-heavy-jogger-pants-white",
-   "url": "https://snstore.ch/products/thug-club-heavy-jogger-pants-white",
-   "title": "Thug Club Heavy Jogger Pants – White",
-   "vendor": "Thug Club",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 269.0,
-   "price_max": 269.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M"
-    ]
-   },
-   "sizes_available": [
-    "S",
-    "M"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/thug-club-heavy-jogger-pants-white-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "thug-club-heavy-jogger-pants-black",
-   "url": "https://snstore.ch/products/thug-club-heavy-jogger-pants-black",
-   "title": "Thug Club Heavy Jogger Pants – Black",
-   "vendor": "Thug Club",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 269.0,
-   "price_max": 269.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M"
-    ]
-   },
-   "sizes_available": [
-    "S",
-    "M"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/thug-club-heavy-jogger-pants-black-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "denim-tears-the-cotton-wreath-short-pink",
-   "url": "https://snstore.ch/products/denim-tears-the-cotton-wreath-short-pink",
-   "title": "Denim Tears The Cotton Wreath Short – Pink",
-   "vendor": "Denim Tears",
-   "type": "Shorts",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M",
-     "L",
-     "XL"
-    ]
-   },
-   "sizes_available": [
-    "L"
-   ],
-   "variants": 4,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/denim-tears-the-cotton-wreath-short-pink-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "arach-ny-phobia-sweatpants",
-   "url": "https://snstore.ch/products/arach-ny-phobia-sweatpants",
-   "title": "Sp5der Arach NY Phobia Sweatpants – Ash Grey",
-   "vendor": "Sp5der",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "XS",
-     "S",
-     "M",
-     "L",
-     "XL",
-     "XXL"
-    ]
-   },
-   "sizes_available": [
-    "L",
-    "XL"
-   ],
-   "variants": 6,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/arach-ny-phobia-sweatpants-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "arach-ny-phobia-hoodie",
-   "url": "https://snstore.ch/products/arach-ny-phobia-hoodie",
-   "title": "Sp5der Arach NY Phobia Hoodie – Ash Grey",
-   "vendor": "Sp5der",
-   "type": "Hoodies",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "XS",
-     "S",
-     "M",
-     "L",
-     "XL",
-     "XXL"
-    ]
-   },
-   "sizes_available": [
-    "XXL"
-   ],
-   "variants": 6,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/arach-ny-phobia-hoodie-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "new-balance-premium-puffer-jacket-wakame",
-   "url": "https://snstore.ch/products/new-balance-premium-puffer-jacket-wakame",
-   "title": "New Balance Premium Puffer Jacket – Wakame",
-   "vendor": "New Balance",
-   "type": "Puffers",
-   "category": "vetements",
-   "price": 270.0,
-   "price_max": 270.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M",
-     "L",
-     "XL"
-    ]
-   },
-   "sizes_available": [
-    "M",
-    "L",
-    "XL"
-   ],
-   "variants": 4,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/new-balance-premium-puffer-jacket-wakame-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "new-balance-w-boston-puffer-jacket-linen",
-   "url": "https://snstore.ch/products/new-balance-w-boston-puffer-jacket-linen",
-   "title": "New Balance Boston Puffer Jacket – Linen",
-   "vendor": "New Balance",
-   "type": "Puffers",
-   "category": "vetements",
-   "price": 130.0,
-   "price_max": 130.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "XS",
-     "S",
-     "M",
-     "L"
-    ]
-   },
-   "sizes_available": [
-    "XS",
-    "S",
-    "L"
-   ],
-   "variants": 4,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/new-balance-w-boston-puffer-jacket-linen-1.jpg",
-   "image2": null
-  },
-  {
-   "handle": "denim-tears-the-cotton-wreath-short-navy",
-   "url": "https://snstore.ch/products/denim-tears-the-cotton-wreath-short-navy",
-   "title": "Denim Tears The Cotton Wreath Short – Navy",
-   "vendor": "Denim Tears",
-   "type": "Shorts",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M",
-     "L",
-     "XL"
-    ]
-   },
-   "sizes_available": [
-    "L"
-   ],
-   "variants": 4,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/denim-tears-the-cotton-wreath-short-navy-1.jpg",
-   "image2": null
-  }
- ],
  "caps": [
   {
    "handle": "thug-club-basic-beanie-black",
@@ -1016,32 +731,6 @@
  ],
  "accessories": [
   {
-   "handle": "sn-zuerich-crew-socks-white",
-   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
-   "title": "SN Zürich Crew Socks – White",
-   "vendor": "SN Zürich",
-   "type": "Socken",
-   "category": "accessoires",
-   "price": 7.9,
-   "price_max": 7.9,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "36-40",
-     "41-46"
-    ]
-   },
-   "sizes_available": [
-    "36-40",
-    "41-46"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
-   "image2": null
-  },
-  {
    "handle": "sn-zuerich-crew-socks-black",
    "url": "https://snstore.ch/products/sn-zuerich-crew-socks-black",
    "title": "SN Zürich Crew Socks – Black",
@@ -1142,6 +831,212 @@
    "on_sale": false,
    "image": "img/p/astro-helmet-rug-black-white-1.jpg",
    "image2": null
+  }
+ ],
+ "tops": [
+  {
+   "handle": "denim-tears-the-cotton-wreath-short-pink",
+   "url": "https://snstore.ch/products/denim-tears-the-cotton-wreath-short-pink",
+   "title": "Denim Tears The Cotton Wreath Short – Pink",
+   "vendor": "Denim Tears",
+   "type": "Shorts",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   },
+   "sizes_available": [
+    "L"
+   ],
+   "variants": 4,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/denim-tears-the-cotton-wreath-short-pink-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "arach-ny-phobia-sweatpants",
+   "url": "https://snstore.ch/products/arach-ny-phobia-sweatpants",
+   "title": "Sp5der Arach NY Phobia Sweatpants – Ash Grey",
+   "vendor": "Sp5der",
+   "type": "Sweatpants",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
+    ]
+   },
+   "sizes_available": [
+    "L",
+    "XL"
+   ],
+   "variants": 6,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/arach-ny-phobia-sweatpants-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "arach-ny-phobia-hoodie",
+   "url": "https://snstore.ch/products/arach-ny-phobia-hoodie",
+   "title": "Sp5der Arach NY Phobia Hoodie – Ash Grey",
+   "vendor": "Sp5der",
+   "type": "Hoodies",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
+    ]
+   },
+   "sizes_available": [
+    "XXL"
+   ],
+   "variants": 6,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/arach-ny-phobia-hoodie-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "web-sweatpants",
+   "url": "https://snstore.ch/products/web-sweatpants",
+   "title": "Sp5der Web Sweatpants – Brown",
+   "vendor": "Sp5der",
+   "type": "Sweatpants",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
+    ]
+   },
+   "sizes_available": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": 6,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/web-sweatpants-1.jpg",
+   "image2": null
+  }
+ ],
+ "look": [
+  {
+   "handle": "new-balance-premium-puffer-jacket-wakame",
+   "url": "https://snstore.ch/products/new-balance-premium-puffer-jacket-wakame",
+   "title": "New Balance Premium Puffer Jacket – Wakame",
+   "vendor": "New Balance",
+   "type": "Puffers",
+   "category": "vetements",
+   "price": 270.0,
+   "price_max": 270.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   },
+   "sizes_available": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": 4,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/new-balance-premium-puffer-jacket-wakame-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "new-balance-w-boston-puffer-jacket-linen",
+   "url": "https://snstore.ch/products/new-balance-w-boston-puffer-jacket-linen",
+   "title": "New Balance Boston Puffer Jacket – Linen",
+   "vendor": "New Balance",
+   "type": "Puffers",
+   "category": "vetements",
+   "price": 130.0,
+   "price_max": 130.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "XS",
+     "S",
+     "M",
+     "L"
+    ]
+   },
+   "sizes_available": [
+    "XS",
+    "S",
+    "L"
+   ],
+   "variants": 4,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/new-balance-w-boston-puffer-jacket-linen-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "denim-tears-the-cotton-wreath-short-navy",
+   "url": "https://snstore.ch/products/denim-tears-the-cotton-wreath-short-navy",
+   "title": "Denim Tears The Cotton Wreath Short – Navy",
+   "vendor": "Denim Tears",
+   "type": "Shorts",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   },
+   "sizes_available": [
+    "L"
+   ],
+   "variants": 4,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/denim-tears-the-cotton-wreath-short-navy-1.jpg",
+   "image2": null
   },
   {
    "handle": "running-dog-rug-teppich",
@@ -1194,313 +1089,10 @@
    "image2": null
   }
  ],
- "feature": [
-  {
-   "handle": "sn-zuerich-crew-socks-white",
-   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
-   "title": "SN Zürich Crew Socks – White",
-   "vendor": "SN Zürich",
-   "type": "Socken",
-   "category": "accessoires",
-   "price": 7.9,
-   "price_max": 7.9,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "36-40",
-     "41-46"
-    ]
-   },
-   "sizes_available": [
-    "36-40",
-    "41-46"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
-   "image2": null
-  }
- ],
- "look": [
-  {
-   "handle": "new-balance-740-ps-black-grey",
-   "url": "https://snstore.ch/products/new-balance-740-ps-black-grey",
-   "title": "New Balance 740 PS – Black/Grey",
-   "vendor": "New Balance",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 70.0,
-   "price_max": 70.0,
-   "compare_at": 70.0,
-   "options": {
-    "Grösse": [
-     "EU 28",
-     "EU 29",
-     "EU 30",
-     "EU 31",
-     "EU 32",
-     "EU 33",
-     "EU 34.5",
-     "EU 35"
-    ]
-   },
-   "sizes_available": [
-    "EU 28",
-    "EU 29",
-    "EU 30",
-    "EU 31",
-    "EU 32",
-    "EU 33",
-    "EU 35"
-   ],
-   "variants": 8,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/new-balance-740-ps-black-grey-1.jpg",
-   "image2": "img/p/new-balance-740-ps-black-grey-2.jpg"
-  },
-  {
-   "handle": "clarks-wallabee-boot-gore-tex-black-suede",
-   "url": "https://snstore.ch/products/clarks-wallabee-boot-gore-tex-black-suede",
-   "title": "Clarks Wallabee Boot GORE-TEX – Black Suede",
-   "vendor": "Clarks",
-   "type": "Boots",
-   "category": "sneakers",
-   "price": 250.0,
-   "price_max": 250.0,
-   "compare_at": 250.0,
-   "options": {
-    "Grösse": [
-     "EU 35.5",
-     "EU 36",
-     "EU 37",
-     "EU 37.5",
-     "EU 38",
-     "EU 39",
-     "EU 39.5",
-     "EU 40",
-     "EU 41",
-     "EU 41.5",
-     "EU 42"
-    ]
-   },
-   "sizes_available": [
-    "EU 37",
-    "EU 37.5",
-    "EU 38",
-    "EU 39",
-    "EU 39.5",
-    "EU 40",
-    "EU 41",
-    "EU 41.5",
-    "EU 42"
-   ],
-   "variants": 11,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/clarks-wallabee-boot-gore-tex-black-suede-1.jpg",
-   "image2": "img/p/clarks-wallabee-boot-gore-tex-black-suede-2.jpg"
-  },
-  {
-   "handle": "thug-club-heavy-jogger-pants-white",
-   "url": "https://snstore.ch/products/thug-club-heavy-jogger-pants-white",
-   "title": "Thug Club Heavy Jogger Pants – White",
-   "vendor": "Thug Club",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 269.0,
-   "price_max": 269.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "S",
-     "M"
-    ]
-   },
-   "sizes_available": [
-    "S",
-    "M"
-   ],
-   "variants": 2,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/thug-club-heavy-jogger-pants-white-1.jpg",
-   "image2": "img/p/thug-club-heavy-jogger-pants-white-2.jpg"
-  },
-  {
-   "handle": "gel-nyc-oatmeal-bisque",
-   "url": "https://snstore.ch/products/gel-nyc-oatmeal-bisque",
-   "title": "Asics Gel-NYC – Oatmeal/Bisque",
-   "vendor": "Asics",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 190.0,
-   "price_max": 190.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 36",
-     "EU 37",
-     "EU 37.5",
-     "EU 38",
-     "EU 39",
-     "EU 39.5",
-     "EU 40",
-     "EU 40.5",
-     "EU 41.5",
-     "EU 42",
-     "EU 42.5"
-    ]
-   },
-   "sizes_available": [
-    "EU 36"
-   ],
-   "variants": 11,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/gel-nyc-oatmeal-bisque-1.jpg",
-   "image2": "img/p/gel-nyc-oatmeal-bisque-2.jpg"
-  },
-  {
-   "handle": "adidas-ki6669",
-   "url": "https://snstore.ch/products/adidas-ki6669",
-   "title": "Adidas Samba OG (W) – Crystal Linen/Ivory/Gum",
-   "vendor": "Adidas",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 35.5",
-     "EU 37 1/3",
-     "EU 38",
-     "EU 38 2/3",
-     "EU 39 1/3",
-     "EU 40"
-    ]
-   },
-   "sizes_available": [
-    "EU 35.5",
-    "EU 37 1/3",
-    "EU 38",
-    "EU 38 2/3",
-    "EU 39 1/3",
-    "EU 40"
-   ],
-   "variants": 6,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/adidas-ki6669-1.jpg",
-   "image2": "img/p/adidas-ki6669-2.jpg"
-  },
-  {
-   "handle": "mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "url": "https://snstore.ch/products/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red",
-   "title": "Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red",
-   "vendor": "Mizuno",
-   "type": "Sneakers",
-   "category": "sneakers",
-   "price": 150.0,
-   "price_max": 150.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 41",
-     "EU 42",
-     "EU 42.5",
-     "EU 43",
-     "EU 44",
-     "EU 44.5",
-     "EU 45",
-     "EU 46"
-    ]
-   },
-   "sizes_available": [
-    "EU 41",
-    "EU 42.5",
-    "EU 43",
-    "EU 44.5"
-   ],
-   "variants": 8,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red-1.jpg",
-   "image2": "img/p/mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red-2.jpg"
-  },
-  {
-   "handle": "timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
-   "url": "https://snstore.ch/products/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v",
-   "title": "Timberland Authentic Boat Shoe Woven – Black",
-   "vendor": "Timberland",
-   "type": "Loafers & Derbies",
-   "category": "sneakers",
-   "price": 230.0,
-   "price_max": 230.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "EU 41.5",
-     "EU 42",
-     "EU 43",
-     "EU 43.5",
-     "EU 44",
-     "EU 45",
-     "EU 45.5"
-    ]
-   },
-   "sizes_available": [
-    "EU 41.5",
-    "EU 42",
-    "EU 43",
-    "EU 43.5",
-    "EU 44",
-    "EU 45"
-   ],
-   "variants": 7,
-   "is_new": true,
-   "on_sale": false,
-   "image": "img/p/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v-1.jpg",
-   "image2": "img/p/timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v-2.jpg"
-  },
-  {
-   "handle": "web-sweatpants",
-   "url": "https://snstore.ch/products/web-sweatpants",
-   "title": "Sp5der Web Sweatpants – Brown",
-   "vendor": "Sp5der",
-   "type": "Sweatpants",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "XS",
-     "S",
-     "M",
-     "L",
-     "XL",
-     "XXL"
-    ]
-   },
-   "sizes_available": [
-    "M",
-    "L",
-    "XL"
-   ],
-   "variants": 6,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/web-sweatpants-1.jpg",
-   "image2": "img/p/web-sweatpants-2.jpg"
-  }
- ],
  "stats": {
-  "sneakers": 180,
-  "vetements": 163,
+  "sneakers": 9,
+  "vetements": 15,
   "casquettes": 7,
-  "accessoires": 12
+  "accessoires": 8
  }
 }
