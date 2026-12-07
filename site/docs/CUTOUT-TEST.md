@@ -1,7 +1,7 @@
 # Test de détourage (3 produits) — 2026-12-07
 
 Outil : `rembg` 2.0.89 (licence MIT), exécuté localement (environnement Python isolé, hors projet). Sortie : PNG RGBA, vraie transparence alpha.
-Originaux **non modifiés** (`public/img/p/`, empreinte identique au commit précédent). Résultats retenus dans `docs/cutout-test/`.
+Originaux **non modifiés** (`public/img/p/`). Les images détourées et les planches de comparaison produites lors du test **ont été retirées du dépôt** le 2026-12-07 (droits de modification non établis : ces 3 produits sont en groupe 3, voir `IMAGE-RIGHTS.md`). Ce rapport conserve les résultats observés ; la section « Refaire le test » permet de les reproduire.
 
 | Cas | Produit |
 |---|---|
@@ -18,7 +18,7 @@ Originaux **non modifiés** (`public/img/p/`, empreinte identique au commit pré
 | Bords semi-transparents | 1–3 % des pixels | 0,6–1 % (contours francs, sans halo visible sur fond noir ni sur le fond du site) |
 | Temps | ~1 s / image | ~25 s / image, **une image par processus** (sinon manque de mémoire) |
 
-Fichiers : `comparaison.jpg` (original · isnet sur damier · birefnet sur damier · birefnet sur fond du site · birefnet sur fond noir), `zoom-details.jpg` et `zoom-bords.jpg` (100 %, original · isnet · birefnet).
+Planches produites lors du test (retirées du dépôt) : vue d'ensemble (original · isnet sur damier · birefnet sur damier · birefnet sur fond du site · sur fond noir) et zooms à 100 % des détails (cordons, clous, motif) et des bords (ourlets, chevilles, ombre portée).
 
 ## Limites constatées
 - L'ombre de studio disparaît : la profondeur devra être recréée par une ombre sur le PNG détouré (`drop-shadow`, qui suit la forme alpha).
@@ -29,3 +29,15 @@ Fichiers : `comparaison.jpg` (original · isnet sur damier · birefnet sur damie
 - Mentions légales snstore.ch : « Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos … gehören ausschliesslich SNEAKERZH GmbH oder den speziell genannten Rechteinhabern. » La reproduction exige l'accord écrit du titulaire.
 - SN Zurich = SNEAKERZH GmbH (confirmé par le propriétaire) : accord acquis pour les photos dont la société est titulaire.
 - **Non vérifiable ici** : quelles photos viennent des marques (packshots fournis par BAPE, New Balance, Vale Forever, etc.) et si leurs contrats revendeur autorisent la **modification** (détourage). Beaucoup de chartes de marques interdisent d'altérer les visuels. À confirmer par SN Store, marque par marque si besoin.
+
+## Refaire le test
+Paramètres exacts : rembg 2.0.89, onnxruntime 1.32.0, modèles `isnet-general-use` (isnet-general-use.onnx, 179 Mo) et `birefnet-general` (BiRefNet-general-epoch_244.onnx, 973 Mo) téléchargés depuis les releases GitHub de rembg ; sources = fichiers 900 px de `public/img/p/` ; sortie PNG RGBA ; une image par processus.
+
+```bash
+python3 -m venv /tmp/rb && /tmp/rb/bin/pip install "rembg[cpu]"
+python3 scripts/cutout-test.py --python /tmp/rb/bin/python \
+  thug-club-heavy-jogger-pants-white-1.jpg \
+  vale-forever-legacy-gem-zip-up-hoodie-black-1.jpg \
+  bape-abc-camo-shark-sweat-shorts-green-1.jpg
+```
+Les résultats et la planche `comparaison.jpg` sont écrits dans `/tmp/sn-cutout-test` (le script refuse d'écrire dans le dépôt). **Ne pas les ajouter au dépôt** tant que les droits de modification ne sont pas confirmés.

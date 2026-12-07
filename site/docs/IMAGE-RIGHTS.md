@@ -19,7 +19,7 @@ Données complètes : `data/image-rights.json` (une entrée par photo : source, 
 - Groupe 2 : le nom de fichier contient un code fournisseur (code article/style ou nom de fichier de collection de la marque).
 - Mentions légales snstore.ch : droits à SNEAKERZH GmbH « ou aux titulaires de droits expressément mentionnés » ; reproduction soumise à accord écrit.
 
-> Note : les 3 tests de détourage déjà enregistrés dans `docs/cutout-test/` (Thug Club, Vale Forever, BAPE) appartiennent au **groupe 3**. Ce sont des fichiers de test internes, non utilisés par le site. Je peux les retirer du dépôt si vous préférez.
+> Note : les 3 détourages de test (Thug Club, Vale Forever, BAPE — groupe 3) et leurs planches de comparaison ont été **retirés du dépôt** le 2026-12-07. Ils restent dans l'historique Git du commit `1eba72a` (voir ci-dessous). Procédure pour refaire le test : `CUTOUT-TEST.md`.
 
 ## Groupe 1 — Titulaire présumé SN Store (marque propre) : candidat, confirmation écrite requise
 
