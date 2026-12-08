@@ -96,9 +96,18 @@ const slides = pants.map((it) => {
   d.className = 'slide';
   d.innerHTML = `<img src="${IMG(it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
   slidesEl.append(d);
+  // cadrage CSS sur l'emprise de la paire (fichier inchangé) : le fond d'une photo ne voile jamais la paire voisine
+  const im = d.querySelector('img');
+  const fit = () => { try {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(im, 0, 0, 64, 64); const px = g.getImageData(0, 0, 64, 64).data; let x0 = 64, x1 = -1, y0 = 64, y1 = -1;
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const k = (y * 64 + x) * 4; if (Math.abs(px[k] - 239) + Math.abs(px[k + 1] - 239) + Math.abs(px[k + 2] - 239) > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 > x0) { const f = (v) => `${(Math.max(0, v) / 0.64).toFixed(2)}%`; d.style.setProperty('--cl', f(x0 - 1)); d.style.setProperty('--cr', f(62 - x1)); d.style.setProperty('--ct', f(y0 - 1)); d.style.setProperty('--cb', f(62 - y1)); }
+  } catch (e) {} };
+  im.complete ? fit() : im.addEventListener('load', fit, { once: true });
   return d;
 });
-$('#pinTitle').textContent = `${pants.length} pairs`;
+$('#pinTitle').textContent = `${pants.length} Paare`;
 let pos = 0, target = 0, shown = -1;
 const pad2 = (n) => String(n).padStart(2, '0');
 function setProduct(i) {
@@ -108,7 +117,12 @@ function setProduct(i) {
   gsap.fromTo([$('#pinName'), $('#pinPrice'), $('#pinSizes')], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 });
   $('#pinName').textContent = it.title;
   $('#pinPrice').innerHTML = priceHtml(it);
-  $('#pinSizes').textContent = sizeLine(it);
+  // pastilles de tailles : toutes les tailles du produit, celles épuisées atténuées et barrées
+  const all = it.options['Grösse'] || it.options['Größe'] || it.sizes_available;
+  $('#pinSizes').innerHTML = all.length
+    ? all.map((z) => `<span class="chip${it.sizes_available.includes(z) ? '' : ' is-out'}" title="${esc(z)}${it.sizes_available.includes(z) ? '' : ' – ausverkauft'}">${esc(z.replace(/^EU\s*/, ''))}</span>`).join('')
+    : esc(sizeLine(it));
+  $('#pinSizes').setAttribute('aria-label', sizeLine(it));
   $('#pinLink').href = it.url;
   $('#pinCount').textContent = `${pad2(i + 1)} / ${pad2(pants.length)}`;
 }
@@ -122,15 +136,18 @@ function updatePin(vw, vh) {
   setProduct(clamp(Math.round(pos), 0, pants.length - 1));
   // écart ≥ largeur d'une photo : les photos ne se chevauchent jamais (sinon le bord carré de la photo sortante, à demi transparente, apparaîtrait)
   const sw = slides[0].offsetWidth || 0;
-  const step = Math.max(vw < 820 ? vw * 0.55 : vw * 0.33, sw + 24);
+  // référence : paire suivante en fantôme à ~82 % de la largeur ; fonds identiques (#efefef) → aucun bord visible au chevauchement
+  const step = vw < 820 ? vw * 0.8 : vw * 0.32;
   slides.forEach((s, i) => {
     const d = i - pos, ad = Math.abs(d);
     let o;
     if (d >= 0) o = d < 1 ? 1 - 0.88 * d : Math.max(0, 0.12 - (d - 1) * 0.12);
-    else o = Math.max(0, 1 + d * 1.6);
+    else o = Math.max(0, 1 + d * 2.4); // sortie fondue sur place : invisible avant d'atteindre le texte de gauche
     const sc = 1 - 0.05 * Math.min(ad, 1);
-    s.style.transform = `translate3d(${d * step}px,0,0) scale(${sc})`;
+    const x = d >= 0 ? d * step : d * step * 0.18;
+    s.style.transform = `translate3d(${x}px,0,0) scale(${sc})`;
     s.style.opacity = o.toFixed(3);
+    s.style.zIndex = String(100 - Math.round(ad * 10)); // la paire la plus proche passe devant
   });
   // légère sortie vers le haut en fin de section
   const out = clamp((scrollY - (top + range)) / vh);

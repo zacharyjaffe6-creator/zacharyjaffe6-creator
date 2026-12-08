@@ -237,3 +237,25 @@ svg{display:block}
 .rail__items li.is-hot .s{animation:swing 1.6s cubic-bezier(.3,.6,.4,1) both}
 @keyframes swing{0%{transform:rotate(3.2deg)}28%{transform:rotate(-2deg)}52%{transform:rotate(1deg)}74%{transform:rotate(-.4deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.rail__items li.is-hot .s{animation:none}.rail__items li .w{transition:none}}
+
+/* ===== Mission 6.5 — sneakers (référence redressée, 1470×918) =====
+   texte : marge 18 px, bloc à ~31 % de la hauteur ; nom ≈ 32 px, graisse 400 ; prix ≈ 13 px ; lien en capitales soulignées ;
+   produit centré, centre à ~44 % ; paire suivante en fantôme à ~82 % ; la paire sortante s'efface sur place. */
+.pin__info{left:18px;top:31%;transform:none;width:min(27vw,400px)}
+.pin__product .eyebrow,#pinEyebrow{font-size:9px}
+.pin__title,.pin__name{font-size:clamp(20px,2.2vw,34px);font-weight:400;line-height:1.22;letter-spacing:-.012em;font-variation-settings:'wdth' 100;margin:18px 0 16px}
+.pin__hint{font-size:10px;max-width:26ch}
+.pin__product .price{font-size:13px;color:var(--ink,#111);letter-spacing:.01em}
+.pin__sizes{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 2px;max-width:330px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 7px;border:1px solid rgba(17,17,17,.22);border-radius:12px;font-size:10.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#111;background:rgba(255,255,255,.35)}
+.chip.is-out{color:rgba(17,17,17,.32);border-color:rgba(17,17,17,.1);text-decoration:line-through;background:none}
+.pin__product .underlined{margin-top:18px}
+.slide{top:44%}
+.pin__count{left:18px}
+@media (max-width:820px){
+  .pin__info{left:var(--pad);top:auto;bottom:12vh;width:calc(100vw - 2*var(--pad))}
+  .pin__title,.pin__name{font-size:22px;margin:10px 0 10px}
+  .slide{top:38%}
+  .chip{min-width:30px;height:22px;font-size:10px}
+}
+.slide img{clip-path:inset(var(--ct,0) var(--cr,0) var(--cb,0) var(--cl,0))}
