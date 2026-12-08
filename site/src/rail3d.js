@@ -69,7 +69,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
   const things = items.map((it, i) => {
     const root = new THREE.Group(), turn = new THREE.Group(); turn.rotation.y = RY; root.add(turn); scene.add(root);
     const tip = new THREE.Mesh(tipGeo, chrome); tip.position.set(0, -4, -7.2); root.add(tip);
-    return { it, i, root, turn, li: it.li, th: (i % 2 ? 1 : -1) * (reduce ? 0 : .5 + Math.random() * .5), om: 0, ry: RY, zf: 0, x: null, uAmp: { value: 0 }, ph: i * 1.7, ready: false };
+    return { it, i, root, turn, li: it.li, th: (i % 2 ? 1 : -1) * (reduce ? 0 : .1 + Math.random() * .1), om: 0, ry: RY, zf: 0, x: null, uAmp: { value: 0 }, ph: i * 1.7, ready: false };
   });
 
   const ready = Promise.all(things.map(async (t) => {
@@ -117,7 +117,9 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5, displacementMap: depth, displacementScale: 15 }); dm.onBeforeCompile = wave(1); dm.customProgramCacheKey = () => 'd' + t.i;
     mesh.customDepthMaterial = dm; t.turn.add(mesh);
     // de face, un seul relief : le cintre est derrière le vêtement, dans les épaules ; seul le crochet dépasse au-dessus du col
-    const P = W * .124, hpx = (items[0].li.offsetHeight - 30) || 300; t.gw = gw; t.gh = gh; t.k = Math.min(P * .98 / gw, hpx / gh) / (P / 190);
+    const narrow = W < 820, hpx = (items[0].li.offsetHeight - 30) || 300, scB = (narrow ? W * .3 : W * .124) / 190; t.gw = gw; t.gh = gh;
+    // largeur visée : hauts ≈ 24 % de l'écran (ils se chevauchent un peu, comme sur un vrai portant), bas ≈ 12 % ; mobile : ≥ 60 % de l'écran
+    t.k = Math.min((narrow ? W * .64 : bottom ? W * .122 : W * .245) / gw, hpx / gh) / scB;
     const L = bottom ? 40 : Math.max(40, t.gy * t.k + 20); t.L = L; t.turn.position.y = -L; t.turn.scale.setScalar(t.k);
     const hook = new THREE.Mesh(hookGeoFor(L), chrome); hook.castShadow = true; t.root.add(hook); t.ready = true;
   }));
@@ -128,8 +130,8 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     camera.fov = 2 * Math.atan(H / 2 / DIST) * 180 / Math.PI; camera.aspect = W / H; camera.updateProjectionMatrix();
   };
   const layout = (dt) => {
-    const hpx = (items[0].li.offsetHeight - 30) || 300; sc = W * .124 / 190;
-    const rl = rail.offsetLeft, y = H / 2 - rail.offsetTop, x0 = rl - W / 2, x1 = x0 + rail.offsetWidth, r = 5 * sc, back = -80 * sc;
+    const hpx = (items[0].li.offsetHeight - 30) || 300, narrow = W < 820; sc = (narrow ? W * .3 : W * .124) / 190;
+    const rl = rail.offsetLeft, y = H / 2 - rail.offsetTop, x0 = narrow ? -W : rl - W / 2, x1 = narrow ? W : x0 + rail.offsetWidth, sl = rail.scrollLeft, r = 5 * sc, back = -80 * sc;
     bar.position.set((x0 + x1) / 2, y, 0); bar.scale.set(x1 - x0, r, r);
     caps.forEach((c, k) => { c.position.set(k ? x1 : x0, y, 0); c.scale.setScalar(r * 1.02); });
     brackets.forEach((b, k) => { b.position.set(k ? x1 - 26 * sc : x0 + 26 * sc, y, 0); b.scale.setScalar(r); b.userData.arm.scale.z = -back / r; b.userData.flange.position.z = back / r + .25; });
@@ -139,7 +141,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     const c = key.shadow.camera; c.left = -W * .62; c.right = W * .62; c.top = H * .75; c.bottom = -H * .75; c.near = 50; c.far = 3200; c.updateProjectionMatrix();
     spots.forEach((s) => { s.position.set(s.userData.k * W, H * .62, 420); s.target.position.set(s.userData.k * W * .7, y - hpx * .5, 0); });
     for (const t of things) {
-      const x = rl + t.li.offsetLeft + t.li.offsetWidth / 2 - W / 2, hot = t.li.classList.contains('is-hot');
+      const x = rl + t.li.offsetLeft - sl + t.li.offsetWidth / 2 - W / 2, hot = t.li.classList.contains('is-hot');
       const vx = t.x == null || !dt ? 0 : (x - t.x) / dt; t.x = x;
       if (reduce) { t.ry = hot ? 0 : RY; t.zf = hot ? 1 : 0; t.th = 0; }
       else {
@@ -149,8 +151,8 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
         t.uAmp.value = 1.2 + Math.min(5, Math.abs(t.om) * 7 + Math.abs(t.th) * 22);
       }
       t.hot = hot;
-      const hs = t.gw ? Math.max(1, Math.min(2.1, H * .7 / ((t.L + t.gh * t.k) * sc), W * .3 / (t.gw * t.k * sc))) : 1; // survol : la pièce avance et grandit, sans pivoter
-      t.root.position.set(x, y, t.zf * 60); t.root.scale.setScalar(sc * (1 + t.zf * (hs - 1))); t.root.rotation.z = t.th;
+      const hs = t.gw ? Math.max(1, Math.min(2.1, H * .7 / ((t.L + t.gh * t.k) * sc), W * (narrow ? .8 : .3) / (t.gw * t.k * sc))) : 1; // survol : la pièce avance et grandit, sans pivoter
+      t.root.position.set(x, y, t.zf * 60 + (t.i % 2) * 14 - t.i * 3); t.root.scale.setScalar(sc * (1 + t.zf * (hs - 1))); t.root.rotation.z = t.th;
       t.root.renderOrder = hot ? 2 : 0;
     }
   };
