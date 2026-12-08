@@ -1,0 +1,18 @@
+// Déploiement Cloudflare Workers (static assets) — aperçu privé SN Zürich.
+// Le Worker (worker.js) s'exécute AVANT tout fichier (run_worker_first) : Basic Auth + noindex.
+// Secrets requis (jamais dans le dépôt) : BASIC_USER et BASIC_PASS → `npx wrangler secret put …`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sn-apercu-de113eb9",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": false }
+}
