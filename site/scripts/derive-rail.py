@@ -10,8 +10,14 @@ from transformers import pipeline
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 shop = json.load(open(f'{ROOT}/src/shop.json'))
 pipe = pipeline('depth-estimation', model='depth-anything/Depth-Anything-V2-Small-hf')
-for it in shop['hero']:
+ALL = '--all' in sys.argv   # passe 13 : toutes les photos de la boutique (fiches produit en relief)
+items = [it for k, v in shop.items() if isinstance(v, list) for it in v if isinstance(it, dict) and it.get('image')] if ALL else shop['hero']
+if isinstance(shop.get('feature'), dict) and ALL: items.append(shop['feature'])
+seen = set()
+for it in items:
     src = f"{ROOT}/public/{it['image']}"; name = os.path.basename(src).rsplit('.', 1)[0]
+    if name in seen or (ALL and os.path.exists(f'{ROOT}/public/img/derive/{name}.webp')): continue
+    seen.add(name)
     im = Image.open(src).convert('RGB'); a = np.asarray(im).astype(np.int16); h, w = a.shape[:2]
     bg = np.median(np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3)]), axis=0)
     diff = np.abs(a - bg).max(axis=2)
