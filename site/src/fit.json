@@ -1,12 +1,12 @@
 {
  "leg": {
-  "src": "img/fit/leg-fallback.svg",
-  "w": 400,
-  "h": 1000,
-  "ax": 0.645,
-  "ay": 0.7,
-  "foot": 0.69,
-  "fx": 0.125
+  "src": "img/fit/leg.webp",
+  "w": 510,
+  "h": 888,
+  "ax": 0.1598,
+  "ay": 0.8986,
+  "foot": 0.4647,
+  "fx": 0.0941
  },
  "shoes": {
   "new-balance-740-ps-black-grey-1": {
