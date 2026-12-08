@@ -1,6 +1,7 @@
 // Refonte A : les vêtements pendent à un fil tendu, défilement horizontal épinglé, mise en avant sur place (Flip)
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
+import { arcGeom, ARC } from './arc.js';
 gsap.registerPlugin(Flip);
 
 const SAG = 14; // flèche du fil, en px
@@ -18,13 +19,18 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
 
   list.innerHTML = items.map((it, i) => `<li tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img src="${cut(it)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join('');
   const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
-  let vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [];
+  let vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [], T = 0, lastT = -1, geo = null;
+  const sticky = q('.fil__sticky'), morphEl = q('#filMorph'), morphPath = morphEl.querySelector('path'), first = q('#filFirst'), firstStr = first.querySelector('i'), firstIt = all.find((it) => it.category === 'sneakers');
+  first.querySelector('img').src = cut(firstIt);
 
   function measure() {
     vw = innerWidth; mobile = vw < 760; m = Math.max(vw * 0.04, 20);
     sec.classList.toggle('is-mobile', mobile);
     travel = Math.max(0, list.offsetWidth - vw);
-    sec.style.height = mobile ? '' : `${innerHeight + travel}px`;
+    T = reduce ? 0 : innerHeight * 0.9; // course du fil qui se détend puis dessine l'arc
+    sec.style.height = `${innerHeight + (mobile ? 0 : travel) + T}px`;
+    const w = sticky.clientWidth, h = sticky.clientHeight;
+    geo = { w, h, y0: stage.offsetTop + 10, ...arcGeom(w, h) }; morphEl.setAttribute('viewBox', `0 0 ${w} ${h}`); lastT = -1;
     off = lis.map((li) => li.offsetLeft + li.offsetWidth / 2);
     wire.setAttribute('viewBox', `0 0 ${vw} 60`);
     wire.querySelector('path').setAttribute('d', `M${m} 10 Q${vw / 2} ${10 + SAG * 2} ${vw - m} 10`);
@@ -44,6 +50,8 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
       const p = travel ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / travel)) : 0;
       x = -p * travel; list.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     }
+    const t = T ? Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top - (mobile ? 0 : travel)) / T)) : 0;
+    if (t !== lastT) { lastT = t; morph(t); }
     bar.style.transform = `scaleX(${(0.12 + 0.88 * (travel ? -x / travel : 0)).toFixed(3)})`;
     const vel = x - lastX; lastX = x;
     const target = reduce || open ? 0 : Math.max(-13, Math.min(13, vel * 0.45)); // le fil entraîne les pièces, elles retombent en oscillant
@@ -54,6 +62,23 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
       const t = Math.min(1, Math.max(0, (off[i] + x - m) / span));
       lis[i].firstChild.style.transform = `translateY(${(SAG * 4 * t * (1 - t)).toFixed(1)}px) rotate(${reduce ? 0 : s.a.toFixed(2)}deg)`;
     }
+  }
+
+  function morph(t) { // le fil se détend, plonge, puis remonte en dessinant l'arc des sneakers ; la première paire s'y décroche
+    sec.classList.toggle('is-morph', t > 0); sec.style.setProperty('--t', t.toFixed(3));
+    if (!t || !geo) { first.style.opacity = 0; return; }
+    const e = t * t * (3 - 2 * t), R = Math.PI / 180, N = 48, sA = (ARC.ACT - ARC.A0) / (ARC.A1 - ARC.A0); let d = '', px = 0, py = 0;
+    for (let i = 0; i <= N; i++) {
+      const s = i / N, lx = m + s * (geo.w - 2 * m), ly = geo.y0 + 4 * SAG * s * (1 - s), a = (ARC.A0 + s * (ARC.A1 - ARC.A0)) * R;
+      const x = lx + (geo.cx + geo.R * Math.cos(a) - lx) * e, y = ly + (geo.cy + geo.R * Math.sin(a) - ly) * e + Math.sin(Math.PI * s) * geo.h * 0.2 * Math.sin(Math.PI * t);
+      d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      if (Math.abs(s - sA) <= 0.5 / N) { px = x; py = y; }
+    }
+    morphPath.setAttribute('d', d); morphPath.style.strokeOpacity = (0.55 - 0.46 * e).toFixed(3);
+    const e2 = Math.min(1, Math.max(0, (t - 0.55) / 0.45)), drop = e2 * e2 * (3 - 2 * e2), sc = 0.45 + 0.55 * drop, hang = (1 - drop) * 54, ih = first.offsetHeight;
+    first.style.opacity = Math.min(1, Math.max(0, (t - 0.3) * 4)).toFixed(3);
+    first.style.transform = `translate(${px.toFixed(1)}px,${(py + (1 - drop) * (54 + ih * sc / 2)).toFixed(1)}px) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
+    firstStr.style.height = `${(hang / sc).toFixed(1)}px`; firstStr.style.opacity = 1 - drop;
   }
 
   const hot = (li) => {
@@ -106,7 +131,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   // Barre de stories : une pastille par rayon
   const bar2 = q('#stories');
   const find = (re) => all.find((x) => re.test(x.title)) || shop.accessories[0];
-  const st = [['Neuheiten', '#arrivals', shop.arrivals[0]], ['Kleidung', '#fil', items[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]],
+  const st = [['Neuheiten', '#feature', shop.arrivals[0]], ['Kleidung', '#fil', items[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]],
     ['Rugs', '#arc-rugs', find(/rug|teppich/i)], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', null]];
   bar2.innerHTML = st.map(([l, h, it]) => `<a class="story" href="${h}"><span class="story__ring"><span class="story__th">${it ? `<img src="${cut(it)}" alt="" loading="lazy" />` : '<b>SN</b>'}</span></span><span class="story__l">${l}</span></a>`).join('');
   bar2.addEventListener('click', (e) => {
@@ -117,5 +142,10 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
 
+  // une story passe en « vue » quand sa section traverse le milieu de l'écran
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) bar2.querySelectorAll(`.story[href="#${en.target.id}"]`).forEach((a) => a.classList.add('seen')); }), { rootMargin: '-50% 0px -50% 0px' });
+    st.forEach(([, h]) => { const el = h !== '#fil' && document.querySelector(h); if (el) io.observe(el); });
+  }
   return { update, measure };
 }

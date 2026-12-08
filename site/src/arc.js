@@ -5,6 +5,8 @@ gsap.registerPlugin(MotionPathPlugin);
 
 const A0 = -200, A1 = -50, ACT = -142, STEP = 27; // degrés, mesurés sur la référence (centre .78 vw / .9 vh)
 const rad = (d) => (d * Math.PI) / 180;
+export const ARC = { A0, A1, ACT };
+export const arcGeom = (w, h) => { const mob = w < 760; return { cx: w * (mob ? 0.95 : 0.78), cy: h * (mob ? 0.78 : 0.9), R: mob ? w * 0.72 : Math.min(w * 0.45, h * 0.74) }; };
 
 export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const host = document.getElementById('arcs');
@@ -26,9 +28,11 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   toast.addEventListener('click', (e) => { if (e.target.closest('button')) { toast.hidden = true; document.querySelector('.header__r .icon[aria-label="Panier"]')?.click(); } });
   const notify = (it, sz) => { toast.innerHTML = `<span><b>${esc(it.title)}</b>${sz ? ` · ${esc(sz)}` : ''} liegt im Warenkorb</span><button type="button">Warenkorb ansehen</button>`; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, 4200); };
 
-  const arcs = groups.map(([key, label, items]) => {
+  const arcs = groups.map(([key, label, items], gi) => {
+    const head = gi ? 1 : 0, tail = gi < groups.length - 1 ? 1 : 0; // entrée et sortie en continu entre deux catégories
     const sec = document.createElement('section'); sec.className = 'arc'; sec.id = `arc-${key}`; sec.setAttribute('aria-label', label);
     sec.innerHTML = `<div class="arc__sticky">
+      <p class="arc__big" aria-hidden="true">${label}</p>
       <svg class="arc__guide" aria-hidden="true"><circle /><circle /><path /></svg>
       <ul class="arc__items">${items.map((it, i) => `<li data-i="${i}"><img src="${cut(it)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></li>`).join('')}</ul>
       <div class="arc__info"><p class="arc__count"></p><p class="arc__cat">${label}</p><h2 class="arc__name"></h2><p class="arc__price"></p><a class="arc__link" href="#">Details ansehen →</a></div>
@@ -44,12 +48,12 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     st.measure = () => {
       if (st.grid) { sec.style.height = ''; return; }
       const sticky = q('.arc__sticky'), w = sticky.clientWidth, h = sticky.clientHeight, mob = w < 760;
-      const cx = w * (mob ? 0.95 : 0.78), cy = h * (mob ? 0.86 : 0.9), R = mob ? w * 0.72 : Math.min(w * 0.45, h * 0.74);
+      const { cx, cy, R } = arcGeom(w, h);
       const P = (a, r = R) => `${(cx + r * Math.cos(rad(a))).toFixed(1)} ${(cy + r * Math.sin(rad(a))).toFixed(1)}`;
       path.setAttribute('d', `M${P(A0)} A${R} ${R} 0 0 1 ${P(A1)}`);
       q('.arc__guide').setAttribute('viewBox', `0 0 ${w} ${h}`);
       const cs = sec.querySelectorAll('circle'); [R, R * 0.62].forEach((r, i) => { cs[i].setAttribute('cx', cx); cs[i].setAttribute('cy', cy); cs[i].setAttribute('r', r); });
-      st.step = innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1) * st.step}px`;
+      st.step = innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
       st.tw.forEach((t) => t.kill());
       st.tw = lis.map((li) => gsap.to(li, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1, paused: true }));
       st.cur = -1; st.k = -1;
@@ -66,26 +70,29 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     st.update = () => {
       if (st.grid || !st.tw.length) return;
       const top = sec.getBoundingClientRect().top;
+      sec.classList.toggle('is-pinned', top <= 1);
       if (top > innerHeight * 1.2 || top < -sec.offsetHeight) return;
-      const raw = Math.min(items.length - 1, Math.max(0, -top / st.step)), base = Math.floor(raw), fr = raw - base;
+      const raw = Math.min(items.length - 1 + tail, Math.max(-head, -top / st.step - head)), base = Math.floor(raw), fr = raw - base;
       const e = fr < 0.5 ? 4 * fr * fr * fr : 1 - Math.pow(-2 * fr + 2, 3) / 2; // chaque produit s'attarde au centre, puis est poussé d'un coup
       const target = base + e;
-      if (reduce) { st.f = Math.round(raw); } else { st.v += (target - st.f) * 0.09 - st.v * 0.42; st.f += st.v; } // ressort : poussée nette, amortie
-      const k = Math.round(st.f * 500); if (k === st.k) return; st.k = k;
+      sec.classList.toggle('is-live', top <= 1 && raw > -0.4 && raw < items.length - 0.6);
+      const fade = Math.min(1, Math.max(0, head ? 1 + raw / head : 1), Math.max(0, tail ? 1 - (raw - (items.length - 1)) / tail : 1));
+      if (reduce) { st.f = Math.min(items.length - 1, Math.max(0, Math.round(raw))); } else { st.v += (target - st.f) * 0.09 - st.v * 0.42; st.f += st.v; } // ressort : poussée nette, amortie
+      const k = Math.round(st.f * 500) + Math.round(fade * 100) * 1e5; if (k === st.k) return; st.k = k;
       lis.forEach((li, i) => {
         const d = i - st.f, ad = Math.abs(d), a = ACT - d * STEP;
         st.tw[i].progress(Math.min(1, Math.max(0, (a - A0) / (A1 - A0))));
         const s = ad < 1 ? 1 - ad * 0.5 : Math.max(0.16, 0.5 - (ad - 1) * 0.14);
         li.style.setProperty('--s', s.toFixed(3)); li.style.setProperty('--r', `${(d < 0 ? d * -9 : d * 5).toFixed(2)}deg`);
-        li.style.opacity = a < A0 + 6 || a > A1 - 6 ? 0 : 1; li.style.zIndex = 20 - Math.round(ad * 2);
+        li.style.opacity = a < A0 + 6 || a > A1 - 6 ? 0 : fade; li.style.zIndex = 20 - Math.round(ad * 2);
         li.classList.toggle('is-cur', ad < 0.5);
       });
       const i = Math.min(items.length - 1, Math.max(0, Math.round(st.f)));
       if (i !== st.cur) st.info(i);
-      if (!st.drag) range.value = raw;
+      if (!st.drag) range.value = Math.max(0, raw);
     };
 
-    const go = (v) => { const y = sec.offsetTop + v * st.step; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
+    const go = (v) => { const y = sec.offsetTop + (v + head) * st.step; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
     range.addEventListener('pointerdown', () => { st.drag = true; });
     addEventListener('pointerup', () => { st.drag = false; });
     range.addEventListener('input', () => go(+range.value));

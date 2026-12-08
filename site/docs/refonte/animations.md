@@ -32,3 +32,16 @@ Arc mesuré sur l'image à 5 s : centre ≈ (78 % largeur, 90 % hauteur), produi
 | nom, prix | opacité, translateY | 0 → 1, 10 px → 0 | 0,45 s | power3.out | 0,05 s | changement de produit actif |
 | taille cliquée | vol vers le panier + notification | — | 0,85 s (vol existant), notification 4,2 s | — | 0 | clic sur une taille |
 | grille « Alle anzeigen » | opacité, translateY des cartes | 0 → 1, 18 px → 0 | 0,5 s | power3.out | 0,03 s par carte | bouton |
+
+# Passe C — lien fil → arc, catégories en continu
+
+| élément | propriété | de → à | durée | easing | délai | déclencheur |
+|---|---|---|---|---|---|---|
+| fil (49 points) | tracé | droite légèrement fléchie → arc des sneakers, avec plongée de 20 % de la hauteur au milieu | 90 vh de scroll | smoothstep | 0 | scroll en fin de fil, réversible |
+| vêtements, stories, barre | opacité | 1 → 0 | premier tiers de la course | linéaire | 0 | idem |
+| première paire | opacité, scale, ficelle | 0 → 1 (30–55 %), .45 → 1 et ficelle 54 px → 0 (55–100 %) | idem | smoothstep | 0 | idem |
+| section suivante | relais | la section de l'arc s'épingle au même pixel que la fin du fil | instantané (images identiques) | — | 0 | fin de la course |
+| produits d'une catégorie | opacité | fondu sur un cran d'entrée et un cran de sortie, l'arc continue de tourner | 70 vh de scroll | linéaire | 0 | passage Sneakers → Caps → Rugs → Accessoires |
+| titre géant de catégorie | opacité, translateY | 0 → .055, 46 % → 0 | 0,6 s / 0,8 s | ease du site | 0 | catégorie active |
+
+Fluidité mesurée sur le parcours complet (Chromium, GPU Metal, 1280×800, 26 s de défilement continu) : 60 images/s, pire image 16,8 ms.

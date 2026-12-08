@@ -29,7 +29,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   for(const f of [0,.25,.5,.75,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[pin.t,pin.h,f]); await pg.waitForTimeout(1500); names.push(await pg.textContent('#arc-sneakers .arc__name')); counts.push(await pg.textContent('#arc-sneakers .arc__count'));}
   ok('Arc: 5 produits défilent',new Set(names).size===5,names.join(' | '));
   ok('Arc: compteur 01→09',counts[0].startsWith('01')&&counts[4].startsWith('09'),counts.join(','));
-  await pg.evaluate(([t,h])=>scrollTo(0,t+.5*(h-innerHeight)),[pin.t,pin.h]); await pg.waitForTimeout(1500);
+  await pg.evaluate(t=>scrollTo(0,t+4*.7*innerHeight),pin.t); await pg.waitForTimeout(1800);
   const op=await pg.evaluate(()=>[...document.querySelectorAll('#arc-sneakers .arc__items li')].map(l=>{const r=l.querySelector('img').getBoundingClientRect();return{s:+l.style.getPropertyValue('--s'),x:r.x+r.width/2,y:r.y+r.height/2}}));
   ok('Arc: courant grand au centre, suivant en bas à gauche, précédent en haut à droite',op[4].s>.95&&op[5].s<.6&&op[3].s<.6&&op[5].x<op[4].x&&op[5].y>op[4].y&&op[3].x>op[4].x&&op[3].y<op[4].y,op.slice(3,6).map(o=>`${o.s}@${o.x|0},${o.y|0}`).join(' '));
   const sticky=await pg.evaluate(()=>document.querySelector('#arc-sneakers .arc__sticky').getBoundingClientRect().top);
@@ -41,15 +41,17 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.locator('#arc-sneakers .arc__all').click(); await pg.waitForTimeout(1200);
   ok('Arc: « Alle anzeigen » = grille des 9 paires, puis retour à l\'arc',g1&&(await pg.locator('#arc-sneakers .arc__items').isVisible())&&(await pg.locator('#arc-sneakers .acard:visible').count())===0);
   ok('Arc: 4 sous-sections',(await pg.locator('#arcs .arc').count())===4);
-  // 3 carousels
-  for(const id of ['arrivals','tops','caps']){
-    const t=await pg.evaluate(id=>document.getElementById(id).offsetTop-120,id); await pg.evaluate(t=>scrollTo(0,t),t); await pg.waitForTimeout(1300);
-    const tr=pg.locator(`#${id} .shelf__track`); const s0=await tr.evaluate(e=>e.scrollLeft);
-    const over=await tr.evaluate(e=>e.scrollWidth>e.clientWidth);
-    await pg.locator(`#${id} .shelf__next`).click(); await pg.waitForTimeout(1000); const s1=await tr.evaluate(e=>e.scrollLeft);
-    ok(`Carrousel ${id}: flèche ›`,over?s1>s0:true,`${s0|0}→${s1|0}${over?'':' (tout tient à l\'écran)'}`);
-    if(over){const bx=await tr.boundingBox(); const maxS=await tr.evaluate(e=>e.scrollWidth-e.clientWidth); const back=s1>=maxS-2; /* en butée : on glisse vers l'arrière */ await pg.mouse.move(bx.x+(back?300:600),bx.y+150); await pg.mouse.down(); await pg.mouse.move(bx.x+(back?600:300),bx.y+150,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(500); const s2=await tr.evaluate(e=>e.scrollLeft); ok(`Carrousel ${id}: glisser souris`,back?s2<s1:s2>s1,`${s1|0}→${s2|0}`);}
-    const rv=await pg.locator(`#${id} .card.in`).count(); ok(`Carrousel ${id}: révélation au scroll`,rv>0,rv+' cartes');
+  // 3 arcs suivants (remplacent les carrousels) : enchaînement, molette, grille
+  for(const id of ['caps','rugs','acc']){
+    const a=await pg.evaluate(id=>{const e=document.getElementById('arc-'+id);return{t:e.offsetTop,n:e.querySelectorAll('.arc__items li').length}},id);
+    await pg.evaluate(t=>scrollTo(0,t+.7*innerHeight),a.t); await pg.waitForTimeout(1600);
+    const c0=await pg.textContent(`#arc-${id} .arc__count`);
+    ok(`Arc ${id}: épinglé, premier produit au centre`,(await pg.locator(`#arc-${id}.is-pinned.is-live`).count())===1&&c0.startsWith('01')&&(await pg.locator(`#arc-${id} .arc__items li.is-cur`).count())===1,c0);
+    await pg.locator(`#arc-${id} .arc__wheel input`).evaluate(e=>{e.value=1;e.dispatchEvent(new Event('input',{bubbles:true}))}); await pg.waitForTimeout(1600);
+    const c1=await pg.textContent(`#arc-${id} .arc__count`); ok(`Arc ${id}: la molette avance d'un produit`,c1.startsWith('02'),c1);
+    await pg.locator(`#arc-${id} .arc__all`).click(); await pg.waitForTimeout(1100); const g=await pg.locator(`#arc-${id} .acard:visible`).count();
+    await pg.locator(`#arc-${id} .arc__all`).click(); await pg.waitForTimeout(1100);
+    ok(`Arc ${id}: grille « Alle anzeigen » complète puis retour`,g===a.n&&(await pg.locator(`#arc-${id} .acard:visible`).count())===0,`${g}/${a.n}`);
   }
   // 4 feature parallax
   const ft=await pg.evaluate(()=>document.querySelector('#feature').offsetTop);

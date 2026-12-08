@@ -42,41 +42,6 @@ if (!reduce) gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger
 /* ---------- 2. Arcs : chaussures et accessoires (src/arc.js) ---------- */
 let arcApi = null;
 
-/* ---------- 3. Carrousels ---------- */
-const shelfData = {
-  arrivals: { eye: 'Just in', title: 'Neuheiten', items: shop.arrivals, all: 'https://snstore.ch/collections/neu' },
-  tops: { eye: 'Bekleidung', title: 'Kleidung', items: shop.tops, all: 'https://snstore.ch/collections/bekleidung' },
-  caps: { eye: 'Kopfbedeckungen', title: 'Caps & Beanies', items: shop.caps, all: 'https://snstore.ch/collections/accessoires-caps-beanies' },
-  accessories: { eye: 'Accessoires', title: 'Accessoires', items: shop.accessories, all: 'https://snstore.ch/collections/accessoires' },
-};
-document.querySelectorAll('.shelf').forEach((sec) => {
-  const { eye, title, items, all } = shelfData[sec.dataset.shelf];
-  sec.setAttribute('aria-label', title);
-  sec.innerHTML = `
-    <header class="shelf__head rv"><div><p class="eyebrow">${eye}</p><h2 class="shelf__title">${title}</h2></div><a class="underlined" href="${all}" target="_blank" rel="noopener">Alle ansehen</a></header>
-    <div class="shelf__track">${items.map((it) => `
-      <a class="card rv" href="${it.url}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" decoding="async" draggable="false" /></div><p class="card__name">${esc(it.title)}</p><p class="price">${priceHtml(it)}</p></a>`).join('')}
-      <a class="card card--all rv" href="${all}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><span class="card__allin"><span class="card__allt">${title}</span><span class="underlined">Alle ansehen</span></span></div></a></div>
-    <button class="shelf__next" type="button" aria-label="Suivant">›</button>`;
-  const track = $('.shelf__track', sec);
-  // 6.10 : flèche › masquée quand le carrousel est au bout
-  const nextBtn = $('.shelf__next', sec);
-  const edge = () => nextBtn.classList.toggle('is-end', track.scrollLeft >= track.scrollWidth - track.clientWidth - 4);
-  track.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); requestAnimationFrame(edge);
-  $('.shelf__next', sec).addEventListener('click', () => {
-    const w = track.querySelector('.card').offsetWidth + 22;
-    track.scrollBy({ left: w * 2, behavior: 'smooth' });
-  });
-  // glisser à la souris
-  let down = false, sx = 0, sl = 0, moved = 0;
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });
-  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) track.classList.add('drag'); track.scrollLeft = sl - dx; });
-  addEventListener('pointerup', () => { down = false; track.classList.remove('drag'); });
-  track.addEventListener('click', (e) => { if (moved > 4) e.preventDefault(); }, true);
-  track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
-  track.setAttribute('data-lenis-prevent-horizontal', '');
-});
-
 /* ---------- 4. Produit mis en avant ---------- */
 const F = shop.feature[0];
 $('#featureImg').innerHTML = `<img src="${IMG(F.image)}" alt="${esc(F.title)}" loading="lazy" decoding="async" draggable="false" />`;
@@ -199,7 +164,7 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
 
 /* Menu catégories plein écran : catégories en très grand, révélées ligne par ligne, image du produit qui suit la catégorie survolée */
 {
-  const cats = [['Neuheiten', '#arrivals', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#tops', shop.tops[0]], ['Caps & Beanies', '#caps', shop.caps[0]], ['Accessoires', '#accessories', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
+  const cats = [['Neuheiten', '#feature', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#fil', shop.tops[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
   $('.header__l').insertAdjacentHTML('afterbegin', '<button class="tiny-link menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>');
   document.body.insertAdjacentHTML('beforeend', `<div class="menu" id="menu" hidden><nav aria-label="Menü">${cats.map(([t, h, it], i) => `<a href="${h}" data-i="${i}"><span>${t}</span></a>`).join('')}</nav><div class="menu__img">${cats.map(([t, h, it]) => `<img src="${IMG(it.image)}" alt="" loading="lazy" />`).join('')}</div></div>`);
   const menu = $('#menu'), btn = $('.menu-btn'), imgs = [...menu.querySelectorAll('img')];
