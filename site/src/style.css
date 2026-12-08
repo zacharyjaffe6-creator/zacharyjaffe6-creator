@@ -283,3 +283,32 @@ svg{display:block}
   .card{flex-basis:64vw}
   .card__name{margin-top:12px;font-size:10px}
 }
+
+/* ===== Mission 6.7 — lookbook éditorial (référence redressée « Off the rack », 1470×918) =====
+   marge 16–20 px ; titre ≈ 34 px ; cartes portrait ≈ 530 px de haut (58 %), largeurs variées (≈ 408/314/352/282 px),
+   décalage vertical alterné ≈ 60 px, écart ≈ 20 px, coins arrondis ; flèches en haut à droite.
+   Nos photos sont des photos produit (fond #efefef) : produit entier, tuile du même gris + ombre douce pour dessiner la carte. */
+.look{--sp:16px}
+.look__sticky{padding-top:clamp(40px,9vh,90px)}
+.look .shelf__head{padding:0 var(--sp);margin-bottom:0}
+.look .arrows{display:flex;gap:6px}
+.look .arrows button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(0,0,0,.1);font-size:18px;line-height:1}
+.look__track{align-items:flex-start;gap:20px;padding:4vh var(--sp) 0;height:auto}
+.look__card{--h2:58vh;height:auto;aspect-ratio:auto;width:auto;display:flex;flex-direction:column;overflow:visible;background:none;border-radius:0;transform-origin:50% 40%}
+.look__card:nth-child(4n+1){--ar:.77}.look__card:nth-child(4n+2){--ar:.59;margin-top:6.5vh}.look__card:nth-child(4n+3){--ar:.66}.look__card:nth-child(4n+4){--ar:.53;margin-top:6.5vh}
+.look__img{display:block;height:var(--h2);width:calc(var(--h2) * var(--ar));background:var(--tile);border-radius:8px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.05)}
+.look__card .look__img img{width:100%;height:100%;object-fit:contain;padding:7%;box-sizing:border-box;transition:transform .9s var(--ease)}
+.look__card:hover .look__img img{transform:scale(1.04)}
+.look__cap{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:3px;margin-top:14px;max-width:calc(var(--h2) * var(--ar));font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+.look__no{color:var(--mute);font-variant-numeric:tabular-nums;grid-row:span 2}
+.look__pr{color:var(--mute);text-transform:none;letter-spacing:.01em}
+@media (max-width:820px){
+  .look__card{--h2:46vh}
+  .look__card:nth-child(2n){margin-top:4vh}
+}
+.look__card{align-items:flex-start;justify-content:flex-start;place-items:initial}
+.look__card .look__img img{padding:4%}
+.look__card--all .look__img{--ar:.62;display:grid;place-items:center;background:none;border:1px solid rgba(17,17,17,.14);box-shadow:none}
+.look__card--all{--ar:.62}
+.look__allin{display:flex;flex-direction:column;align-items:center;gap:14px}
+.look__allt{font-size:clamp(18px,1.8vw,26px);letter-spacing:-.01em}

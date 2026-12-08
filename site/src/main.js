@@ -196,19 +196,26 @@ const feat = $('#featureImg');
 /* ---------- 5. Lookbook horizontal ---------- */
 const look = $('#look'), lookTrack = $('#lookTrack');
 const looks = shop.look;
-looks.forEach((it) => {
+looks.forEach((it, i) => {
   const d = document.createElement('a');
   d.className = 'look__card';
   d.href = it.url; d.target = '_blank'; d.rel = 'noopener';
-  d.innerHTML = `<img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
+  // index éditorial : numéro, nom et prix sous chaque image (produit entier, sans recadrage)
+  d.innerHTML = `<span class="look__img"><img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span><span class="look__cap"><span class="look__no">${String(i + 1).padStart(2, '0')}</span><span class="look__nm">${esc(it.title)}</span><span class="look__pr">${priceHtml(it)}</span></span>`;
   lookTrack.append(d);
 });
+{ // carte de fin : lien vers le catalogue complet (aucun produit ajouté) ; allonge la course du lookbook
+  const e = document.createElement('a');
+  e.className = 'look__card look__card--all'; e.href = 'https://snstore.ch/collections/all'; e.target = '_blank'; e.rel = 'noopener';
+  e.innerHTML = `<span class="look__img"><span class="look__allin"><span class="look__allt">Ganzer Store</span><span class="underlined">Alle ansehen</span></span></span>`;
+  lookTrack.append(e);
+}
 let lookMax = 0;
 function measureLook() {
   lookMax = Math.max(0, lookTrack.scrollWidth - innerWidth);
   look.style.setProperty('--h', `${lookMax + innerHeight}px`);
 }
-const lookStep = () => (lookMax || 1) / (looks.length - 1);
+const lookStep = () => (lookMax || 1) / (lookTrack.children.length - 1);
 const lookGo = (dir) => {
   const y = scrollY + dir * lookStep() * 1.5;
   lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
@@ -224,7 +231,7 @@ function updateLook() {
   for (const c of lookTrack.children) {
     const r = c.getBoundingClientRect();
     const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / (innerWidth * 0.6));
-    c.style.transform = `scale(${1.04 - d * 0.14})`;
+    c.style.transform = `scale(${1 - d * 0.07})`; // référence : cartes presque à la même échelle, légère mise en avant au centre
   }
 }
 

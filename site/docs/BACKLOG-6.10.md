@@ -5,3 +5,4 @@ Points reportés à la 6.10 à la demande de l'utilisateur :
 1. **Hero, mobile** : quand une pièce est agrandie (toucher), les autres sont très serrées et les deux dernières touchent le bord droit de l'écran.
 2. **Cintres au repos** : n'afficher que le crochet et la tête des cintres ; les bras du cintre ne doivent apparaître qu'au survol (ou au toucher), comme sur la vidéo de référence.
 3. **Sneakers, mobile** : agrandir l'image de la paire (60 % de la largeur de l'écran aujourd'hui).
+4. **Carrousels** : masquer la flèche › quand le carrousel est au bout.
