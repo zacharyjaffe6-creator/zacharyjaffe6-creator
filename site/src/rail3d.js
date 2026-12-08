@@ -106,7 +106,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     }
     // vêtement : plan subdivisé déplacé par la carte de profondeur, relief d'éclairage recalculé depuis la même carte
     const geo = new THREE.PlaneGeometry(gw, gh, Math.round(seg * Math.min(1, asp)), seg).translate(0, -gh / 2, 0);
-    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 15, bumpMap: depth, bumpScale: 4, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide, alphaToCoverage: true });
+    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 15, bumpMap: depth, bumpScale: 4, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide });
     const wave = (sg) => (sh) => { // tissu vivant : ondulation qui grandit vers le bas (le haut reste tenu par le cintre)
       sh.uniforms.uTime = uTime; sh.uniforms.uAmp = t.uAmp; sh.uniforms.uPh = { value: t.ph };
       sh.vertexShader = 'uniform float uTime;uniform float uAmp;uniform float uPh;\n' + sh.vertexShader.replace('#include <displacementmap_vertex>',

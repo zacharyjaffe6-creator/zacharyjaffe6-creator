@@ -28,7 +28,7 @@ for it in shop['hero']:
     # couleurs prolongées hors de la silhouette (plus proche pixel du vêtement) : pas de liseré de fond sur la tranche du relief
     core = cv2.erode(mask, np.ones((5, 5), np.uint8), iterations=2); _, lab2 = cv2.distanceTransformWithLabels(1 - core, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
     lut = np.zeros((lab2.max() + 1, 3), np.uint8); lut[lab2[core > 0]] = np.asarray(im)[core > 0]; bled = lut[lab2]
-    alpha = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.2)
+    alpha = np.clip((cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 5) - .5) * 5 + .5, 0, 1)   # contour lissé (l'érosion carrée laissait des marches)
     ys, xs = np.where(mask > 0); x0, x1, y0, y1 = max(xs.min() - 4, 0), min(xs.max() + 5, w), max(ys.min() - 4, 0), min(ys.max() + 5, h)
     d = np.asarray(pipe(im)['depth'].resize((w, h))).astype(np.float32)
     lo, hi = np.percentile(d[mask > 0], [2, 98]); d = np.clip((d - lo) / max(hi - lo, 1e-3), 0, 1)
