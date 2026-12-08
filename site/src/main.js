@@ -158,7 +158,7 @@ function updatePin(vw, vh) {
 const shelfData = {
   arrivals: { eye: 'Just in', title: 'Neuheiten', items: shop.arrivals, all: 'https://snstore.ch/collections/neu' },
   tops: { eye: 'Bekleidung', title: 'Kleidung', items: shop.tops, all: 'https://snstore.ch/collections/bekleidung' },
-  caps: { eye: 'Accessoires', title: 'Caps & Beanies', items: shop.caps, all: 'https://snstore.ch/collections/accessoires-caps-beanies' },
+  caps: { eye: 'Kopfbedeckungen', title: 'Caps & Beanies', items: shop.caps, all: 'https://snstore.ch/collections/accessoires-caps-beanies' },
   accessories: { eye: 'Accessoires', title: 'Accessoires', items: shop.accessories, all: 'https://snstore.ch/collections/accessoires' },
 };
 document.querySelectorAll('.shelf').forEach((sec) => {
@@ -189,6 +189,7 @@ document.querySelectorAll('.shelf').forEach((sec) => {
 const F = shop.feature[0];
 $('#featureImg').innerHTML = `<img src="${IMG(F.image)}" alt="${esc(F.title)}" loading="lazy" decoding="async" draggable="false" />`;
 $('#featureName').textContent = F.title;
+$('#featureEye').textContent = [F.vendor, F.type].filter(Boolean).join(' · '); // référence : catégorie en sur-titre
 $('#featurePrice').innerHTML = priceHtml(F);
 $('#featureLink').href = F.url;
 const feat = $('#featureImg');
