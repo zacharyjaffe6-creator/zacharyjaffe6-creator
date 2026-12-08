@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
 (async()=>{
-  const b=await chromium.launch(); const errs=[];
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}); const errs=[]; // GPU activé : le portant est en WebGL
   const pg=await b.newPage({viewport:{width:1440,height:810}});
   pg.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())}); pg.on('pageerror',e=>errs.push(String(e)));
   const fails=[]; pg.on('requestfailed',r=>fails.push(r.url()));

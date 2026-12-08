@@ -40,7 +40,7 @@ shop.hero.forEach((it) => {
   li.tabIndex = 0;
   li.dataset.name = `${it.title} — ${money(it.price)}`;
   li.setAttribute('aria-label', it.title);
-  li.innerHTML = `<span class="s"><span class="nk"></span><span class="w"><span class="hg"></span><span class="g"><img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" /></span></span></span>`;
+  li.innerHTML = `<span class="s"><span class="w"><span class="g"><img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" /></span></span></span>`;
   if (/pant|short|jogger|hose/i.test(it.title)) li.classList.add('clip'); // bas : cintre à pinces
   li.dataset.url = it.url;
   railItems.append(li);
@@ -74,11 +74,13 @@ railItems.addEventListener('click', (e) => {
   open(li.dataset.url, '_blank', 'noopener');
 });
 addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !e.target.closest('#railItems')) hot(null); });
+// Passe 11 : portant en WebGL (chargé à part) ; sans WebGL, les photos à plat restent affichées
+import('./rail3d.js').then((m) => m.initRail3D({ stage: $('.hero__stage'), rail: $('#rail'), list: railItems, reduce, base: import.meta.env.BASE_URL,
+  items: shop.hero.map((it, i) => ({ image: it.image, li: railItems.children[i], clip: railItems.children[i].classList.contains('clip') })) })).catch(() => $('#rail').classList.add('no-gl'));
 
 if (!reduce) {
   const lis = [...railItems.children];
   gsap.set(lis, { opacity: 0, y: -40, rotation: () => gsap.utils.random(-9, 9) });
-  gsap.from('.rail__bar', { scaleX: 0, duration: 1.4, ease: 'expo.out' });
   gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger: 0.1, ease: 'expo.out', delay: 0.2 });
   gsap.to(lis, {
     opacity: 1, y: 0, rotation: 0, duration: 1.8, stagger: 0.09, delay: 0.45, ease: 'elastic.out(1,.45)',
