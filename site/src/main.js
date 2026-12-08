@@ -154,8 +154,8 @@ function updatePin(vw, vh) {
     const d = i === 0 && pos < 0.001 ? intro : i - pos;
     let x = 0, y = 0, rot = 0, sc = 1, o;
     if (d >= 0) { // arrivée : de haut et en avant, légère rotation, puis enfoncement et talon qui se cale
-      const a = Math.min(d, 1), e = a * a * (3 - 2 * a); o = clamp((1 - a) * 3);
-      if (!reduce) { y = -e * vh * 0.6; x = -e * vw * 0.05; rot = -e * 17; sc = 1 + e * 0.24;
+      const a = Math.min(d, 1), e = a * a * (3 - 2 * a); o = clamp((0.82 - a) * 4); // invisible tant qu'elle est loin : pas de voile de la paire suivante
+      if (!reduce) { y = -e * vh * 0.85; x = -e * vw * 0.05; rot = -e * 17; sc = 1 + e * 0.24;
         if (a < 0.22) { const k = 1 - a / 0.22, b = Math.sin(k * Math.PI); y += b * 9; rot += b * 2.2; dip = Math.max(dip, b); } }
       on = Math.max(on, (1 - a) * (1 - a));
     } else { const a = Math.min(-d, 1); o = clamp((1 - a) * 4); on = Math.max(on, o); if (!reduce) { sc = 1 - a * 0.05; x = a * vw * 0.012; } } // la précédente recule et s'efface sous la nouvelle

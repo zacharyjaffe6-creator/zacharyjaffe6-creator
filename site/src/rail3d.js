@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const REF = 400;            // hauteur de référence d'un vêtement (unités locales, mises à l'échelle ensuite)
-const RY = 1.33;            // ≈ 76° : pièce vue de côté au repos
+const RY = 0;               // toutes les pièces sont présentées de face
 const DIST = 1000;          // distance caméra → plan de la barre
 
 function woodTexture() {
@@ -80,7 +80,9 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     // cintre
     const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 5, 16), chrome); ferrule.position.y = 5; ferrule.castShadow = true; t.turn.add(ferrule);
     if (bottom) { // cintre à pinces : traverse en bois + deux pinces métalliques qui mordent la ceinture
-      const hw = gw * .92, barW = new THREE.Mesh(new THREE.CapsuleGeometry(4.6, hw - 9, 6, 16).rotateZ(Math.PI / 2), wood); barW.castShadow = true; barW.position.y = -1; t.turn.add(barW);
+      const cw = document.createElement('canvas'); cw.width = cw.height = 48; const gc = cw.getContext('2d', { willReadFrequently: true }); gc.drawImage(map.image, 0, 0, 48, 48);
+      const pw = gc.getImageData(0, 2, 48, 1).data; let nb = 0; for (let x = 0; x < 48; x++) if (pw[x * 4 + 3] > 128) nb++;
+      const hw = gw * Math.max(.4, nb / 48) * 1.06, barW = new THREE.Mesh(new THREE.CapsuleGeometry(4.6, hw - 9, 6, 16).rotateZ(Math.PI / 2), wood); barW.castShadow = true; barW.position.y = -1; t.turn.add(barW);
       for (const sx of [-1, 1]) {
         const clip = new THREE.Group(); clip.position.set(sx * hw * .33, -9, 3);
         const jawF = new THREE.Mesh(new THREE.BoxGeometry(15, 20, 1.6), chrome), jawB = jawF.clone(); jawF.position.z = 5.5; jawF.rotation.x = -.16; jawB.position.z = -5.5; jawB.rotation.x = .16;
@@ -97,27 +99,27 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
       const hw = Math.min(gw * nw / 48 * .74, 250), d = hw * .16, sh = new THREE.Shape();
       sh.moveTo(-hw / 2, -d); sh.bezierCurveTo(-hw * .3, -d * .35, -hw * .1, 5, 0, 6); sh.bezierCurveTo(hw * .1, 5, hw * .3, -d * .35, hw / 2, -d);
       sh.quadraticCurveTo(hw / 2 + 3, -d - 6, hw / 2 - 4, -d - 9); sh.bezierCurveTo(hw * .28, -d * .35 - 11, hw * .1, -8, 0, -7); sh.bezierCurveTo(-hw * .1, -8, -hw * .28, -d * .35 - 11, -hw / 2 + 4, -d - 9); sh.quadraticCurveTo(-hw / 2 - 3, -d - 6, -hw / 2, -d);
-      const geo = new THREE.ExtrudeGeometry(sh, { depth: 4, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.8, bevelSegments: 4, curveSegments: 28 }).translate(0, 0, -2);
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: 4, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.8, bevelSegments: 4, curveSegments: 28 }).translate(0, 0, -8);
       const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 180 + .5, uv.getY(k) / 46 + .5); // fil du bois dans la longueur
       const body = new THREE.Mesh(geo, wood); body.castShadow = true; t.turn.add(body);
       t.gy = f * gh + 10 + d * .5;
     }
     // vêtement : plan subdivisé déplacé par la carte de profondeur, relief d'éclairage recalculé depuis la même carte
     const geo = new THREE.PlaneGeometry(gw, gh, Math.round(seg * Math.min(1, asp)), seg).translate(0, -gh / 2, 0);
-    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 30, displacementBias: 4.6, bumpMap: depth, bumpScale: 6, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide });
+    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 15, bumpMap: depth, bumpScale: 4, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide, alphaToCoverage: true });
     const wave = (sg) => (sh) => { // tissu vivant : ondulation qui grandit vers le bas (le haut reste tenu par le cintre)
       sh.uniforms.uTime = uTime; sh.uniforms.uAmp = t.uAmp; sh.uniforms.uPh = { value: t.ph };
       sh.vertexShader = 'uniform float uTime;uniform float uAmp;uniform float uPh;\n' + sh.vertexShader.replace('#include <displacementmap_vertex>',
         `#include <displacementmap_vertex>\n float kk = clamp(-position.y / ${gh.toFixed(1)}, 0., 1.); kk *= kk;\n transformed.z += (sin(position.y * .031 + uTime * 1.25 + uPh) + .5 * sin(position.x * .045 - uTime * 1.7 + uPh)) * uAmp * kk * ${sg}.;`);
     };
     mat.onBeforeCompile = wave(1); mat.customProgramCacheKey = () => 'g' + t.i;
-    const mesh = new THREE.Mesh(geo, mat); mesh.position.set(0, t.gy, 0); mesh.castShadow = true;
-    const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5, displacementMap: depth, displacementScale: 30, displacementBias: 4.6 }); dm.onBeforeCompile = wave(1); dm.customProgramCacheKey = () => 'd' + t.i;
+    const mesh = new THREE.Mesh(geo, mat); mesh.position.set(0, t.gy, 2); mesh.castShadow = true;
+    const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5, displacementMap: depth, displacementScale: 15 }); dm.onBeforeCompile = wave(1); dm.customProgramCacheKey = () => 'd' + t.i;
     mesh.customDepthMaterial = dm; t.turn.add(mesh);
-    // dos du vêtement : même relief en miroir → volume fermé qui enveloppe le cintre (seul le crochet dépasse)
-    const mat2 = mat.clone(); mat2.onBeforeCompile = wave(-1); mat2.customProgramCacheKey = () => 'b' + t.i;
-    const back = new THREE.Mesh(geo, mat2); back.position.copy(mesh.position); back.scale.z = -1; t.turn.add(back);
-    const L = Math.max(58, t.gy + 26); t.turn.position.y = -L; const hook = new THREE.Mesh(hookGeoFor(L), chrome); hook.castShadow = true; t.root.add(hook); t.ready = true;
+    // de face, un seul relief : le cintre est derrière le vêtement, dans les épaules ; seul le crochet dépasse au-dessus du col
+    const P = W * .124, hpx = (items[0].li.offsetHeight - 30) || 300; t.gw = gw; t.gh = gh; t.k = Math.min(P * .98 / gw, hpx / gh) / (P / 190);
+    const L = bottom ? 40 : Math.max(40, t.gy * t.k + 20); t.L = L; t.turn.position.y = -L; t.turn.scale.setScalar(t.k);
+    const hook = new THREE.Mesh(hookGeoFor(L), chrome); hook.castShadow = true; t.root.add(hook); t.ready = true;
   }));
 
   let W = 0, H = 0, sc = 1, camX = 0, running = false, last = 0, raf = 0;
@@ -126,7 +128,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
     camera.fov = 2 * Math.atan(H / 2 / DIST) * 180 / Math.PI; camera.aspect = W / H; camera.updateProjectionMatrix();
   };
   const layout = (dt) => {
-    const hpx = (items[0].li.offsetHeight - 30) || 300; sc = hpx / REF;
+    const hpx = (items[0].li.offsetHeight - 30) || 300; sc = W * .124 / 190;
     const rl = rail.offsetLeft, y = H / 2 - rail.offsetTop, x0 = rl - W / 2, x1 = x0 + rail.offsetWidth, r = 5 * sc, back = -80 * sc;
     bar.position.set((x0 + x1) / 2, y, 0); bar.scale.set(x1 - x0, r, r);
     caps.forEach((c, k) => { c.position.set(k ? x1 : x0, y, 0); c.scale.setScalar(r * 1.02); });
@@ -144,11 +146,12 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
         if (hot && !t.hot) t.om += (t.i % 2 ? 1 : -1) * 2.4;          // réaction au survol / toucher
         t.om += (-vx * .0016 - 34 * t.th - 2.1 * t.om + Math.sin(uTime.value * .7 + t.ph) * .22) * dt; t.th += t.om * dt; // pendule amorti autour du crochet
         const e = 1 - Math.exp(-dt * 6.5); t.ry += ((hot ? 0 : RY) - t.ry) * e; t.zf += ((hot ? 1 : 0) - t.zf) * e;
-        t.uAmp.value = 2.2 + Math.min(9, Math.abs(t.om) * 7 + Math.abs(t.th) * 22);
+        t.uAmp.value = 1.2 + Math.min(5, Math.abs(t.om) * 7 + Math.abs(t.th) * 22);
       }
       t.hot = hot;
-      t.root.position.set(x, y, 0); t.root.scale.setScalar(sc); t.root.rotation.z = t.th; t.root.rotation.x = -t.th * .25;
-      t.turn.rotation.y = t.ry; t.turn.position.z = t.zf * 70; t.root.renderOrder = hot ? 2 : 0;
+      const hs = t.gw ? Math.max(1, Math.min(2.1, H * .7 / ((t.L + t.gh * t.k) * sc), W * .3 / (t.gw * t.k * sc))) : 1; // survol : la pièce avance et grandit, sans pivoter
+      t.root.position.set(x, y, t.zf * 60); t.root.scale.setScalar(sc * (1 + t.zf * (hs - 1))); t.root.rotation.z = t.th;
+      t.root.renderOrder = hot ? 2 : 0;
     }
   };
   const frame = (now) => {
