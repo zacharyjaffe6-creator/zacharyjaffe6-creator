@@ -43,6 +43,15 @@ shop.hero.forEach((it) => {
   li.innerHTML = `<img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" />`;
   li.dataset.url = it.url;
   railItems.append(li);
+  // cadrage CSS : clip-path sur l'emprise réelle du produit (fichier non modifié) pour que le fond d'une photo ne masque pas sa voisine
+  const im = li.querySelector('img');
+  const frame = () => { try {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(im, 0, 0, 64, 64); const d = g.getImageData(0, 0, 64, 64).data; let a = 64, b = -1;
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const i = (y * 64 + x) * 4; if (Math.abs(d[i] - 239) + Math.abs(d[i + 1] - 239) + Math.abs(d[i + 2] - 239) > 30) { if (x < a) a = x; if (x > b) b = x; } }
+    if (b > a) { li.style.setProperty('--cl', `${Math.max(0, a - 1) / 0.64}%`); li.style.setProperty('--cr', `${Math.max(0, 62 - b) / 0.64}%`); }
+  } catch (e) {} };
+  im.complete ? frame() : im.addEventListener('load', frame, { once: true });
 });
 const hot = (li) => {
   railItems.querySelectorAll('.is-hot').forEach((x) => x !== li && x.classList.remove('is-hot'));
