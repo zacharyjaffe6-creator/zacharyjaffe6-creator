@@ -358,3 +358,21 @@ svg{display:block}
   .footer__bottom{grid-template-areas:"word" "cols" "copy";min-height:0;margin-top:60px;gap:30px}
   .footer__cols{padding-right:0}
 }
+
+/* ===== Mission 6.10 — QA et backlog ===== */
+/* 1. cintres au repos : crochet + tête seulement ; bras (ou barre à pinces) au survol / toucher */
+.rail__items li .hg{opacity:0;transform:scaleX(.6);transition:opacity .45s var(--ease),transform .7s var(--spring)}
+.rail__items li.is-hot .hg{opacity:1;transform:none}
+/* 4. flèche › masquée en fin de course */
+.shelf__next{transition:opacity .35s,transform .4s var(--ease)}
+.shelf__next.is-end{opacity:0;pointer-events:none}
+@media (max-width:820px){
+  /* 2. hero mobile : pièce agrandie plafonnée et voisines un peu moins serrées → tout tient dans la barre */
+  .rail__items{--q:4.6vw}
+  .rail__items li.is-hot{width:min(calc(var(--fw) + 2vw),54vw);margin:0 .5vw}
+  /* 3. paire plus grande (≈ 85 % de la largeur) */
+  .slide{width:85vw;margin:-42.5vw 0 0 -42.5vw}
+}
+@media (prefers-reduced-motion:reduce){.rail__items li .hg{transition:none}}
+/* 5. produit mis en avant : le hoodie (≈ 69 % de la largeur de sa photo) remplit la largeur de l'image portrait, sans rien couper */
+.feature__img img{position:absolute;left:50%;top:50%;width:139%;height:auto;max-width:none;padding:0;transform:translate(-50%,-50%);object-fit:contain}

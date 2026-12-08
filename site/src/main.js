@@ -137,7 +137,7 @@ function updatePin(vw, vh) {
   // écart ≥ largeur d'une photo : les photos ne se chevauchent jamais (sinon le bord carré de la photo sortante, à demi transparente, apparaîtrait)
   const sw = slides[0].offsetWidth || 0;
   // référence : paire suivante en fantôme à ~82 % de la largeur ; fonds identiques (#efefef) → aucun bord visible au chevauchement
-  const step = vw < 820 ? vw * 0.8 : vw * 0.32;
+  const step = vw < 820 ? vw * 0.95 : vw * 0.32;
   slides.forEach((s, i) => {
     const d = i - pos, ad = Math.abs(d);
     let o;
@@ -171,6 +171,10 @@ document.querySelectorAll('.shelf').forEach((sec) => {
       <a class="card card--all rv" href="${all}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><span class="card__allin"><span class="card__allt">${title}</span><span class="underlined">Alle ansehen</span></span></div></a></div>
     <button class="shelf__next" type="button" aria-label="Suivant">›</button>`;
   const track = $('.shelf__track', sec);
+  // 6.10 : flèche › masquée quand le carrousel est au bout
+  const nextBtn = $('.shelf__next', sec);
+  const edge = () => nextBtn.classList.toggle('is-end', track.scrollLeft >= track.scrollWidth - track.clientWidth - 4);
+  track.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); requestAnimationFrame(edge);
   $('.shelf__next', sec).addEventListener('click', () => {
     const w = track.querySelector('.card').offsetWidth + 22;
     track.scrollBy({ left: w * 2, behavior: 'smooth' });
@@ -259,7 +263,7 @@ $('#mailForm').addEventListener('submit', (e) => {
   msg.textContent = 'Danke! (Demo: es werden keine Daten gesendet – Newsletter-Anbindung folgt)';
   $('#mail').value = '';
 });
-$('#chat').addEventListener('click', (e) => e.preventDefault());
+// bulle de chat : renvoie vers la page Kontakt officielle en attendant un service de chat SN Store
 
 /* ---------- Révélations ---------- */
 if (!reduce) {

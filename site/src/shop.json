@@ -1,29 +1,32 @@
 {
  "feature": [
   {
-   "handle": "sn-zuerich-crew-socks-white",
-   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
-   "title": "SN Zürich Crew Socks – White",
-   "vendor": "SN Zürich",
-   "type": "Socken",
-   "category": "accessoires",
-   "price": 7.9,
-   "price_max": 7.9,
+   "handle": "arach-ny-phobia-hoodie",
+   "url": "https://snstore.ch/products/arach-ny-phobia-hoodie",
+   "title": "Sp5der Arach NY Phobia Hoodie – Ash Grey",
+   "vendor": "Sp5der",
+   "type": "Hoodies",
+   "category": "vetements",
+   "price": 299.0,
+   "price_max": 299.0,
    "compare_at": null,
    "options": {
     "Grösse": [
-     "36-40",
-     "41-46"
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
     ]
    },
    "sizes_available": [
-    "36-40",
-    "41-46"
+    "XXL"
    ],
-   "variants": 2,
-   "is_new": true,
+   "variants": 6,
+   "is_new": false,
    "on_sale": false,
-   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
+   "image": "img/p/arach-ny-phobia-hoodie-1.jpg",
    "image2": null
   }
  ],
@@ -731,6 +734,32 @@
  ],
  "accessories": [
   {
+   "handle": "sn-zuerich-crew-socks-white",
+   "url": "https://snstore.ch/products/sn-zuerich-crew-socks-white",
+   "title": "SN Zürich Crew Socks – White",
+   "vendor": "SN Zürich",
+   "type": "Socken",
+   "category": "accessoires",
+   "price": 7.9,
+   "price_max": 7.9,
+   "compare_at": null,
+   "options": {
+    "Grösse": [
+     "36-40",
+     "41-46"
+    ]
+   },
+   "sizes_available": [
+    "36-40",
+    "41-46"
+   ],
+   "variants": 2,
+   "is_new": true,
+   "on_sale": false,
+   "image": "img/p/sn-zuerich-crew-socks-white-1.jpg",
+   "image2": null
+  },
+  {
    "handle": "sn-zuerich-crew-socks-black",
    "url": "https://snstore.ch/products/sn-zuerich-crew-socks-black",
    "title": "SN Zürich Crew Socks – Black",
@@ -813,24 +842,6 @@
    "on_sale": false,
    "image": "img/p/icecream-huf-triple-scoop-rug-1.jpg",
    "image2": null
-  },
-  {
-   "handle": "astro-helmet-rug-black-white",
-   "url": "https://snstore.ch/products/astro-helmet-rug-black-white",
-   "title": "Billionaire Boys Club Astro Helmet Rug – Black/White",
-   "vendor": "Billionaire Boys Club",
-   "type": "Home",
-   "category": "accessoires",
-   "price": 199.0,
-   "price_max": 199.0,
-   "compare_at": null,
-   "options": {},
-   "sizes_available": [],
-   "variants": 1,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/astro-helmet-rug-black-white-1.jpg",
-   "image2": null
   }
  ],
  "tops": [
@@ -892,35 +903,6 @@
    "image2": null
   },
   {
-   "handle": "arach-ny-phobia-hoodie",
-   "url": "https://snstore.ch/products/arach-ny-phobia-hoodie",
-   "title": "Sp5der Arach NY Phobia Hoodie – Ash Grey",
-   "vendor": "Sp5der",
-   "type": "Hoodies",
-   "category": "vetements",
-   "price": 299.0,
-   "price_max": 299.0,
-   "compare_at": null,
-   "options": {
-    "Grösse": [
-     "XS",
-     "S",
-     "M",
-     "L",
-     "XL",
-     "XXL"
-    ]
-   },
-   "sizes_available": [
-    "XXL"
-   ],
-   "variants": 6,
-   "is_new": false,
-   "on_sale": false,
-   "image": "img/p/arach-ny-phobia-hoodie-1.jpg",
-   "image2": null
-  },
-  {
    "handle": "web-sweatpants",
    "url": "https://snstore.ch/products/web-sweatpants",
    "title": "Sp5der Web Sweatpants – Brown",
@@ -950,9 +932,7 @@
    "on_sale": false,
    "image": "img/p/web-sweatpants-1.jpg",
    "image2": null
-  }
- ],
- "look": [
+  },
   {
    "handle": "new-balance-premium-puffer-jacket-wakame",
    "url": "https://snstore.ch/products/new-balance-premium-puffer-jacket-wakame",
@@ -981,7 +961,9 @@
    "on_sale": false,
    "image": "img/p/new-balance-premium-puffer-jacket-wakame-1.jpg",
    "image2": null
-  },
+  }
+ ],
+ "look": [
   {
    "handle": "new-balance-w-boston-puffer-jacket-linen",
    "url": "https://snstore.ch/products/new-balance-w-boston-puffer-jacket-linen",
@@ -1036,6 +1018,24 @@
    "is_new": false,
    "on_sale": false,
    "image": "img/p/denim-tears-the-cotton-wreath-short-navy-1.jpg",
+   "image2": null
+  },
+  {
+   "handle": "astro-helmet-rug-black-white",
+   "url": "https://snstore.ch/products/astro-helmet-rug-black-white",
+   "title": "Billionaire Boys Club Astro Helmet Rug – Black/White",
+   "vendor": "Billionaire Boys Club",
+   "type": "Home",
+   "category": "accessoires",
+   "price": 199.0,
+   "price_max": 199.0,
+   "compare_at": null,
+   "options": {},
+   "sizes_available": [],
+   "variants": 1,
+   "is_new": false,
+   "on_sale": false,
+   "image": "img/p/astro-helmet-rug-black-white-1.jpg",
    "image2": null
   },
   {

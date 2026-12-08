@@ -27,7 +27,8 @@ def take(cond, n, key=None):
     out = pool[:n]; used.update(p['handle'] for p in out); return out
 FOOT = lambda p: p['category'] == 'sneakers'
 sel = {}
-sel['feature'] = take(lambda p: p['vendor'] == 'SN Zürich', 1)
+# 6.10 : pièce qui remplit l'image portrait (hoodie), en attendant une photo portée SN Store
+sel['feature'] = take(lambda p: p['category'] == 'vetements' and 'hoodie' in p['title'].lower() and 'sp5der' in p['title'].lower(), 1)
 sel['pin'] = take(FOOT, 5, key=lambda p: p['is_new'])                       # paires : d'abord les non-nouveautés
 sel['arrivals'] = take(lambda p: p['is_new'], 4, key=lambda p: not FOOT(p))  # Neuheiten : uniquement des nouveautés
 sel['hero'] = take(lambda p: p['category'] == 'vetements', 8, key=lambda p: not p['is_new'])
