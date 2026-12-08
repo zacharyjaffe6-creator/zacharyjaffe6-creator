@@ -90,3 +90,8 @@ Données complètes : `data/image-rights.json` (une entrée par photo : source, 
 3. **Groupe 2** : obtenir des marques (ou de leurs chartes revendeur) l'autorisation de **modifier** les visuels (détourage).
 
 Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/image-rights.json` pour les photos autorisées, puis lancer `scripts/cutout.py` (lots de 12, reprenables).
+
+
+## Passe 12 — crédits
+- Jambe de la section « paires au pied » : **illustration générée** (aucune personne réelle).
+- Paires détourées : versions dérivées dans `public/img/fit/`, originaux intacts.

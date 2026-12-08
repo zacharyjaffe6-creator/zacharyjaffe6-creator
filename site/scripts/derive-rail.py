@@ -26,7 +26,7 @@ for it in shop['hero']:
         if st[i, cv2.CC_STAT_AREA] > 0.002 * h * w: keep[lab == i] = 1
     mask = cv2.erode(keep, np.ones((5, 5), np.uint8), iterations=3)
     # couleurs prolongées hors de la silhouette (plus proche pixel du vêtement) : pas de liseré de fond sur la tranche du relief
-        core = cv2.erode(mask, np.ones((5, 5), np.uint8), iterations=2); _, lab2 = cv2.distanceTransformWithLabels(1 - core, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    core = cv2.erode(mask, np.ones((5, 5), np.uint8), iterations=2); _, lab2 = cv2.distanceTransformWithLabels(1 - core, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
     lut = np.zeros((lab2.max() + 1, 3), np.uint8); lut[lab2[core > 0]] = np.asarray(im)[core > 0]; bled = lut[lab2]
     alpha = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.2)
     ys, xs = np.where(mask > 0); x0, x1, y0, y1 = max(xs.min() - 4, 0), min(xs.max() + 5, w), max(ys.min() - 4, 0), min(ys.max() + 5, h)
@@ -37,6 +37,6 @@ for it in shop['hero']:
     rgba = np.dstack([bled, (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1]; dc = (d[y0:y1, x0:x1] * 255).astype(np.uint8)
     s = 900 / max(rgba.shape[:2]); size = (round(rgba.shape[1] * s), round(rgba.shape[0] * s))
     out = f'{ROOT}/public/img/derive/{name}'
-    Image.fromarray(rgba, 'RGBA').resize(size, Image.LANCZOS).save(out + '.webp', 'WEBP', quality=88, method=4)
+    Image.fromarray(rgba, 'RGBA').resize(size, Image.LANCZOS).save(out + '.webp', 'WEBP', quality=90, method=4, exact=True)  # exact : couleurs prolongées conservées sous l'alpha (sinon liseré)
     Image.fromarray(dc, 'L').resize((size[0] // 2, size[1] // 2), Image.LANCZOS).save(out + '-d.jpg', quality=88)
     print(name, size, flush=True)

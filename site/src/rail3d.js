@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 const REF = 400;            // hauteur de référence d'un vêtement (unités locales, mises à l'échelle ensuite)
 const RY = 1.33;            // ≈ 76° : pièce vue de côté au repos
-const DIST = 1500;          // distance caméra → plan de la barre
+const DIST = 1000;          // distance caméra → plan de la barre
 
 function woodTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
@@ -59,8 +59,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), shadowMat(.1)); floor.receiveShadow = true; scene.add(floor);
 
   // crochet : fil chromé (courbe tubulaire) qui passe par-dessus la barre (rayon 5 en unités locales)
-  const hookCurve = new THREE.CatmullRomCurve3([[0, -58, 0], [0, -30, 0], [0, -14, .5], [0, -8, 4.5], [0, -1, 8], [0, 5.2, 5.6], [0, 7, 0], [0, 5.2, -5.4], [0, 0, -8], [0, -4, -7.2]].map((p) => new THREE.Vector3(...p)));
-  const hookGeo = new THREE.TubeGeometry(hookCurve, 64, 1.45, 10, false);
+  const hookGeoFor = (L) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, -L, 0], [0, -L * .55, 0], [0, -14, .5], [0, -8, 4.5], [0, -1, 8], [0, 5.2, 5.6], [0, 7, 0], [0, 5.2, -5.4], [0, 0, -8], [0, -4, -7.2]].map((p) => new THREE.Vector3(...p))), 72, 1.45, 10, false);
   const tipGeo = new THREE.SphereGeometry(1.45, 10, 8);
   const seg = mobile ? 56 : 128;
   const uTime = { value: 0 };
@@ -68,8 +67,8 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
   const load = (u) => new Promise((ok, ko) => loader.load(u, ok, undefined, ko));
 
   const things = items.map((it, i) => {
-    const root = new THREE.Group(), turn = new THREE.Group(); turn.position.y = -58; turn.rotation.y = RY; root.add(turn); scene.add(root);
-    const hook = new THREE.Mesh(hookGeo, chrome); hook.castShadow = true; const tip = new THREE.Mesh(tipGeo, chrome); tip.position.set(0, -4, -7.2); root.add(hook, tip);
+    const root = new THREE.Group(), turn = new THREE.Group(); turn.rotation.y = RY; root.add(turn); scene.add(root);
+    const tip = new THREE.Mesh(tipGeo, chrome); tip.position.set(0, -4, -7.2); root.add(tip);
     return { it, i, root, turn, li: it.li, th: (i % 2 ? 1 : -1) * (reduce ? 0 : .5 + Math.random() * .5), om: 0, ry: RY, zf: 0, x: null, uAmp: { value: 0 }, ph: i * 1.7, ready: false };
   });
 
@@ -91,30 +90,34 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
       }
       t.gy = -14;
     } else { // cintre en bois galbé : profil extrudé, biseauté
-      const hw = Math.min(gw * .5, 230), d = hw * .19, sh = new THREE.Shape();
+      // ligne d'épaules mesurée sur la silhouette : le cintre est à l'intérieur du vêtement, à hauteur d'épaules
+      const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(map.image, 0, 0, 48, 48);
+      const px = g.getImageData(0, 0, 48, 48).data; let f = 0, nw = 30;
+      for (let y = 0; y < 24; y++) { let n = 0; for (let x = 0; x < 48; x++) if (px[(y * 48 + x) * 4 + 3] > 128) n++; if (n > 26) { f = y / 48; nw = n; break; } }
+      const hw = Math.min(gw * nw / 48 * .74, 250), d = hw * .16, sh = new THREE.Shape();
       sh.moveTo(-hw / 2, -d); sh.bezierCurveTo(-hw * .3, -d * .35, -hw * .1, 5, 0, 6); sh.bezierCurveTo(hw * .1, 5, hw * .3, -d * .35, hw / 2, -d);
       sh.quadraticCurveTo(hw / 2 + 3, -d - 6, hw / 2 - 4, -d - 9); sh.bezierCurveTo(hw * .28, -d * .35 - 11, hw * .1, -8, 0, -7); sh.bezierCurveTo(-hw * .1, -8, -hw * .28, -d * .35 - 11, -hw / 2 + 4, -d - 9); sh.quadraticCurveTo(-hw / 2 - 3, -d - 6, -hw / 2, -d);
-      const geo = new THREE.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: true, bevelThickness: 2.4, bevelSize: 2.2, bevelSegments: 4, curveSegments: 28 }).translate(0, 0, -4);
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: 4, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.8, bevelSegments: 4, curveSegments: 28 }).translate(0, 0, -2);
       const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 180 + .5, uv.getY(k) / 46 + .5); // fil du bois dans la longueur
       const body = new THREE.Mesh(geo, wood); body.castShadow = true; t.turn.add(body);
-      // ligne d'épaules mesurée sur la silhouette : col / capuche au-dessus du cintre, épaules posées dessus, crochet qui dépasse
-      const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(map.image, 0, 0, 48, 48);
-      const px = g.getImageData(0, 0, 48, 48).data; let f = 0;
-      for (let y = 0; y < 24; y++) { let n = 0; for (let x = 0; x < 48; x++) if (px[(y * 48 + x) * 4 + 3] > 128) n++; if (n > 26) { f = y / 48; break; } }
-      t.gy = Math.min(40, f * gh + 4 - d * .4);
+      t.gy = f * gh + 10 + d * .5;
     }
     // vêtement : plan subdivisé déplacé par la carte de profondeur, relief d'éclairage recalculé depuis la même carte
     const geo = new THREE.PlaneGeometry(gw, gh, Math.round(seg * Math.min(1, asp)), seg).translate(0, -gh / 2, 0);
-    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 34, bumpMap: depth, bumpScale: 9, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide });
-    const wave = (sh) => { // tissu vivant : ondulation qui grandit vers le bas (le haut reste tenu par le cintre)
+    const mat = new THREE.MeshStandardMaterial({ map, alphaTest: .5, displacementMap: depth, displacementScale: 30, displacementBias: 4.6, bumpMap: depth, bumpScale: 6, roughness: .92, metalness: 0, envMapIntensity: .35, side: THREE.DoubleSide });
+    const wave = (sg) => (sh) => { // tissu vivant : ondulation qui grandit vers le bas (le haut reste tenu par le cintre)
       sh.uniforms.uTime = uTime; sh.uniforms.uAmp = t.uAmp; sh.uniforms.uPh = { value: t.ph };
       sh.vertexShader = 'uniform float uTime;uniform float uAmp;uniform float uPh;\n' + sh.vertexShader.replace('#include <displacementmap_vertex>',
-        `#include <displacementmap_vertex>\n float kk = clamp(-position.y / ${gh.toFixed(1)}, 0., 1.); kk *= kk;\n transformed.z += (sin(position.y * .031 + uTime * 1.25 + uPh) + .5 * sin(position.x * .045 - uTime * 1.7 + uPh)) * uAmp * kk;`);
+        `#include <displacementmap_vertex>\n float kk = clamp(-position.y / ${gh.toFixed(1)}, 0., 1.); kk *= kk;\n transformed.z += (sin(position.y * .031 + uTime * 1.25 + uPh) + .5 * sin(position.x * .045 - uTime * 1.7 + uPh)) * uAmp * kk * ${sg}.;`);
     };
-    mat.onBeforeCompile = wave; mat.customProgramCacheKey = () => 'g' + t.i;
-    const mesh = new THREE.Mesh(geo, mat); mesh.position.set(0, t.gy, bottom ? 0 : 3); mesh.castShadow = true;
-    const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5, displacementMap: depth, displacementScale: 34 }); dm.onBeforeCompile = wave; dm.customProgramCacheKey = () => 'd' + t.i;
-    mesh.customDepthMaterial = dm; t.turn.add(mesh); t.ready = true;
+    mat.onBeforeCompile = wave(1); mat.customProgramCacheKey = () => 'g' + t.i;
+    const mesh = new THREE.Mesh(geo, mat); mesh.position.set(0, t.gy, 0); mesh.castShadow = true;
+    const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5, displacementMap: depth, displacementScale: 30, displacementBias: 4.6 }); dm.onBeforeCompile = wave(1); dm.customProgramCacheKey = () => 'd' + t.i;
+    mesh.customDepthMaterial = dm; t.turn.add(mesh);
+    // dos du vêtement : même relief en miroir → volume fermé qui enveloppe le cintre (seul le crochet dépasse)
+    const mat2 = mat.clone(); mat2.onBeforeCompile = wave(-1); mat2.customProgramCacheKey = () => 'b' + t.i;
+    const back = new THREE.Mesh(geo, mat2); back.position.copy(mesh.position); back.scale.z = -1; t.turn.add(back);
+    const L = Math.max(58, t.gy + 26); t.turn.position.y = -L; const hook = new THREE.Mesh(hookGeoFor(L), chrome); hook.castShadow = true; t.root.add(hook); t.ready = true;
   }));
 
   let W = 0, H = 0, sc = 1, camX = 0, running = false, last = 0, raf = 0;
@@ -145,7 +148,7 @@ export function initRail3D({ stage, rail, list, items, reduce, base }) {
       }
       t.hot = hot;
       t.root.position.set(x, y, 0); t.root.scale.setScalar(sc); t.root.rotation.z = t.th; t.root.rotation.x = -t.th * .25;
-      t.turn.rotation.y = t.ry; t.turn.position.z = t.zf * 95; t.root.renderOrder = hot ? 2 : 0;
+      t.turn.rotation.y = t.ry; t.turn.position.z = t.zf * 70; t.root.renderOrder = hot ? 2 : 0;
     }
   };
   const frame = (now) => {

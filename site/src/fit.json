@@ -1,0 +1,43 @@
+{
+ "leg": {
+  "src": "img/fit/leg-fallback.svg",
+  "w": 400,
+  "h": 1000,
+  "ax": 0.645,
+  "ay": 0.7,
+  "foot": 0.69,
+  "fx": 0.125
+ },
+ "shoes": {
+  "new-balance-740-ps-black-grey-1": {
+   "w": 783,
+   "h": 369,
+   "cx": 0.71,
+   "cy": 0.3902
+  },
+  "clarks-wallabee-boot-gore-tex-black-suede-1": {
+   "w": 777,
+   "h": 414,
+   "cx": 0.71,
+   "cy": 0.4891
+  },
+  "gel-nyc-oatmeal-bisque-1": {
+   "w": 784,
+   "h": 360,
+   "cx": 0.71,
+   "cy": 0.3958
+  },
+  "clarks-wallabee-x-supraw-pink-interest-26334191-1": {
+   "w": 782,
+   "h": 336,
+   "cx": 0.71,
+   "cy": 0.3185
+  },
+  "clarks-wallabee-x-supraw-maple-interest-26334190-1": {
+   "w": 782,
+   "h": 333,
+   "cx": 0.71,
+   "cy": 0.3889
+  }
+ }
+}

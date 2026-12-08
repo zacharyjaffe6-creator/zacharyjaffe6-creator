@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
 import shop from './shop.json';
+import fit from './fit.json';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (v) => content.currency.prefix + Number(v).toFixed(2);
@@ -34,6 +35,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) =>
 
 /* ---------- 1. Hero : portant ---------- */
 const railItems = $('#railItems');
+const heroStage = $('.hero__stage');
 const caption = $('#heroCaption');
 shop.hero.forEach((it) => {
   const li = document.createElement('li');
@@ -93,22 +95,29 @@ const pin = $('#pin');
 const slidesEl = $('#pinSlides');
 const pants = shop.pin;
 pin.style.setProperty('--n', pants.length);
+// Passe 12 : une jambe (illustration) et chaque paire vient s'enfiler au pied. Calques : jambe → chaussure (la cheville entre dans le col) → ombre de la jambe sur le col.
+slidesEl.classList.add('fit');
+slidesEl.innerHTML = `<span class="fit__ground"></span><img class="fit__leg" src="${IMG(fit.leg.src)}" alt="" draggable="false" /><img class="fit__leg fit__leg--cut" src="${IMG(fit.leg.src)}" alt="" draggable="false" />`;
+const [ground, legFull, legCut] = slidesEl.children;
 const slides = pants.map((it) => {
-  const d = document.createElement('div');
-  d.className = 'slide';
-  d.innerHTML = `<img src="${IMG(it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
-  slidesEl.append(d);
-  // cadrage CSS sur l'emprise de la paire (fichier inchangé) : le fond d'une photo ne voile jamais la paire voisine
-  const im = d.querySelector('img');
-  const fit = () => { try {
-    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d', { willReadFrequently: true });
-    g.drawImage(im, 0, 0, 64, 64); const px = g.getImageData(0, 0, 64, 64).data; let x0 = 64, x1 = -1, y0 = 64, y1 = -1;
-    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const k = (y * 64 + x) * 4; if (Math.abs(px[k] - 239) + Math.abs(px[k + 1] - 239) + Math.abs(px[k + 2] - 239) > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
-    if (x1 > x0) { const f = (v) => `${(Math.max(0, v) / 0.64).toFixed(2)}%`; d.style.setProperty('--cl', f(x0 - 1)); d.style.setProperty('--cr', f(62 - x1)); d.style.setProperty('--ct', f(y0 - 1)); d.style.setProperty('--cb', f(62 - y1)); }
-  } catch (e) {} };
-  im.complete ? fit() : im.addEventListener('load', fit, { once: true });
-  return d;
+  const d = document.createElement('div'); const name = it.image.split('/').pop().replace(/\.\w+$/, '');
+  d.className = 'slide'; d.meta = fit.shoes[name];
+  d.innerHTML = `<img src="${IMG(`img/fit/${name}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
+  slidesEl.append(d); return d;
 });
+const collar = document.createElement('span'); collar.className = 'fit__collar'; slidesEl.append(collar);
+legCut.style.setProperty('--ank', `${(fit.leg.ay * 100).toFixed(1)}%`);
+let fitA = { x: 0, y: 0 };
+function layoutFit(vw, vh) { // tout est calé sur la cheville (jambe) et le col (chaussure), à l'échelle du pied
+  const mob = vw < 820, L = mob ? Math.min(vh * 0.46, vw * 1.1) : Math.min(vh * 1.02, vw * 0.8), s = L / fit.leg.h;
+  fitA = { x: vw * (mob ? 0.56 : 0.64), y: vh * (mob ? 0.36 : 0.6) };
+  for (const l of [legFull, legCut]) Object.assign(l.style, { width: `${fit.leg.w * s}px`, height: `${L}px`, left: `${fitA.x - fit.leg.ax * fit.leg.w * s}px`, top: `${fitA.y - fit.leg.ay * L}px` });
+  const W = fit.leg.foot * fit.leg.w * s * 1.62; let maxB = 0;
+  slides.forEach((d) => { const H = W * d.meta.h / d.meta.w, top = fitA.y - d.meta.cy * H - H * 0.03; maxB = Math.max(maxB, top + H);
+    Object.assign(d.style, { width: `${W}px`, height: `${H}px`, left: `${fitA.x - d.meta.cx * W}px`, top: `${top}px` }); });
+  Object.assign(ground.style, { width: `${W * 1.05}px`, left: `${fitA.x - 0.71 * W - W * 0.02}px`, top: `${maxB - W * 0.035}px`, height: `${W * 0.07}px` });
+  Object.assign(collar.style, { width: `${W * 0.3}px`, height: `${W * 0.1}px`, left: `${fitA.x - W * 0.15}px`, top: `${fitA.y - W * 0.02}px` });
+}
 $('#pinTitle').textContent = `${pants.length} Paare`;
 let pos = 0, target = 0, shown = -1;
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -116,7 +125,8 @@ function setProduct(i) {
   if (i === shown) return;
   shown = i;
   const it = pants[i];
-  gsap.fromTo([$('#pinName'), $('#pinPrice'), $('#pinSizes')], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 });
+  gsap.fromTo([$('#pinProduct .eyebrow'), $('#pinName'), $('#pinPrice'), $('#pinSizes')], { opacity: 0, y: reduce ? 0 : 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, overwrite: true });
+  $('#pinProduct .eyebrow').textContent = it.vendor || 'Sneakers';
   $('#pinName').textContent = it.title;
   $('#pinPrice').innerHTML = priceHtml(it);
   // pastilles de tailles : toutes les tailles du produit, celles épuisées atténuées et barrées
@@ -136,21 +146,25 @@ function updatePin(vw, vh) {
   pos += (target - pos) * (reduce ? 1 : 0.14);
   pin.classList.toggle('is-on', p > 0.012);
   setProduct(clamp(Math.round(pos), 0, pants.length - 1));
-  // écart ≥ largeur d'une photo : les photos ne se chevauchent jamais (sinon le bord carré de la photo sortante, à demi transparente, apparaîtrait)
-  const sw = slides[0].offsetWidth || 0;
-  // référence : paire suivante en fantôme à ~82 % de la largeur ; fonds identiques (#efefef) → aucun bord visible au chevauchement
-  const step = vw < 820 ? vw * 0.95 : vw * 0.32;
+  if (layoutFit.k !== vw + 'x' + vh) { layoutFit.k = vw + 'x' + vh; layoutFit(vw, vh); }
+  // la 1re paire arrive pendant que la section entre (jambe seule d'abord), les suivantes au fil de l'épinglage
+  const pre = clamp((scrollY - (top - vh)) / vh), e0 = clamp((pre - 0.35) / 0.65), intro = 1 - e0 * e0 * (3 - 2 * e0);
+  let on = 0, dip = 0;
   slides.forEach((s, i) => {
-    const d = i - pos, ad = Math.abs(d);
-    let o;
-    if (d >= 0) o = d < 1 ? 1 - 0.88 * d : Math.max(0, 0.12 - (d - 1) * 0.12);
-    else o = Math.max(0, 1 + d * 2.4); // sortie fondue sur place : invisible avant d'atteindre le texte de gauche
-    const sc = 1 - 0.05 * Math.min(ad, 1);
-    const x = d >= 0 ? d * step : d * step * 0.18;
-    s.style.transform = `translate3d(${x}px,0,0) scale(${sc})`;
+    const d = i === 0 && pos < 0.001 ? intro : i - pos;
+    let x = 0, y = 0, rot = 0, sc = 1, o;
+    if (d >= 0) { // arrivée : de haut et en avant, légère rotation, puis enfoncement et talon qui se cale
+      const a = Math.min(d, 1), e = a * a * (3 - 2 * a); o = clamp((1 - a) * 3);
+      if (!reduce) { y = -e * vh * 0.6; x = -e * vw * 0.05; rot = -e * 17; sc = 1 + e * 0.24;
+        if (a < 0.22) { const k = 1 - a / 0.22, b = Math.sin(k * Math.PI); y += b * 9; rot += b * 2.2; dip = Math.max(dip, b); } }
+      on = Math.max(on, (1 - a) * (1 - a));
+    } else { const a = Math.min(-d, 1); o = clamp((1 - a) * 4); on = Math.max(on, o); if (!reduce) { sc = 1 - a * 0.05; x = a * vw * 0.012; } } // la précédente recule et s'efface sous la nouvelle
+    s.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     s.style.opacity = o.toFixed(3);
-    s.style.zIndex = String(100 - Math.round(ad * 10)); // la paire la plus proche passe devant
   });
+  const cover = clamp((on - 0.55) / 0.3), ly = `translate3d(0,${(dip * 5 + cover * 3).toFixed(1)}px,0)`; // la jambe descend légèrement dans la chaussure
+  legFull.style.opacity = (1 - cover).toFixed(3); legFull.style.transform = legCut.style.transform = ly;
+  ground.style.opacity = (on * on).toFixed(3); collar.style.opacity = cover.toFixed(3);
   // légère sortie vers le haut en fin de section
   const out = clamp((scrollY - (top + range)) / vh);
   slidesEl.style.transform = `translateY(${-out * 8}vh)`;
@@ -277,6 +291,7 @@ if (!reduce) {
 function frame() {
   const vw = innerWidth, vh = innerHeight;
   updatePin(vw, vh);
+  if (!reduce && scrollY < vh * 1.2) heroStage.style.transform = `translate3d(0,${(scrollY * 0.42).toFixed(1)}px,0)`;
   updateLook();
   const r = feat.parentElement.getBoundingClientRect();
   if (!reduce) feat.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh) * -50}px,0)`;
@@ -286,3 +301,19 @@ addEventListener('resize', () => { measureLook(); });
 addEventListener('load', measureLook);
 measureLook();
 document.fonts?.ready.then(measureLook);
+
+/* ---------- Passe 12 : titres en masque + cartes en relief ---------- */
+document.querySelectorAll('.shelf__title').forEach((h) => {
+  h.innerHTML = `<span>${h.innerHTML}</span>`;
+  new IntersectionObserver(([en], io) => { if (en.isIntersecting) { h.classList.add('in'); io.disconnect(); } }, { threshold: 0.6 }).observe(h);
+});
+if (!reduce) document.querySelectorAll('.shelf__track').forEach((tr) => {
+  let cur = null; const clear = () => { if (cur) { cur.style.transform = ''; cur.style.setProperty('--gx', '-130%'); cur = null; } };
+  tr.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return; const c = e.target.closest('.card'); const im = c && c.querySelector('.card__img');
+    if (im !== cur) clear(); if (!im) return; cur = im;
+    const r = im.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    im.style.transform = `perspective(900px) rotateY(${(px * 9).toFixed(2)}deg) rotateX(${(-py * 7).toFixed(2)}deg) translateZ(8px)`; im.style.setProperty('--gx', `${(px * 160).toFixed(0)}%`);
+  });
+  tr.addEventListener('pointerleave', clear);
+});
