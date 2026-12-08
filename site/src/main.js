@@ -4,8 +4,8 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
 import shop from './shop.json';
-import fit from './fit.json';
 import { initFil } from './fil.js';
+import { initArcs } from './arc.js';
 import { initFiche } from './fiche.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -39,85 +39,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) =>
 let filApi = null;
 if (!reduce) gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger: 0.1, ease: 'expo.out', delay: 0.2 });
 
-/* ---------- 2. Collection épinglée ---------- */
-const pin = $('#pin');
-const slidesEl = $('#pinSlides');
-const pants = shop.pin;
-pin.style.setProperty('--n', pants.length);
-// Passe 12 : une jambe (illustration) et chaque paire vient s'enfiler au pied. Calques : jambe → chaussure (la cheville entre dans le col) → ombre de la jambe sur le col.
-slidesEl.classList.add('fit');
-slidesEl.innerHTML = `<span class="fit__ground"></span><img class="fit__leg" src="${IMG(fit.leg.src)}" alt="" draggable="false" /><img class="fit__leg fit__leg--cut" src="${IMG(fit.leg.src)}" alt="" draggable="false" />`;
-const [ground, legFull, legCut] = slidesEl.children;
-const slides = pants.map((it) => {
-  const d = document.createElement('div'); const name = it.image.split('/').pop().replace(/\.\w+$/, '');
-  d.className = 'slide'; d.meta = fit.shoes[name];
-  d.innerHTML = `<img src="${IMG(`img/fit/${name}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`;
-  slidesEl.append(d); return d;
-});
-const collar = document.createElement('span'); collar.className = 'fit__collar'; slidesEl.append(collar);
-legCut.style.setProperty('--ank', `${(fit.leg.ay * 100).toFixed(1)}%`);
-let fitA = { x: 0, y: 0 };
-function layoutFit(vw, vh) { // tout est calé sur la cheville (jambe) et le col (chaussure), à l'échelle du pied
-  const mob = vw < 820, L = mob ? Math.min(vh * 0.46, vw * 1.1) : Math.min(vh * 1.02, vw * 0.8), s = L / fit.leg.h;
-  fitA = { x: vw * (mob ? 0.56 : 0.64), y: vh * (mob ? 0.36 : 0.6) };
-  for (const l of [legFull, legCut]) Object.assign(l.style, { width: `${fit.leg.w * s}px`, height: `${L}px`, left: `${fitA.x - fit.leg.ax * fit.leg.w * s}px`, top: `${fitA.y - fit.leg.ay * L}px` });
-  const W = fit.leg.foot * fit.leg.w * s * 1.62; let maxB = 0;
-  slides.forEach((d) => { const H = W * d.meta.h / d.meta.w, top = fitA.y - d.meta.cy * H - H * 0.03; maxB = Math.max(maxB, top + H);
-    Object.assign(d.style, { width: `${W}px`, height: `${H}px`, left: `${fitA.x - d.meta.cx * W}px`, top: `${top}px` }); });
-  Object.assign(ground.style, { width: `${W * 1.05}px`, left: `${fitA.x - 0.71 * W - W * 0.02}px`, top: `${maxB - W * 0.035}px`, height: `${W * 0.07}px` });
-  Object.assign(collar.style, { width: `${W * 0.3}px`, height: `${W * 0.1}px`, left: `${fitA.x - W * 0.15}px`, top: `${fitA.y - W * 0.02}px` });
-}
-$('#pinTitle').textContent = `${pants.length} Paare`;
-let pos = 0, target = 0, shown = -1;
-const pad2 = (n) => String(n).padStart(2, '0');
-function setProduct(i) {
-  if (i === shown) return;
-  shown = i;
-  const it = pants[i];
-  gsap.fromTo([$('#pinProduct .eyebrow'), $('#pinName'), $('#pinPrice'), $('#pinSizes')], { opacity: 0, y: reduce ? 0 : 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, overwrite: true });
-  $('#pinProduct .eyebrow').textContent = it.vendor || 'Sneakers';
-  $('#pinName').textContent = it.title;
-  $('#pinPrice').innerHTML = priceHtml(it);
-  // pastilles de tailles : toutes les tailles du produit, celles épuisées atténuées et barrées
-  const all = it.options['Grösse'] || it.options['Größe'] || it.sizes_available;
-  $('#pinSizes').innerHTML = all.length
-    ? all.map((z) => `<span class="chip${it.sizes_available.includes(z) ? '' : ' is-out'}" title="${esc(z)}${it.sizes_available.includes(z) ? '' : ' – ausverkauft'}">${esc(z.replace(/^EU\s*/, ''))}</span>`).join('')
-    : esc(sizeLine(it));
-  $('#pinSizes').setAttribute('aria-label', sizeLine(it));
-  $('#pinLink').href = it.url;
-  $('#pinCount').textContent = `${pad2(i + 1)} / ${pad2(pants.length)}`;
-}
-setProduct(0);
-function updatePin(vw, vh) {
-  const top = pin.offsetTop, range = pin.offsetHeight - vh;
-  const p = clamp((scrollY - top) / range);
-  target = p * (pants.length - 1) * 1.0;
-  pos += (target - pos) * (reduce ? 1 : 0.14);
-  pin.classList.toggle('is-on', p > 0.012);
-  setProduct(clamp(Math.round(pos), 0, pants.length - 1));
-  if (layoutFit.k !== vw + 'x' + vh) { layoutFit.k = vw + 'x' + vh; layoutFit(vw, vh); }
-  // la 1re paire arrive pendant que la section entre (jambe seule d'abord), les suivantes au fil de l'épinglage
-  const pre = clamp((scrollY - (top - vh)) / vh), e0 = clamp((pre - 0.35) / 0.65), intro = 1 - e0 * e0 * (3 - 2 * e0);
-  let on = 0, dip = 0;
-  slides.forEach((s, i) => {
-    const d = i === 0 && pos < 0.001 ? intro : i - pos;
-    let x = 0, y = 0, rot = 0, sc = 1, o;
-    if (d >= 0) { // arrivée : de haut et en avant, légère rotation, puis enfoncement et talon qui se cale
-      const a = Math.min(d, 1), e = a * a * (3 - 2 * a); o = clamp((0.82 - a) * 4); // invisible tant qu'elle est loin : pas de voile de la paire suivante
-      if (!reduce) { y = -e * vh * 0.85; x = -e * vw * 0.05; rot = -e * 17; sc = 1 + e * 0.24;
-        if (a < 0.22) { const k = 1 - a / 0.22, b = Math.sin(k * Math.PI); y += b * 9; rot += b * 2.2; dip = Math.max(dip, b); } }
-      on = Math.max(on, (1 - a) * (1 - a));
-    } else { const a = Math.min(-d, 1); o = clamp((1 - a) * 4); on = Math.max(on, o); if (!reduce) { sc = 1 - a * 0.05; x = a * vw * 0.012; } } // la précédente recule et s'efface sous la nouvelle
-    s.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    s.style.opacity = o.toFixed(3);
-  });
-  const cover = clamp((on - 0.55) / 0.3), ly = `translate3d(0,${(dip * 5 + cover * 3).toFixed(1)}px,0)`; // la jambe descend légèrement dans la chaussure
-  legFull.style.opacity = (1 - cover).toFixed(3); legFull.style.transform = legCut.style.transform = ly;
-  ground.style.opacity = (on * on).toFixed(3); collar.style.opacity = cover.toFixed(3);
-  // légère sortie vers le haut en fin de section
-  const out = clamp((scrollY - (top + range)) / vh);
-  slidesEl.style.transform = `translateY(${-out * 8}vh)`;
-}
+/* ---------- 2. Arcs : chaussures et accessoires (src/arc.js) ---------- */
+let arcApi = null;
 
 /* ---------- 3. Carrousels ---------- */
 const shelfData = {
@@ -239,7 +162,7 @@ if (!reduce) {
 /* ---------- Boucle ---------- */
 function frame() {
   const vw = innerWidth, vh = innerHeight;
-  updatePin(vw, vh);
+  arcApi && arcApi.update();
   filApi && filApi.update();
   updateLook();
   const r = feat.parentElement.getBoundingClientRect();
@@ -270,12 +193,13 @@ if (!reduce) document.querySelectorAll('.shelf__track').forEach((tr) => {
 /* ---------- Passe 13 : fiches produit, panier, header réduit, footer révélé ---------- */
 const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
+arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 
 /* Menu catégories plein écran : catégories en très grand, révélées ligne par ligne, image du produit qui suit la catégorie survolée */
 {
-  const cats = [['Neuheiten', '#arrivals', shop.arrivals[0]], ['Sneakers', '#pin', shop.pin[0]], ['Kleidung', '#tops', shop.tops[0]], ['Caps & Beanies', '#caps', shop.caps[0]], ['Accessoires', '#accessories', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
+  const cats = [['Neuheiten', '#arrivals', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#tops', shop.tops[0]], ['Caps & Beanies', '#caps', shop.caps[0]], ['Accessoires', '#accessories', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
   $('.header__l').insertAdjacentHTML('afterbegin', '<button class="tiny-link menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>');
   document.body.insertAdjacentHTML('beforeend', `<div class="menu" id="menu" hidden><nav aria-label="Menü">${cats.map(([t, h, it], i) => `<a href="${h}" data-i="${i}"><span>${t}</span></a>`).join('')}</nav><div class="menu__img">${cats.map(([t, h, it]) => `<img src="${IMG(it.image)}" alt="" loading="lazy" />`).join('')}</div></div>`);
   const menu = $('#menu'), btn = $('.menu-btn'), imgs = [...menu.querySelectorAll('img')];

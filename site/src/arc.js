@@ -1,0 +1,110 @@
+// Refonte B : chaussures et accessoires avancent le long d'un grand arc (MotionPath), le produit actif pousse le précédent
+import gsap from 'gsap';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+gsap.registerPlugin(MotionPathPlugin);
+
+const A0 = -200, A1 = -50, ACT = -142, STEP = 27; // degrés, mesurés sur la référence (centre .78 vw / .9 vh)
+const rad = (d) => (d * Math.PI) / 180;
+
+export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
+  const host = document.getElementById('arcs');
+  if (!host) return { update() {} };
+  const all = Object.values(shop).flatMap((v) => (Array.isArray(v) ? v : [v])).filter(Boolean);
+  const uniq = new Map(); all.forEach((it) => { if (it.category !== 'vetements' && !uniq.has(it.handle)) uniq.set(it.handle, it); });
+  const rest = [...uniq.values()], isRug = (it) => /rug/i.test(it.title);
+  const groups = [
+    ['sneakers', 'Sneakers', rest.filter((it) => it.category === 'sneakers')],
+    ['caps', 'Caps & Beanies', rest.filter((it) => it.category === 'casquettes')],
+    ['rugs', 'Rugs', rest.filter((it) => it.category === 'accessoires' && isRug(it))],
+    ['acc', 'Accessoires', rest.filter((it) => it.category === 'accessoires' && !isRug(it))],
+  ].filter((g) => g[2].length);
+  const cut = (it) => IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp'));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const toast = document.createElement('div'); toast.className = 'atoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.append(toast);
+  let toastT = 0;
+  toast.addEventListener('click', (e) => { if (e.target.closest('button')) { toast.hidden = true; document.querySelector('.header__r .icon[aria-label="Panier"]')?.click(); } });
+  const notify = (it, sz) => { toast.innerHTML = `<span><b>${esc(it.title)}</b>${sz ? ` · ${esc(sz)}` : ''} liegt im Warenkorb</span><button type="button">Warenkorb ansehen</button>`; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, 4200); };
+
+  const arcs = groups.map(([key, label, items]) => {
+    const sec = document.createElement('section'); sec.className = 'arc'; sec.id = `arc-${key}`; sec.setAttribute('aria-label', label);
+    sec.innerHTML = `<div class="arc__sticky">
+      <svg class="arc__guide" aria-hidden="true"><circle /><circle /><path /></svg>
+      <ul class="arc__items">${items.map((it, i) => `<li data-i="${i}"><img src="${cut(it)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></li>`).join('')}</ul>
+      <div class="arc__info"><p class="arc__count"></p><p class="arc__cat">${label}</p><h2 class="arc__name"></h2><p class="arc__price"></p><a class="arc__link" href="#">Details ansehen →</a></div>
+      <button class="arc__all" type="button" aria-expanded="false">Alle anzeigen</button>
+      <label class="arc__wheel"><span>${pad(1)}</span><input type="range" min="0" max="${items.length - 1}" step="0.01" value="0" aria-label="${label} durchblättern" /><span>${pad(items.length)}</span></label>
+      <div class="arc__sizes" role="group" aria-label="Grösse wählen und in den Warenkorb legen"></div>
+    </div>
+    <div class="arc__grid" hidden>${items.map((it) => `<a class="acard" href="${it.url}"><span class="acard__img"><img src="${cut(it)}" alt="" loading="lazy" /></span><b>${esc(it.title)}</b><span>${money(it.price)}</span></a>`).join('')}</div>`;
+    host.append(sec);
+    const q = (s) => sec.querySelector(s), lis = [...sec.querySelectorAll('.arc__items li')], path = q('.arc__guide path'), range = q('input');
+    const st = { sec, items, lis, f: 0, v: 0, cur: -1, tw: [], grid: false, drag: false };
+
+    st.measure = () => {
+      if (st.grid) { sec.style.height = ''; return; }
+      const sticky = q('.arc__sticky'), w = sticky.clientWidth, h = sticky.clientHeight, mob = w < 760;
+      const cx = w * (mob ? 0.95 : 0.78), cy = h * (mob ? 0.86 : 0.9), R = mob ? w * 0.72 : Math.min(w * 0.45, h * 0.74);
+      const P = (a, r = R) => `${(cx + r * Math.cos(rad(a))).toFixed(1)} ${(cy + r * Math.sin(rad(a))).toFixed(1)}`;
+      path.setAttribute('d', `M${P(A0)} A${R} ${R} 0 0 1 ${P(A1)}`);
+      q('.arc__guide').setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const cs = sec.querySelectorAll('circle'); [R, R * 0.62].forEach((r, i) => { cs[i].setAttribute('cx', cx); cs[i].setAttribute('cy', cy); cs[i].setAttribute('r', r); });
+      st.step = innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1) * st.step}px`;
+      st.tw.forEach((t) => t.kill());
+      st.tw = lis.map((li) => gsap.to(li, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1, paused: true }));
+      st.cur = -1; st.k = -1;
+    };
+
+    st.info = (i) => {
+      const it = items[i]; st.cur = i;
+      q('.arc__count').textContent = `${pad(i + 1)} / ${pad(items.length)}`; q('.arc__name').textContent = it.title; q('.arc__price').textContent = money(it.price); q('.arc__link').href = it.url;
+      const sizes = (it.options && it.options['Grösse']) || [], av = new Set(it.sizes_available || sizes);
+      q('.arc__sizes').innerHTML = (sizes.length ? sizes : ['One Size']).map((s) => `<button type="button" class="asz"${!sizes.length || av.has(s) ? '' : ' disabled'}>${esc(s.replace(/^EU /, ''))}</button>`).join('');
+      if (!reduce) gsap.fromTo([q('.arc__name'), q('.arc__price')], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', overwrite: true });
+    };
+
+    st.update = () => {
+      if (st.grid || !st.tw.length) return;
+      const top = sec.getBoundingClientRect().top;
+      if (top > innerHeight * 1.2 || top < -sec.offsetHeight) return;
+      const raw = Math.min(items.length - 1, Math.max(0, -top / st.step)), base = Math.floor(raw), fr = raw - base;
+      const e = fr < 0.5 ? 4 * fr * fr * fr : 1 - Math.pow(-2 * fr + 2, 3) / 2; // chaque produit s'attarde au centre, puis est poussé d'un coup
+      const target = base + e;
+      if (reduce) { st.f = Math.round(raw); } else { st.v += (target - st.f) * 0.09 - st.v * 0.42; st.f += st.v; } // ressort : poussée nette, amortie
+      const k = Math.round(st.f * 500); if (k === st.k) return; st.k = k;
+      lis.forEach((li, i) => {
+        const d = i - st.f, ad = Math.abs(d), a = ACT - d * STEP;
+        st.tw[i].progress(Math.min(1, Math.max(0, (a - A0) / (A1 - A0))));
+        const s = ad < 1 ? 1 - ad * 0.5 : Math.max(0.16, 0.5 - (ad - 1) * 0.14);
+        li.style.setProperty('--s', s.toFixed(3)); li.style.setProperty('--r', `${(d < 0 ? d * -9 : d * 5).toFixed(2)}deg`);
+        li.style.opacity = a < A0 + 6 || a > A1 - 6 ? 0 : 1; li.style.zIndex = 20 - Math.round(ad * 2);
+        li.classList.toggle('is-cur', ad < 0.5);
+      });
+      const i = Math.min(items.length - 1, Math.max(0, Math.round(st.f)));
+      if (i !== st.cur) st.info(i);
+      if (!st.drag) range.value = raw;
+    };
+
+    const go = (v) => { const y = sec.offsetTop + v * st.step; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
+    range.addEventListener('pointerdown', () => { st.drag = true; });
+    addEventListener('pointerup', () => { st.drag = false; });
+    range.addEventListener('input', () => go(+range.value));
+    sec.addEventListener('click', (e) => {
+      const li = e.target.closest('.arc__items li'); if (li && !li.classList.contains('is-cur')) return go(+li.dataset.i);
+      const b = e.target.closest('.asz');
+      if (b && !b.disabled) { const it = items[st.cur], sz = b.textContent; b.classList.add('is-on'); cart && cart.addToCart(it, sz === 'One Size' ? '' : sz, lis[st.cur]); notify(it, sz); return; }
+      if (e.target.closest('.arc__all')) {
+        st.grid = !st.grid; sec.classList.toggle('is-grid', st.grid); q('.arc__grid').hidden = !st.grid;
+        const btn = q('.arc__all'); btn.textContent = st.grid ? 'Zurück zum Bogen' : 'Alle anzeigen'; btn.setAttribute('aria-expanded', st.grid);
+        st.measure(); dispatchEvent(new Event('resize')); lenis && lenis.resize && lenis.resize();
+        const y = sec.offsetTop; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
+        if (st.grid && !reduce) gsap.fromTo(sec.querySelectorAll('.acard'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.03, ease: 'power3.out' });
+      }
+    });
+    return st;
+  });
+
+  const measure = () => arcs.forEach((a) => a.measure());
+  addEventListener('resize', measure); addEventListener('load', measure); measure();
+  return { update: () => arcs.forEach((a) => a.update()), measure };
+}

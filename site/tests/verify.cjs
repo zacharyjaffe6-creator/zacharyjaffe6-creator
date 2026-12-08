@@ -23,19 +23,24 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(1300);
   ok('Fil: Échap raccroche le vêtement',(await pg.locator('#fil.is-open').count())===0&&(await pg.locator('#filItems li img').count())===15);
   await pg.mouse.move(700,700);
-  // 2 pin
-  const pin=await pg.evaluate(()=>{const e=document.querySelector('#pin');return{t:e.offsetTop,h:e.offsetHeight}});
-  const names=[],counts=[]; 
-  for(const f of [0,.25,.5,.75,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[pin.t,pin.h,f]); await pg.waitForTimeout(1500); names.push(await pg.textContent('#pinName')); counts.push(await pg.textContent('#pinCount'));}
-  ok('Collection épinglée: 5 produits défilent',new Set(names).size===5,names.join(' | '));
-  ok('Collection: compteur 01→05',counts[0].startsWith('01')&&counts[4].startsWith('05'),counts.join(','));
+  // 2 arc des sneakers
+  const pin=await pg.evaluate(()=>{const e=document.querySelector('#arc-sneakers');return{t:e.offsetTop,h:e.offsetHeight}});
+  const names=[],counts=[];
+  for(const f of [0,.25,.5,.75,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[pin.t,pin.h,f]); await pg.waitForTimeout(1500); names.push(await pg.textContent('#arc-sneakers .arc__name')); counts.push(await pg.textContent('#arc-sneakers .arc__count'));}
+  ok('Arc: 5 produits défilent',new Set(names).size===5,names.join(' | '));
+  ok('Arc: compteur 01→09',counts[0].startsWith('01')&&counts[4].startsWith('09'),counts.join(','));
   await pg.evaluate(([t,h])=>scrollTo(0,t+.5*(h-innerHeight)),[pin.t,pin.h]); await pg.waitForTimeout(1500);
-  const op=await pg.evaluate(()=>[...document.querySelectorAll('.slide')].map(s=>+s.style.opacity));
-  ok('Collection: courant opaque + fantômes fondus',op[2]>.95&&op[3]<.2&&op[1]<.2,op.join(','));
-  const sticky=await pg.evaluate(()=>document.querySelector('.pin__sticky').getBoundingClientRect().top);
-  ok('Collection: section bien épinglée',Math.abs(sticky)<2,sticky);
-  await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(800);
-  ok('Collection: état initial « 5 pairs » hors épinglage',(await pg.locator('#pin.is-on').count())===0);
+  const op=await pg.evaluate(()=>[...document.querySelectorAll('#arc-sneakers .arc__items li')].map(l=>{const r=l.querySelector('img').getBoundingClientRect();return{s:+l.style.getPropertyValue('--s'),x:r.x+r.width/2,y:r.y+r.height/2}}));
+  ok('Arc: courant grand au centre, suivant en bas à gauche, précédent en haut à droite',op[4].s>.95&&op[5].s<.6&&op[3].s<.6&&op[5].x<op[4].x&&op[5].y>op[4].y&&op[3].x>op[4].x&&op[3].y<op[4].y,op.slice(3,6).map(o=>`${o.s}@${o.x|0},${o.y|0}`).join(' '));
+  const sticky=await pg.evaluate(()=>document.querySelector('#arc-sneakers .arc__sticky').getBoundingClientRect().top);
+  ok('Arc: section bien épinglée',Math.abs(sticky)<2,sticky);
+  await pg.locator('#arc-sneakers .asz:not([disabled])').first().click(); await pg.waitForTimeout(1600);
+  ok('Arc: clic sur une taille = panier + notification',(await pg.locator('.atoast:visible').count())===1&&(await pg.textContent('#cartN'))==='1',await pg.textContent('.atoast'));
+  await pg.locator('#arc-sneakers .arc__all').click(); await pg.waitForTimeout(1200);
+  const g1=(await pg.locator('#arc-sneakers .acard:visible').count())===9&&!(await pg.locator('#arc-sneakers .arc__items').isVisible());
+  await pg.locator('#arc-sneakers .arc__all').click(); await pg.waitForTimeout(1200);
+  ok('Arc: « Alle anzeigen » = grille des 9 paires, puis retour à l\'arc',g1&&(await pg.locator('#arc-sneakers .arc__items').isVisible())&&(await pg.locator('#arc-sneakers .acard:visible').count())===0);
+  ok('Arc: 4 sous-sections',(await pg.locator('#arcs .arc').count())===4);
   // 3 carousels
   for(const id of ['arrivals','tops','caps']){
     const t=await pg.evaluate(id=>document.getElementById(id).offsetTop-120,id); await pg.evaluate(t=>scrollTo(0,t),t); await pg.waitForTimeout(1300);

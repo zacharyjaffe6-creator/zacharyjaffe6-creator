@@ -18,3 +18,17 @@ Durées lues sur la planche 1 image/s et les images-clés : elles sont approxima
 | anneau de story | fond | dégradé → gris | immédiat | — | 0 | clic (puis défilement doux 1,4 s) |
 
 Écarts connus avec la référence : pièces de face (demandé) au lieu de profil ; pas de cintre ; pas de vue Back (aucune photo de dos dans les données).
+
+# Passe B — chaussures et accessoires sur l'arc (références/ref-chaussures.mp4)
+
+Référence déjà propre (enregistrement d'écran incrusté) : `crop=720:458:0:409,scale=1440:916` → `ref-chaussures-2/5/9.png`.
+Arc mesuré sur l'image à 5 s : centre ≈ (78 % largeur, 90 % hauteur), produit actif à −142°, pas de 27° entre produits. Durées estimées (pas de ré-extraction à 30 i/s).
+
+| élément | propriété | de → à | durée | easing | délai | déclencheur |
+|---|---|---|---|---|---|---|
+| chaque produit | position le long de l'arc (MotionPath) | bas-gauche → centre → haut-droite, 27° par cran | liée au scroll (70 vh par produit) | cubique in-out par cran, puis ressort (raideur .09, frottement .42) | 0 | scroll, molette du bas, clic sur un produit voisin |
+| chaque produit | scale | 1 au centre → .5 à un cran → .16 mini | idem | linéaire par distance | 0 | idem |
+| produit poussé | rotation | 0 → −9° par cran (sortie haut-droite) ; +5° pour ceux qui arrivent | idem | idem | 0 | idem |
+| nom, prix | opacité, translateY | 0 → 1, 10 px → 0 | 0,45 s | power3.out | 0,05 s | changement de produit actif |
+| taille cliquée | vol vers le panier + notification | — | 0,85 s (vol existant), notification 4,2 s | — | 0 | clic sur une taille |
+| grille « Alle anzeigen » | opacité, translateY des cartes | 0 → 1, 18 px → 0 | 0,5 s | power3.out | 0,03 s par carte | bouton |
