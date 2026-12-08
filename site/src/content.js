@@ -1,6 +1,6 @@
 // Contenu éditable de SN Zurich. Les valeurs marquées TODO sont PROVISOIRES (en attente des vraies infos).
 export const content = {
-  brand: { name: 'SN Zurich', wordmark: 'SN ZURICH' },          // TODO: logo / lettrage définitif
+  brand: { name: 'SN Zürich', wordmark: 'SN ZÜRICH' },          // TODO: logo / lettrage définitif
   currency: { code: 'CHF', label: 'CHF', prefix: 'CHF ' },       // TODO: confirmer la devise
   store: {
     address: ['Adresse à confirmer', '8000 Zürich', 'Suisse'],  // TODO: adresse réelle

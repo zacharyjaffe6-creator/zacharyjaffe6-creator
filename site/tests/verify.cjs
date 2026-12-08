@@ -62,7 +62,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.fill('#mail','test@exemple.ch'); await pg.click('#mailForm button'); ok('Footer: e-mail valide accepté (démo)',/Merci/.test(await pg.textContent('#mailMsg')));
   // nav / anchors
   await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
-  await pg.click('a.tiny-link'); await pg.waitForTimeout(2200); const ya=await pg.evaluate(()=>scrollY); ok('Header: lien About → footer (scroll fluide)',ya>5000,ya|0);
+  await pg.click('a.nav-about'); await pg.waitForTimeout(2200); const ya=await pg.evaluate(()=>scrollY); ok('Header: lien About → footer (scroll fluide)',ya>5000,ya|0);
   ok('Bulle de chat fixe',await pg.evaluate(()=>getComputedStyle(document.querySelector('#chat')).position==='fixed'));
   const hs=await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth); ok('Desktop: pas de débordement horizontal',hs);
   // mobile

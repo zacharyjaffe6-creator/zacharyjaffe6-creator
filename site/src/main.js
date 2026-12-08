@@ -1,4 +1,4 @@
-import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
