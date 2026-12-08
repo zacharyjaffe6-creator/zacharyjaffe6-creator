@@ -62,8 +62,8 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   if (!reduce) pdp.addEventListener('pointermove', (e) => { const c = e.target.closest('.pcard'); pdp.querySelectorAll('.pcard .card__img').forEach((im) => { if (!c || im.parentNode !== c) { im.style.transform = ''; im.style.setProperty('--gx', '-130%'); } }); if (!c || e.pointerType === 'touch') return;
     const im = c.querySelector('.card__img'), r = im.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
     im.style.transform = `perspective(900px) rotateY(${(px * 10).toFixed(2)}deg) rotateX(${(-py * 8).toFixed(2)}deg) translateZ(10px)`; im.style.setProperty('--gx', `${(px * 160).toFixed(0)}%`); im.style.setProperty('--sx', `${(-px * 22).toFixed(1)}px`); im.style.setProperty('--sy', `${(18 - py * 16).toFixed(1)}px`); });
-  function addToCart(it) { // le produit se détache et vole en arc vers le panier, qui rebondit
-    const sz = pdp.querySelector('.sz.is-on span')?.textContent || '', src = pdp.querySelector('#pdpStage').getBoundingClientRect(), dst = cartBtn.getBoundingClientRect();
+  function addToCart(it, szArg, srcEl) { // le produit se détache et vole en arc vers le panier, qui rebondit
+    const sz = szArg ?? (pdp.querySelector('.sz.is-on span')?.textContent || ''), src = (srcEl || pdp.querySelector('#pdpStage')).getBoundingClientRect(), dst = cartBtn.getBoundingClientRect();
     const done = () => { cart.push({ it, sz }); const n = document.getElementById('cartN'); n.hidden = false; n.textContent = cart.length; reduce || gsap.fromTo(cartBtn, { scale: 1 }, { keyframes: [{ scale: 1.35, duration: .16 }, { scale: .9, duration: .14 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.4)' }] }); drawCart(); };
     if (reduce) return done();
     const f = document.createElement('img'); f.src = cutSrc(it); f.className = 'fly'; const s = Math.min(src.width, src.height) * .5; Object.assign(f.style, { width: `${s}px`, left: `${src.left + src.width / 2 - s / 2}px`, top: `${src.top + src.height / 2 - s / 2}px` }); document.body.append(f);
@@ -75,4 +75,5 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   cartBtn.addEventListener('click', () => { drawCart(); drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('on')); reduce || gsap.fromTo(drawer.querySelectorAll('.drawer__list li'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .7, ease: EASE, stagger: .06, delay: .15 }); });
   drawer.addEventListener('click', (e) => { if (e.target === drawer || e.target.closest('.drawer__x')) { drawer.classList.remove('on'); setTimeout(() => { drawer.hidden = true; }, 600); } });
   const m0 = location.hash.match(/^#\/p\/(.+)$/); if (m0 && all.get(m0[1])) open(all.get(m0[1]), null, false);
+  return { addToCart };
 }

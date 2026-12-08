@@ -34,11 +34,22 @@
   </header>
 
   <main>
-    <!-- 1. Hero : portant -->
-    <section class="hero" id="hero" aria-label="Sélection">
-      <div class="hero__stage">
-        <div class="rail" id="rail"><ul class="rail__items" id="railItems"></ul></div>
-        <p class="hero__caption" id="heroCaption" aria-live="polite"></p>
+    <!-- 1. Fil des vêtements -->
+    <section class="fil" id="fil" aria-label="Kleidung">
+      <div class="fil__sticky">
+        <nav class="stories" id="stories" aria-label="Kategorien"></nav>
+        <div class="fil__stage" id="filStage">
+          <svg class="fil__wire" id="filWire" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+          <ul class="fil__items" id="filItems"></ul>
+        </div>
+        <p class="fil__caption" id="filCaption" aria-live="polite"></p>
+        <div class="fil__bar" aria-hidden="true"><i id="filBar"></i></div>
+        <p class="fil__hint">Jedes Teil hängt am Draht.<br />Anklicken, um es abzunehmen.</p>
+        <div class="fil__focus" id="filFocus" hidden>
+          <div class="fil__spot" id="filSpot"></div>
+          <div class="fil__info" id="filInfo"></div>
+          <button class="fil__x" id="filX" type="button">Schliessen ✕</button>
+        </div>
       </div>
     </section>
 

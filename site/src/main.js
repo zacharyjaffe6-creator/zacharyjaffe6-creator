@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { content } from './content.js';
 import shop from './shop.json';
 import fit from './fit.json';
+import { initFil } from './fil.js';
 import { initFiche } from './fiche.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -34,62 +35,9 @@ document.querySelectorAll('a[href^="#"]').forEach((a) =>
   })
 );
 
-/* ---------- 1. Hero : portant ---------- */
-const railItems = $('#railItems');
-const heroStage = $('.hero__stage');
-const caption = $('#heroCaption');
-shop.hero.forEach((it) => {
-  const li = document.createElement('li');
-  li.tabIndex = 0;
-  li.dataset.name = `${it.title} — ${money(it.price)}`;
-  li.setAttribute('aria-label', it.title);
-  li.innerHTML = `<span class="s"><span class="w"><span class="g"><img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" /></span></span></span>`;
-  if (/pant|short|jogger|hose/i.test(it.title)) li.classList.add('clip'); // bas : cintre à pinces
-  li.dataset.url = it.url;
-  railItems.append(li);
-  // cadrage CSS : clip-path sur l'emprise réelle du produit (fichier non modifié) pour que le fond d'une photo ne masque pas sa voisine
-  const im = li.querySelector('img');
-  const frame = () => { try {
-    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d', { willReadFrequently: true });
-    g.drawImage(im, 0, 0, 64, 64); const d = g.getImageData(0, 0, 64, 64).data; let x0 = 64, x1 = -1, y0 = 64, y1 = -1;
-    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const i = (y * 64 + x) * 4; if (Math.abs(d[i] - 239) + Math.abs(d[i + 1] - 239) + Math.abs(d[i + 2] - 239) > 30) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
-    if (x1 > x0 && y1 > y0) { // emprise du vêtement, en fractions de la photo (recadrage serré, fichier inchangé)
-      const f = (v) => (v / 64).toFixed(4); x0 = Math.max(0, x0 - 0.5); y0 = Math.max(0, y0 - 0.5); x1 = Math.min(64, x1 + 1.5); y1 = Math.min(64, y1 + 1.5);
-      li.style.setProperty('--bl', f(x0)); li.style.setProperty('--bt', f(y0)); li.style.setProperty('--bw', f(x1 - x0)); li.style.setProperty('--bh', f(y1 - y0));
-    }
-  } catch (e) {} };
-  im.complete ? frame() : im.addEventListener('load', frame, { once: true });
-});
-const hot = (li) => {
-  railItems.querySelectorAll('.is-hot').forEach((x) => x !== li && x.classList.remove('is-hot'));
-  if (li) { li.classList.add('is-hot'); caption.textContent = li.dataset.name; caption.classList.add('on'); }
-  else caption.classList.remove('on');
-};
-let ptype = 'mouse';
-railItems.addEventListener('pointerdown', (e) => { ptype = e.pointerType; });
-railItems.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const li = e.target.closest('li'); if (li) hot(li); });
-railItems.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hot(null); });
-railItems.addEventListener('focusin', (e) => hot(e.target.closest('li')));
-railItems.addEventListener('focusout', () => hot(null));
-railItems.addEventListener('click', (e) => {
-  const li = e.target.closest('li'); if (!li) return;
-  if (ptype === 'touch' && !li.classList.contains('is-hot')) return hot(li);
-  open(li.dataset.url, '_blank', 'noopener');
-});
-addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !e.target.closest('#railItems')) hot(null); });
-// Passe 11 : portant en WebGL (chargé à part) ; sans WebGL, les photos à plat restent affichées
-import('./rail3d.js').then((m) => m.initRail3D({ stage: $('.hero__stage'), rail: $('#rail'), list: railItems, reduce, base: import.meta.env.BASE_URL,
-  items: shop.hero.map((it, i) => ({ image: it.image, li: railItems.children[i], clip: railItems.children[i].classList.contains('clip') })) })).catch(() => $('#rail').classList.add('no-gl'));
-
-if (!reduce) {
-  const lis = [...railItems.children];
-  gsap.set(lis, { opacity: 0, y: -40, rotation: () => gsap.utils.random(-9, 9) });
-  gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger: 0.1, ease: 'expo.out', delay: 0.2 });
-  gsap.to(lis, {
-    opacity: 1, y: 0, rotation: 0, duration: 1.8, stagger: 0.09, delay: 0.45, ease: 'elastic.out(1,.45)',
-    onComplete: () => lis.forEach((li, i) => gsap.to(li, { rotation: gsap.utils.random(0.6, 1.2) * (i % 2 ? 1 : -1), duration: gsap.utils.random(2.6, 3.8), repeat: -1, yoyo: true, ease: 'sine.inOut', delay: i * 0.2 })),
-  });
-}
+/* ---------- 1. Fil des vêtements (src/fil.js) ---------- */
+let filApi = null;
+if (!reduce) gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger: 0.1, ease: 'expo.out', delay: 0.2 });
 
 /* ---------- 2. Collection épinglée ---------- */
 const pin = $('#pin');
@@ -292,7 +240,7 @@ if (!reduce) {
 function frame() {
   const vw = innerWidth, vh = innerHeight;
   updatePin(vw, vh);
-  if (!reduce && scrollY < vh * 1.2) heroStage.style.transform = `translate3d(0,${(scrollY * 0.42).toFixed(1)}px,0)`;
+  filApi && filApi.update();
   updateLook();
   const r = feat.parentElement.getBoundingClientRect();
   if (!reduce) feat.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh) * -50}px,0)`;
@@ -320,7 +268,8 @@ if (!reduce) document.querySelectorAll('.shelf__track').forEach((tr) => {
 });
 
 /* ---------- Passe 13 : fiches produit, panier, header réduit, footer révélé ---------- */
-initFiche({ shop, IMG, money, esc, reduce, lenis });
+const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
+filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 
