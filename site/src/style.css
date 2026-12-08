@@ -330,3 +330,31 @@ svg{display:block}
   .feature__info{position:static;transform:none;margin:24px var(--pad) 0;max-width:none}
   .feature__name{font-size:20px}
 }
+
+/* ===== Mission 6.9 — footer (référence redressée, 1470×956) =====
+   bloc haut : marge 18 px ; adresse et accroche ≈ 22 px ; horaires et lien en petit ; newsletter à x ≈ 51 % ;
+   bande basse plus sombre (≈ 500 px) : wordmark ≈ 40 px à gauche, deux colonnes de liens à droite (x ≈ 79 % / 90 %),
+   copyright en bas à gauche. Coordonnées : snstore.ch uniquement. Bulle de chat aux couleurs de la marque (noir). */
+.footer{padding:clamp(40px,8vh,90px) 18px 26px;min-height:0;background:linear-gradient(var(--bg) 0 var(--cut,330px),#e6e6e8 var(--cut,330px))}
+.footer__top{grid-template-columns:1fr 1fr;gap:18px;font-size:13px;line-height:1.5;min-height:calc(var(--cut,330px) - 90px)}
+.footer address,.footer__lead{font-size:clamp(18px,1.5vw,22px);line-height:1.4;letter-spacing:-.005em;max-width:20ch;margin:14px 0 14px}
+.footer__hours{font-size:13px;margin-bottom:10px}
+.footer__contact{font-size:13px;line-height:1.7;margin-bottom:14px}
+.footer__contact a:hover{text-decoration:underline}
+.tbc{color:#b4561f;font-style:italic}
+.footer__mail .footer__lead{max-width:24ch}
+.mail-row{max-width:600px;padding:0;border-radius:4px;overflow:hidden}
+.mail-row input{font-size:13px;padding:0 14px;height:46px}
+.mail-row button{padding:0 22px;font-size:10px;border-radius:0}
+.footer__bottom{margin-top:clamp(90px,16vh,160px);min-height:330px;grid-template-rows:1fr auto;align-items:start}
+.footer__word{font-size:clamp(30px,2.8vw,42px);line-height:1}
+.footer__cols{padding-right:40px;gap:clamp(40px,7vw,120px);font-size:13px}
+.footer__cols li{margin-top:14px}
+.footer__copy{align-self:end;font-size:10px}
+.chat{background:#111}.chat i{color:#111}
+@media (max-width:820px){
+  .footer{--cut:560px}
+  .footer__top{grid-template-columns:1fr;gap:34px}
+  .footer__bottom{grid-template-areas:"word" "cols" "copy";min-height:0;margin-top:60px;gap:30px}
+  .footer__cols{padding-right:0}
+}

@@ -58,8 +58,8 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   ok('Lookbook: flèches ‹ ›',y1>y0+100&&y2<y1-100,`${y0|0}→${y1|0}→${y2|0}`);
   // 6 footer
   await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await pg.waitForTimeout(1000);
-  await pg.fill('#mail','pasunmail'); await pg.click('#mailForm button'); ok('Footer: e-mail invalide refusé',/invalide/.test(await pg.textContent('#mailMsg')));
-  await pg.fill('#mail','test@exemple.ch'); await pg.click('#mailForm button'); ok('Footer: e-mail valide accepté (démo)',/Merci/.test(await pg.textContent('#mailMsg')));
+  await pg.fill('#mail','pasunmail'); await pg.click('#mailForm button'); ok('Footer: e-mail invalide refusé',/Ungültig/.test(await pg.textContent('#mailMsg')));
+  await pg.fill('#mail','test@exemple.ch'); await pg.click('#mailForm button'); ok('Footer: e-mail valide accepté (démo)',/Danke/.test(await pg.textContent('#mailMsg')));
   // nav / anchors
   await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
   await pg.click('a.nav-about'); await pg.waitForTimeout(2200); const ya=await pg.evaluate(()=>scrollY); ok('Header: lien About → footer (scroll fluide)',ya>5000,ya|0);

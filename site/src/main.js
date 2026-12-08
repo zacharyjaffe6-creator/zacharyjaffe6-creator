@@ -244,16 +244,19 @@ $('.cur').lastElementChild.previousSibling.textContent = ` ${content.currency.la
 $('.footer address').innerHTML = content.store.address.map((l) => l.replace(/[&<>]/g, '')).join('<br />');
 $('.footer__hours').textContent = content.store.hours;
 $('.footer__visit .underlined').href = content.store.directionsUrl;
-$('.footer__lead').textContent = content.newsletter.lead;
-$('.footer__copy').innerHTML = `© <span id="year"></span> ${content.brand.name}. ${content.copyright}`;
+$('.footer__lead').textContent = content.newsletter.lead; $('.footer__lead').classList.toggle('tbc', /confirmer/.test(content.newsletter.lead));
+$('.footer__copy').innerHTML = `© <span id="year"></span> ${content.brand.name} · ${content.copyright}`;
+$('#ftMail').href = `mailto:${content.store.email}`; $('#ftMail').textContent = content.store.email;
+$('#ftPhone').textContent = `Telefon: ${content.store.phone}`; $('#ftPhone').classList.toggle('tbc', /confirmer/.test(content.store.phone));
+$('#ftInsta').href = content.store.instagram.url; $('#ftInsta').textContent = `Instagram ${content.store.instagram.label}`;
 
 /* ---------- Footer ---------- */
 $('#year').textContent = new Date().getFullYear();
 $('#mailForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('#mail').value.trim(), msg = $('#mailMsg');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg.textContent = 'Adresse e-mail invalide.'; return; }
-  msg.textContent = 'Merci ! (démo : aucune donnée n’est envoyée — branchement newsletter à faire)';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg.textContent = 'Ungültige E-Mail-Adresse.'; return; }
+  msg.textContent = 'Danke! (Demo: es werden keine Daten gesendet – Newsletter-Anbindung folgt)';
   $('#mail').value = '';
 });
 $('#chat').addEventListener('click', (e) => e.preventDefault());

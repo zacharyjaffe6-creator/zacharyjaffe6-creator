@@ -7,3 +7,4 @@ Points reportés à la 6.10 à la demande de l'utilisateur :
 3. **Sneakers, mobile** : agrandir l'image de la paire (60 % de la largeur de l'écran aujourd'hui).
 4. **Carrousels** : masquer la flèche › quand le carrousel est au bout.
 5. **Lookbook** : remplacer les photos produit par des photos portées fournies par SN Store (droits confirmés), et intégrer leur texte officiel (aucun texte inventé d'ici là).
+6. **Produit mis en avant** : remplacer les chaussettes par une pièce déjà présente qui remplit mieux l'image portrait (sneakers ou hoodie), en attendant une photo portée fournie par SN Store.
