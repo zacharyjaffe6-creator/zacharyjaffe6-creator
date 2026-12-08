@@ -184,25 +184,31 @@ svg{display:block}
 @media (max-width:1100px){.nav-cat{display:none}}
 @media (max-width:820px){.header{height:72px;padding:0 16px}.wordmark{font-size:26px}.header__r{gap:14px}.icon,.icon svg{width:20px;height:20px}}
 
-/* ===== Mission 6.3 — hero « portant », mesuré sur la vidéo redressée (1470×918) =====
-   barre : x 12,1 % → 83,7 %, y 27,6 % ; 1er crochet à 23,5 vw, pas 6,8 vw ;
-   pièce survolée ≈ 20–24 vw, voisins resserrés ; légende à droite, ~83 % de hauteur.
-   Photos carrées à fond #efefef identique au fond : le chevauchement est invisible. */
+/* ===== Mission 6.3 (correctif) — hero « portant » en 3D, mesuré sur la vidéo redressée (1470×918) =====
+   barre : x 12,1 % → 83,7 %, y 27,6 % ; 1er crochet à 23,5 vw ; pas 6,8 vw ; vêtements ≈ 44 % de la hauteur d'écran,
+   vus de côté (≈ 90 px de large sur 1470) ; pièce survolée de face, voisines écartées ; légende à droite ~83 %.
+   Photos de face d'origine : recadrage serré (overflow) + rotateY ; aucun filtre, couleurs intactes. */
 .rail{left:12.1%;right:16.3%;top:27.6%}
 .rail__bar{height:5px}
-.rail__items{--s:10.5vw;--p:6.8vw;padding-left:calc(11.4vw - var(--s)/2);margin-top:-1px}
-.rail__items li{width:var(--s);margin-right:calc(var(--p) - var(--s));padding-top:18px;transition:width .8s var(--ease),margin .8s var(--ease)}
-.rail__items li img{margin-top:-9%}
-.rail__items:has(.is-hot) li{margin-right:calc(5.6vw - var(--s))}
-.rail__items li.is-hot{width:24vw;margin:0 .5vw 0 3vw}
-.rail__items li:has(+ .is-hot){margin-right:calc(5.6vw - var(--s))}
+.rail__items{--H:min(39vh,28vw);--p:6.8vw;--q:5.2vw;--ry:76deg;--spring:cubic-bezier(.22,1.28,.36,1);padding-left:calc(11.4vw - var(--p)/2);margin-top:-1px}
+.rail__items li{--bl:.1;--bt:.09;--bw:.8;--bh:.82;--fw:calc(var(--H) * var(--bw) / var(--bh));
+  width:var(--p);margin:0;padding-top:20px;height:calc(var(--H) + 20px);transition:width .9s var(--spring),margin .9s var(--spring);
+  background:radial-gradient(closest-side,rgba(0,0,0,.16),transparent) 50% 15px/3.4vw 9px no-repeat}
+.rail__items li::after{width:3.6vw;margin-left:-1.8vw;top:10px;box-shadow:0 2px 2px -1px rgba(0,0,0,.18)}
+.rail__items li .g{position:absolute;top:20px;left:50%;width:var(--fw);height:var(--H);margin-left:calc(var(--fw) / -2);overflow:hidden;
+  transform:perspective(1600px) rotateY(var(--ry));transform-origin:50% 0;transition:transform 1s var(--spring)}
+.rail__items li .g img{position:absolute;max-width:none;width:calc(var(--H) / var(--bh));height:auto;
+  left:calc(var(--H) * var(--bl) / var(--bh) * -1);top:calc(var(--H) * var(--bt) / var(--bh) * -1);clip-path:none;margin:0}
+.rail__items:has(.is-hot) li{width:var(--q)}
+.rail__items li.is-hot{width:calc(var(--fw) + 2.6vw);margin:0 .4vw;z-index:3}
+.rail__items li.is-hot .g{transform:perspective(1600px) rotateY(0deg) translateZ(70px)}
 .hero__caption{right:14%;bottom:17%;font-size:9px}
 @media (max-width:820px){
   .rail{left:4%;right:4%;top:24%}
-  .rail__items{--s:16vw;--p:10.6vw;padding-left:3vw}
-  .rail__items:has(.is-hot) li{margin-right:calc(6vw - var(--s))}
-  .rail__items li.is-hot{width:36vw;margin:0 .5vw 0 1vw}
-  .rail__items li:has(+ .is-hot){margin-right:calc(6vw - var(--s))}
+  .rail__items{--H:min(26vh,56vw);--p:10.6vw;--q:3.4vw;padding-left:3vw}
+  .rail__items li.is-hot{width:min(calc(var(--fw) + 2vw),62vw);margin:0 .5vw}
+  .rail__items li::after{width:6vw;margin-left:-3vw}
+  .rail__items li{background-size:6vw 8px}
   .hero__caption{right:var(--pad);bottom:22%}
 }
-.rail__items li img{clip-path:inset(8% var(--cr,0%) 0 var(--cl,0%))}
+@media (prefers-reduced-motion:reduce){.rail__items li,.rail__items li .g{transition:none}}
