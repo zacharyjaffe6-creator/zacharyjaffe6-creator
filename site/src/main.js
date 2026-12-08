@@ -167,11 +167,12 @@ document.querySelectorAll('.shelf').forEach((sec) => {
   sec.innerHTML = `
     <header class="shelf__head rv"><div><p class="eyebrow">${eye}</p><h2 class="shelf__title">${title}</h2></div><a class="underlined" href="${all}" target="_blank" rel="noopener">Alle ansehen</a></header>
     <div class="shelf__track">${items.map((it) => `
-      <a class="card rv" href="${it.url}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" decoding="async" draggable="false" /></div><p class="card__name">${esc(it.title)}</p><p class="price">${priceHtml(it)}</p></a>`).join('')}</div>
+      <a class="card rv" href="${it.url}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" decoding="async" draggable="false" /></div><p class="card__name">${esc(it.title)}</p><p class="price">${priceHtml(it)}</p></a>`).join('')}
+      <a class="card card--all rv" href="${all}" target="_blank" rel="noopener" draggable="false"><div class="card__img"><span class="card__allin"><span class="card__allt">${title}</span><span class="underlined">Alle ansehen</span></span></div></a></div>
     <button class="shelf__next" type="button" aria-label="Suivant">›</button>`;
   const track = $('.shelf__track', sec);
   $('.shelf__next', sec).addEventListener('click', () => {
-    const w = track.querySelector('.card').offsetWidth + 20;
+    const w = track.querySelector('.card').offsetWidth + 22;
     track.scrollBy({ left: w * 2, behavior: 'smooth' });
   });
   // glisser à la souris
