@@ -40,7 +40,8 @@ shop.hero.forEach((it) => {
   li.tabIndex = 0;
   li.dataset.name = `${it.title} — ${money(it.price)}`;
   li.setAttribute('aria-label', it.title);
-  li.innerHTML = `<span class="g"><img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" /></span>`;
+  li.innerHTML = `<span class="s"><span class="nk"></span><span class="w"><span class="hg"></span><span class="g"><img src="${IMG(it.image)}" alt="${esc(it.title)}" width="450" height="450" decoding="async" draggable="false" /></span></span></span>`;
+  if (/pant|short|jogger|hose/i.test(it.title)) li.classList.add('clip'); // bas : cintre à pinces
   li.dataset.url = it.url;
   railItems.append(li);
   // cadrage CSS : clip-path sur l'emprise réelle du produit (fichier non modifié) pour que le fond d'une photo ne masque pas sa voisine
