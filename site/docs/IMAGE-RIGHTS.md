@@ -110,3 +110,9 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 
 ## Vues multiples des produits (9 décembre 2026)
 - `public/img/vues/<produit>/` : vues publiques du même produit, récupérées comme un visiteur depuis le JSON produit public de snstore.ch (`scripts/fetch-vues.cjs`), pour 33 produits (113 vues ; un produit sans page publique, les autres n'ont qu'une vue). Photos de SN Store : à faire valider avant mise en ligne publique. Affichées dans le viewer multi-angles de la fiche produit.
+
+## Passe 8A — catalogue complet (09.12.2026)
+- **Source** : JSON public de la boutique (`https://snstore.ch/products.json`, lu comme un visiteur, sans connexion), relevé les 07–08.12.2026 et enregistré dans `data/catalog.json` (364 produits, 362 disponibles). Le 09.12.2026 l'adresse a répondu « 429 — retry-after: 60 » : pas d'insistance, le relevé du 07–08.12 est utilisé tel quel.
+- **Images** : première photo de chaque produit, téléchargée depuis `cdn.shopify.com` (largeur 1200), convertie en WebP 1200 px (`public/img/c/`) et en vignette 400 px (`public/img/c/t/`) par `scripts/build-catalogue.py`. 22 Mo au total. Les photos d'origine ne sont pas modifiées.
+- **Stickers** : `public/img/sticker/` (chaussettes), détourage par contour fermé (`scripts/derive-sticker.cjs`) à partir des photos de `public/img/p/`.
+- **Droits** : toutes ces photos appartiennent à SN Store ou aux marques. À faire valider par SN Store avant toute mise en ligne publique ; l'aperçu reste protégé par mot de passe.

@@ -1,4 +1,5 @@
 // Refonte B : chaussures et accessoires avancent le long d'un grand arc (MotionPath), le produit actif pousse le précédent
+import { loadCatalogue } from './catalogue.js';
 import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -21,7 +22,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     ['rugs', 'Rugs', rest.filter((it) => it.category === 'accessoires' && isRug(it))],
     ['acc', 'Accessoires', rest.filter((it) => it.category === 'accessoires' && !isRug(it))],
   ].filter((g) => g[2].length);
-  const cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
+  const cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pad = (n) => String(n).padStart(2, '0');
 
   const toast = document.createElement('div'); toast.className = 'atoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.append(toast);
@@ -103,6 +104,9 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       if (b && !b.disabled) { const it = items[st.cur], sz = b.textContent; b.classList.add('is-on'); cart && cart.addToCart(it, sz === 'One Size' ? '' : sz, lis[st.cur]); notify(it, sz); return; }
       if (e.target.closest('.arc__all')) {
         st.grid = !st.grid; sec.classList.toggle('is-grid', st.grid); q('.arc__grid').hidden = !st.grid;
+        if (st.grid && !st.full) { st.full = true; // « Alle anzeigen » : tout le catalogue de la catégorie
+          loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), want = { sneakers: (x) => x.category === 'sneakers', caps: (x) => x.category === 'casquettes', rugs: (x) => x.category === 'accessoires' && isRug(x), acc: (x) => x.category === 'accessoires' && !isRug(x) }[key];
+            q('.arc__grid').insertAdjacentHTML('beforeend', cat.filter((x) => want && want(x) && !have.has(x.handle)).map((it) => `<a class="acard acard--cat" href="${it.url}"><span class="acard__img"><img src="${IMG(it.thumb)}" alt="" loading="lazy" decoding="async" /></span><b>${esc(it.title)}</b><span>${money(it.price)}</span></a>`).join('')); st.measure(); lenis && lenis.resize && lenis.resize(); }); }
         const btn = q('.arc__all'); btn.textContent = st.grid ? 'Zurück zum Bogen' : 'Alle anzeigen'; btn.setAttribute('aria-expanded', st.grid);
         st.measure(); dispatchEvent(new Event('resize')); lenis && lenis.resize && lenis.resize();
         const y = sec.offsetTop; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);

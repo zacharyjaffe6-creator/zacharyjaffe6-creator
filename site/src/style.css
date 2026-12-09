@@ -1265,3 +1265,11 @@ a.cell{display:block}
 @keyframes wall{to{transform:translate3d(0,-50%,0)}}
 @media (prefers-reduced-motion:reduce){.wall__roll,.ava--spin::before,.prof__open.is-open i{animation:none}.flip__in,.ptabs__line{transition:none}}
 .arc img[src*="/img/p/sn-zuerich-crew-socks"]{mix-blend-mode:multiply;filter:none!important;box-shadow:none!important}
+
+/* ---------- Passe 8A ---------- */
+.cell img,.acard--cat img{transition:opacity .45s}
+.more{display:block;height:1px}
+/* chaussettes et produits clairs en « sticker » : liseré blanc de 4 px autour de la forme + ombre douce */
+img[src*="/img/sticker/"]{mix-blend-mode:normal!important;background:none!important;box-shadow:none!important;object-fit:contain!important;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(0 8px 14px rgba(0,0,0,.2))!important}
+button.more{display:block;height:auto;margin:22px auto 0;padding:13px 26px;border:1px solid #111;border-radius:999px;background:none;color:#111;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+button.more:hover,button.more:focus-visible{background:#111;color:#fff}

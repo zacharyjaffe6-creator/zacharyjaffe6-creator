@@ -15,7 +15,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const seen = new Map();
   all.forEach((it) => { if (it.category === 'vetements' && !seen.has(it.handle)) seen.set(it.handle, it); });
   const items = [...seen.values()];
-  const cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
+  const cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const q = (s) => sec.querySelector(s);
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
 

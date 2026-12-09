@@ -6,7 +6,7 @@ const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 't
 
 export function initRich({ shop, IMG, money, esc, reduce, cart }) {
   const uniq = new Map(); Object.values(shop).forEach((v) => (Array.isArray(v) ? v : [v]).forEach((it) => it && it.handle && it.image && !uniq.has(it.handle) && uniq.set(it.handle, it)));
-  const all = [...uniq.values()], cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
+  const all = [...uniq.values()], cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pick = (re, cat) => all.find((x) => re.test(x.handle)) || all.find((x) => x.category === cat);
 
   // ---------- Look der Woche ----------

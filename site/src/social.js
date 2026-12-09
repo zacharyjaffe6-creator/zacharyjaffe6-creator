@@ -4,6 +4,7 @@ import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
 import { createElement, Disc3, MapPin, Mail, LayoutGrid, Tag, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
 import reels from './reels.json';
+import { loadCatalogue } from './catalogue.js';
 import vues from './vues.json';
 
 const ic = (I) => { const el = createElement(I); el.setAttribute('aria-hidden', 'true'); return el.outerHTML; };
@@ -38,9 +39,10 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   // carte produit qui se retourne en 3D : vue de dos si elle existe, sinon prix et tailles
   const shopItems = all.filter((x) => x.title && x.image && x.url), isRug = (x) => /rug|teppich/i.test(x.title);
   const flipCard = (it, k, _a, extra = '') => { const vs = vues[it.handle], back = vs && vs.length > 1 ? vs[1] : null, sz = (it.sizes_available || []).slice(0, 6).map((z) => String(z).replace(/^EU\s*/, '')).join(' · ');
-    return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}</span>
+    return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.thumb || it.image)}" decoding="async" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}</span>
       <span class="flip__b${back ? ' has-back' : ''}">${back ? `<img src="${IMG(back)}" alt="" loading="lazy" />` : ''}<span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span>${back || !sz ? '' : `<small>${esc(sz)}</small>`}</span></span></span></a>`; };
   // Explorer : mosaïque de produits (un post par produit, ouvert en modale) et de reels
+  { const seenP = new Set(); posts.forEach((p) => { p.items = p.items.filter((it) => !seenP.has(it.handle) && seenP.add(it.handle)); }); for (let k = posts.length - 1; k >= 0; k--) if (!posts[k].items.length) posts.splice(k, 1); posts.forEach((p, k) => { p.i = k; }); }
   const feedPosts = posts.slice(), inFeed = new Set(feedPosts.map((p) => p.items[0].handle));
   const xp = all.filter((x) => !inFeed.has(x.handle)).slice(0, 14).map((it, k) => ({ i: feedPosts.length + k, items: [it], cap: it.title, liked: false })); posts.push(...xp);
   const caption = (t) => esc(t).replace(/#[\p{L}\d]+/gu, (h) => `<span class="tagh">${h}</span>`);
@@ -90,7 +92,21 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
       <div class="prof__grid" data-pane="tagged" hidden><a class="cell tg" href="#feature"><img src="${IMG(shop.feature[0].image)}" alt="" loading="lazy" /><span class="tg__l">${ic(Tag)}Look der Woche</span></a>${shop.look.map((it) => `<a class="cell tg" href="${it.url}"><img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" loading="lazy" /><span class="tg__l">${ic(Tag)}${esc(it.title.split(' – ')[0])}</span></a>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
-  document.querySelectorAll('#social .sk img').forEach((im) => { const ok = () => im.parentElement.classList.remove('sk'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
+  const skWatch = (root) => root.querySelectorAll('.sk').forEach((cell) => { const im = cell.querySelector('img'); if (!im || cell.dataset.w) return; cell.dataset.w = 1; const ok = () => cell.classList.remove('sk'); if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
+  skWatch(host);
+  // catalogue complet : Explorer et profil se remplissent par paquets à l'approche du bas de la grille
+  let loadAllExplore = null;
+  loadCatalogue(IMG).then((cat) => { const extra = cat.filter((x) => !uniq.has(x.handle)); if (!extra.length) return; extra.forEach((x) => uniq.set(x.handle, x));
+    const nb = host.querySelector('.prof__nums b'); if (nb) nb.textContent = shopItems.length + extra.length;
+    // bouton « Mehr anzeigen » (24 par clic) : la page ne s'allonge que si le visiteur le demande ; un filtre charge tout le reste d'un coup
+    const fill = (grid, cls) => { let i = 0; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'more'; grid.after(btn);
+      const label = () => { btn.textContent = `Mehr anzeigen (${extra.length - i})`; };
+      const add = (n) => { const f = host.querySelector('.chip.on')?.dataset.f || 'all', base = grid.children.length; if (i >= extra.length) return;
+        grid.insertAdjacentHTML('beforeend', extra.slice(i, i + n).map((it, k) => flipCard(it, base + k, null, cls(base + k))).join('')); i += n;
+        if (grid.classList.contains('explore__grid')) [...grid.children].slice(base).forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
+        skWatch(grid); lenis && lenis.resize && lenis.resize(); if (i >= extra.length) btn.remove(); else label(); };
+      label(); btn.addEventListener('click', () => add(24)); return add; };
+    loadAllExplore =     fill(host.querySelector('.explore__grid'), (k) => ` xc${k % 7 === 2 ? ' cell--big' : ''} sk`); fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
 
   const cards = [...host.querySelectorAll('.feed__grid .post')];
   if (reduce || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('in'));
@@ -107,7 +123,8 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   drawSaved();
   sb.addEventListener('click', () => { sl.hidden = !sl.hidden; sb.setAttribute('aria-expanded', !sl.hidden); });
 
-  const reelTo = (i) => { const sc = document.querySelector('.reels__scroll'), r = sc && sc.children[Math.max(0, Math.min(sc.children.length - 1, i))]; if (r) sc.scrollTo({ left: r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
+  const reelTo = (i) => { const sc = document.querySelector('.reels__scroll'), r = sc && sc.children[Math.max(0, Math.min(sc.children.length - 1, i))]; if (!r) return; const left = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2)); gsap.killTweensOf(sc);
+    if (reduce) { sc.scrollLeft = left; return; } sc.style.scrollSnapType = 'none'; gsap.to(sc, { scrollLeft: left, duration: .55, ease: 'power3.out', overwrite: true, onComplete: () => { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); };
   // produits proposés avec chaque reel (choisis à l'œil : marque ou type de pièce visible)
   const reelItems = (r) => { const th = all.filter((x) => x.title && /thug club/i.test(`${x.vendor} ${x.title}`)); return (['03', '04', '05'].includes(String(r.n).padStart(2, '0')) && th.length ? th : by('sneakers')).slice(0, 4); };
   const sheet = document.createElement('div'); sheet.className = 'rsheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Produkte zum Reel'); document.body.append(sheet);
@@ -117,10 +134,10 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.rsheet__x') || e.target.closest('a')) closeSheet(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
   // Entdecken : chips qui filtrent la mosaïque avec réorganisation animée (Flip) ; aperçu muet des vidéos au survol
-  { const grid = host.querySelector('.explore__grid'), cells = [...grid.children];
+  { const grid = host.querySelector('.explore__grid');
     host.querySelector('.chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c || c.classList.contains('on')) return; const f = c.dataset.f;
       host.querySelectorAll('.chip').forEach((b) => { b.classList.toggle('on', b === c); b.setAttribute('aria-pressed', b === c); });
-      const st = reduce ? null : Flip.getState(cells); cells.forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
+      if (f !== 'all' && loadAllExplore) loadAllExplore(1e4); const cells = [...grid.children], st = reduce || cells.length > 90 ? null : Flip.getState(cells); cells.forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
       st && Flip.from(st, { duration: .55, ease: 'power3.inOut', absolute: true, stagger: .008, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: .8, duration: .25 }) }); });
     grid.addEventListener('pointerover', (e) => { const c = e.target.closest('.cell--reel'); if (!c || c.querySelector('video') || e.pointerType === 'touch' || reduce) return; const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.dataset.v; c.append(v); v.play().catch(() => {}); });
     grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.cell--reel'); if (c && !c.contains(e.relatedTarget)) c.querySelector('video')?.remove(); }); }
