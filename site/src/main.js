@@ -6,6 +6,7 @@ import { content } from './content.js';
 import shop from './shop.json';
 import { initFil } from './fil.js';
 import { initArcs } from './arc.js';
+import { initSocial } from './social.js';
 import { initFiche } from './fiche.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -159,6 +160,7 @@ if (!reduce) document.querySelectorAll('.shelf__track').forEach((tr) => {
 const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
+initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 

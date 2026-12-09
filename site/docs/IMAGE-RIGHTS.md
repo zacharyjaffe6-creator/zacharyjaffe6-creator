@@ -95,3 +95,10 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 ## Passe 12 — crédits
 - Jambe de la section « paires au pied » : **illustration générée** (aucune personne réelle).
 - Paires détourées : versions dérivées dans `public/img/fit/`, originaux intacts.
+
+## Passe « réseau social » (9 décembre 2026) — à faire valider par SN Store avant toute mise en ligne publique
+- **Posts du feed et grille du profil** : uniquement les photos produits déjà présentes dans `public/img/p/` (mêmes réserves que ci-dessus). Légendes rédigées pour la maquette, à remplacer par celles de la boutique.
+- **TikTok** : tentative avec `yt-dlp` sur `https://www.tiktok.com/@sneakerszh.ch` puis `https://www.tiktok.com/@snstore.ch`, sans connexion. Aucune vidéo récupérée (yt-dlp n'a pas pu lister les comptes), aucun contournement tenté. `src/reels.json` est vide, la section Reels ne s'affiche pas.
+- **Instagram** : non consulté pendant cette passe.
+- **Compteurs** : aucun chiffre d'abonnés ni de mentions « j'aime » affiché ; « Beiträge » compte les posts réellement présents sur la page.
+- **Icônes** : Lucide (licence ISC). Aucun logo, nom ou icône d'un réseau social tiers.

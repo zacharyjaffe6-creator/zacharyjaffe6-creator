@@ -53,6 +53,15 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     await pg.locator(`#arc-${id} .arc__all`).click(); await pg.waitForTimeout(1100);
     ok(`Arc ${id}: grille « Alle anzeigen » complète puis retour`,g===a.n&&(await pg.locator(`#arc-${id} .acard:visible`).count())===0,`${g}/${a.n}`);
   }
+  // social : double-clic = cœur, signet = Gespeichert
+  await pg.evaluate(()=>document.querySelector('#feed .post').scrollIntoView({block:'center'})); await pg.waitForTimeout(1500);
+  await pg.locator('#feed .post').first().locator('.post__media').dblclick({position:{x:200,y:200}}); await pg.waitForTimeout(250);
+  const hv=await pg.locator('#feed .post').first().locator('.post__heart').evaluate(e=>+getComputedStyle(e).opacity); await pg.waitForTimeout(900);
+  ok('Feed: double-clic = cœur qui pulse + « Gefällt 1 Mal »',hv>.3&&(await pg.locator('#feed .post.is-liked').count())===1&&/Gefällt 1 Mal/.test(await pg.locator('#feed .post').first().locator('.post__likes').textContent()),'cœur '+hv.toFixed(2));
+  const t0=await pg.locator('#feed .post').first().locator('.post__slide img').first().getAttribute('alt');
+  await pg.locator('#feed .post').first().locator('.save').click(); await pg.waitForTimeout(500); await pg.locator('#savedBtn').click(); await pg.waitForTimeout(400);
+  ok('Feed: signet = produit dans « Gespeichert » (header)',(await pg.textContent('#savedN'))==='1'&&(await pg.locator('#savedList:visible').textContent()).includes(t0),t0);
+  await pg.locator('#savedBtn').click();
   // 4 feature parallax
   const ft=await pg.evaluate(()=>document.querySelector('#feature').offsetTop);
   const tf=[]; for(const o of [-500,-200,100]){await pg.evaluate(y=>scrollTo(0,y),ft+o); await pg.waitForTimeout(700); tf.push(await pg.evaluate(()=>document.querySelector('#featureImg').style.transform));}

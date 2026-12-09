@@ -147,5 +147,12 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) bar2.querySelectorAll(`.story[href="#${en.target.id}"]`).forEach((a) => a.classList.add('seen')); }), { rootMargin: '-50% 0px -50% 0px' });
     st.forEach(([, h]) => { const el = h !== '#fil' && document.querySelector(h); if (el) io.observe(el); });
   }
-  return { update, measure };
+  const showByHandle = (h) => { // appelé par les étiquettes produit du feed
+    const i = items.findIndex((x) => x.handle === h); if (i < 0) return false;
+    if (mobile) stage.scrollLeft = off[i] - vw / 2;
+    const y = sec.offsetTop + (mobile ? 0 : Math.min(travel, Math.max(0, off[i] - vw / 2)));
+    lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
+    setTimeout(() => show(lis[i]), 120); return true;
+  };
+  return { update, measure, showByHandle };
 }
