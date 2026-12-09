@@ -116,6 +116,12 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     await sp.keyboard.press('Escape'); await sp.waitForTimeout(300);
     const s5=await sp.evaluate(()=>({hid:document.querySelector('.sv').hidden,seen:document.querySelector('.story').classList.contains('seen'),ring:getComputedStyle(document.querySelector('.story .story__ring')).backgroundColor}));
     ok('Stories: Échap ferme, anneau gris une fois vu',s5.hid&&s5.seen&&s5.ring==='rgb(207, 203, 195)',JSON.stringify(s5));
+    await sp.reload(); await sp.waitForTimeout(1500); ok('Stories: « vue » mémorisée après rechargement',await sp.evaluate(()=>document.querySelector('.story').classList.contains('seen')&&!document.querySelectorAll('.story')[1].classList.contains('seen')));
+    const ex=await sp.evaluate(()=>{const c=[...document.querySelectorAll('.explore__grid .cell')],w=c.map(x=>x.getBoundingClientRect().width),m=Math.min(...w);return{n:c.length,big:w.filter(x=>x>m*1.8).length,reels:document.querySelectorAll('.explore__grid .cell--reel svg').length,over:document.documentElement.scrollWidth>innerWidth}});
+    ok('Explorer: mosaïque, une tuile sur cinq double, icône vidéo sur les reels',ex.n>=15&&ex.big>=3&&ex.reels===5&&!ex.over,JSON.stringify(ex));
+    await sp.locator('.explore__grid .cell:not(.cell--reel)').first().click(); await sp.waitForTimeout(400);
+    ok('Explorer: clic = modale',await sp.evaluate(()=>!document.querySelector('.pmodal').hidden&&!!document.querySelector('.pmodal .post')));
+    await sp.locator('.pmodal__x').click(); await sp.waitForTimeout(200);
     await sp.locator('.story').nth(2).click(); await sp.waitForTimeout(400); for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(150);}
     await sp.locator('.sv__opt').first().click(); await sp.waitForTimeout(1000);
     const s6=await sp.evaluate(()=>({q:document.querySelector('.sv__poll b')?.textContent,p:[...document.querySelectorAll('.sv__opt em')].map(x=>x.textContent)}));

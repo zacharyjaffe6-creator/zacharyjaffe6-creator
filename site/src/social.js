@@ -32,6 +32,9 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     [by('sneakers').slice(5, 8), 'Drei Silhouetten für jeden Tag. Welche trägst du zuerst? #sneakers #newbalance #zürich'],
     [by('casquettes').slice(3, 6), 'Caps mit Charakter, frisch eingetroffen. #caps #streetwear #snstore'],
   ].filter((p) => p[0].length).map(([items, cap], i) => ({ i, items, cap, liked: false }));
+  // Explorer : mosaïque de produits (un post par produit, ouvert en modale) et de reels
+  const feedPosts = posts.slice(), inFeed = new Set(feedPosts.map((p) => p.items[0].handle));
+  const xp = all.filter((x) => !inFeed.has(x.handle)).slice(0, 14).map((it, k) => ({ i: feedPosts.length + k, items: [it], cap: it.title, liked: false })); posts.push(...xp);
   const caption = (t) => esc(t).replace(/#[\p{L}\d]+/gu, (h) => `<span class="tagh">${h}</span>`);
   const postHtml = (p) => `<article class="post" data-p="${p.i}">
     <header class="post__head"><span class="ava ava--ring"><b>SN</b></span><span class="post__who"><b>${esc(who)}</b><small>Zürich</small></span><button class="pb post__more" type="button" aria-label="Im Shop ansehen">${ic(Ellipsis)}</button></header>
@@ -56,15 +59,16 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     <div class="reel__side"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><a class="pb" href="${r.url}" target="_blank" rel="noopener" data-ext aria-label="Original ansehen">${ic(MessageCircle)}</a><button class="pb share" type="button" aria-label="Teilen" data-url="${r.url}">${ic(Send)}</button><button class="pb snd" type="button" aria-label="Ton einschalten" aria-pressed="false">${ic(VolumeX)}</button></div>
     <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div></div>`;
 
-  host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${posts.map(postHtml).join('')}</div></section>
+  host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
+    <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2><div class="explore__grid">${(() => { const t = xp.map((p) => `<button class="cell sk" type="button" data-p="${p.i}" aria-label="${esc(p.items[0].title)} öffnen"><img src="${IMG(p.items[0].image)}" alt="" loading="lazy" /></button>`); reels.forEach((r, i) => t.splice(Math.min(t.length, 2 + i * 3), 0, `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
     ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
     <section class="prof" id="profil" aria-label="Profil">
       <header class="prof__head"><span class="ava ava--xl ava--ring"><b>SN</b></span><div><h2 class="prof__name">${esc(who)}</h2>
-        <p class="prof__nums"><span><b>${posts.length + reels.length}</b> Beiträge</span></p>
+        <p class="prof__nums"><span><b>${feedPosts.length + reels.length}</b> Beiträge</span></p>
         <p class="prof__bio"><b>SN Zürich</b><br />${address.map(esc).join(', ')}<br />${esc(hours)}</p>
         <a class="prof__follow" href="${follow}" target="_blank" rel="noopener" data-ext>Folgen</a></div></header>
       <div class="prof__hl">${[['Store', '#about', by('accessoires')[0]], ['Releases', '#feed', by('sneakers')[1]], ['Sneakers', '#arc-sneakers', by('sneakers')[0]], ['Caps', '#arc-caps', by('casquettes')[0]]].map(([l, h, it]) => `<a class="hl" href="${h}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</a>`).join('')}</div>
-      <div class="prof__grid">${posts.map((p) => `<button class="cell sk" type="button" data-p="${p.i}" aria-label="Beitrag öffnen"><img src="${IMG(p.items[0].image)}" alt="" loading="lazy" /></button>`).join('')}${reels.map((r, i) => `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`).join('')}</div>
+      <div class="prof__grid">${feedPosts.map((p) => `<button class="cell sk" type="button" data-p="${p.i}" aria-label="Beitrag öffnen"><img src="${IMG(p.items[0].image)}" alt="" loading="lazy" /></button>`).join('')}${reels.map((r, i) => `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
   document.querySelectorAll('#social .sk img').forEach((im) => { const ok = () => im.parentElement.classList.remove('sk'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });

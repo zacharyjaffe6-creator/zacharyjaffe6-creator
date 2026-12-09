@@ -9,6 +9,9 @@ export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo 
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Stories');
   document.body.appendChild(root);
   const drop = Date.now() + 3 * 864e5; // démonstration : « Drop in 3 Tagen »
+  // stories « vues » mémorisées d'une visite à l'autre (ce navigateur uniquement)
+  const KEY = 'sn-stories-vues'; let seen = new Set(); try { seen = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+  groups.forEach((G, i) => seen.has(G.label) && bar.children[i]?.classList.add('seen'));
   let g = 0, s = 0, t = 0, last = 0, raf = 0, paused = false, opener = null, tick = 0;
 
   const extra = (sl) => {
@@ -28,7 +31,7 @@ export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo 
         <div class="sv__slide">${slideHtml(sl)}</div>
         <button class="sv__more" type="button">Alle ansehen</button></div>
       <button class="sv__nav sv__nav--n" type="button" aria-label="Nächste Story">${ic(ChevronRight)}</button>`;
-    t = 0; cd(); bar.children[g]?.classList.add('seen');
+    t = 0; cd(); bar.children[g]?.classList.add('seen'); try { seen.add(G.label); localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {}
   }
   const cd = () => { const el = root.querySelector('.sv__cd'); if (!el) return; let r = Math.max(0, drop - Date.now()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4), sec = Math.floor((r - m * 6e4) / 1e3);
     el.innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [sec, 'Sek']].map(([n, l]) => `<span><b>${String(n).padStart(2, '0')}</b>${l}</span>`).join(''); };
