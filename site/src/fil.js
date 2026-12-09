@@ -146,7 +146,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     return { label, href, thumb: it, slides };
   });
   const goTo = (h) => { const el = document.querySelector(h); if (!el || el === sec) return; lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
-  const sv = initStories({ bar: bar2, groups, img: cut, money, esc, reduce, lenis, goTo });
+  const sv = initStories({ bar: bar2, groups, img: cut, photo: (it) => IMG(it.image), money, esc, reduce, lenis, goTo });
   bar2.addEventListener('click', (e) => { const a = e.target.closest('.story'); if (!a) return; e.preventDefault(); sv.open([...bar2.children].indexOf(a), a); });
   const showByHandle = (h) => { // appelé par les étiquettes produit du feed
     const i = items.findIndex((x) => x.handle === h); if (i < 0) return false;

@@ -4,7 +4,7 @@ import { createElement, X, ChevronLeft, ChevronRight } from 'lucide';
 const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
 const DUR = 5000;
 
-export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo }) {
+export function initStories({ bar, groups, img, photo, money, esc, reduce, lenis, goTo }) {
   const root = document.createElement('div'); root.className = 'sv'; root.hidden = true;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Stories');
   document.body.appendChild(root);
@@ -19,9 +19,13 @@ export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo 
     if (sl.kind === 'poll') return `<div class="sv__poll"><b>Welche Farbe?</b><div class="sv__opts">${sl.opts.map((o, i) => `<button type="button" class="sv__opt" data-o="${i}"><i></i><span>${esc(o)}</span><em></em></button>`).join('')}</div></div>`;
     return '';
   };
-  const slideHtml = (sl) => `<div class="sv__media">${sl.it ? `<img src="${img(sl.it)}" alt="${esc(sl.it.title)}" draggable="false" />` : `<p class="sv__big">${esc(sl.text || '')}</p>`}</div>${extra(sl)}
+  const slideHtml = (sl) => `<div class="sv__media">${sl.it ? `<img src="${photo(sl.it)}" alt="${esc(sl.it.title)}" draggable="false" crossorigin="anonymous" />` : `<p class="sv__big">${esc(sl.text || '')}</p>`}</div>${extra(sl)}
     ${sl.it ? `<a class="sv__sticker" href="${sl.it.url}"><b>${esc(sl.it.title)}</b><span>${money(sl.it.price)}</span></a>` : ''}`;
 
+  // couleur dominante du produit (hors fond clair de la photo) pour un fond doux en dégradé
+  const tone = (im) => { try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g2 = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx > 225 && mx - mn < 18) continue; r += d[i]; g2 += d[i + 1]; b += d[i + 2]; n++; }
+    return n ? `rgb(${Math.round(r / n)} ${Math.round(g2 / n)} ${Math.round(b / n)})` : ''; } catch (e) { return ''; } };
   function draw() {
     const G = groups[g], sl = G.slides[s];
     root.innerHTML = `<div class="sv__bg"></div>
@@ -31,7 +35,8 @@ export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo 
         <div class="sv__slide">${slideHtml(sl)}</div>
         <button class="sv__more" type="button">Alle ansehen</button></div>
       <button class="sv__nav sv__nav--n" type="button" aria-label="Nächste Story">${ic(ChevronRight)}</button>`;
-    t = 0; cd(); bar.children[g]?.classList.add('seen'); try { seen.add(G.label); localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {}
+    t = 0; cd(); const im = root.querySelector('.sv__media img'), sl0 = root.querySelector('.sv__slide');
+    if (im) { const go = () => { const c = tone(im); if (c && sl0.isConnected) sl0.style.setProperty('--c', c); }; im.complete && im.naturalWidth ? go() : im.addEventListener('load', go, { once: true }); } bar.children[g]?.classList.add('seen'); try { seen.add(G.label); localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {}
   }
   const cd = () => { const el = root.querySelector('.sv__cd'); if (!el) return; let r = Math.max(0, drop - Date.now()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4), sec = Math.floor((r - m * 6e4) / 1e3);
     el.innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [sec, 'Sek']].map(([n, l]) => `<span><b>${String(n).padStart(2, '0')}</b>${l}</span>`).join(''); };

@@ -137,6 +137,30 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     const a2=await sp.evaluate(()=>({on:[...document.querySelectorAll('.ang img')].findIndex(i=>i.classList.contains('on')),n:document.querySelector('.ang__n').textContent}));
     ok('Fiche: viewer multi-angles (vues du produit, vignettes, loupe au survol)',a0.n>=5&&a0.th===a0.n&&a0.on===0&&a0.loaded&&+lp>.9,JSON.stringify(a0)+' loupe '+lp);
     ok('Fiche: glisser change d\'angle, vignette choisit la vue',a1>=1&&a2.on===4&&a2.n.startsWith('5 /'),a1+' '+JSON.stringify(a2));
+    // 6A : stories avec la photo d'origine, produit entier
+    await sp.goto('http://localhost:4173/'); await sp.waitForTimeout(1500); const bad=[]; const ns=await sp.locator('.story').count();
+    for(let g=0;g<ns;g++){ await sp.evaluate((g)=>document.querySelectorAll('.story')[g].click(),g); await sp.waitForTimeout(250); const k=await sp.evaluate(()=>document.querySelectorAll('.sv__bars i').length);
+      for(let i=0;i<k;i++){ await sp.waitForTimeout(200); const r=await sp.evaluate(()=>{const im=document.querySelector('.sv__media img'); if(!im) return null; const a=im.getBoundingClientRect(),c=document.querySelector('.sv__slide').getBoundingClientRect(); return{src:im.getAttribute('src'),fit:getComputedStyle(im).objectFit,inside:a.top>=c.top-1&&a.bottom<=c.bottom+1&&a.left>=c.left-1&&a.right<=c.right+1,ok:im.naturalWidth>0,canvas:!!document.querySelector('.sv canvas')}});
+        if(r&&(!/img\/p\//.test(r.src)||/derive/.test(r.src)||r.fit!=='contain'||!r.inside||!r.ok||r.canvas)) bad.push(g+'/'+i+' '+JSON.stringify(r)); if(i<k-1) await sp.keyboard.press('ArrowRight'); }
+      await sp.keyboard.press('Escape'); await sp.waitForTimeout(120); }
+    ok('Stories: photo d\'origine partout (jamais le relief), produit entier',bad.length===0,bad.join(' | ').slice(0,300));
+    // 6A : fiche « post ouvert », similaires de la même famille, panier
+    for(const h of ['thug-club-basic-beanie-black','new-balance-740-ps-black-grey']){ await sp.goto('http://localhost:4173/#/p/'+h); await sp.waitForTimeout(900);
+      const sm=await sp.evaluate(()=>({k:[...document.querySelectorAll('#pdp .pcard')].map(a=>a.dataset.kind),cols:getComputedStyle(document.querySelector('#pdp .pdp__cards')).gridTemplateColumns.split(' ').length,t:document.querySelector('#pdp .pdp__name').textContent}));
+      ok('Fiche: similaires de la même catégorie ('+h.split('-').slice(0,2).join(' ')+')',sm.k.length>=3&&new Set(sm.k).size===1&&sm.cols===3&&(h.includes('beanie')?sm.k[0]==='beanie':sm.k[0]==='sneakers'),JSON.stringify(sm).slice(0,200)); }
+    const fp=await sp.evaluate(()=>{const c=document.querySelector('.pp').getBoundingClientRect(),m=document.querySelector('.pp__media').getBoundingClientRect(),s=document.querySelector('.pp__side').getBoundingClientRect();return{side:m.right<=s.left+1,who:document.querySelector('.pp__who b').textContent,follow:document.querySelector('.pp__follow').textContent,rows:[...document.querySelectorAll('.pc summary>span:nth-child(2) b')].map(x=>x.textContent),bar:document.querySelectorAll('.pp__bar .pb').length,dots:document.querySelectorAll('.ang__dots i').length,blur:getComputedStyle(document.querySelector('#pdp .pdp__bg')).filter,inV:c.top>=0&&c.bottom<=innerHeight}});
+    ok('Fiche: post ouvert (média à gauche, colonne avec Folgen, lignes dépliables, actions, fond flou)',fp.side&&fp.who==='snstore.ch'&&fp.follow==='Folgen'&&fp.rows.join()==='Material,Passform,Versand'&&fp.bar===4&&fp.dots===5&&/blur/.test(fp.blur)&&fp.inV,JSON.stringify(fp));
+    await sp.locator('#pdpSave').click(); const sv1=await sp.evaluate(()=>({t:document.querySelector('#pdpSave span').textContent,n:document.querySelector('#savedN').textContent}));
+    ok('Fiche: « Gespeichert » relié à la liste du header',sv1.t==='Gespeichert'&&sv1.n==='1',JSON.stringify(sv1));
+    await sp.locator('#pdp .sz:not(.is-out)').first().click(); await sp.locator('#pdpAdd').click(); await sp.waitForTimeout(2200);
+    const c1=await sp.evaluate(()=>({open:!document.querySelector('#drawer').hidden,h:document.querySelector('.drawer__h').textContent,th:document.querySelector('.ci__th').getBoundingClientRect().width,more:[...document.querySelectorAll('.drawer__rounds .story')].map(a=>a.dataset.kind),tot:document.querySelector('#drawerTotal').textContent,pay:document.querySelector('.drawer__pay').getBoundingClientRect().width/document.querySelector('.drawer__panel').getBoundingClientRect().width}));
+    ok('Panier: en-tête « Warenkorb (n) », miniature ronde 44 px, suggestions de la même catégorie, total, bouton pleine largeur',c1.open&&c1.h==='Warenkorb (1)'&&Math.round(c1.th)===44&&c1.more.length>=3&&new Set(c1.more).size===1&&/70/.test(c1.tot)&&c1.pay>.85,JSON.stringify(c1));
+    await sp.locator('.ci__p').click(); await sp.waitForTimeout(1200); const c2=await sp.evaluate(()=>({h:document.querySelector('.drawer__h').textContent,tot:document.querySelector('#drawerTotal').textContent,n:document.querySelector('#cartN').textContent}));
+    ok('Panier: quantité + met à jour le total',c2.h==='Warenkorb (2)'&&/140/.test(c2.tot)&&c2.n==='2',JSON.stringify(c2));
+    const rb=await sp.locator('.ci__row').boundingBox(); await sp.mouse.move(rb.x+rb.width*.5,rb.y+rb.height/2); await sp.mouse.down(); await sp.mouse.move(rb.x+rb.width*.5-200,rb.y+rb.height/2,{steps:8}); await sp.mouse.up(); await sp.waitForTimeout(900);
+    const c3=await sp.evaluate(()=>({empty:!!document.querySelector('.drawer__empty'),go:document.querySelector('.drawer__go')?.textContent,n:document.querySelector('#cartN').hidden}));
+    ok('Panier: glisser vers la gauche supprime, panier vide avec « Entdecke Neuheiten »',c3.empty&&c3.go==='Entdecke Neuheiten'&&c3.n,JSON.stringify(c3));
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(600);
     await sp.goto('http://localhost:4173/#/p/arach-ny-phobia-hoodie'); await sp.waitForTimeout(1500);
     await sp.close(); }
   const m=await b.newPage({viewport:{width:390,height:800},hasTouch:true,isMobile:true}); m.on('pageerror',e=>errs.push('M '+e));

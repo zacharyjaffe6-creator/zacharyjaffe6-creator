@@ -82,6 +82,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const sb = document.createElement('button'); sb.className = 'icon saved-btn'; sb.type = 'button'; sb.id = 'savedBtn'; sb.setAttribute('aria-label', 'Gespeichert'); sb.setAttribute('aria-expanded', 'false');
   sb.innerHTML = `${ic(Bookmark)}<span class="saved-n" id="savedN" hidden>0</span>`; cartBtn && cartBtn.before(sb);
   const sl = document.createElement('div'); sl.className = 'saved'; sl.id = 'savedList'; sl.hidden = true; document.body.append(sl);
+  addEventListener('sn:save', (e) => { const d = e.detail, it = d.it; if (d.query) { d.on = saved.has(it.handle); return; } d.on = !saved.has(it.handle); d.on ? saved.set(it.handle, it) : saved.delete(it.handle); drawSaved(); }); // la fiche produit partage la même liste
   const drawSaved = () => { const n = document.getElementById('savedN'); n.hidden = !saved.size; n.textContent = saved.size;
     sl.innerHTML = `<p class="saved__h">Gespeichert</p>${saved.size ? [...saved.values()].map((it) => `<a href="${it.url}"><img src="${IMG(it.image)}" alt="" /><span><b>${esc(it.title)}</b><small>${money(it.price)}</small></span></a>`).join('') : '<p class="saved__e">Noch nichts gespeichert. Tippe bei einem Beitrag auf das Lesezeichen.</p>'}`; };
   drawSaved();
