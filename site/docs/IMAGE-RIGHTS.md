@@ -109,4 +109,4 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - Légendes, vues et dates : non fournies, donc non affichées.
 
 ## Vues multiples des produits (9 décembre 2026)
-- `public/img/vues/<produit>/` : vues publiques du même produit, récupérées comme un visiteur depuis le JSON produit public de snstore.ch (`scripts/fetch-vues.cjs`), pour les 10 premiers produits. Photos de SN Store : à faire valider avant mise en ligne publique. Pas encore affichées sur le site.
+- `public/img/vues/<produit>/` : vues publiques du même produit, récupérées comme un visiteur depuis le JSON produit public de snstore.ch (`scripts/fetch-vues.cjs`), pour 33 produits (113 vues ; un produit sans page publique, les autres n'ont qu'une vue). Photos de SN Store : à faire valider avant mise en ligne publique. Affichées dans le viewer multi-angles de la fiche produit.

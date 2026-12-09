@@ -2,6 +2,7 @@
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
+import { initStories } from './stories.js';
 gsap.registerPlugin(Flip);
 
 const SAG = 14; // flèche du fil, en px
@@ -133,20 +134,20 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const find = (re) => all.find((x) => re.test(x.title)) || shop.accessories[0];
   const st = [['Neuheiten', '#feature', shop.arrivals[0]], ['Kleidung', '#fil', items[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]],
     ['Rugs', '#arc-rugs', find(/rug|teppich/i)], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', null]];
-  bar2.innerHTML = st.map(([l, h, it]) => `<a class="story" href="${h}"><span class="story__ring"><span class="story__th">${it ? `<img src="${cut(it)}" alt="" loading="lazy" />` : '<b>SN</b>'}</span></span><span class="story__l">${l}</span></a>`).join('');
-  bar2.addEventListener('click', (e) => {
-    const a = e.target.closest('.story'); if (!a) return; e.preventDefault();
-    const h = a.getAttribute('href'), el = document.querySelector(h) || document.querySelector(`[data-shelf="${h.slice(1)}"]`) || document.querySelector('#arrivals');
-    a.classList.add('seen');
-    if (el === sec) return; // déjà sur le fil
-    lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  const notes = { 0: 'Neue Drops', 2: 'Restock!' }; // petites notes au-dessus de certains ronds (démonstration)
+  bar2.innerHTML = st.map(([l, h, it], i) => `<a class="story${i === 0 ? ' story--new' : ''}" href="${h}" role="button" aria-label="Story ${l} öffnen">${notes[i] ? `<span class="story__note">${notes[i]}</span>` : ''}<span class="story__ring"><span class="story__th">${it ? `<img src="${cut(it)}" alt="" loading="lazy" />` : '<b>SN</b>'}</span></span><span class="story__l">${l}</span></a>`).join('');
+  const uniq = (l) => [...new Map(l.filter(Boolean).map((x) => [x.handle, x])).values()];
+  const pool = [shop.arrivals, items, shop.pin, shop.caps, all.filter((x) => /rug|teppich/i.test(x.title)), shop.accessories.filter((x) => !/rug|teppich/i.test(x.title))];
+  const pink = all.find((x) => /supraw-pink/.test(x.handle)), maple = all.find((x) => /supraw-maple/.test(x.handle));
+  const groups = st.map(([label, href, it], i) => {
+    const slides = pool[i] ? uniq(pool[i]).slice(0, 3).map((x) => ({ it: x })) : [{ text: 'SN Zürich. Sneakers, Kleidung und Caps an der Münstergasse.' }];
+    if (i === 0 && slides[1]) slides[1].kind = 'count';
+    if (i === 2 && pink && maple) slides.push({ it: pink, kind: 'poll', opts: ['Pink', 'Maple'] });
+    return { label, href, thumb: it, slides };
   });
-
-  // une story passe en « vue » quand sa section traverse le milieu de l'écran
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) bar2.querySelectorAll(`.story[href="#${en.target.id}"]`).forEach((a) => a.classList.add('seen')); }), { rootMargin: '-50% 0px -50% 0px' });
-    st.forEach(([, h]) => { const el = h !== '#fil' && document.querySelector(h); if (el) io.observe(el); });
-  }
+  const goTo = (h) => { const el = document.querySelector(h); if (!el || el === sec) return; lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const sv = initStories({ bar: bar2, groups, img: cut, money, esc, reduce, lenis, goTo });
+  bar2.addEventListener('click', (e) => { const a = e.target.closest('.story'); if (!a) return; e.preventDefault(); sv.open([...bar2.children].indexOf(a), a); });
   const showByHandle = (h) => { // appelé par les étiquettes produit du feed
     const i = items.findIndex((x) => x.handle === h); if (i < 0) return false;
     if (mobile) stage.scrollLeft = off[i] - vw / 2;

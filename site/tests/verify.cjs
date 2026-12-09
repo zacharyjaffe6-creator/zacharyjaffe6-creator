@@ -97,6 +97,42 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   ok('Bulle de chat fixe',await pg.evaluate(()=>getComputedStyle(document.querySelector('#chat')).position==='fixed'));
   const hs=await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth); ok('Desktop: pas de débordement horizontal',hs);
   // mobile
+  // stories : lecteur plein écran
+  { const sp=await b.newPage({viewport:{width:1440,height:810}}); sp.on('pageerror',e=>errs.push('S '+e)); await sp.goto('http://localhost:4173'); await sp.waitForTimeout(2500);
+    const s0=await sp.evaluate(()=>({n:document.querySelectorAll('.story').length,green:getComputedStyle(document.querySelector('.story--new .story__ring')).backgroundColor,notes:[...document.querySelectorAll('.story__note')].map(x=>x.textContent)}));
+    ok('Stories: anneau vert sur Neuheiten, notes au-dessus de ronds',s0.green==='rgb(31, 170, 89)'&&s0.notes.includes('Restock!')&&s0.notes.includes('Neue Drops'),JSON.stringify(s0));
+    await sp.locator('.story').first().click(); await sp.waitForTimeout(700);
+    const s1=await sp.evaluate(()=>{const c=document.querySelector('.sv__col').getBoundingClientRect();return{open:!document.querySelector('.sv').hidden,bars:document.querySelectorAll('.sv__bars i').length,ratio:c.width/c.height,sticker:!!document.querySelector('.sv__sticker b').textContent,blur:getComputedStyle(document.querySelector('.sv__bg')).backdropFilter,nb:document.querySelector('.sv__head small').textContent}});
+    ok('Stories: clic sur un rond → colonne 9:16, barres, sticker produit, fond flouté',s1.open&&s1.bars>=2&&Math.abs(s1.ratio-9/16)<.02&&s1.sticker&&/blur/.test(s1.blur)&&s1.nb.startsWith('1/'),JSON.stringify(s1));
+    await sp.waitForTimeout(5000);
+    const s2=await sp.evaluate(()=>({nb:document.querySelector('.sv__head small').textContent,cd:document.querySelectorAll('.sv__cd span').length,t:document.querySelector('.sv__count b')?.textContent}));
+    ok('Stories: avance automatique après 5 s, compte à rebours « Drop in 3 Tagen »',s2.nb.startsWith('2/')&&s2.cd===4&&s2.t==='Drop in 3 Tagen',JSON.stringify(s2));
+    const col=await sp.locator('.sv__col').boundingBox(); await sp.mouse.click(col.x+col.width*.8,col.y+col.height*.5); await sp.waitForTimeout(300);
+    const s3=await sp.evaluate(()=>document.querySelector('.sv__head small').textContent); await sp.mouse.click(col.x+col.width*.1,col.y+col.height*.5); await sp.waitForTimeout(300);
+    const s4=await sp.evaluate(()=>document.querySelector('.sv__head small').textContent);
+    ok('Stories: tap à droite = suivante, tap à gauche = précédente',s3.startsWith('3/')&&s4.startsWith('2/'),s3+' '+s4);
+    await sp.mouse.move(col.x+col.width*.5,col.y+col.height*.5); await sp.mouse.down(); await sp.waitForTimeout(700); const pz=await sp.evaluate(()=>document.querySelector('.sv').classList.contains('is-paused')); await sp.mouse.up();
+    ok('Stories: appui long = pause',pz);
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(300);
+    const s5=await sp.evaluate(()=>({hid:document.querySelector('.sv').hidden,seen:document.querySelector('.story').classList.contains('seen'),ring:getComputedStyle(document.querySelector('.story .story__ring')).backgroundColor}));
+    ok('Stories: Échap ferme, anneau gris une fois vu',s5.hid&&s5.seen&&s5.ring==='rgb(207, 203, 195)',JSON.stringify(s5));
+    await sp.locator('.story').nth(2).click(); await sp.waitForTimeout(400); for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(150);}
+    await sp.locator('.sv__opt').first().click(); await sp.waitForTimeout(1000);
+    const s6=await sp.evaluate(()=>({q:document.querySelector('.sv__poll b')?.textContent,p:[...document.querySelectorAll('.sv__opt em')].map(x=>x.textContent)}));
+    ok('Stories: sondage « Welche Farbe? », pourcentages après le vote',s6.q==='Welche Farbe?'&&s6.p[0]==='100 %'&&s6.p[1]==='0 %',JSON.stringify(s6));
+    await sp.keyboard.press('Escape');
+    // viewer multi-angles
+    await sp.goto('http://localhost:4173/#/p/adidas-ki6669'); await sp.waitForTimeout(2500);
+    const a0=await sp.evaluate(()=>({n:document.querySelectorAll('.ang img').length,th:document.querySelectorAll('.ang__thumbs button').length,on:[...document.querySelectorAll('.ang img')].findIndex(i=>i.classList.contains('on')),loaded:document.querySelector('.ang img.on')?.naturalWidth>0}));
+    const ab=await sp.locator('.ang').boundingBox(); await sp.mouse.move(ab.x+ab.width*.7,ab.y+ab.height*.5); await sp.waitForTimeout(300);
+    const lp=await sp.evaluate(()=>getComputedStyle(document.querySelector('.ang__loupe')).opacity);
+    await sp.mouse.down(); await sp.mouse.move(ab.x+ab.width*.7-160,ab.y+ab.height*.5,{steps:8}); const a1=await sp.evaluate(()=>[...document.querySelectorAll('.ang img')].findIndex(i=>i.classList.contains('on'))); await sp.mouse.up(); await sp.waitForTimeout(900);
+    await sp.locator('.ang__thumbs button').nth(4).click(); await sp.waitForTimeout(300);
+    const a2=await sp.evaluate(()=>({on:[...document.querySelectorAll('.ang img')].findIndex(i=>i.classList.contains('on')),n:document.querySelector('.ang__n').textContent}));
+    ok('Fiche: viewer multi-angles (vues du produit, vignettes, loupe au survol)',a0.n>=5&&a0.th===a0.n&&a0.on===0&&a0.loaded&&+lp>.9,JSON.stringify(a0)+' loupe '+lp);
+    ok('Fiche: glisser change d\'angle, vignette choisit la vue',a1>=1&&a2.on===4&&a2.n.startsWith('5 /'),a1+' '+JSON.stringify(a2));
+    await sp.goto('http://localhost:4173/#/p/arach-ny-phobia-hoodie'); await sp.waitForTimeout(1500);
+    await sp.close(); }
   const m=await b.newPage({viewport:{width:390,height:800},hasTouch:true,isMobile:true}); m.on('pageerror',e=>errs.push('M '+e));
   await m.goto('http://localhost:4173'); await m.waitForTimeout(3200);
   ok('Mobile: pas de débordement horizontal',await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),await m.evaluate(()=>document.documentElement.scrollWidth));

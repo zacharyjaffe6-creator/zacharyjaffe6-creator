@@ -1,5 +1,6 @@
 // Passe 13 — fiche produit immersive (vitrine en relief), transition d'élément partagé, panier animé.
 import gsap from 'gsap';
+import vues from './vues.json';
 export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   const all = new Map(); const add = (it) => { if (it && it.handle && it.image && !all.has(it.handle)) all.set(it.handle, it); };
   Object.values(shop).forEach((v) => (Array.isArray(v) ? v.forEach(add) : add(v)));
@@ -37,7 +38,28 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
       gsap.fromTo(pdp.querySelectorAll('.pdp__info .eyebrow,.pdp__price,.pdp__add,.pdp__ext'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, ease: EASE, stagger: .06, delay: .25 }); }
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { root: pdp, threshold: .2 }); pdp.querySelectorAll('.rvm,.pcard').forEach((e) => io.observe(e));
     const stage = pdp.querySelector('#pdpStage'), img = pdp.querySelector('.pdp__img');
+    const vs = vues[it.handle];
+    if (vs && vs.length > 1) return angles(stage, vs, it); // plusieurs vues : viewer multi-angles ; sinon relief
     import('./fiche3d.js').then((m) => m.mountRelief(stage, { map: cutSrc(it), depth: IMG(`img/derive/${base(it)}-d.jpg`), reduce })).then((d) => { if (cur !== it) return d(); dispose = d; img.classList.add('is-3d'); }).catch(() => {});
+  }
+  // Viewer multi-angles : glisser = changer d'angle (fondu, inertie), vignettes, loupe au survol.
+  function angles(stage, vs, it) {
+    stage.classList.add('has-angles');
+    stage.insertAdjacentHTML('beforeend', `<div class="ang" aria-roledescription="Ansichten">${vs.map((v, i) => `<img src="${IMG(v)}" alt="${esc(it.title)} – Ansicht ${i + 1}" draggable="false" class="${i ? '' : 'on'}" ${i ? 'loading="lazy"' : ''} />`).join('')}<span class="ang__loupe"></span><span class="ang__n">1 / ${vs.length}</span></div>
+      <div class="ang__thumbs">${vs.map((v, i) => `<button type="button" class="${i ? '' : 'on'}" data-a="${i}" aria-label="Ansicht ${i + 1}"><img src="${IMG(v)}" alt="" loading="lazy" /></button>`).join('')}</div>`);
+    const box = stage.querySelector('.ang'), imgs = [...box.querySelectorAll('img')], th = [...stage.querySelectorAll('.ang__thumbs button')], lp = box.querySelector('.ang__loupe'), n = vs.length;
+    let i = 0, acc = 0, sx = 0, lx = 0, lt = 0, v = 0, drag = false, raf = 0;
+    const set = (k) => { i = ((k % n) + n) % n; imgs.forEach((im, j) => im.classList.toggle('on', j === i)); th.forEach((b, j) => b.classList.toggle('on', j === i)); box.querySelector('.ang__n').textContent = `${i + 1} / ${n}`; lp.style.backgroundImage = `url("${IMG(vs[i])}")`; };
+    const STEP = 70, feed = (dx) => { acc += dx; while (acc <= -STEP) { acc += STEP; set(i + 1); } while (acc >= STEP) { acc -= STEP; set(i - 1); } };
+    box.addEventListener('pointerdown', (e) => { drag = true; cancelAnimationFrame(raf); sx = lx = e.clientX; lt = performance.now(); v = 0; acc = 0; stage.classList.add('is-drag'); box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect();
+      lp.style.left = `${e.clientX - r.left}px`; lp.style.top = `${e.clientY - r.top}px`; lp.style.backgroundPosition = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      if (!drag) return; const now = performance.now(), dx = e.clientX - lx; v = dx / Math.max(1, now - lt); lx = e.clientX; lt = now; feed(dx); });
+    const end = () => { if (!drag) return; drag = false; stage.classList.remove('is-drag'); if (reduce) return;
+      let last = performance.now(); const glide = (now) => { const dt = now - last; last = now; v *= Math.pow(.92, dt / 16); feed(v * dt); if (Math.abs(v) > .05 && cur === it) raf = requestAnimationFrame(glide); }; raf = requestAnimationFrame(glide); };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    stage.querySelector('.ang__thumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cancelAnimationFrame(raf); set(+b.dataset.a); } });
+    set(0);
   }
   const swap = (fn, el) => { if (!document.startViewTransition || reduce) return fn(); if (el) el.style.viewTransitionName = 'product'; const t = document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; fn(); }); return t; };
   function open(it, from, push = true) { cur = it; lenis && lenis.stop();

@@ -3,8 +3,10 @@
 const fs = require('fs'), shop = require('../src/shop.json');
 const all = new Map(); Object.values(shop).flatMap((v) => (Array.isArray(v) ? v : [v])).filter(Boolean).forEach((it) => all.has(it.handle) || all.set(it.handle, it));
 (async () => {
-  const out = {}, max = +process.argv[2] || 10;
+  let out = {}; try { out = JSON.parse(fs.readFileSync('src/vues.json', 'utf8')); } catch (e) {}
+  const max = +process.argv[2] || 10;
   for (const it of [...all.values()].slice(0, max)) {
+    if (out[it.handle]) continue; // déjà récupéré
     try {
       const r = await fetch(`https://snstore.ch/products/${it.handle}.json`, { headers: { 'user-agent': 'Mozilla/5.0' } });
       if (!r.ok) { console.log(it.handle, 'HTTP', r.status); continue; }

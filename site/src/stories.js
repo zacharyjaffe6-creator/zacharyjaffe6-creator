@@ -1,0 +1,65 @@
+// Lecteur de stories plein écran : barres de progression, avance auto 5 s, tap gauche/droite,
+// appui long = pause, glisser vers le bas / Échap = fermer. Stickers : produit, compte à rebours, sondage.
+import { createElement, X, ChevronLeft, ChevronRight } from 'lucide';
+const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
+const DUR = 5000;
+
+export function initStories({ bar, groups, img, money, esc, reduce, lenis, goTo }) {
+  const root = document.createElement('div'); root.className = 'sv'; root.hidden = true;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Stories');
+  document.body.appendChild(root);
+  const drop = Date.now() + 3 * 864e5; // démonstration : « Drop in 3 Tagen »
+  let g = 0, s = 0, t = 0, last = 0, raf = 0, paused = false, opener = null, tick = 0;
+
+  const extra = (sl) => {
+    if (sl.kind === 'count') return `<div class="sv__count" aria-live="off"><b>Drop in 3 Tagen</b><span class="sv__cd"></span></div>`;
+    if (sl.kind === 'poll') return `<div class="sv__poll"><b>Welche Farbe?</b><div class="sv__opts">${sl.opts.map((o, i) => `<button type="button" class="sv__opt" data-o="${i}"><i></i><span>${esc(o)}</span><em></em></button>`).join('')}</div></div>`;
+    return '';
+  };
+  const slideHtml = (sl) => `<div class="sv__media">${sl.it ? `<img src="${img(sl.it)}" alt="${esc(sl.it.title)}" draggable="false" />` : `<p class="sv__big">${esc(sl.text || '')}</p>`}</div>${extra(sl)}
+    ${sl.it ? `<a class="sv__sticker" href="${sl.it.url}"><b>${esc(sl.it.title)}</b><span>${money(sl.it.price)}</span></a>` : ''}`;
+
+  function draw() {
+    const G = groups[g], sl = G.slides[s];
+    root.innerHTML = `<div class="sv__bg"></div>
+      <button class="sv__nav sv__nav--p" type="button" aria-label="Vorherige Story">${ic(ChevronLeft)}</button>
+      <div class="sv__col"><div class="sv__bars">${G.slides.map((_, i) => `<i><span style="transform:scaleX(${i < s ? 1 : 0})"></span></i>`).join('')}</div>
+        <div class="sv__head"><span class="sv__ava">${G.thumb ? `<img src="${img(G.thumb)}" alt="" />` : '<b>SN</b>'}</span><b>${esc(G.label)}</b><small>${s + 1}/${G.slides.length}</small><button class="sv__x" type="button" aria-label="Schliessen">${ic(X)}</button></div>
+        <div class="sv__slide">${slideHtml(sl)}</div>
+        <button class="sv__more" type="button">Alle ansehen</button></div>
+      <button class="sv__nav sv__nav--n" type="button" aria-label="Nächste Story">${ic(ChevronRight)}</button>`;
+    t = 0; cd(); bar.children[g]?.classList.add('seen');
+  }
+  const cd = () => { const el = root.querySelector('.sv__cd'); if (!el) return; let r = Math.max(0, drop - Date.now()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4), sec = Math.floor((r - m * 6e4) / 1e3);
+    el.innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [sec, 'Sek']].map(([n, l]) => `<span><b>${String(n).padStart(2, '0')}</b>${l}</span>`).join(''); };
+  const frame = (now) => { raf = requestAnimationFrame(frame); const dt = Math.min(100, now - last); last = now; if (paused || reduce) return;
+    t += dt; const f = root.querySelector(`.sv__bars i:nth-child(${s + 1}) span`); if (f) f.style.transform = `scaleX(${Math.min(1, t / DUR)})`; if (t >= DUR) next(); };
+  function next() { if (s < groups[g].slides.length - 1) s++; else if (g < groups.length - 1) { g++; s = 0; } else return close(); draw(); }
+  function prev() { if (s > 0) s--; else if (g > 0) { g--; s = 0; } draw(); }
+  function open(i, from) { g = i; s = 0; opener = from; paused = false; root.hidden = false; document.documentElement.classList.add('sv-on'); lenis && lenis.stop(); draw();
+    root.querySelector('.sv__x').focus({ preventScroll: true }); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); clearInterval(tick); tick = setInterval(cd, 1000); }
+  function close() { if (root.hidden) return; cancelAnimationFrame(raf); clearInterval(tick); root.hidden = true; root.innerHTML = ''; document.documentElement.classList.remove('sv-on'); lenis && lenis.start(); opener && opener.focus({ preventScroll: true }); }
+
+  // gestes : tap gauche/droite, appui long = pause, glisser vers le bas = fermer
+  let down = null, hold = 0, held = false;
+  root.addEventListener('pointerdown', (e) => { if (!e.target.closest('.sv__col') || e.target.closest('a,button')) return; down = { x: e.clientX, y: e.clientY }; held = false;
+    hold = setTimeout(() => { held = true; paused = true; root.classList.add('is-paused'); }, 260); });
+  root.addEventListener('pointermove', (e) => { if (!down) return; const dy = e.clientY - down.y, col = root.querySelector('.sv__col'); if (dy > 12 && col && !reduce) col.style.transform = `translateY(${dy * .6}px) scale(${1 - Math.min(.12, dy / 2400)})`; });
+  const up = (e) => { if (!down) return; clearTimeout(hold); const dx = e.clientX - down.x, dy = e.clientY - down.y, col = root.querySelector('.sv__col'), r = col.getBoundingClientRect(); col.style.transform = ''; const d0 = down; down = null;
+    if (held) { paused = false; root.classList.remove('is-paused'); return; }
+    if (dy > 90) return close(); if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
+    (d0.x - r.left < r.width * .33) ? prev() : next(); };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', () => { clearTimeout(hold); down = null; paused = false; root.classList.remove('is-paused'); });
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('.sv__x') || e.target.classList.contains('sv__bg')) return close();
+    if (e.target.closest('.sv__nav--p')) return prev(); if (e.target.closest('.sv__nav--n')) return next();
+    if (e.target.closest('.sv__more')) { const h = groups[g].href; close(); return goTo(h); }
+    if (e.target.closest('.sv__sticker')) return close(); // la fiche produit prend le relais
+    const o = e.target.closest('.sv__opt'); if (o) { const p = o.closest('.sv__poll'); if (p.classList.contains('voted')) return; p.classList.add('voted'); paused = true;
+      p.querySelectorAll('.sv__opt').forEach((b) => { const mine = b === o, em = b.querySelector('em'); b.classList.toggle('mine', mine); b.querySelector('i').style.transform = `scaleX(${mine ? 1 : 0})`;
+        const t0 = performance.now(), to = mine ? 100 : 0; const run = (n) => { const k = Math.min(1, (n - t0) / (reduce ? 1 : 600)); em.textContent = `${Math.round(to * k)} %`; if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); });
+      setTimeout(() => { paused = false; }, 1600); }
+  });
+  addEventListener('keydown', (e) => { if (root.hidden) return; if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); }, true);
+  return { open, close };
+}
