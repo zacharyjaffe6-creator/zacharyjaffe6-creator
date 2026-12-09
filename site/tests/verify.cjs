@@ -189,6 +189,11 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
       const fc=sp.locator('[data-pane=posts] .flip').first(); await fc.scrollIntoViewIfNeeded(); await fc.hover(); await sp.waitForTimeout(900);
       const fl=await sp.evaluate(()=>{const m=new DOMMatrix(getComputedStyle(document.querySelector('[data-pane=posts] .flip .flip__in')).transform);return{m11:+m.m11.toFixed(2),wall:document.querySelectorAll('.wall__grid span').length,stk:document.querySelectorAll('.stk').length}});
       ok('3D: carte produit retournée au survol, stickers présents',fl.m11<-.9&&fl.stk===4,JSON.stringify(fl));
+      // mur de posts 3D léger : 30 vignettes WebP répétées, visible dans le hero, plongée au scroll
+      await sp.evaluate(()=>scrollTo(0,0)); await sp.waitForTimeout(700);
+      const w0=await sp.evaluate(()=>{const w=document.querySelector('.wall'),im=[...w.querySelectorAll('img')],t=w.querySelector('.wall__grid span').getBoundingClientRect();const vis=im.filter(i=>{const r=i.getBoundingClientRect();return r.bottom>90&&r.top<innerHeight*.6&&r.right>0&&r.left<innerWidth}).length;return{n:im.length,uniq:new Set(im.map(i=>i.getAttribute('src'))).size,webp:im.every(i=>/img\/mur\/\d\d\.webp$/.test(i.getAttribute('src'))&&i.naturalWidth===240),vis,op:+getComputedStyle(w).opacity,cam:getComputedStyle(w.querySelector('.wall__cam')).transform}});
+      await sp.evaluate(()=>scrollTo(0,innerHeight*.25)); await sp.waitForTimeout(900); const w1=await sp.evaluate(()=>new DOMMatrix(getComputedStyle(document.querySelector('.wall__cam')).transform).m43);
+      ok('3D: mur de posts léger (30 vignettes WebP 240 px), visible dans le hero, plongée au scroll',w0.n===60&&w0.uniq===30&&w0.webp&&w0.vis>=10&&w0.op>.9&&w1>80,JSON.stringify([w0,w1]).slice(0,300)); await sp.evaluate(()=>scrollTo(0,0)); await sp.waitForTimeout(500);
       await sp.evaluate(()=>document.querySelector('#feed .post__media').scrollIntoView({block:'center'})); await sp.waitForTimeout(600); await sp.locator('#feed .post__media').first().dblclick(); await sp.waitForTimeout(350);
       ok('3D: gerbe de cœurs au double-clic',await sp.evaluate(()=>document.querySelectorAll('.fh').length>=5)); await sp.waitForTimeout(600); }
     // 6A : fiche « post ouvert », similaires de la même famille, panier

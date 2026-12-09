@@ -27,17 +27,15 @@ export function initFx({ shop, IMG, reduce }) {
     s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); });
 
   // ---------- mur de posts en 3D derrière les stories ----------
-  // DÉSACTIVÉ (passe 7) : invisible derrière le fil et trop lourd avec les photos pleine taille. À reprendre avec des vignettes dédiées.
-  const WALL = false; if (!WALL) return;
   const sticky = document.querySelector('.fil__sticky'); if (!sticky) return;
-  const uniq = new Map(); Object.values(shop).forEach((v) => (Array.isArray(v) ? v : [v]).forEach((it) => it && it.handle && it.image && it.title && !uniq.has(it.handle) && uniq.set(it.handle, it)));
-  const list = [...uniq.values()], COLS = 7, ROWS = 6, cell = (k) => `<span><img src="${IMG(list[k % list.length].image)}" alt="" loading="lazy" decoding="async" /></span>`;
-  const block = Array.from({ length: COLS * ROWS }, (_, k) => cell(k * 5 + (k % COLS))).join('');
+  // version légère : 30 vignettes WebP de 240 px (scripts/derive-mur.sh), réutilisées en boucle
+  const N = 30, COLS = 6, cell = (k) => `<span><img src="${IMG(`img/mur/${String((k % N) + 1).padStart(2, '0')}.webp`)}" alt="" decoding="async" /></span>`;
+  const block = Array.from({ length: N }, (_, k) => cell(k)).join('');
   const wall = document.createElement('div'); wall.className = 'wall'; wall.setAttribute('aria-hidden', 'true');
-  wall.innerHTML = `<div class="wall__cam"><div class="wall__plane"><div class="wall__grid">${block}</div><div class="wall__grid">${block}</div></div></div>`; sticky.prepend(wall);
+  wall.innerHTML = `<div class="wall__cam"><div class="wall__plane"><div class="wall__roll"><div class="wall__grid">${block}</div><div class="wall__grid">${block}</div></div></div></div>`; sticky.prepend(wall);
   if (reduce) return; const cam = wall.querySelector('.wall__cam'); let mx = 0, my = 0, cx = 0, cy = 0, dive = 0, cd = 0;
   addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   gsap.ticker.add(() => { dive = Math.max(0, Math.min(1, scrollY / (innerHeight * .55))); if (dive >= 1 && cd >= .999) return; cx += (mx - cx) * .06; cy += (my - cy) * .06; cd += (dive - cd) * .14;
     // au premier scroll, la caméra plonge dans le mur
-    cam.style.transform = `translate3d(${cx * -26}px,${cy * -14 + cd * 90}px,0) scale(${1 + cd * 2.2}) rotateX(${cy * -3 - cd * 26}deg) rotateY(${cx * 4}deg)`; wall.style.opacity = String(Math.max(0, 1 - cd * 1.25)); });
+    cam.style.transform = `translate3d(${cx * -30}px,${cy * -16}px,${cd * 620}px) rotateX(${cy * -3 - cd * 30}deg) rotateY(${cx * 4}deg)`; wall.style.opacity = String(Math.max(0, 1 - Math.max(0, cd - .35) * 1.6)); });
 }
