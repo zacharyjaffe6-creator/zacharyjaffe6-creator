@@ -62,12 +62,16 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.locator('#feed .post').first().locator('.save').click(); await pg.waitForTimeout(500); await pg.locator('#savedBtn').click(); await pg.waitForTimeout(400);
   ok('Feed: signet = produit dans « Gespeichert » (header)',(await pg.textContent('#savedN'))==='1'&&(await pg.locator('#savedList:visible').textContent()).includes(t0),t0);
   await pg.locator('#savedBtn').click();
+  const gr=await pg.evaluate(()=>{const c=[...document.querySelectorAll('.feed__grid .post')].map(p=>p.getBoundingClientRect());const v=document.querySelector('.reel.is-cur .reel__box');return{row:c.filter(r=>Math.abs(r.top-c[0].top)<4).length,n:c.length}});
+  ok('Feed: grille de cartes-posts, 3 à 4 par ligne sur ordinateur',gr.row>=3&&gr.row<=4&&gr.n>=6,`${gr.row} par ligne, ${gr.n} posts`);
   // reels : seule la vidéo visible joue, pseudo affiché, paysage non déformé
   await pg.evaluate(()=>document.querySelector('#reels').scrollIntoView()); await pg.waitForTimeout(2500);
   const rs=()=>pg.evaluate(()=>[...document.querySelectorAll('.reel')].map(r=>{const v=r.querySelector('.reel__v');return{play:!v.paused&&v.currentTime>0,who:r.querySelector('.reel__who').textContent,land:r.classList.contains('reel--land'),fit:getComputedStyle(v).objectFit,bg:!!r.querySelector('.reel__bg'),muted:v.muted}}));
   const r0=await rs(); ok('Reels: 5 vidéos, la première (@snstore.ch) joue seule, son coupé',r0.length===5&&r0[0].play&&r0[0].muted&&r0.slice(1).every(x=>!x.play)&&r0.slice(0,3).every(x=>x.who==='@snstore.ch'),r0.map(x=>x.who+(x.play?' ▶':'')).join(' '));
-  await pg.evaluate(()=>{const s=document.querySelector('.reels__scroll');s.scrollTo(0,s.clientHeight)}); await pg.waitForTimeout(2500);
+  await pg.evaluate(()=>{const s=document.querySelector('.reels__scroll'),r=s.children[1];s.scrollTo(r.offsetLeft-(s.clientWidth-r.offsetWidth)/2,0)}); await pg.waitForTimeout(2500);
   const r1=await rs(); ok('Reels: aimantation, la suivante joue et la précédente s\'arrête',r1[1].play&&!r1[0].play,r1.map(x=>x.play?'▶':'·').join(''));
+  const box=await pg.evaluate(()=>{const b=document.querySelector('.reel.is-cur .reel__box').getBoundingClientRect(),all=[...document.querySelectorAll('.reel__box')].map(x=>x.getBoundingClientRect());return{h:b.height/innerHeight,in:b.top>=0&&b.bottom<=innerHeight+1&&b.left>=0&&b.right<=innerWidth,ratio:b.width/b.height,vois:all.filter(x=>x.right>0&&x.left<innerWidth).length}});
+  ok('Reels: vidéo active entière (≤ 80 % de l\'écran, 9:16), voisins visibles',box.h<=.805&&box.in&&Math.abs(box.ratio-9/16)<.02&&box.vois>=2,JSON.stringify(box));
   const ld=r0.filter(x=>x.land); ok('Reels: paysage centré sur fond flou, non déformé',ld.length===2&&ld.every(x=>x.fit==='contain'&&x.bg)&&r0.filter(x=>!x.land).every(x=>x.fit==='cover'),ld.map(x=>x.who).join(' '));
   await pg.locator('.reel').nth(1).locator('.snd').click(); ok('Reels: bouton son',(await rs())[1].muted===false);
   // 4 feature parallax

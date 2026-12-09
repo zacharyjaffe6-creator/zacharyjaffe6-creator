@@ -107,3 +107,6 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - `r02`, `r04`, `r05` : compte @snstore.ch — à faire valider par SN Store.
 - `r01` : compte @outofshdw ; `r03` : compte @lyricsmagazin. **Ce ne sont pas des comptes de SN Store : droits à confirmer auprès de leurs auteurs avant toute mise en ligne publique, sinon les retirer.**
 - Légendes, vues et dates : non fournies, donc non affichées.
+
+## Vues multiples des produits (9 décembre 2026)
+- `public/img/vues/<produit>/` : vues publiques du même produit, récupérées comme un visiteur depuis le JSON produit public de snstore.ch (`scripts/fetch-vues.cjs`), pour les 10 premiers produits. Photos de SN Store : à faire valider avant mise en ligne publique. Pas encore affichées sur le site.
