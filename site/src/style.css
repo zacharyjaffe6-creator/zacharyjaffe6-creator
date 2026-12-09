@@ -1181,3 +1181,86 @@ html.sv-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lw__p,.lw__tag,.lk__tag,.xc__o,.rsheet__in,.reel{transition:none}.reel.is-cur .reel__disc svg,.reel.is-cur .reel__box{animation:none}.reel,.reel.is-cur~.reel{transform:none}}
 .lw__p--pants .lw__tag{left:auto;right:46%;flex-direction:row-reverse}
 @media (max-width:759px){.lw__tag span{display:none}.lw__p--pants .lw__tag{right:50%}}
+/* ---------- Passe 7 ---------- */
+/* story « Über uns » : texte centré, marges intérieures */
+.sv__media:has(.sv__big){inset:0;display:grid;place-items:center;padding:clamp(24px,8%,48px);box-sizing:border-box}
+.sv__big{max-width:100%;text-align:center;font-size:clamp(20px,3.1vh,30px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+.sv__slide:has(.sv__big){background:var(--bg)}
+/* produits sans relief : photo d'origine fondue dans le fond */
+.arc__items img[src*="/img/p/"],.fil__items img[src*="/img/p/"],.fil__first img[src*="/img/p/"],.lw__p img[src*="/img/p/"]{mix-blend-mode:multiply}
+.story__th img[src*="/img/p/"]{width:100%;height:100%;object-fit:cover}
+/* cube + anneau de chargement des stories */
+.sv{perspective:1500px}
+.sv__col{animation:none;backface-visibility:hidden}
+.sv.is-opening .sv__col{animation:svin .35s cubic-bezier(.2,.8,.2,1)}
+.sv.is-cube .sv__nav{opacity:0}
+.story.is-loading .story__ring{background:conic-gradient(#111,#cfcbc3,#fff,#111);animation:spin .7s linear infinite}
+.story.is-loading .story__th{animation:spinback .7s linear infinite}
+@keyframes spinback{to{transform:rotate(-360deg)}}
+/* profil */
+.ava--spin{position:relative;display:grid;place-items:center;width:clamp(86px,12vw,150px);height:clamp(86px,12vw,150px);border-radius:50%;flex:none;isolation:isolate}
+.ava--spin::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);animation:spin 5s linear infinite;z-index:-2}
+.ava--spin::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#111;border:3px solid var(--bg);z-index:-1}
+.ava--spin b{color:#fff;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em}
+.prof__open{display:inline-flex;align-items:center;gap:8px;margin:8px 0 10px;padding:5px 12px 5px 10px;border-radius:14px;background:#ebe8e2;font-size:13px}
+.prof__open i{width:8px;height:8px;border-radius:50%;background:#9a958c}
+.prof__open.is-open{background:#e2f3e8}
+.prof__open.is-open i{background:#1faa59;box-shadow:0 0 0 0 rgba(31,170,89,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,170,89,0)}100%{box-shadow:0 0 0 0 rgba(31,170,89,0)}}
+.prof__nums{margin:10px 0 0}
+.prof__acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.pa{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:#ebe8e2;color:#111;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease)}
+.pa:active{transform:scale(.96)}
+.pa svg{width:18px;height:18px}
+.pa--main{background:#111;color:#fff}
+.pa:focus-visible,.ptab:focus-visible,.hl:focus-visible{outline:2px solid #111;outline-offset:2px}
+button.hl{border:0;background:none;font:inherit;cursor:pointer;color:#111;padding:0}
+.ptabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dcd8d0}
+.ptab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;transition:color .25s}
+.ptab.on{color:#111}
+.ptab svg{width:18px;height:18px}
+.ptabs__line{position:absolute;left:0;top:-1px;height:2px;background:#111;transition:transform .45s cubic-bezier(.3,1.2,.4,1),width .3s}
+.prof .prof__grid{border-top:0;padding-top:0}
+.prof__grid[hidden]{display:none}
+.prof__grid--reels .cell{aspect-ratio:9/16}
+.tg__l{position:absolute;left:8px;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg__l svg{width:14px;height:14px;flex:none}
+a.cell{display:block}
+.neu{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:10px;background:#111;color:#fff;font-size:10px;font-style:normal;font-weight:700;letter-spacing:.04em}
+/* cartes qui se retournent */
+.flip{perspective:900px;overflow:visible!important;background:none!important}
+.flip__in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.flip__f,.flip__b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efefef}
+.flip__b{transform:rotateY(180deg);display:grid;place-items:center}
+.flip__f img,.flip__b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flip .xc__o{opacity:1;transform:none}
+.flip__b:not(.has-back){background:#111}
+.flip__b:not(.has-back) .xc__o{position:static;background:none;text-align:center;align-items:center;padding:12px;font-size:14px;gap:6px}
+.flip__b:not(.has-back) .xc__o b{white-space:normal}
+.flip__b small{opacity:.75;font-size:12px}
+@media (hover:hover){.flip:hover .flip__in,.flip:focus-visible .flip__in{transform:rotateY(180deg)}}
+.flip::before{content:"";display:block;padding-top:100%}
+.explore__grid .flip.cell::before{padding-top:100%}
+/* cœurs flottants */
+.fh{position:fixed;z-index:500;width:26px;height:26px;pointer-events:none;will-change:transform,opacity}
+.fh svg{width:100%;height:100%;fill:#ed4956}
+/* stickers */
+.stk{position:absolute;z-index:4;padding:8px 14px;border-radius:12px;background:#fff;color:#111;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.14);transform:rotate(var(--r));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0}
+.stk.in{opacity:1}.stk.is-drag{cursor:grabbing;z-index:6}
+.stk--hash{background:#111;color:#fff}
+.stk--new{background:#1faa59;color:#fff;border-radius:50%;width:64px;height:64px;padding:0;display:grid;place-items:center;font-size:14px}
+.stk--slide{width:190px;padding:10px 14px 14px;font-size:12px;font-weight:600;text-align:center}
+.stk__track{position:relative;display:block;height:6px;margin:14px 8px 4px;border-radius:3px;background:linear-gradient(90deg,#111,#cfcbc3)}
+.stk__track i{position:absolute;left:30%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:22px;cursor:ew-resize}
+@media (max-width:759px){.stk{font-size:12px;padding:6px 10px}.stk--slide{display:none}.stk--new{width:48px;height:48px;font-size:11px}.prof__acts{grid-template-columns:1fr 1fr}}
+/* mur de posts 3D */
+.fil__sticky{isolation:isolate}
+.wall{position:absolute;left:0;right:0;top:0;height:46vh;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px;-webkit-mask-image:linear-gradient(#000 30%,transparent 96%);mask-image:linear-gradient(#000 30%,transparent 96%)}
+.wall__cam{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.wall__plane{position:absolute;left:50%;top:10%;width:1500px;margin-left:-750px;transform:rotateX(55deg) rotateZ(-20deg);transform-style:preserve-3d;opacity:.5}
+.wall__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding-bottom:10px;animation:wall 46s linear infinite}
+.wall__grid span{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#efefef;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.wall__grid img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes wall{to{transform:translate3d(0,-100%,0)}}
+@media (prefers-reduced-motion:reduce){.wall__grid,.ava--spin::before,.prof__open.is-open i{animation:none}.flip__in,.ptabs__line{transition:none}}
+.arc img[src*="/img/p/sn-zuerich-crew-socks"]{mix-blend-mode:multiply;filter:none!important;box-shadow:none!important}

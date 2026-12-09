@@ -1,4 +1,5 @@
 // Refonte B : chaussures et accessoires avancent le long d'un grand arc (MotionPath), le produit actif pousse le précédent
+import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(MotionPathPlugin);
@@ -20,7 +21,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     ['rugs', 'Rugs', rest.filter((it) => it.category === 'accessoires' && isRug(it))],
     ['acc', 'Accessoires', rest.filter((it) => it.category === 'accessoires' && !isRug(it))],
   ].filter((g) => g[2].length);
-  const cut = (it) => IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp'));
+  const cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pad = (n) => String(n).padStart(2, '0');
 
   const toast = document.createElement('div'); toast.className = 'atoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.append(toast);

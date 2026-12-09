@@ -1,5 +1,6 @@
 // Lecteur de stories plein écran : barres de progression, avance auto 5 s, tap gauche/droite,
 // appui long = pause, glisser vers le bas / Échap = fermer. Stickers : produit, compte à rebours, sondage.
+import gsap from 'gsap';
 import { createElement, X, ChevronLeft, ChevronRight } from 'lucide';
 const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
 const DUR = 5000;
@@ -46,9 +47,16 @@ export function initStories({ bar, groups, img, photo, money, esc, reduce, lenis
     el.innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [sec, 'Sek']].map(([n, l]) => `<span><b>${String(n).padStart(2, '0')}</b>${l}</span>`).join(''); };
   const frame = (now) => { raf = requestAnimationFrame(frame); const dt = Math.min(100, now - last); last = now; if (paused || reduce) return;
     t += dt; const f = root.querySelector(`.sv__bars i:nth-child(${s + 1}) span`); if (f) f.style.transform = `scaleX(${Math.min(1, t / DUR)})`; if (t >= DUR) next(); };
-  function next() { if (s < groups[g].slides.length - 1) s++; else if (g < groups.length - 1) { g++; s = 0; } else return close(); draw(); }
-  function prev() { if (s > 0) s--; else if (g > 0) { g--; s = 0; } draw(); }
-  function open(i, from) { g = i; s = 0; opener = from; paused = false; root.hidden = false; document.documentElement.classList.add('sv-on'); lenis && lenis.stop(); draw();
+  // transition « cube » entre catégories : l'ancienne face pivote sur son arête pendant que la nouvelle arrive
+  function turn(dir) { const old = root.querySelector('.sv__col'); if (reduce || !old) return draw(); const r = old.getBoundingClientRect(), ghost = old.cloneNode(true);
+    Object.assign(ghost.style, { position: 'absolute', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, animation: 'none', zIndex: 3, pointerEvents: 'none' }); ghost.classList.add('sv__ghost');
+    draw(); root.append(ghost); const col = root.querySelector('.sv__col:not(.sv__ghost)'); root.classList.add('is-cube'); const D = { duration: .62, ease: 'power2.inOut' };
+    gsap.fromTo(ghost, { xPercent: 0, rotationY: 0, transformOrigin: dir > 0 ? '100% 50%' : '0% 50%' }, { ...D, xPercent: dir > 0 ? -100 : 100, rotationY: dir > 0 ? -90 : 90, onComplete: () => { ghost.remove(); root.classList.remove('is-cube'); } });
+    gsap.fromTo(col, { xPercent: dir > 0 ? 100 : -100, rotationY: dir > 0 ? 90 : -90, transformOrigin: dir > 0 ? '0% 50%' : '100% 50%' }, { ...D, xPercent: 0, rotationY: 0, clearProps: 'transform' }); }
+  const group = (dir) => { const k = g + dir; if (k < 0) return; if (k >= groups.length) return close(); g = k; s = 0; turn(dir); };
+  function next() { if (s < groups[g].slides.length - 1) { s++; return draw(); } group(1); }
+  function prev() { if (s > 0) { s--; return draw(); } group(-1); }
+  function open(i, from) { g = i; s = 0; opener = from; paused = false; root.hidden = false; root.classList.add('is-opening'); setTimeout(() => root.classList.remove('is-opening'), 420); document.documentElement.classList.add('sv-on'); lenis && lenis.stop(); draw();
     root.querySelector('.sv__x').focus({ preventScroll: true }); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); clearInterval(tick); tick = setInterval(cd, 1000); }
   function close() { if (root.hidden) return; cancelAnimationFrame(raf); clearInterval(tick); root.hidden = true; root.innerHTML = ''; document.documentElement.classList.remove('sv-on'); lenis && lenis.start(); opener && opener.focus({ preventScroll: true }); }
 
@@ -59,7 +67,8 @@ export function initStories({ bar, groups, img, photo, money, esc, reduce, lenis
   root.addEventListener('pointermove', (e) => { if (!down) return; const dy = e.clientY - down.y, col = root.querySelector('.sv__col'); if (dy > 12 && col && !reduce) col.style.transform = `translateY(${dy * .6}px) scale(${1 - Math.min(.12, dy / 2400)})`; });
   const up = (e) => { if (!down) return; clearTimeout(hold); const dx = e.clientX - down.x, dy = e.clientY - down.y, col = root.querySelector('.sv__col'), r = col.getBoundingClientRect(); col.style.transform = ''; const d0 = down; down = null;
     if (held) { paused = false; root.classList.remove('is-paused'); return; }
-    if (dy > 90) return close(); if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
+    if (dy > 90 && Math.abs(dy) > Math.abs(dx)) return close(); if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return group(dx < 0 ? 1 : -1); // glisser = catégorie suivante / précédente
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
     (d0.x - r.left < r.width * .33) ? prev() : next(); };
   root.addEventListener('pointerup', up); root.addEventListener('pointercancel', () => { clearTimeout(hold); down = null; paused = false; root.classList.remove('is-paused'); });
   root.addEventListener('click', (e) => {

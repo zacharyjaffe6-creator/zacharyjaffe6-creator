@@ -1,4 +1,5 @@
 // Refonte A : les vêtements pendent à un fil tendu, défilement horizontal épinglé, mise en avant sur place (Flip)
+import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
@@ -14,7 +15,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const seen = new Map();
   all.forEach((it) => { if (it.category === 'vetements' && !seen.has(it.handle)) seen.set(it.handle, it); });
   const items = [...seen.values()];
-  const cut = (it) => IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp'));
+  const cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const q = (s) => sec.querySelector(s);
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
 
@@ -147,7 +148,8 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   });
   const goTo = (h) => { const el = document.querySelector(h); if (!el || el === sec) return; lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
   const sv = initStories({ bar: bar2, groups, img: cut, photo: (it) => IMG(it.image), money, esc, reduce, lenis, goTo });
-  bar2.addEventListener('click', (e) => { const a = e.target.closest('.story'); if (!a) return; e.preventDefault(); sv.open([...bar2.children].indexOf(a), a); });
+  bar2.addEventListener('click', (e) => { const a = e.target.closest('.story'); if (!a || a.classList.contains('is-loading')) return; e.preventDefault();
+    if (reduce) return sv.open([...bar2.children].indexOf(a), a); a.classList.add('is-loading'); setTimeout(() => { a.classList.remove('is-loading'); sv.open([...bar2.children].indexOf(a), a); }, 260); }); // anneau de chargement qui tourne
   const showByHandle = (h) => { // appelé par les étiquettes produit du feed
     const i = items.findIndex((x) => x.handle === h); if (i < 0) return false;
     if (mobile) stage.scrollLeft = off[i] - vw / 2;
@@ -155,5 +157,5 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
     setTimeout(() => show(lis[i]), 120); return true;
   };
-  return { update, measure, showByHandle };
+  return { update, measure, showByHandle, openStory: (label, from) => { const i = st.findIndex((x) => x[0] === label); if (i >= 0) sv.open(i, from); } };
 }

@@ -135,7 +135,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     await sp.locator('.reel.is-cur .reel__shop').click(); await sp.waitForTimeout(600);
     ok('Reels: « Produkte ansehen » ouvre la feuille de produits',await sp.evaluate(()=>!document.querySelector('.rsheet').hidden&&document.querySelectorAll('.rsheet li a').length>=2));
     await sp.keyboard.press('Escape'); await sp.waitForTimeout(500);
-    await sp.locator('.story').nth(2).click(); await sp.waitForTimeout(400); for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(150);}
+    await sp.locator('.story').nth(2).click(); await sp.waitForTimeout(800); for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(150);}
     await sp.locator('.sv__opt').first().click(); await sp.waitForTimeout(1000);
     const s6=await sp.evaluate(()=>({q:document.querySelector('.sv__poll b')?.textContent,p:[...document.querySelectorAll('.sv__opt em')].map(x=>x.textContent)}));
     ok('Stories: sondage « Welche Farbe? », pourcentages après le vote',s6.q==='Welche Farbe?'&&s6.p[0]==='100 %'&&s6.p[1]==='0 %',JSON.stringify(s6));
@@ -152,15 +152,45 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     ok('Fiche: glisser change d\'angle, vignette choisit la vue',a1>=1&&a2.on===4&&a2.n.startsWith('5 /'),a1+' '+JSON.stringify(a2));
     // 6A : stories avec la photo d'origine, produit entier
     await sp.goto('http://localhost:4173/'); await sp.waitForTimeout(1500); const bad=[]; const ns=await sp.locator('.story').count();
-    for(let g=0;g<ns;g++){ await sp.evaluate((g)=>document.querySelectorAll('.story')[g].click(),g); await sp.waitForTimeout(250); const k=await sp.evaluate(()=>document.querySelectorAll('.sv__bars i').length);
+    for(let g=0;g<ns;g++){ await sp.evaluate((g)=>document.querySelectorAll('.story')[g].click(),g); await sp.waitForTimeout(600); const k=await sp.evaluate(()=>document.querySelectorAll('.sv__bars i').length);
       for(let i=0;i<k;i++){ await sp.waitForTimeout(200); const r=await sp.evaluate(()=>{const im=document.querySelector('.sv__media img'); if(!im) return null; const a=im.getBoundingClientRect(),c=document.querySelector('.sv__slide').getBoundingClientRect(); return{src:im.getAttribute('src'),fit:getComputedStyle(im).objectFit,inside:a.top>=c.top-1&&a.bottom<=c.bottom+1&&a.left>=c.left-1&&a.right<=c.right+1,ok:im.naturalWidth>0,canvas:!!document.querySelector('.sv canvas')}});
         if(r&&(!/img\/p\//.test(r.src)||/derive/.test(r.src)||r.fit!=='contain'||!r.inside||!r.ok||r.canvas)) bad.push(g+'/'+i+' '+JSON.stringify(r)); if(i<k-1) await sp.keyboard.press('ArrowRight'); }
       await sp.keyboard.press('Escape'); await sp.waitForTimeout(120); }
     ok('Stories: photo d\'origine partout (jamais le relief), produit entier',bad.length===0,bad.join(' | ').slice(0,300));
-    await sp.evaluate(()=>document.querySelectorAll('.story')[1].click()); await sp.waitForTimeout(700);
+    await sp.evaluate(()=>document.querySelectorAll('.story')[1].click()); await sp.waitForTimeout(1000);
     const fr=await sp.evaluate(()=>{const sl=document.querySelector('.sv__slide'),im=sl.querySelector('img'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(4,4,1,1).data;return{bg:getComputedStyle(sl).backgroundColor,px:`rgb(${d[0]}, ${d[1]}, ${d[2]})`,blend:getComputedStyle(im).mixBlendMode}});
     const cl=(t)=>t.match(/\d+/g).map(Number); ok('Stories: le fond reprend la couleur exacte du fond de la photo (plus de cadre)',cl(fr.bg).every((v,i)=>Math.abs(v-cl(fr.px)[i])<=2),JSON.stringify(fr));
     await sp.keyboard.press('Escape'); await sp.waitForTimeout(200);
+    // passe 7 : aucun produit marqué « sans relief » n'est rendu avec son détourage
+    { const nr=require('../src/norelief.json'); await sp.evaluate(()=>scrollTo(0,document.querySelector('#arc-acc').offsetTop+innerHeight)); await sp.waitForTimeout(900);
+      const rel=await sp.evaluate((nr)=>[...document.querySelectorAll('img')].map(i=>i.getAttribute('src')||'').filter(u=>/img\/derive\//.test(u)&&nr.some(h=>u.includes(h))),nr);
+      const shown=await sp.evaluate((nr)=>[...document.querySelectorAll('.arc__items img')].filter(i=>nr.some(h=>(i.getAttribute('src')||'').includes('img/p/'+h))).length,nr);
+      ok('Sans relief: aucun produit marqué « sans relief » rendu en relief (chaussettes en photo d\'origine sur l\'arc)',nr.length>=1&&rel.length===0&&shown>=1,JSON.stringify({rel,shown})); await sp.evaluate(()=>scrollTo(0,0)); await sp.waitForTimeout(700);
+      // story Über uns : texte centré avec marges
+      await sp.evaluate(()=>[...document.querySelectorAll('.story')].pop().click()); await sp.waitForTimeout(900);
+      const ub=await sp.evaluate(()=>{const t=document.querySelector('.sv__big').getBoundingClientRect(),c=document.querySelector('.sv__slide').getBoundingClientRect();return{l:t.left-c.left,r:c.right-t.right,dc:Math.abs((t.top+t.bottom)/2-(c.top+c.bottom)/2),ta:getComputedStyle(document.querySelector('.sv__big')).textAlign}});
+      ok('Story « Über uns »: texte centré, marges ≥ 24 px',ub.l>=24&&ub.r>=24&&ub.dc<6&&ub.ta==='center',JSON.stringify(ub));
+      // cube entre catégories
+      await sp.keyboard.press('Escape'); await sp.waitForTimeout(300); await sp.evaluate(()=>document.querySelectorAll('.story')[0].click()); await sp.waitForTimeout(800);
+      for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(120);} const cube=await sp.evaluate(()=>{const g=document.querySelector('.sv__ghost');return{cube:document.querySelector('.sv').classList.contains('is-cube'),rot:g?new DOMMatrix(getComputedStyle(g).transform).is2D===false:false}}); await sp.waitForTimeout(900);
+      const after=await sp.evaluate(()=>({ghost:!!document.querySelector('.sv__ghost'),g:document.querySelector('.sv__head b').textContent}));
+      ok('Stories: transition cube 3D entre catégories',cube.cube&&cube.rot&&!after.ghost&&after.g==='Kleidung',JSON.stringify([cube,after])); await sp.keyboard.press('Escape'); await sp.waitForTimeout(300);
+      // profil utile
+      await sp.evaluate(()=>document.querySelector('#profil').scrollIntoView()); await sp.waitForTimeout(900);
+      const pf=await sp.evaluate(()=>({open:document.querySelector('#profOpen span').textContent,acts:[...document.querySelectorAll('.prof__acts .pa')].map(a=>[a.textContent.trim(),a.getAttribute('href')||'']),tabs:[...document.querySelectorAll('.ptab')].map(t=>t.textContent.trim()),neu:document.querySelectorAll('[data-pane=posts] .neu').length,n:document.querySelectorAll('[data-pane=posts] .cell').length,line:document.querySelector('.ptabs__line').getBoundingClientRect().x}));
+      ok('Profil: badge ouvert/fermé, actions Route / E-Mail / Folgen / Teilen',/^(Jetzt geöffnet · bis \d\d:\d\d|Geschlossen · öffnet .*um \d\d:\d\d)$/.test(pf.open)&&pf.acts.some(a=>a[0]==='Route'&&/maps/.test(a[1]))&&pf.acts.some(a=>a[0]==='E-Mail'&&a[1]==='mailto:store@sneakerzh.ch')&&pf.acts.some(a=>a[0]==='Folgen'&&/snstore\.ch/.test(a[1]))&&pf.acts.some(a=>a[0]==='Teilen'),JSON.stringify(pf).slice(0,300));
+      await sp.locator('.ptab[data-t="reels"]').click(); await sp.waitForTimeout(700);
+      const pr=await sp.evaluate(()=>{const c=document.querySelector('[data-pane=reels] .cell').getBoundingClientRect();return{n:document.querySelectorAll('[data-pane=reels] .cell').length,ratio:c.width/c.height,hid:document.querySelector('[data-pane=posts]').hidden,line:document.querySelector('.ptabs__line').getBoundingClientRect().x}});
+      await sp.locator('.ptab[data-t="tagged"]').click(); await sp.waitForTimeout(500); const pg3=await sp.evaluate(()=>document.querySelectorAll('[data-pane=tagged] .cell').length);
+      ok('Profil: onglets Beiträge / Reels / Markiert avec soulignement animé',pf.tabs.join()==='Beiträge,Reels,Markiert'&&pf.n>=30&&pf.neu>=1&&pr.n===5&&Math.abs(pr.ratio-9/16)<.03&&pr.hid&&pr.line>pf.line+50&&pg3>=4,JSON.stringify([pr,pg3,pf.neu,pf.n]));
+      await sp.locator('.ptab[data-t="posts"]').click(); await sp.waitForTimeout(500);
+      await sp.locator('.hl[data-s="Sneakers"]').click(); await sp.waitForTimeout(700); ok('Profil: un highlight ouvre le lecteur de stories',await sp.evaluate(()=>!document.querySelector('.sv').hidden&&document.querySelector('.sv__head b').textContent==='Sneakers')); await sp.keyboard.press('Escape'); await sp.waitForTimeout(300);
+      // carte qui se retourne, cœurs, mur 3D, stickers
+      const fc=sp.locator('[data-pane=posts] .flip').first(); await fc.scrollIntoViewIfNeeded(); await fc.hover(); await sp.waitForTimeout(900);
+      const fl=await sp.evaluate(()=>{const m=new DOMMatrix(getComputedStyle(document.querySelector('[data-pane=posts] .flip .flip__in')).transform);return{m11:+m.m11.toFixed(2),wall:document.querySelectorAll('.wall__grid span').length,stk:document.querySelectorAll('.stk').length}});
+      ok('3D: carte produit retournée au survol, stickers présents',fl.m11<-.9&&fl.stk===4,JSON.stringify(fl));
+      await sp.evaluate(()=>document.querySelector('#feed .post__media').scrollIntoView({block:'center'})); await sp.waitForTimeout(600); await sp.locator('#feed .post__media').first().dblclick(); await sp.waitForTimeout(350);
+      ok('3D: gerbe de cœurs au double-clic',await sp.evaluate(()=>document.querySelectorAll('.fh').length>=5)); await sp.waitForTimeout(600); }
     // 6A : fiche « post ouvert », similaires de la même famille, panier
     for(const h of ['thug-club-basic-beanie-black','new-balance-740-ps-black-grey']){ await sp.goto('http://localhost:4173/#/p/'+h); await sp.waitForTimeout(900);
       const sm=await sp.evaluate(()=>({k:[...document.querySelectorAll('#pdp .pcard')].map(a=>a.dataset.kind),cols:getComputedStyle(document.querySelector('#pdp .pdp__cards')).gridTemplateColumns.split(' ').length,t:document.querySelector('#pdp .pdp__name').textContent}));

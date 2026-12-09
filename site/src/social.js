@@ -2,8 +2,9 @@
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
-import { createElement, Disc3, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
+import { createElement, Disc3, MapPin, Mail, LayoutGrid, Tag, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
 import reels from './reels.json';
+import vues from './vues.json';
 
 const ic = (I) => { const el = createElement(I); el.setAttribute('aria-hidden', 'true'); return el.outerHTML; };
 
@@ -34,6 +35,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     [by('sneakers').slice(5, 8), 'Drei Silhouetten für jeden Tag. Welche trägst du zuerst? #sneakers #newbalance #zürich'],
     [by('casquettes').slice(3, 6), 'Caps mit Charakter, frisch eingetroffen. #caps #streetwear #snstore'],
   ].filter((p) => p[0].length).map(([items, cap], i) => ({ i, items, cap, liked: false }));
+  // carte produit qui se retourne en 3D : vue de dos si elle existe, sinon prix et tailles
+  const shopItems = all.filter((x) => x.title && x.image && x.url), isRug = (x) => /rug|teppich/i.test(x.title);
+  const flipCard = (it, k, _a, extra = '') => { const vs = vues[it.handle], back = vs && vs.length > 1 ? vs[1] : null, sz = (it.sizes_available || []).slice(0, 6).map((z) => String(z).replace(/^EU\s*/, '')).join(' · ');
+    return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}</span>
+      <span class="flip__b${back ? ' has-back' : ''}">${back ? `<img src="${IMG(back)}" alt="" loading="lazy" />` : ''}<span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span>${back || !sz ? '' : `<small>${esc(sz)}</small>`}</span></span></span></a>`; };
   // Explorer : mosaïque de produits (un post par produit, ouvert en modale) et de reels
   const feedPosts = posts.slice(), inFeed = new Set(feedPosts.map((p) => p.items[0].handle));
   const xp = all.filter((x) => !inFeed.has(x.handle)).slice(0, 14).map((it, k) => ({ i: feedPosts.length + k, items: [it], cap: it.title, liked: false })); posts.push(...xp);
@@ -68,17 +74,20 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
     <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2>
       <div class="chips" role="toolbar" aria-label="Kategorien">${[['all', 'Alle'], ['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps'], ['rug', 'Rugs']].map(([k, l], i) => `<button type="button" class="chip${i ? '' : ' on'}" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
-      <div class="explore__grid">${(() => { const isRug = (x) => /rug|teppich/i.test(x.title);
-        const t = all.filter((x) => x.title && x.image && x.url).map((it, k) => `<a class="cell xc${k % 7 === 2 ? ' cell--big' : ''} sk" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" /><span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span></span></a>`);
+      <div class="explore__grid">${(() => { const t = shopItems.map((it, k) => flipCard(it, k, null, ` xc${k % 7 === 2 ? ' cell--big' : ''} sk`));
         reels.forEach((r, i) => t.splice(Math.min(t.length, 4 + i * 6), 0, `<button class="cell xc cell--reel sk" type="button" data-r="${i}" data-cat="reel" data-v="${IMG(r.video)}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
     ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
     <section class="prof" id="profil" aria-label="Profil">
-      <header class="prof__head"><span class="ava ava--xl ava--ring"><b>SN</b></span><div><h2 class="prof__name">${esc(who)}</h2>
-        <p class="prof__nums"><span><b>${feedPosts.length + reels.length}</b> Beiträge</span></p>
-        <p class="prof__bio"><b>SN Zürich</b><br />${address.map(esc).join(', ')}<br />${esc(hours)}</p>
-        <a class="prof__follow" href="${follow}" target="_blank" rel="noopener" data-ext>Folgen</a></div></header>
-      <div class="prof__hl">${[['Store', '#about', by('accessoires')[0]], ['Releases', '#feed', by('sneakers')[1]], ['Sneakers', '#arc-sneakers', by('sneakers')[0]], ['Caps', '#arc-caps', by('casquettes')[0]]].map(([l, h, it]) => `<a class="hl" href="${h}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</a>`).join('')}</div>
-      <div class="prof__grid">${feedPosts.map((p) => `<button class="cell sk" type="button" data-p="${p.i}" aria-label="Beitrag öffnen"><img src="${IMG(p.items[0].image)}" alt="" loading="lazy" /></button>`).join('')}${reels.map((r, i) => `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`).join('')}</div>
+      <header class="prof__head"><span class="ava ava--xl ava--spin"><b>SN</b></span><div class="prof__id"><h2 class="prof__name">${esc(who)}</h2>
+        <p class="prof__open" id="profOpen" role="status"><i></i><span></span></p>
+        <p class="prof__bio"><b>SN Zürich</b> · Sneakers, Kleidung und Caps<br />${content.store.address.map(esc).join(', ')}<br />${esc(content.store.hours)}</p>
+        <p class="prof__nums"><span><b>${shopItems.length}</b> Produkte</span><span><b>${reels.length}</b> Reels</span></p></div></header>
+      <div class="prof__acts"><a class="pa pa--main" href="${content.store.instagram.url}" target="_blank" rel="noopener" data-ext>Folgen</a><a class="pa" href="${content.store.directionsUrl}" target="_blank" rel="noopener" data-ext>${ic(MapPin)}Route</a><a class="pa" href="mailto:${content.store.email}" data-ext>${ic(Mail)}E-Mail</a><button class="pa pa--share" type="button">${ic(Send)}Teilen</button></div>
+      <div class="prof__hl">${[['Store', 'Über uns', by('accessoires')[0]], ['Releases', 'Neuheiten', by('sneakers')[1]], ['Sneakers', 'Sneakers', by('sneakers')[0]], ['Caps', 'Caps & Beanies', by('casquettes')[0]]].map(([l, st, it]) => `<button class="hl" type="button" data-s="${st}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</button>`).join('')}</div>
+      <div class="ptabs" role="tablist" aria-label="Profil">${[['posts', 'Beiträge', LayoutGrid], ['reels', 'Reels', Clapperboard], ['tagged', 'Markiert', Tag]].map(([k, l, I], i) => `<button type="button" role="tab" class="ptab${i ? '' : ' on'}" aria-selected="${!i}" data-t="${k}">${ic(I)}<span>${l}</span></button>`).join('')}<i class="ptabs__line"></i></div>
+      <div class="prof__grid" data-pane="posts">${shopItems.map(flipCard).join('')}</div>
+      <div class="prof__grid prof__grid--reels" data-pane="reels" hidden>${reels.map((r, i) => `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`).join('')}</div>
+      <div class="prof__grid" data-pane="tagged" hidden><a class="cell tg" href="#feature"><img src="${IMG(shop.feature[0].image)}" alt="" loading="lazy" /><span class="tg__l">${ic(Tag)}Look der Woche</span></a>${shop.look.map((it) => `<a class="cell tg" href="${it.url}"><img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" loading="lazy" /><span class="tg__l">${ic(Tag)}${esc(it.title.split(' – ')[0])}</span></a>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
   document.querySelectorAll('#social .sk img').forEach((im) => { const ok = () => im.parentElement.classList.remove('sk'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
@@ -115,6 +124,18 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
       st && Flip.from(st, { duration: .55, ease: 'power3.inOut', absolute: true, stagger: .008, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: .8, duration: .25 }) }); });
     grid.addEventListener('pointerover', (e) => { const c = e.target.closest('.cell--reel'); if (!c || c.querySelector('video') || e.pointerType === 'touch' || reduce) return; const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.dataset.v; c.append(v); v.play().catch(() => {}); });
     grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.cell--reel'); if (c && !c.contains(e.relatedTarget)) c.querySelector('video')?.remove(); }); }
+  // profil : onglets avec soulignement animé, badge « ouvert / fermé » calculé sur les horaires officiels (heure de Zurich)
+  const line = host.querySelector('.ptabs__line'), moveLine = () => { const on = host.querySelector('.ptab.on'); if (on) { line.style.width = `${on.offsetWidth}px`; line.style.transform = `translateX(${on.offsetLeft}px)`; } };
+  const setTab = (pt) => { host.querySelectorAll('.ptab').forEach((b) => { b.classList.toggle('on', b === pt); b.setAttribute('aria-selected', b === pt); }); host.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== pt.dataset.t; }); moveLine(); host.querySelectorAll('[data-pane]:not([hidden]) .sk').forEach((x) => x.classList.remove('sk')); };
+  requestAnimationFrame(moveLine); addEventListener('resize', moveLine); document.fonts && document.fonts.ready.then(moveLine);
+  { const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], sched = {}; // « Mo–Fr 11–19 · Sa 10–18 »
+    content.store.hours.split('·').forEach((part) => { const m = part.trim().match(/^([A-Za-z]{2})(?:\s*[–-]\s*([A-Za-z]{2}))?\s+(\d{1,2})(?::(\d{2}))?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?/); if (!m) return; const a = DAYS.indexOf(m[1]), b = m[2] ? DAYS.indexOf(m[2]) : a; for (let d = a; d <= b; d++) sched[d] = [+m[3] * 60 + +(m[4] || 0), +m[5] * 60 + +(m[6] || 0)]; });
+    const hm = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    const tick = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const d = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday), now = (+p.hour % 24) * 60 + +p.minute, el = host.querySelector('#profOpen'), today = sched[d], open = !!today && now >= today[0] && now < today[1]; let txt = `Jetzt geöffnet · bis ${today ? hm(today[1]) : ''}`;
+      if (!open) { txt = 'Geschlossen'; for (let k = 0; k < 8; k++) { const dd = (d + k) % 7, s2 = sched[dd]; if (s2 && (k > 0 || now < s2[0])) { txt = `Geschlossen · öffnet ${k === 0 ? '' : k === 1 ? 'morgen ' : DAYS[dd] + ' '}um ${hm(s2[0])}`; break; } } }
+      el.classList.toggle('is-open', open); el.dataset.open = open; el.querySelector('span').textContent = txt; };
+    tick(); setInterval(tick, 60000); }
   // ---------- Interactions
   const pulse = (root) => { const h = root.querySelector('.post__heart'); if (reduce) { h.style.opacity = 1; setTimeout(() => { h.style.opacity = 0; }, 500); return; }
     gsap.timeline().fromTo(h, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.15, duration: 0.22, ease: 'back.out(3)' }).to(h, { scale: 1, duration: 0.14 }).to(h, { opacity: 0, scale: 1.3, duration: 0.35, delay: 0.3, ease: 'power2.in' }); };
@@ -133,6 +154,9 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     const side = e.target.closest('.reel:not(.is-cur)'); if (side && !e.target.closest('.pb')) return reelTo(+side.dataset.r);
     const rs = e.target.closest('.reel__shop'); if (rs) return openSheet(reels[+rs.dataset.r]);
     const rf = e.target.closest('.reel__follow'); if (rf) { const on = rf.getAttribute('aria-pressed') !== 'true'; rf.setAttribute('aria-pressed', on); rf.textContent = on ? 'Gefolgt' : 'Folgen'; return; }
+    const hs = e.target.closest('.hl[data-s]'); if (hs) return fil.openStory(hs.dataset.s, hs);
+    const pt = e.target.closest('.ptab'); if (pt) return setTab(pt);
+    if (e.target.closest('.pa--share')) { const u = location.origin + location.pathname + '#profil'; return (navigator.share ? navigator.share({ title: 'SN Zürich', url: u }) : navigator.clipboard.writeText(u)).then(() => navigator.share || toast('Link kopiert')).catch(() => {}); }
     const hl = e.target.closest('.hl'); if (hl) { e.preventDefault(); return goTo(hl.getAttribute('href')); }
     const cell = e.target.closest('button.cell'); // les tuiles produit sont des liens : la fiche s'en charge
     if (cell) { if (cell.dataset.r !== undefined) { goTo('#reels'); const sc = document.querySelector('.reels__scroll'); return sc && reelTo(+cell.dataset.r); }

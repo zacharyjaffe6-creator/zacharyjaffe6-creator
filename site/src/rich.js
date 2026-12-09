@@ -1,11 +1,12 @@
 // Passe 6B — « Look der Woche » (look à plat avec étiquettes produit) et lookbook en post carrousel empilé.
+import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { createElement, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide';
 const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
 
 export function initRich({ shop, IMG, money, esc, reduce, cart }) {
   const uniq = new Map(); Object.values(shop).forEach((v) => (Array.isArray(v) ? v : [v]).forEach((it) => it && it.handle && it.image && !uniq.has(it.handle) && uniq.set(it.handle, it)));
-  const all = [...uniq.values()], cut = (it) => IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp'));
+  const all = [...uniq.values()], cut = (it) => (noRelief.includes(it.handle) ? IMG(it.image) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pick = (re, cat) => all.find((x) => re.test(x.handle)) || all.find((x) => x.category === cat);
 
   // ---------- Look der Woche ----------
