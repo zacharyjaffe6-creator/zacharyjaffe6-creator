@@ -10,8 +10,8 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   const all = new Map(); const add = (it) => { if (it && it.handle && it.image && !all.has(it.handle)) all.set(it.handle, it); };
   Object.values(shop).forEach((v) => (Array.isArray(v) ? v.forEach(add) : add(v)));
   const list = [...all.values()], byUrl = new Map(list.map((it) => [it.url, it]));
-  const similar = (it, n = 6, skip = []) => { const ok = (x) => x.handle !== it.handle && !skip.includes(x.handle); const a = list.filter((x) => ok(x) && kind(x) === kind(it)); if (a.length >= 3) return a.slice(0, n - (a.length % 3 && a.length < n ? a.length % 3 : 0) || n); // assez de la même famille : rien d'autre (bonnet → bonnets)
-    return a.concat(list.filter((x) => ok(x) && x.category === it.category && !a.includes(x))).slice(0, n); };
+  const similar = (it, n = 6, skip = []) => { const ok = (x) => x.handle !== it.handle && !skip.includes(x.handle); const a = list.filter((x) => ok(x) && kind(x) === kind(it)); if (a.length >= 3) return a.slice(0, Math.min(n, a.length - (a.length % 3))); // assez de la même famille : rien d'autre (bonnet → bonnets), toujours un multiple de 3
+    return a.concat(list.filter((x) => ok(x) && x.category === it.category && !a.includes(x))).slice(0, n).slice(0, Math.max(3, n - (n % 3))); };
   const EASE = 'expo.out', cartBtn = document.querySelector('.header__r .icon[aria-label="Panier"]');
   cartBtn.insertAdjacentHTML('beforeend', '<span class="cart__n" id="cartN" hidden>0</span>');
   document.body.insertAdjacentHTML('beforeend', `<section class="pdp" id="pdp" hidden role="dialog" aria-modal="true" aria-label="Produkt" data-lenis-prevent></section>
@@ -22,7 +22,7 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   const ask = (it, query) => { const d = { it, query, on: false }; dispatchEvent(new CustomEvent('sn:save', { detail: d })); return d.on; }; // liste « Gespeichert » du header
 
   function render(it) {
-    const [l1, l2] = it.title.split(' – '), sizes = it.options['Grösse'] || it.options['Größe'] || it.sizes_available || [], sim = similar(it), vs = (vues[it.handle] && vues[it.handle].length > 1) ? vues[it.handle] : [it.image];
+    const [l1, l2] = it.title.split(' – '), sizes = it.options['Grösse'] || it.options['Größe'] || it.sizes_available || [], sim0 = similar(it), sim = sim0.slice(0, sim0.length - (sim0.length % 3)), vs = (vues[it.handle] && vues[it.handle].length > 1) ? vues[it.handle] : [it.image];
     const saved = ask(it, true), av = it.sizes_available.map((z) => String(z).replace(/^EU\s*/, '')).join(', ');
     const row = (k, txt) => `<details class="pc"><summary><span class="ava ava--sm"><b>SN</b></span><span><b>${k}</b></span>${ic(ChevronDown)}</summary><p>${txt}</p></details>`;
     pdp.innerHTML = `<div class="pdp__bg" style="background-image:url('${IMG(it.image)}')"></div><button class="pdp__back" type="button" aria-label="Schliessen">${ic(X)}</button>

@@ -8,6 +8,7 @@ import { initFil } from './fil.js';
 import { initArcs } from './arc.js';
 import { initSocial } from './social.js';
 import { initFiche } from './fiche.js';
+import { initRich } from './rich.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (v) => content.currency.prefix + Number(v).toFixed(2);
@@ -131,6 +132,7 @@ function frame() {
   arcApi && arcApi.update();
   filApi && filApi.update();
   updateLook();
+  if (!feat.parentElement) return; // section remplacée par « Look der Woche »
   const r = feat.parentElement.getBoundingClientRect();
   if (!reduce) feat.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh) * -50}px,0)`;
 }
@@ -161,6 +163,7 @@ const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
+initRich({ shop, IMG, money, esc, reduce, cart: ficheApi });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 

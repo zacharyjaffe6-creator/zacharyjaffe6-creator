@@ -26,6 +26,10 @@ export function initStories({ bar, groups, img, photo, money, esc, reduce, lenis
   const tone = (im) => { try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g2 = 0, b = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx > 225 && mx - mn < 18) continue; r += d[i]; g2 += d[i + 1]; b += d[i + 2]; n++; }
     return n ? `rgb(${Math.round(r / n)} ${Math.round(g2 / n)} ${Math.round(b / n)})` : ''; } catch (e) { return ''; } };
+  // couleur exacte du fond de la photo (moyenne des 4 coins, pleine résolution) : le cadre de la photo disparaît
+  const paper = (im) => { try { const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0); let r = 0, g2 = 0, b = 0;
+    [[2, 2], [w - 8, 2], [2, h - 8], [w - 8, h - 8]].forEach(([px, py]) => { const d = x.getImageData(px, py, 6, 6).data; let a = 0, e = 0, f = 0; for (let i = 0; i < d.length; i += 4) { a += d[i]; e += d[i + 1]; f += d[i + 2]; } r += a / 36; g2 += e / 36; b += f / 36; });
+    return `rgb(${Math.round(r / 4)} ${Math.round(g2 / 4)} ${Math.round(b / 4)})`; } catch (e) { return ''; } };
   function draw() {
     const G = groups[g], sl = G.slides[s];
     root.innerHTML = `<div class="sv__bg"></div>
@@ -36,7 +40,7 @@ export function initStories({ bar, groups, img, photo, money, esc, reduce, lenis
         <button class="sv__more" type="button">Alle ansehen</button></div>
       <button class="sv__nav sv__nav--n" type="button" aria-label="Nächste Story">${ic(ChevronRight)}</button>`;
     t = 0; cd(); const im = root.querySelector('.sv__media img'), sl0 = root.querySelector('.sv__slide');
-    if (im) { const go = () => { const c = tone(im); if (c && sl0.isConnected) sl0.style.setProperty('--c', c); }; im.complete && im.naturalWidth ? go() : im.addEventListener('load', go, { once: true }); } bar.children[g]?.classList.add('seen'); try { seen.add(G.label); localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {}
+    if (im) { const go = () => { const c = tone(im), p = paper(im); if (!sl0.isConnected) return; c && sl0.style.setProperty('--c', c); p && sl0.style.setProperty('--paper', p); sl0.classList.add('is-ready'); }; im.complete && im.naturalWidth ? go() : im.addEventListener('load', go, { once: true }); } bar.children[g]?.classList.add('seen'); try { seen.add(G.label); localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {}
   }
   const cd = () => { const el = root.querySelector('.sv__cd'); if (!el) return; let r = Math.max(0, drop - Date.now()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4), sec = Math.floor((r - m * 6e4) / 1e3);
     el.innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [sec, 'Sek']].map(([n, l]) => `<span><b>${String(n).padStart(2, '0')}</b>${l}</span>`).join(''); };

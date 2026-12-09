@@ -74,19 +74,19 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   ok('Reels: vidéo active entière (≤ 80 % de l\'écran, 9:16), voisins visibles',box.h<=.805&&box.in&&Math.abs(box.ratio-9/16)<.02&&box.vois>=2,JSON.stringify(box));
   const ld=r0.filter(x=>x.land); ok('Reels: paysage centré sur fond flou, non déformé',ld.length===2&&ld.every(x=>x.fit==='contain'&&x.bg)&&r0.filter(x=>!x.land).every(x=>x.fit==='cover'),ld.map(x=>x.who).join(' '));
   await pg.locator('.reel').nth(1).locator('.snd').click(); ok('Reels: bouton son',(await rs())[1].muted===false);
-  // 4 feature parallax
-  const ft=await pg.evaluate(()=>document.querySelector('#feature').offsetTop);
-  const tf=[]; for(const o of [-500,-200,100]){await pg.evaluate(y=>scrollTo(0,y),ft+o); await pg.waitForTimeout(700); tf.push(await pg.evaluate(()=>document.querySelector('#featureImg').style.transform));}
-  ok('Produit mis en avant: parallaxe',new Set(tf).size===3,tf.join(' | '));
-  // 5 look
-  const lk=await pg.evaluate(()=>{const e=document.querySelector('#look');return{t:e.offsetTop,h:e.offsetHeight}});
-  const tx=[]; for(const f of [0,.5,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[lk.t,lk.h,f]); await pg.waitForTimeout(1500); tx.push(await pg.evaluate(()=>new DOMMatrix(getComputedStyle(document.querySelector('#lookTrack')).transform).m41));}
-  ok('Lookbook: scroll vertical → défilement horizontal',tx[0]>tx[1]&&tx[1]>tx[2],tx.map(x=>x|0).join(','));
-  const sc=await pg.evaluate(()=>[...document.querySelectorAll('.look__card')].map(c=>new DOMMatrix(getComputedStyle(c).transform).a));
-  ok('Lookbook: carte centrale mise en avant',Math.max(...sc)-Math.min(...sc)>.05,sc.map(x=>x.toFixed(2)).join(','));
-  await pg.evaluate(([t])=>scrollTo(0,t+50),[lk.t]); await pg.waitForTimeout(800); const y0=await pg.evaluate(()=>scrollY);
-  await pg.click('#lookNext'); await pg.waitForTimeout(1800); const y1=await pg.evaluate(()=>scrollY); await pg.click('#lookPrev'); await pg.waitForTimeout(1800); const y2=await pg.evaluate(()=>scrollY);
-  ok('Lookbook: flèches ‹ ›',y1>y0+100&&y2<y1-100,`${y0|0}→${y1|0}→${y2|0}`);
+  // 4 Look der Woche
+  await pg.evaluate(()=>document.querySelector('#feature .lw__board').scrollIntoView({block:'center'})); await pg.waitForTimeout(2600);
+  const lw=await pg.evaluate(()=>{const b=document.querySelector('.lw__board').getBoundingClientRect();return{h:document.querySelector('.lw__h').textContent,p:[...document.querySelectorAll('.lw__p')].map(e=>{const r=e.getBoundingClientRect();return r.left>=b.left-2&&r.right<=b.right+2&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&e.querySelector('img').naturalWidth>0}),tags:[...document.querySelectorAll('.lw__tag')].map(t=>+getComputedStyle(t).opacity),n0:document.querySelector('#cartN').textContent|0}});
+  ok('Look der Woche: look à plat (4 pièces entières) et étiquettes produit apparues',lw.h==='Look der Woche'&&lw.p.length===4&&lw.p.every(Boolean)&&lw.tags.every(o=>o>.9),JSON.stringify(lw));
+  await pg.click('.lw__add'); await pg.waitForTimeout(2600); const lwn=await pg.evaluate(()=>document.querySelector('#cartN').textContent|0);
+  ok('Look der Woche: « Ganzen Look in den Warenkorb » ajoute les 4 pièces',lwn===lw.n0+4,lw.n0+'→'+lwn);
+  // 5 lookbook : post carrousel empilé
+  await pg.evaluate(()=>document.querySelector('.lk__stage').scrollIntoView({block:'center'})); await pg.waitForTimeout(1200);
+  const k0=await pg.evaluate(()=>({n:document.querySelector('.lk__n').textContent,cards:document.querySelectorAll('.lk__card').length,rot:[...document.querySelectorAll('.lk__card')].slice(0,3).map(c=>{const m=new DOMMatrix(getComputedStyle(c).transform);return +(Math.atan2(m.b,m.a)*57.3).toFixed(1)}),tag:+getComputedStyle(document.querySelector('.lk__card.is-top .lk__tag')).opacity,dots:document.querySelectorAll('.lk__dots i').length}));
+  ok('Lookbook: pile de cartes décalées, compteur, étiquette produit, points',k0.n==='1/5'&&k0.cards===5&&k0.rot[0]===0&&k0.rot[1]>1&&k0.rot[2]>k0.rot[1]&&k0.tag>.9&&k0.dots===5,JSON.stringify(k0));
+  const kb=await pg.locator('.lk__stage').boundingBox(); await pg.mouse.move(kb.x+kb.width*.6,kb.y+kb.height*.4); await pg.mouse.down(); await pg.mouse.move(kb.x+kb.width*.6-220,kb.y+kb.height*.4,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(900);
+  const k1=await pg.evaluate(()=>document.querySelector('.lk__n').textContent); await pg.click('#lookNext'); await pg.waitForTimeout(500); const k2=await pg.evaluate(()=>document.querySelector('.lk__n').textContent); await pg.click('#lookPrev'); await pg.waitForTimeout(500); const k3=await pg.evaluate(()=>document.querySelector('.lk__n').textContent);
+  ok('Lookbook: glisser tire la carte, flèches ‹ ›',k1==='2/5'&&k2==='3/5'&&k3==='2/5',[k1,k2,k3].join(' '));
   // 6 footer
   await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await pg.waitForTimeout(1000);
   await pg.fill('#mail','pasunmail'); await pg.click('#mailForm button'); ok('Footer: e-mail invalide refusé',/Ungültig/.test(await pg.textContent('#mailMsg')));
@@ -117,11 +117,24 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     const s5=await sp.evaluate(()=>({hid:document.querySelector('.sv').hidden,seen:document.querySelector('.story').classList.contains('seen'),ring:getComputedStyle(document.querySelector('.story .story__ring')).backgroundColor}));
     ok('Stories: Échap ferme, anneau gris une fois vu',s5.hid&&s5.seen&&s5.ring==='rgb(207, 203, 195)',JSON.stringify(s5));
     await sp.reload(); await sp.waitForTimeout(1500); ok('Stories: « vue » mémorisée après rechargement',await sp.evaluate(()=>document.querySelector('.story').classList.contains('seen')&&!document.querySelectorAll('.story')[1].classList.contains('seen')));
-    const ex=await sp.evaluate(()=>{const c=[...document.querySelectorAll('.explore__grid .cell')],w=c.map(x=>x.getBoundingClientRect().width),m=Math.min(...w);return{n:c.length,big:w.filter(x=>x>m*1.8).length,reels:document.querySelectorAll('.explore__grid .cell--reel svg').length,over:document.documentElement.scrollWidth>innerWidth}});
-    ok('Explorer: mosaïque, une tuile sur cinq double, icône vidéo sur les reels',ex.n>=15&&ex.big>=3&&ex.reels===5&&!ex.over,JSON.stringify(ex));
-    await sp.locator('.explore__grid .cell:not(.cell--reel)').first().click(); await sp.waitForTimeout(400);
-    ok('Explorer: clic = modale',await sp.evaluate(()=>!document.querySelector('.pmodal').hidden&&!!document.querySelector('.pmodal .post')));
-    await sp.locator('.pmodal__x').click(); await sp.waitForTimeout(200);
+    const ex=await sp.evaluate(()=>{const c=[...document.querySelectorAll('.explore__grid .cell')],w=c.map(x=>x.getBoundingClientRect().width),m=Math.min(...w);return{n:c.length,big:c.filter((x,i)=>w[i]>m*1.8).length,bigReel:c.filter((x,i)=>w[i]>m*1.8&&x.classList.contains('cell--reel')).length,reels:document.querySelectorAll('.explore__grid .cell--reel svg').length,over:document.documentElement.scrollWidth>innerWidth}});
+    ok('Explorer: mosaïque, grandes tuiles pour les photos nettes seulement (aucune vidéo agrandie)',ex.n>=40&&ex.big>=4&&ex.bigReel===0&&ex.reels===5&&!ex.over,JSON.stringify(ex));
+    await sp.evaluate(()=>document.querySelector('.chips').scrollIntoView({block:'start'})); await sp.waitForTimeout(500);
+    const chip=async(f)=>{await sp.locator(`.chip[data-f="${f}"]`).click(); await sp.waitForTimeout(900); return sp.evaluate(()=>{const v=[...document.querySelectorAll('.explore__grid .cell')].filter(c=>!c.hidden&&c.getBoundingClientRect().width>0);return{n:v.length,cats:[...new Set(v.map(c=>c.dataset.cat))],on:document.querySelector('.chip.on').textContent}})};
+    const f1=await chip('casquettes'), f2=await chip('rug'), f3=await chip('all');
+    ok('Explorer: les chips filtrent la mosaïque (Caps, Rugs, Alle)',f1.n===7&&f1.cats.join()==='casquettes'&&f1.on==='Caps'&&f2.n>=3&&f2.cats.join()==='rug'&&f3.n===ex.n,JSON.stringify([f1,f2,f3]));
+    const xo=sp.locator('.explore__grid a.xc').first(); await xo.hover(); await sp.waitForTimeout(450); const xov=await sp.evaluate(()=>{const o=document.querySelector('.explore__grid a.xc .xc__o');return{op:+getComputedStyle(o).opacity,t:o.textContent}});
+    ok('Explorer: survol = nom + prix',xov.op>.9&&/CHF/.test(xov.t),JSON.stringify(xov));
+    await xo.click(); await sp.waitForTimeout(700);
+    ok('Explorer: clic = post ouvert (même modale que la fiche)',await sp.evaluate(()=>!document.querySelector('#pdp').hidden&&!!document.querySelector('#pdp .pp')));
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(400);
+    // reels façon app
+    await sp.evaluate(()=>document.querySelector('#reels').scrollIntoView()); await sp.waitForTimeout(1500);
+    const ro=await sp.evaluate(()=>{const r=document.querySelector('.reel.is-cur');return{id:r.querySelector('.reel__id b:not(.ava b)')?.textContent,fo:r.querySelector('.reel__follow').textContent,au:r.querySelector('.reel__audio').textContent.trim(),spin:getComputedStyle(r.querySelector('.reel__disc svg')).animationName,nums:/\d/.test(r.querySelector('.reel__side').textContent)}});
+    ok('Reels: pseudo + Folgen, ligne audio avec disque qui tourne, pas de chiffres inventés',!!ro.fo&&/Originalton · /.test(ro.au)&&ro.spin==='spin'&&!ro.nums,JSON.stringify(ro));
+    await sp.locator('.reel.is-cur .reel__shop').click(); await sp.waitForTimeout(600);
+    ok('Reels: « Produkte ansehen » ouvre la feuille de produits',await sp.evaluate(()=>!document.querySelector('.rsheet').hidden&&document.querySelectorAll('.rsheet li a').length>=2));
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(500);
     await sp.locator('.story').nth(2).click(); await sp.waitForTimeout(400); for(let i=0;i<3;i++){await sp.keyboard.press('ArrowRight');await sp.waitForTimeout(150);}
     await sp.locator('.sv__opt').first().click(); await sp.waitForTimeout(1000);
     const s6=await sp.evaluate(()=>({q:document.querySelector('.sv__poll b')?.textContent,p:[...document.querySelectorAll('.sv__opt em')].map(x=>x.textContent)}));
@@ -144,10 +157,14 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
         if(r&&(!/img\/p\//.test(r.src)||/derive/.test(r.src)||r.fit!=='contain'||!r.inside||!r.ok||r.canvas)) bad.push(g+'/'+i+' '+JSON.stringify(r)); if(i<k-1) await sp.keyboard.press('ArrowRight'); }
       await sp.keyboard.press('Escape'); await sp.waitForTimeout(120); }
     ok('Stories: photo d\'origine partout (jamais le relief), produit entier',bad.length===0,bad.join(' | ').slice(0,300));
+    await sp.evaluate(()=>document.querySelectorAll('.story')[1].click()); await sp.waitForTimeout(700);
+    const fr=await sp.evaluate(()=>{const sl=document.querySelector('.sv__slide'),im=sl.querySelector('img'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(4,4,1,1).data;return{bg:getComputedStyle(sl).backgroundColor,px:`rgb(${d[0]}, ${d[1]}, ${d[2]})`,blend:getComputedStyle(im).mixBlendMode}});
+    const cl=(t)=>t.match(/\d+/g).map(Number); ok('Stories: le fond reprend la couleur exacte du fond de la photo (plus de cadre)',cl(fr.bg).every((v,i)=>Math.abs(v-cl(fr.px)[i])<=2),JSON.stringify(fr));
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(200);
     // 6A : fiche « post ouvert », similaires de la même famille, panier
     for(const h of ['thug-club-basic-beanie-black','new-balance-740-ps-black-grey']){ await sp.goto('http://localhost:4173/#/p/'+h); await sp.waitForTimeout(900);
       const sm=await sp.evaluate(()=>({k:[...document.querySelectorAll('#pdp .pcard')].map(a=>a.dataset.kind),cols:getComputedStyle(document.querySelector('#pdp .pdp__cards')).gridTemplateColumns.split(' ').length,t:document.querySelector('#pdp .pdp__name').textContent}));
-      ok('Fiche: similaires de la même catégorie ('+h.split('-').slice(0,2).join(' ')+')',sm.k.length>=3&&new Set(sm.k).size===1&&sm.cols===3&&(h.includes('beanie')?sm.k[0]==='beanie':sm.k[0]==='sneakers'),JSON.stringify(sm).slice(0,200)); }
+      ok('Fiche: similaires de la même catégorie, par multiples de 3 ('+h.split('-').slice(0,2).join(' ')+')',sm.k.length>=3&&sm.k.length%3===0&&new Set(sm.k).size===1&&sm.cols===3&&(h.includes('beanie')?sm.k[0]==='beanie':sm.k[0]==='sneakers'),JSON.stringify(sm).slice(0,200)); }
     const fp=await sp.evaluate(()=>{const c=document.querySelector('.pp').getBoundingClientRect(),m=document.querySelector('.pp__media').getBoundingClientRect(),s=document.querySelector('.pp__side').getBoundingClientRect();return{side:m.right<=s.left+1,who:document.querySelector('.pp__who b').textContent,follow:document.querySelector('.pp__follow').textContent,rows:[...document.querySelectorAll('.pc summary>span:nth-child(2) b')].map(x=>x.textContent),bar:document.querySelectorAll('.pp__bar .pb').length,dots:document.querySelectorAll('.ang__dots i').length,blur:getComputedStyle(document.querySelector('#pdp .pdp__bg')).filter,inV:c.top>=0&&c.bottom<=innerHeight}});
     ok('Fiche: post ouvert (média à gauche, colonne avec Folgen, lignes dépliables, actions, fond flou)',fp.side&&fp.who==='snstore.ch'&&fp.follow==='Folgen'&&fp.rows.join()==='Material,Passform,Versand'&&fp.bar===4&&fp.dots===5&&/blur/.test(fp.blur)&&fp.inV,JSON.stringify(fp));
     await sp.locator('#pdpSave').click(); const sv1=await sp.evaluate(()=>({t:document.querySelector('#pdpSave span').textContent,n:document.querySelector('#savedN').textContent}));

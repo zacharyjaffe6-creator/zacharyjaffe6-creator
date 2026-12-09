@@ -1,6 +1,8 @@
 // Passe « réseau social » : feed de posts, reels, profil, barre d'onglets mobile. Codes d'usage d'une app sociale, icônes Lucide, aucun élément de marque tiers.
 import gsap from 'gsap';
-import { createElement, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
+import { Flip } from 'gsap/Flip';
+gsap.registerPlugin(Flip);
+import { createElement, Disc3, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
 import reels from './reels.json';
 
 const ic = (I) => { const el = createElement(I); el.setAttribute('aria-hidden', 'true'); return el.outerHTML; };
@@ -55,12 +57,20 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const nf = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} Mio.` : n >= 1e3 ? `${(n / 1e3).toFixed(1)} Tsd.` : String(n));
   const ago = (ts) => { const d = Math.max(1, Math.round((Date.now() / 1000 - ts) / 86400)); return d < 7 ? `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}` : d < 60 ? `vor ${Math.round(d / 7)} Wochen` : `vor ${Math.round(d / 30)} Monaten`; };
   const reelHtml = (r, i) => `<div class="reel${r.land ? ' reel--land' : ''}" data-r="${i}"><div class="reel__box">${r.land ? `<video class="reel__bg" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}" aria-hidden="true" tabindex="-1"></video>` : ''}<video class="reel__v" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}"></video>
-    <span class="post__heart">${ic(Heart)}</span><div class="reel__prog"><i></i></div></div>
+    <span class="post__heart">${ic(Heart)}</span>
+      <div class="reel__ov"><p class="reel__id"><span class="ava ava--sm"><b>${esc((r.account || who).slice(0, 2).toUpperCase())}</b></span><b>${esc(r.account || who)}</b><button class="reel__follow" type="button" aria-pressed="false">Folgen</button></p>${r.caption ? `<p class="reel__cap">${caption(r.caption)}</p>` : ''}
+        <p class="reel__audio"><span class="reel__disc">${ic(Disc3)}</span><span>Originalton · ${esc(r.account || who)}</span></p>
+        <button class="reel__shop" type="button" data-r="${i}">${ic(ShoppingBag)}<span>Produkte ansehen</span></button></div>
+      <div class="reel__prog"><i></i></div></div>
     <div class="reel__side"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><a class="pb" href="${r.url}" target="_blank" rel="noopener" data-ext aria-label="Original ansehen">${ic(MessageCircle)}</a><button class="pb share" type="button" aria-label="Teilen" data-url="${r.url}">${ic(Send)}</button><button class="pb snd" type="button" aria-label="Ton einschalten" aria-pressed="false">${ic(VolumeX)}</button></div>
     <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div></div>`;
 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
-    <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2><div class="explore__grid">${(() => { const t = xp.map((p) => `<button class="cell sk" type="button" data-p="${p.i}" aria-label="${esc(p.items[0].title)} öffnen"><img src="${IMG(p.items[0].image)}" alt="" loading="lazy" /></button>`); reels.forEach((r, i) => t.splice(Math.min(t.length, 2 + i * 3), 0, `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
+    <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2>
+      <div class="chips" role="toolbar" aria-label="Kategorien">${[['all', 'Alle'], ['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps'], ['rug', 'Rugs']].map(([k, l], i) => `<button type="button" class="chip${i ? '' : ' on'}" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+      <div class="explore__grid">${(() => { const isRug = (x) => /rug|teppich/i.test(x.title);
+        const t = all.filter((x) => x.title && x.image && x.url).map((it, k) => `<a class="cell xc${k % 7 === 2 ? ' cell--big' : ''} sk" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}"><img src="${IMG(it.image)}" alt="${esc(it.title)}" loading="lazy" /><span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span></span></a>`);
+        reels.forEach((r, i) => t.splice(Math.min(t.length, 4 + i * 6), 0, `<button class="cell xc cell--reel sk" type="button" data-r="${i}" data-cat="reel" data-v="${IMG(r.video)}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
     ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
     <section class="prof" id="profil" aria-label="Profil">
       <header class="prof__head"><span class="ava ava--xl ava--ring"><b>SN</b></span><div><h2 class="prof__name">${esc(who)}</h2>
@@ -89,6 +99,22 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   sb.addEventListener('click', () => { sl.hidden = !sl.hidden; sb.setAttribute('aria-expanded', !sl.hidden); });
 
   const reelTo = (i) => { const sc = document.querySelector('.reels__scroll'), r = sc && sc.children[Math.max(0, Math.min(sc.children.length - 1, i))]; if (r) sc.scrollTo({ left: r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
+  // produits proposés avec chaque reel (choisis à l'œil : marque ou type de pièce visible)
+  const reelItems = (r) => { const th = all.filter((x) => x.title && /thug club/i.test(`${x.vendor} ${x.title}`)); return (['03', '04', '05'].includes(String(r.n).padStart(2, '0')) && th.length ? th : by('sneakers')).slice(0, 4); };
+  const sheet = document.createElement('div'); sheet.className = 'rsheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Produkte zum Reel'); document.body.append(sheet);
+  const closeSheet = () => { if (sheet.hidden) return; sheet.classList.remove('on'); setTimeout(() => { sheet.hidden = true; }, reduce ? 0 : 320); };
+  const openSheet = (r) => { sheet.innerHTML = `<div class="rsheet__in"><header><b>Passend zu diesem Reel</b><button type="button" class="rsheet__x" aria-label="Schliessen">${ic(X)}</button></header><ul>${reelItems(r).map((it) => `<li><a href="${it.url}"><span class="rsheet__th"><img src="${IMG(it.image)}" alt="" /></span><span><b>${esc(it.title.split(' – ')[0])}</b><small>${money(it.price)}</small></span></a></li>`).join('')}</ul></div>`;
+    sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('on')); sheet.querySelector('.rsheet__x').focus({ preventScroll: true }); };
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.rsheet__x') || e.target.closest('a')) closeSheet(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  // Entdecken : chips qui filtrent la mosaïque avec réorganisation animée (Flip) ; aperçu muet des vidéos au survol
+  { const grid = host.querySelector('.explore__grid'), cells = [...grid.children];
+    host.querySelector('.chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c || c.classList.contains('on')) return; const f = c.dataset.f;
+      host.querySelectorAll('.chip').forEach((b) => { b.classList.toggle('on', b === c); b.setAttribute('aria-pressed', b === c); });
+      const st = reduce ? null : Flip.getState(cells); cells.forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
+      st && Flip.from(st, { duration: .55, ease: 'power3.inOut', absolute: true, stagger: .008, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: .8, duration: .25 }) }); });
+    grid.addEventListener('pointerover', (e) => { const c = e.target.closest('.cell--reel'); if (!c || c.querySelector('video') || e.pointerType === 'touch' || reduce) return; const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.dataset.v; c.append(v); v.play().catch(() => {}); });
+    grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.cell--reel'); if (c && !c.contains(e.relatedTarget)) c.querySelector('video')?.remove(); }); }
   // ---------- Interactions
   const pulse = (root) => { const h = root.querySelector('.post__heart'); if (reduce) { h.style.opacity = 1; setTimeout(() => { h.style.opacity = 0; }, 500); return; }
     gsap.timeline().fromTo(h, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.15, duration: 0.22, ease: 'back.out(3)' }).to(h, { scale: 1, duration: 0.14 }).to(h, { opacity: 0, scale: 1.3, duration: 0.35, delay: 0.3, ease: 'power2.in' }); };
@@ -105,8 +131,10 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     if (e.target.closest('.pmodal__x') || e.target === modal) { modal.hidden = true; lenis && lenis.start(); return; }
     const rn = e.target.closest('.reels__nav'); if (rn) { const c = document.querySelector('.reel.is-cur'); return reelTo((c ? +c.dataset.r : 0) + (rn.classList.contains('reels__nav--n') ? 1 : -1)); }
     const side = e.target.closest('.reel:not(.is-cur)'); if (side && !e.target.closest('.pb')) return reelTo(+side.dataset.r);
+    const rs = e.target.closest('.reel__shop'); if (rs) return openSheet(reels[+rs.dataset.r]);
+    const rf = e.target.closest('.reel__follow'); if (rf) { const on = rf.getAttribute('aria-pressed') !== 'true'; rf.setAttribute('aria-pressed', on); rf.textContent = on ? 'Gefolgt' : 'Folgen'; return; }
     const hl = e.target.closest('.hl'); if (hl) { e.preventDefault(); return goTo(hl.getAttribute('href')); }
-    const cell = e.target.closest('.cell');
+    const cell = e.target.closest('button.cell'); // les tuiles produit sont des liens : la fiche s'en charge
     if (cell) { if (cell.dataset.r !== undefined) { goTo('#reels'); const sc = document.querySelector('.reels__scroll'); return sc && reelTo(+cell.dataset.r); }
       modal.querySelector('.pmodal__in').innerHTML = postHtml(posts[+cell.dataset.p]); modal.querySelectorAll('.sk').forEach((s) => s.classList.remove('sk')); modal.hidden = false; lenis && lenis.stop(); return modal.querySelector('.pmodal__x').focus(); }
     const root = e.target.closest('.post, .reel'); if (!root) return;
