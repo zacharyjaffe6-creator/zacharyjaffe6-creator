@@ -1,10 +1,10 @@
 const { chromium } = require('playwright');
 const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
 (async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}); const errs=[]; // GPU activé : le portant est en WebGL
+  const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']}); /* Chrome : le Chromium de Playwright n'a pas le codec H.264 des reels */ const errs=[]; // GPU activé : le portant est en WebGL
   const pg=await b.newPage({viewport:{width:1440,height:810}});
   pg.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())}); pg.on('pageerror',e=>errs.push(String(e)));
-  const fails=[]; pg.on('requestfailed',r=>fails.push(r.url()));
+  const fails=[]; pg.on('requestfailed',r=>{ if(/\.mp4$/.test(r.url())&&/ABORTED/.test((r.failure()||{}).errorText||'')) return; /* lecture vidéo : requêtes partielles annulées par le navigateur */ fails.push(r.url()); });
   await pg.goto('http://localhost:4173'); await pg.waitForTimeout(3800);
   const W=i=>pg.evaluate(i=>document.querySelectorAll('#filItems li .g')[i].getBoundingClientRect().toJSON(),i);
   // 1 fil des vêtements
@@ -62,6 +62,14 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.locator('#feed .post').first().locator('.save').click(); await pg.waitForTimeout(500); await pg.locator('#savedBtn').click(); await pg.waitForTimeout(400);
   ok('Feed: signet = produit dans « Gespeichert » (header)',(await pg.textContent('#savedN'))==='1'&&(await pg.locator('#savedList:visible').textContent()).includes(t0),t0);
   await pg.locator('#savedBtn').click();
+  // reels : seule la vidéo visible joue, pseudo affiché, paysage non déformé
+  await pg.evaluate(()=>document.querySelector('#reels').scrollIntoView()); await pg.waitForTimeout(2500);
+  const rs=()=>pg.evaluate(()=>[...document.querySelectorAll('.reel')].map(r=>{const v=r.querySelector('.reel__v');return{play:!v.paused&&v.currentTime>0,who:r.querySelector('.reel__who').textContent,land:r.classList.contains('reel--land'),fit:getComputedStyle(v).objectFit,bg:!!r.querySelector('.reel__bg'),muted:v.muted}}));
+  const r0=await rs(); ok('Reels: 5 vidéos, la première (@snstore.ch) joue seule, son coupé',r0.length===5&&r0[0].play&&r0[0].muted&&r0.slice(1).every(x=>!x.play)&&r0.slice(0,3).every(x=>x.who==='@snstore.ch'),r0.map(x=>x.who+(x.play?' ▶':'')).join(' '));
+  await pg.evaluate(()=>{const s=document.querySelector('.reels__scroll');s.scrollTo(0,s.clientHeight)}); await pg.waitForTimeout(2500);
+  const r1=await rs(); ok('Reels: aimantation, la suivante joue et la précédente s\'arrête',r1[1].play&&!r1[0].play,r1.map(x=>x.play?'▶':'·').join(''));
+  const ld=r0.filter(x=>x.land); ok('Reels: paysage centré sur fond flou, non déformé',ld.length===2&&ld.every(x=>x.fit==='contain'&&x.bg)&&r0.filter(x=>!x.land).every(x=>x.fit==='cover'),ld.map(x=>x.who).join(' '));
+  await pg.locator('.reel').nth(1).locator('.snd').click(); ok('Reels: bouton son',(await rs())[1].muted===false);
   // 4 feature parallax
   const ft=await pg.evaluate(()=>document.querySelector('#feature').offsetTop);
   const tf=[]; for(const o of [-500,-200,100]){await pg.evaluate(y=>scrollTo(0,y),ft+o); await pg.waitForTimeout(700); tf.push(await pg.evaluate(()=>document.querySelector('#featureImg').style.transform));}
@@ -88,7 +96,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   const m=await b.newPage({viewport:{width:390,height:800},hasTouch:true,isMobile:true}); m.on('pageerror',e=>errs.push('M '+e));
   await m.goto('http://localhost:4173'); await m.waitForTimeout(3200);
   ok('Mobile: pas de débordement horizontal',await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),await m.evaluate(()=>document.documentElement.scrollWidth));
-  await m.locator('#filItems li').nth(0).tap({force:true}); await m.waitForTimeout(1000); ok('Mobile: tap sur vêtement = mise en avant plein écran',(await m.locator('#fil.is-open #filAdd').count())===1); await m.locator('#filX').tap(); await m.waitForTimeout(600);
+  await m.locator('#filItems li').nth(0).tap({force:true}); await m.waitForTimeout(1000); ok('Mobile: tap sur vêtement = mise en avant plein écran',(await m.locator('#fil.is-open #filAdd').count())===1); await m.locator('#filX').tap(); await m.waitForTimeout(600); await m.locator('.tabs button[data-h="#reels"]').tap(); await m.waitForTimeout(2600); ok('Mobile: onglet Reels mène aux reels et lance la vidéo',await m.evaluate(()=>{const r=document.querySelector('#reels').getBoundingClientRect(),v=document.querySelector('.reel__v');return Math.abs(r.top)<innerHeight*.3&&!v.paused}));
   const sm=await m.evaluate(()=>[...document.querySelectorAll('.card')].every(c=>c.getBoundingClientRect().width>0)); ok('Mobile: cartes visibles',sm);
   // reduced motion
   const r=await b.newPage({viewport:{width:1280,height:720}}); await r.emulateMedia({reducedMotion:'reduce'}); await r.goto('http://localhost:4173'); await r.waitForTimeout(1500);

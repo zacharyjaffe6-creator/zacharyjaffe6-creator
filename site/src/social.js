@@ -13,7 +13,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const all = [...uniq.values()], by = (c) => all.filter((x) => x.category === c), byH = (h) => uniq.get(h);
   const deep = (o, k) => { if (!o || typeof o !== 'object') return null; if (o[k]) return o[k]; for (const v of Object.values(o)) { const r = deep(v, k); if (r) return r; } return null; };
   const insta = deep(content, 'instagram') || {}, address = deep(content, 'address') || [], hours = deep(content, 'hours') || '';
-  const who = (insta.label || 'snstore.ch').replace(/^@/, ''), follow = reels[0] ? reels[0].url.replace(/\/video\/.*/, '') : insta.url || 'https://snstore.ch';
+  const who = (insta.label || 'snstore.ch').replace(/^@/, ''), follow = insta.url || 'https://snstore.ch';
   const goTo = (sel) => { const el = document.querySelector(sel); if (el) lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.2 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
   const openFiche = (it) => { const a = document.createElement('a'); a.href = it.url; a.hidden = true; document.body.append(a); a.click(); a.remove(); };
   const highlight = (it) => { if (!(fil && fil.showByHandle && fil.showByHandle(it.handle))) openFiche(it); };
@@ -48,10 +48,10 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   // ---------- Reels (vidéos publiques de la boutique, si récupérées)
   const nf = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} Mio.` : n >= 1e3 ? `${(n / 1e3).toFixed(1)} Tsd.` : String(n));
   const ago = (ts) => { const d = Math.max(1, Math.round((Date.now() / 1000 - ts) / 86400)); return d < 7 ? `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}` : d < 60 ? `vor ${Math.round(d / 7)} Wochen` : `vor ${Math.round(d / 30)} Monaten`; };
-  const reelHtml = (r, i) => `<div class="reel" data-r="${i}"><video muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}"></video>
+  const reelHtml = (r, i) => `<div class="reel${r.land ? ' reel--land' : ''}" data-r="${i}">${r.land ? `<video class="reel__bg" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}" aria-hidden="true" tabindex="-1"></video>` : ''}<video class="reel__v" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}"></video>
     <span class="post__heart">${ic(Heart)}</span>
     <div class="reel__side"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><a class="pb" href="${r.url}" target="_blank" rel="noopener" data-ext aria-label="Original ansehen">${ic(MessageCircle)}</a><button class="pb share" type="button" aria-label="Teilen" data-url="${r.url}">${ic(Send)}</button><button class="pb snd" type="button" aria-label="Ton einschalten" aria-pressed="false">${ic(VolumeX)}</button></div>
-    <div class="reel__txt"><b>${esc(r.account || who)}</b><p>${caption(r.caption)}</p><small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div>
+    <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div>
     <div class="reel__prog"><i></i></div></div>`;
 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Feed"><h2 class="soc__h">Feed</h2>${posts.map(postHtml).join('')}</section>
@@ -97,7 +97,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     const root = e.target.closest('.post, .reel'); if (!root) return;
     const tag = e.target.closest('.ptag'); if (tag) { modal.hidden = true; lenis && lenis.start(); return highlight(byH(tag.dataset.h)); }
     if (e.target.closest('.like')) return like(root);
-    const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('video'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); return; }
+    const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('.reel__v'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); return; }
     const sh = e.target.closest('.share'); if (sh) { const url = sh.dataset.url || posts[+root.dataset.p].items[slideIdx(root)].url; return (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url)); }
     if (!root.classList.contains('post')) return;
     const p = posts[+root.dataset.p], it = p.items[Math.min(p.items.length - 1, slideIdx(root))];
@@ -114,11 +114,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const sc = document.querySelector('.reels__scroll');
   if (sc) {
     let secOn = false, cur = null;
-    const sync = () => sc.querySelectorAll('video').forEach((v) => { if (v === cur && secOn) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
-    const io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) cur = en.target.querySelector('video'); }); sync(); }, { root: sc, threshold: 0.6 });
+    const sync = () => sc.querySelectorAll('video').forEach((v) => { if (v.closest('.reel') === cur && secOn) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
+    const io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) cur = en.target; }); sync(); }, { root: sc, threshold: 0.6 });
     sc.querySelectorAll('.reel').forEach((r) => io.observe(r));
     new IntersectionObserver((es) => { secOn = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(sc);
-    sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration) v.closest('.reel').querySelector('.reel__prog i').style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`; }, true);
+    sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration && v.classList.contains('reel__v')) v.closest('.reel').querySelector('.reel__prog i').style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`; }, true);
   }
 
   // ---------- Barre d'onglets mobile

@@ -102,3 +102,8 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - **Instagram** : non consulté pendant cette passe.
 - **Compteurs** : aucun chiffre d'abonnés ni de mentions « j'aime » affiché ; « Beiträge » compte les posts réellement présents sur la page.
 - **Icônes** : Lucide (licence ISC). Aucun logo, nom ou icône d'un réseau social tiers.
+
+## Reels (9 décembre 2026) — vidéos fournies par Zachary, enregistrées depuis Instagram (`references/reels/SOURCES.txt`)
+- `r02`, `r04`, `r05` : compte @snstore.ch — à faire valider par SN Store.
+- `r01` : compte @outofshdw ; `r03` : compte @lyricsmagazin. **Ce ne sont pas des comptes de SN Store : droits à confirmer auprès de leurs auteurs avant toute mise en ligne publique, sinon les retirer.**
+- Légendes, vues et dates : non fournies, donc non affichées.

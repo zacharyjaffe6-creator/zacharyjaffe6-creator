@@ -812,3 +812,14 @@ img{transition:opacity .4s}
   body{padding-bottom:58px}
 }
 @media (prefers-reduced-motion:reduce){.sk{animation:none}.ptag,.post__nav,img{transition:none}}
+/* Reels : paysage centré sur fond flou de la même vidéo */
+.reel{overflow:hidden;background:#000}
+.reel--land .reel__v{position:relative;object-fit:contain;z-index:1}
+.reel__bg{position:absolute;inset:-8%;width:116%!important;height:116%!important;object-fit:cover;filter:blur(26px) brightness(.6);z-index:0}
+.reel .post__heart,.reel__side,.reel__txt,.reel__prog{z-index:2}
+.reel__who{font-weight:600}
+@media (max-width:759px){
+  .reels{height:calc(100vh - 58px);height:calc(100svh - 58px)}
+  .reels__col{height:100%}
+  .reel__side{bottom:150px}
+}
