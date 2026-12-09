@@ -700,3 +700,9 @@ svg{display:block}
 .fil.is-mobile .stories{padding-top:76px}
 .arc__big{font-size:clamp(60px,9.5vw,170px);max-width:92vw}
 @media (max-width:759px){.arc__big{font-size:16vw;white-space:normal;line-height:.86;left:4vw;right:4vw}.arc__name{font-size:24px;overflow-wrap:anywhere}}
+/* Fil : 8 pièces visibles sur ordinateur, chevauchement de 10 % au plus */
+.fil{--w:clamp(130px,14.6vw,260px)}
+.fil__items li{margin-right:calc(var(--w)*-.1)}
+.fil__items li.tall{width:calc(var(--w)*.5);margin-right:calc(var(--w)*-.05)}
+.fil.is-mobile{--w:60vw}
+.fil.is-mobile .fil__items li,.fil.is-mobile .fil__items li.tall{margin-right:6vw}
