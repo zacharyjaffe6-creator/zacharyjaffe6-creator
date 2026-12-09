@@ -8,3 +8,6 @@ Stack : Vite + JS vanilla, GSAP (ticker/intro), Lenis (défilement fluide), Inte
 
 ## À fournir par SN Zurich
 Logo/wordmark, vrais produits + prix + photos, adresse et horaires, devise, liens (Instagram, etc.), service newsletter/chat.
+
+## Newsletter « Close Friends » : démonstration
+Le formulaire du bas de page (« Werde Teil der Close Friends ») est une **démo** : l'adresse saisie est seulement validée dans le navigateur, **rien n'est envoyé ni enregistré**. Le service d'envoi et le texte officiel restent à fournir par SN Store.

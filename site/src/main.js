@@ -10,6 +10,7 @@ import { initSocial } from './social.js';
 import { initFiche } from './fiche.js';
 import { initRich } from './rich.js';
 import { initFx } from './fx.js';
+import { initFin } from './fin.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (v) => content.currency.prefix + Number(v).toFixed(2);
@@ -112,12 +113,10 @@ $('#ftInsta').href = content.store.instagram.url; $('#ftInsta').textContent = `I
 
 /* ---------- Footer ---------- */
 $('#year').textContent = new Date().getFullYear();
-$('#mailForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const v = $('#mail').value.trim(), msg = $('#mailMsg');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg.textContent = 'Ungültige E-Mail-Adresse.'; return; }
-  msg.textContent = 'Danke! (Demo: es werden keine Daten gesendet – Newsletter-Anbindung folgt)';
-  $('#mail').value = '';
+$('#mailForm').addEventListener('submit', (e) => { // démo : rien n'est envoyé
+  e.preventDefault(); const f = e.currentTarget, v = $('#mail').value.trim(), msg = $('#mailMsg'); if (f.classList.contains('is-in')) return;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { f.classList.add('is-err'); msg.textContent = v ? 'Fast! Prüf bitte noch einmal deine E-Mail-Adresse.' : 'Trag deine E-Mail-Adresse ein, dann bist du dabei.'; return; }
+  f.classList.remove('is-err'); f.classList.add('is-in'); msg.textContent = 'Du bist dabei ✓'; $('#mail').value = ''; $('#mail').disabled = true; f.dispatchEvent(new CustomEvent('sn:joined'));
 });
 // bulle de chat : renvoie vers la page Kontakt officielle en attendant un service de chat SN Store
 
@@ -166,6 +165,7 @@ arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
 initRich({ shop, IMG, money, esc, reduce, cart: ficheApi });
 initFx({ shop, IMG, reduce });
+initFin({ content, reduce });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 

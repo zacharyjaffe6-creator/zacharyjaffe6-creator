@@ -11,6 +11,9 @@ export function initFx({ shop, IMG, reduce }) {
   document.addEventListener('dblclick', (e) => { if (e.target.closest('.post__media, .ang, .reel__box')) burst(e.clientX, e.clientY); }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest('.like'); if (!b) return; const r = b.getBoundingClientRect(); requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') burst(r.left + r.width / 2, r.top); }); });
 
+  // ---------- reels : ombre colorée tirée de l'image du reel (ambilight doux autour du cadre actif)
+  document.querySelectorAll('.reel').forEach((r) => { const v = r.querySelector('.reel__v'), src = v && v.getAttribute('poster'); if (!src) return; const im = new Image();
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 8, 8); const d = x.getImageData(0, 0, 8, 8).data; let R = 0, G = 0, B = 0; for (let k = 0; k < d.length; k += 4) { R += d[k]; G += d[k + 1]; B += d[k + 2]; } r.style.setProperty('--amb', `rgba(${Math.round(R / 64)},${Math.round(G / 64)},${Math.round(B / 64)},.55)`); r.dataset.amb = 1; } catch (e) { /* image non lisible : ombre par défaut */ } }; im.src = src; });
   // ---------- stickers façon story : rebond à l'apparition, glisser, retour au ressort ----------
   const spots = [['#feed', '@snstore.ch', 'at', 'right:7%;top:9vh', -6], ['#explore', '#zürich', 'hash', 'right:9%;top:1vh', 5], ['#feature', 'NEU', 'new', 'left:3%;top:7vh', -9], ['#reels', '', 'slide', 'right:8%;top:6vh', 4]];
   spots.forEach(([sel, txt, kind, pos, rot]) => { const host = document.querySelector(sel); if (!host) return; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';

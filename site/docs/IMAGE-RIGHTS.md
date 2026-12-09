@@ -116,3 +116,8 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - **Images** : première photo de chaque produit, téléchargée depuis `cdn.shopify.com` (largeur 1200), convertie en WebP 1200 px (`public/img/c/`) et en vignette 400 px (`public/img/c/t/`) par `scripts/build-catalogue.py`. 22 Mo au total. Les photos d'origine ne sont pas modifiées.
 - **Stickers** : `public/img/sticker/` (chaussettes), détourage par contour fermé (`scripts/derive-sticker.cjs`) à partir des photos de `public/img/p/`.
 - **Droits** : toutes ces photos appartiennent à SN Store ou aux marques. À faire valider par SN Store avant toute mise en ligne publique ; l'aperçu reste protégé par mot de passe.
+
+## Passe 8B — carte du magasin (09.12.2026)
+- **Carte** : MapLibre GL JS (licence BSD-3), fond « positron » d'OpenFreeMap (gratuit, sans clé), données © OpenStreetMap (ODbL) ; l'attribution reste affichée sur la carte.
+- **Position** : Münstergasse 24, 8001 Zürich, géocodée une fois via Nominatim (OpenStreetMap) : 47.3715081, 8.5439954. À faire confirmer par SN Store.
+- La carte charge ses tuiles depuis `tiles.openfreemap.org` au moment où le bas de page approche : c'est le seul appel externe ajouté.

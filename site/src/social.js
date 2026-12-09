@@ -97,6 +97,21 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   // catalogue complet : Explorer et profil se remplissent par paquets à l'approche du bas de la grille
   let loadAllExplore = null;
   loadCatalogue(IMG).then((cat) => { const extra = cat.filter((x) => !uniq.has(x.handle)); if (!extra.length) return; extra.forEach((x) => uniq.set(x.handle, x));
+    // posts tirés de tout le catalogue : nouveautés d'abord, catégories alternées, jamais un produit déjà posté
+    { const usedP = new Set(posts.flatMap((p) => p.items.map((x) => x.handle))), pick = [], cats = ['sneakers', 'vetements', 'casquettes', 'accessoires'], pool = Object.fromEntries(cats.map((c) => [c, extra.filter((x) => x.category === c && !usedP.has(x.handle))]));
+      for (let k = 0; pick.length < 6 && k < 24; k++) { const it = pool[cats[k % 4]].shift(); if (it) pick.push(it); }
+      const grid = host.querySelector('.feed__grid'); pick.forEach((it) => { const p = { i: posts.length, items: [it], cap: `${it.is_new ? 'Neu im Store: ' : ''}${it.title}. Jetzt an der Münstergasse und online. #${it.vendor.toLowerCase().replace(/[^a-z0-9]/g, '')} #snstore #zürich`, liked: false }; posts.push(p); grid.insertAdjacentHTML('beforeend', postHtml(p)); grid.lastElementChild.classList.add('in'); }); skWatch(grid); }
+    // recherche sur tout le catalogue (nom, marque, type)
+    { const sr = document.createElement('div'); sr.className = 'srch'; sr.hidden = true; sr.setAttribute('role', 'dialog'); sr.setAttribute('aria-modal', 'true'); sr.setAttribute('aria-label', 'Suche');
+      sr.innerHTML = `<div class="srch__bar"><input id="srchIn" type="search" placeholder="Sneakers, Marken, Hoodies …" aria-label="Im Katalog suchen" autocomplete="off" /><button type="button" class="srch__x" aria-label="Schliessen">${ic(X)}</button></div><p class="srch__n" aria-live="polite"></p><div class="srch__grid" data-lenis-prevent></div>`; document.body.append(sr);
+      const inp = sr.querySelector('input'), grid = sr.querySelector('.srch__grid'), cnt = sr.querySelector('.srch__n'), list = [...uniq.values()].filter((x) => x.title && x.image && x.url), norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const hay = list.map((x) => norm(`${x.title} ${x.vendor} ${x.type}`));
+      const draw = () => { const q = norm(inp.value.trim()).split(/\s+/).filter(Boolean), res = q.length ? list.filter((_, k) => q.every((w) => hay[k].includes(w))) : list.filter((x) => x.is_new);
+        cnt.textContent = q.length ? (res.length ? `${res.length} Treffer` : `Nichts gefunden für „${inp.value.trim()}". Versuch es mit einer Marke oder „Hoodie".`) : 'Neu im Store';
+        grid.innerHTML = res.slice(0, 60).map((it) => `<a class="srch__c" href="${it.url}"><span><img src="${IMG(it.thumb || it.image)}" alt="" loading="lazy" decoding="async" /></span><b>${esc(it.title)}</b><small>${money(it.price)}</small></a>`).join(''); };
+      const close = () => { if (sr.hidden) return; sr.hidden = true; lenis && lenis.start(); }, open = () => { sr.hidden = false; lenis && lenis.stop(); draw(); inp.focus(); };
+      document.querySelector('.header__r .icon[aria-label="Rechercher"]')?.addEventListener('click', open); inp.addEventListener('input', draw);
+      sr.addEventListener('click', (e) => { if (e.target.closest('.srch__x') || e.target === sr) return close(); if (e.target.closest('.srch__c')) close(); }, true); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); }
     const nb = host.querySelector('.prof__nums b'); if (nb) nb.textContent = shopItems.length + extra.length;
     // bouton « Mehr anzeigen » (24 par clic) : la page ne s'allonge que si le visiteur le demande ; un filtre charge tout le reste d'un coup
     const fill = (grid, cls) => { let i = 0; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'more'; grid.after(btn);
