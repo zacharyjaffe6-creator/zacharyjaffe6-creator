@@ -35,4 +35,6 @@ export function initChrome({ lenis }) {
     grid.addEventListener('touchstart', (e) => { const c = e.target.closest('.flip'); if (!c) return; block = false; t = setTimeout(() => { peek = c; block = true; c.classList.add('is-peek'); }, 380); }, { passive: true });
     grid.addEventListener('touchmove', () => { if (!peek) clearTimeout(t); }, { passive: true }); grid.addEventListener('touchend', end); grid.addEventListener('touchcancel', end);
     grid.addEventListener('click', (e) => { if (block) { block = false; e.preventDefault(); e.stopPropagation(); } }, true); grid.addEventListener('contextmenu', (e) => e.preventDefault()); }
+  // ---------- animations CSS en pause hors écran
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '200px' }); document.querySelectorAll('.wall, .fp, .cf, .place__map, .prof, .reels, .stories, .lk, .lw').forEach((el) => io.observe(el)); }
 }

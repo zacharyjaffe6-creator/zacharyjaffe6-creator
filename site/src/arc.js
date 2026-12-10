@@ -94,6 +94,8 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       if (!st.drag) range.value = Math.max(0, raw);
     };
 
+    // arrivée directe (menu, footer, liens) : sur le premier produit déjà affiché, pas au début du pin où tout est encore invisible
+    st.jump = (i = 0) => { if (st.grid) { const y0 = sec.offsetTop; return lenis ? lenis.scrollTo(y0, { immediate: true, force: true }) : scrollTo(0, y0); } st.measure(); const y = sec.offsetTop + (i + head) * st.step; st.f = i; st.v = 0; st.k = -1; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); st.update(); };
     const go = (v) => { const y = sec.offsetTop + (v + head) * st.step; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
     range.addEventListener('pointerdown', () => { st.drag = true; });
     addEventListener('pointerup', () => { st.drag = false; });
@@ -117,6 +119,9 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   });
 
   const measure = () => arcs.forEach((a) => a.measure());
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#arc-"]'); if (!a) return; const st = arcs.find((x) => `#${x.sec.id}` === a.getAttribute('href')); if (!st) return; e.preventDefault(); setTimeout(() => st.jump(0), 0); }, true);
+  // les images de chaque arc sont décodées dès que la section précédente approche
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.querySelectorAll('.arc__items img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); }), { rootMargin: '250% 0px' }); arcs.forEach((a) => io.observe(a.sec)); }
   addEventListener('resize', measure); addEventListener('load', measure); measure();
   return { update: () => arcs.forEach((a) => a.update()), measure };
 }
