@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
 import { initStories } from './stories.js';
+import { loadCatalogue } from './catalogue.js';
 gsap.registerPlugin(Flip);
 
 const SAG = 14; // flèche du fil, en px
@@ -22,16 +23,16 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   list.innerHTML = items.map((it, i) => `<li tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img src="${cut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" /></span></div></li>`).join('');
   list.querySelectorAll('img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); // toutes les images de la corde sont décodées avant d'entrer dans l'écran
   const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
-  let vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [], T = 0, lastT = -1, geo = null;
+  let K = 1, vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [], T = 0, lastT = -1, geo = null;
   const sticky = q('.fil__sticky'), morphEl = q('#filMorph'), morphPath = morphEl.querySelector('path'), first = q('#filFirst'), firstStr = first.querySelector('i'), firstIt = all.find((it) => it.category === 'sneakers');
   first.querySelector('img').src = cut(firstIt);
 
   function measure() {
     vw = innerWidth; mobile = vw < 760; m = Math.max(vw * 0.04, 20);
     sec.classList.toggle('is-mobile', mobile);
-    travel = Math.max(0, list.offsetWidth - vw);
+    travel = Math.max(0, list.offsetWidth - vw); K = travel > 9000 ? 4 : 1; // beaucoup de pièces : le fil avance plus vite que le scroll, la section reste courte
     T = reduce ? 0 : innerHeight * 0.9; // course du fil qui se détend puis dessine l'arc
-    sec.style.height = `${innerHeight + (mobile ? 0 : travel) + T}px`;
+    sec.style.height = `${innerHeight + (mobile ? 0 : travel / K) + T}px`;
     const w = sticky.clientWidth, h = sticky.clientHeight;
     geo = { w, h, y0: stage.offsetTop + 10, ...arcGeom(w, h) }; morphEl.setAttribute('viewBox', `0 0 ${w} ${h}`); lastT = -1;
     off = lis.map((li) => li.offsetLeft + li.offsetWidth / 2);
@@ -50,16 +51,21 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     let x;
     if (mobile) x = -stage.scrollLeft;
     else {
-      const p = travel ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / travel)) : 0;
+      const p = travel ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (travel / K))) : 0;
       x = -p * travel; list.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     }
-    const t = T ? Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top - (mobile ? 0 : travel)) / T)) : 0;
+    const t = T ? Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top - (mobile ? 0 : travel / K)) / T)) : 0;
     if (t !== lastT) { lastT = t; morph(t); }
     bar.style.transform = `scaleX(${(0.12 + 0.88 * (travel ? -x / travel : 0)).toFixed(3)})`;
+    sec.classList.toggle('is-far', -x > 60); // le mur d'images s'efface dès que la corde avance
     const vel = x - lastX; lastX = x;
     const target = reduce || open ? 0 : Math.max(-13, Math.min(13, vel * 0.45)); // le fil entraîne les pièces, elles retombent en oscillant
     const span = vw - 2 * m;
     for (let i = 0; i < lis.length; i++) {
+      const px = off[i] + x, li = lis[i];
+      if (li._lazy) { const im = li._im; // corde virtualisée : seules les pièces proches de l'écran ont leur image (chargée et décodée une largeur d'écran à l'avance)
+        if (px > -vw * 1.2 && px < vw * 2.4) { if (!im.src) { im.src = im.dataset.src; im.decode && im.decode().catch(() => {}); } } else if (im.src && (px < -vw * 4 || px > vw * 5) && !(open && open.li === li)) im.removeAttribute('src'); }
+      if (px < -500 || px > vw + 500) continue;
       const s = sw[i];
       s.v += (target - s.a) * (0.05 + (i % 3) * 0.008) - s.v * 0.11; s.a += s.v;
       const t = Math.min(1, Math.max(0, (off[i] + x - m) / span));
@@ -83,6 +89,12 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     first.style.transform = `translate(${px.toFixed(1)}px,${(py + (1 - drop) * (54 + ih * sc / 2)).toFixed(1)}px) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
     firstStr.style.height = `${(hang / sc).toFixed(1)}px`; firstStr.style.opacity = 1 - drop;
   }
+
+  // tous les vêtements du catalogue rejoignent la corde (sans doublon)
+  loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => x.category === 'vetements' && !have.has(x.handle)); if (!more.length) return; const n0 = items.length;
+    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(it.thumb.replace('img/c/t/', 'img/c/a/'))}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
+    items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('img'); lis.push(li); sw.push({ a: 0, v: 0 }); });
+    measure(); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
 
   const hot = (li) => {
     if (!li || open) return cap.classList.remove('on');

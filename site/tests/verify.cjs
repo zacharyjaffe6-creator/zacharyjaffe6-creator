@@ -4,11 +4,11 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']}); /* Chrome : le Chromium de Playwright n'a pas le codec H.264 des reels */ const errs=[]; // GPU activé : le portant est en WebGL
   const pg=await b.newPage({viewport:{width:1440,height:810}});
   pg.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())}); pg.on('pageerror',e=>errs.push(String(e)));
-  const fails=[]; pg.on('requestfailed',r=>{ if(/\.mp4$/.test(r.url())&&/ABORTED/.test((r.failure()||{}).errorText||'')) return; /* lecture vidéo : requêtes partielles annulées par le navigateur */ fails.push(r.url()); });
+  const fails=[]; pg.on('requestfailed',r=>{ if(/\.mp4$|\/img\/c\/a\//.test(r.url())&&/ABORTED/.test((r.failure()||{}).errorText||'')) return; /* cartes recyclées de l'arc : un chargement de vignette interrompu quand la carte change de produit */ /* lecture vidéo : requêtes partielles annulées par le navigateur */ fails.push(r.url()); });
   await pg.goto('http://localhost:4173'); await pg.waitForTimeout(3800);
   const W=i=>pg.evaluate(i=>document.querySelectorAll('#filItems li .g')[i].getBoundingClientRect().toJSON(),i);
   // 1 fil des vêtements
-  const items=await pg.locator('#filItems li').count(); ok('Fil: 15 vêtements',items===15,items);
+  const items=await pg.locator('#filItems li').count(); ok('Fil: tous les vêtements du catalogue (163)',items===163,items);
   const before=[await W(2),await W(1)];
   await pg.locator('#filItems li').nth(2).hover({force:true}); await pg.waitForTimeout(1200);
   const after=[await W(2),await W(1)];
@@ -21,16 +21,16 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   await pg.locator('#filItems li').nth(1).click({force:true}); await pg.waitForTimeout(1400);
   ok('Fil: clic = mise en avant sur place',(await pg.locator('#fil.is-open #filSpot img').count())===1&&(await pg.locator('#filAdd').isVisible())&&!/#\/p\//.test(pg.url()),await pg.textContent('.fil__name'));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(1300);
-  ok('Fil: Échap raccroche le vêtement',(await pg.locator('#fil.is-open').count())===0&&(await pg.locator('#filItems li img').count())===15);
+  ok('Fil: Échap raccroche le vêtement',(await pg.locator('#fil.is-open').count())===0&&(await pg.locator('#filItems li img').count())===163);
   await pg.mouse.move(700,700);
   // 2 arc des sneakers
   const pin=await pg.evaluate(()=>{const e=document.querySelector('#arc-sneakers');return{t:e.offsetTop,h:e.offsetHeight}});
   const names=[],counts=[];
   for(const f of [0,.25,.5,.75,1]){await pg.evaluate(([t,h,f])=>scrollTo(0,t+f*(h-innerHeight)),[pin.t,pin.h,f]); await pg.waitForTimeout(1500); names.push(await pg.textContent('#arc-sneakers .arc__name')); counts.push(await pg.textContent('#arc-sneakers .arc__count'));}
   ok('Arc: 5 produits défilent',new Set(names).size===5,names.join(' | '));
-  ok('Arc: compteur 01→09',counts[0].startsWith('01')&&counts[4].startsWith('09'),counts.join(','));
-  await pg.evaluate(t=>scrollTo(0,t+4*.7*innerHeight),pin.t); await pg.waitForTimeout(1800);
-  const op=await pg.evaluate(()=>[...document.querySelectorAll('#arc-sneakers .arc__items li')].map(l=>{const r=l.querySelector('img').getBoundingClientRect();return{s:+l.style.getPropertyValue('--s'),x:r.x+r.width/2,y:r.y+r.height/2}}));
+  ok('Arc: compteur 01→180',counts[0].startsWith('01')&&counts[4].startsWith('180'),counts.join(','));
+  await pg.evaluate(t=>scrollTo(0,t+4*150),pin.t); await pg.waitForTimeout(1800);
+  const op=await pg.evaluate(()=>[...document.querySelectorAll('#arc-sneakers .arc__items li')].sort((a,b)=>a.dataset.i-b.dataset.i).map(l=>{const r=l.querySelector('img').getBoundingClientRect();return{s:+l.style.getPropertyValue('--s'),x:r.x+r.width/2,y:r.y+r.height/2}}));
   ok('Arc: courant grand au centre, suivant en bas à gauche, précédent en haut à droite',op[4].s>.95&&op[5].s<.6&&op[3].s<.6&&op[5].x<op[4].x&&op[5].y>op[4].y&&op[3].x>op[4].x&&op[3].y<op[4].y,op.slice(3,6).map(o=>`${o.s}@${o.x|0},${o.y|0}`).join(' '));
   const sticky=await pg.evaluate(()=>document.querySelector('#arc-sneakers .arc__sticky').getBoundingClientRect().top);
   ok('Arc: section bien épinglée',Math.abs(sticky)<2,sticky);
@@ -43,7 +43,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   ok('Arc: 4 sous-sections',(await pg.locator('#arcs .arc').count())===4);
   // 3 arcs suivants (remplacent les carrousels) : enchaînement, molette, grille
   for(const id of ['caps','rugs','acc']){
-    const a=await pg.evaluate(id=>{const e=document.getElementById('arc-'+id);return{t:e.offsetTop,n:e.querySelectorAll('.arc__items li').length}},id);
+    const a=await pg.evaluate(id=>{const e=document.getElementById('arc-'+id);return{t:e.offsetTop,n:+e.querySelector('.arc__wheel span:last-child').textContent}},id);
     await pg.evaluate(t=>scrollTo(0,t+.7*innerHeight),a.t); await pg.waitForTimeout(1600);
     const c0=await pg.textContent(`#arc-${id} .arc__count`);
     ok(`Arc ${id}: épinglé, premier produit au centre`,(await pg.locator(`#arc-${id}.is-pinned.is-live`).count())===1&&c0.startsWith('01')&&(await pg.locator(`#arc-${id} .arc__items li.is-cur`).count())===1,c0);
@@ -96,7 +96,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     ok('Reels: barre segmentée (un segment par reel), onde, voisins en rotation 3D',rl.segs===rl.n&&rl.cur===1&&rl.wave&&rl.t3d,JSON.stringify(rl));
     await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight)); await pg.waitForTimeout(1800);
     const fw=await pg.evaluate(()=>{const f=document.querySelector('.fp'),t=document.querySelector('.footer__top'),a=t.children[0].getBoundingClientRect(),b=t.children[1].getBoundingClientRect();return{grid:f.querySelectorAll('.fp__grid a').length,pills:f.querySelectorAll('.fp__pills a').length,wm:getComputedStyle(f.querySelector('.fp__wm')).webkitTextStrokeWidth,bg:getComputedStyle(f).backgroundColor,cur:!!f.querySelector('.cur'),dh:Math.abs(a.height-b.height),r:getComputedStyle(t.children[0]).borderRadius,over:document.documentElement.scrollWidth-innerWidth}});
-    ok('Footer: carte profil noire (6 posts, 6 pastilles, filigrane au contour, CHF), cartes Store et Close Friends de même hauteur',fw.grid===6&&fw.pills===6&&fw.wm==='1px'&&fw.bg==='rgb(17, 17, 17)'&&fw.cur&&fw.dh<2&&fw.r==='20px'&&fw.over<=0,JSON.stringify(fw));
+    ok('Footer: carte profil noire (sans mini-grille répétée, 6 pastilles, filigrane au contour, CHF), cartes Store et Close Friends de même hauteur',fw.grid===0&&fw.pills===6&&fw.wm==='1px'&&fw.bg==='rgb(17, 17, 17)'&&fw.cur&&fw.dh<2&&fw.r==='20px'&&fw.over<=0,JSON.stringify(fw));
     await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
     const hd=await pg.evaluate(()=>{const h=document.querySelector('.header'),w=h.querySelector('.wordmark').getBoundingClientRect(),s=h.querySelector('.hsearch').getBoundingClientRect();return{logoLeft:w.left<200,pill:Math.abs(s.left+s.width/2-innerWidth/2)<30&&s.height>=40,icons:[...h.querySelectorAll('.header__r .icon')].filter(b=>b.getBoundingClientRect().width>0).map(b=>b.getAttribute('aria-label'))}});
     ok('Header façon app: logo à gauche, recherche en pilule centrée, icônes Entdecken / Reels / Gespeichert / panier / profil',hd.logoLeft&&hd.pill&&['Entdecken','Reels','Gespeichert','Panier','Profil'].every(l=>hd.icons.includes(l)),JSON.stringify(hd));
@@ -112,11 +112,20 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     ok('Entdecken: centré (935 px max), 3 colonnes, survol = barre vitrée (nom, prix) et icônes, produit toujours visible',xg.w<=935&&xg.mid<2&&xg.cols===3&&xg.op>.9&&/blur/.test(xg.bf)&&/CHF/.test(xg.t)&&(xg.ico==='none'||/^matrix\(1, 0, 0, 1/.test(xg.ico))&&(xg.flip==='none'||/^matrix\(1, 0, 0, 1/.test(xg.flip)),JSON.stringify(xg));
   }
   { // Passe 14A : stories « vues » par visite, liens vers les arcs, corde préchargée, plus d'ombres chaînées
-    const a14=await pg.evaluate(()=>({ls:localStorage.getItem('sn-stories-vues'),eager:[...document.querySelectorAll('#filItems img')].every(im=>im.loading==='eager'),vides:[...document.querySelectorAll('#filItems img')].filter(im=>!im.complete||!im.naturalWidth).length,neu:document.querySelectorAll('.stk--new').length,sh:[...document.querySelectorAll('img[src*="/img/sticker/"]')].map(im=>(getComputedStyle(im).filter.match(/drop-shadow/g)||[]).length)}));
+    const a14=await pg.evaluate(()=>({ls:localStorage.getItem('sn-stories-vues'),eager:[...document.querySelectorAll('#filItems li:not(.cat) img')].every(im=>im.loading==='eager'),vides:[...document.querySelectorAll('#filItems img[src]')].filter(im=>!im.complete||!im.naturalWidth).length,neu:document.querySelectorAll('.stk--new').length,sh:[...document.querySelectorAll('img[src*="/img/sticker/"]')].map(im=>(getComputedStyle(im).filter.match(/drop-shadow/g)||[]).length)}));
     ok('14A: corde à linge chargée d\'avance (eager, aucune image vide), pastille verte retirée, une seule ombre sur les chaussettes, rien en localStorage',a14.ls===null&&a14.eager&&a14.vides===0&&a14.neu===0&&a14.sh.length>0&&a14.sh.every(n=>n===1),JSON.stringify(a14));
     await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight)); await pg.waitForTimeout(1200); await pg.evaluate(()=>document.querySelector('.fp__pills a[href="#arc-acc"]').click()); await pg.waitForTimeout(400);
     const j14=await pg.evaluate(()=>{const s=document.querySelector('#arc-acc'),c=s.querySelector('.arc__items li.is-cur'),r=c&&c.getBoundingClientRect();return{pinned:s.classList.contains('is-pinned'),op:c?+c.style.opacity:-1,vis:!!r&&r.top>=0&&r.bottom<=innerHeight+10&&r.width>50,name:s.querySelector('.arc__name').textContent}});
     ok('14A: footer → Accessoires arrive directement sur un produit visible (pas d\'écran vide)',j14.pinned&&j14.op===1&&j14.vis&&j14.name.length>3,JSON.stringify(j14)); await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
+  }
+  { // Passe 14B : tout le catalogue, virtualisé, sans répétition
+    await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(700);
+    const b14=await pg.evaluate(()=>({fil:document.querySelectorAll('#filItems li').length,src:document.querySelectorAll('#filItems img[src]').length,arcs:[...document.querySelectorAll('.arc')].map(a=>[a.querySelectorAll('.arc__items li').length,+a.querySelector('.arc__wheel span:last-child').textContent])}));
+    const tot=b14.fil+b14.arcs.reduce((s,a)=>s+a[1],0);
+    ok('14B: corde = 163 vêtements (images chargées seulement près de l\'écran), arcs = 15 cartes recyclées, 362 produits au total sans doublon',b14.fil===163&&b14.src<70&&b14.arcs.every(a=>a[0]===15)&&b14.arcs[0][1]===180&&tot===362,JSON.stringify([b14,tot]));
+    const t0=await pg.evaluate(()=>document.querySelector('#arc-sneakers').offsetTop); await pg.evaluate(t=>scrollTo(0,t+150*120),t0); await pg.waitForTimeout(1800);
+    const far=await pg.evaluate(()=>{const s=document.querySelector('#arc-sneakers'),c=s.querySelector('.arc__items li.is-cur'),im=c&&c.querySelector('img');return{count:s.querySelector('.arc__count').textContent,lis:s.querySelectorAll('.arc__items li').length,ok:!!im&&im.complete&&im.naturalWidth>0,vis:[...s.querySelectorAll('.arc__items li')].filter(l=>+l.style.opacity>0).length}});
+    ok('14B: arc des sneakers au 121ᵉ produit : image chargée, toujours 15 cartes dans la page',far.count.startsWith('121')&&far.lis===15&&far.ok&&far.vis>=3,JSON.stringify(far)); await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
   }
   // 6 footer
   await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await pg.waitForTimeout(1000);

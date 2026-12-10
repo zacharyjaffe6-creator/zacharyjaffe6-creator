@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(MotionPathPlugin);
 
-const A0 = -200, A1 = -50, ACT = -142, STEP = 27; // degrés, mesurés sur la référence (centre .78 vw / .9 vh)
+const A0 = -200, A1 = -50, ACT = -142, STEP = 27, POOL = 15; // 15 cartes recyclées pendant le défilement (arc virtualisé) // degrés, mesurés sur la référence (centre .78 vw / .9 vh)
 const rad = (d) => (d * Math.PI) / 180;
 export const ARC = { A0, A1, ACT };
 export const arcGeom = (w, h) => { const mob = w < 760; return { cx: w * (mob ? 0.95 : 0.78), cy: h * (mob ? 0.78 : 0.9), R: mob ? w * 0.72 : Math.min(w * 0.45, h * 0.74) }; };
@@ -24,6 +24,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   ].filter((g) => g[2].length);
   const cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pad = (n) => String(n).padStart(2, '0');
+  const src = (it) => (it.thumb ? IMG(it.thumb.replace('img/c/t/', 'img/c/a/')) : cut(it)), want = { sneakers: (x) => x.category === 'sneakers', caps: (x) => x.category === 'casquettes', rugs: (x) => x.category === 'accessoires' && isRug(x), acc: (x) => x.category === 'accessoires' && !isRug(x) };
 
   const toast = document.createElement('div'); toast.className = 'atoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.append(toast);
   let toastT = 0;
@@ -36,13 +37,13 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     sec.innerHTML = `<div class="arc__sticky">
       <p class="arc__big" aria-hidden="true">${label}</p>
       <svg class="arc__guide" aria-hidden="true"><circle /><circle /><path /></svg>
-      <ul class="arc__items">${items.map((it, i) => `<li data-i="${i}"><img src="${cut(it)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></li>`).join('')}</ul>
+      <ul class="arc__items">${Array.from({ length: POOL }, () => '<li><img alt="" decoding="async" draggable="false" /></li>').join('')}</ul>
       <div class="arc__info"><p class="arc__count"></p><p class="arc__cat">${label}</p><h2 class="arc__name"></h2><p class="arc__price"></p><a class="arc__link" href="#">Details ansehen →</a></div>
       <button class="arc__all" type="button" aria-expanded="false">Alle anzeigen</button>
       <label class="arc__wheel"><span>${pad(1)}</span><input type="range" min="0" max="${items.length - 1}" step="0.01" value="0" aria-label="${label} durchblättern" /><span>${pad(items.length)}</span></label>
       <div class="arc__sizes" role="group" aria-label="Grösse wählen und in den Warenkorb legen"></div>
     </div>
-    <div class="arc__grid" hidden>${items.map((it) => `<a class="acard" href="${it.url}"><span class="acard__img"><img src="${cut(it)}" alt="" loading="lazy" /></span><b>${esc(it.title)}</b><span>${money(it.price)}</span></a>`).join('')}</div>`;
+    <div class="arc__grid" hidden></div>`;
     host.append(sec);
     const q = (s) => sec.querySelector(s), lis = [...sec.querySelectorAll('.arc__items li')], path = q('.arc__guide path'), range = q('input');
     const st = { sec, items, lis, f: 0, v: 0, cur: -1, tw: [], grid: false, drag: false };
@@ -55,7 +56,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       path.setAttribute('d', `M${P(A0)} A${R} ${R} 0 0 1 ${P(A1)}`);
       q('.arc__guide').setAttribute('viewBox', `0 0 ${w} ${h}`);
       const cs = sec.querySelectorAll('circle'); [R, R * 0.62].forEach((r, i) => { cs[i].setAttribute('cx', cx); cs[i].setAttribute('cy', cy); cs[i].setAttribute('r', r); });
-      st.step = innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
+      st.step = items.length > 40 ? 150 : items.length > 12 ? innerHeight * 0.35 : innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
       st.tw.forEach((t) => t.kill());
       st.tw = lis.map((li) => gsap.to(li, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1, paused: true }));
       st.cur = -1; st.k = -1;
@@ -81,14 +82,17 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       const fade = Math.min(1, Math.max(0, head ? 1 + raw / head : 1), Math.max(0, tail ? 1 - (raw - (items.length - 1)) / tail : 1));
       if (reduce) { st.f = Math.min(items.length - 1, Math.max(0, Math.round(raw))); } else { st.v += (target - st.f) * 0.09 - st.v * 0.42; st.f += st.v; } // ressort : poussée nette, amortie
       const k = Math.round(st.f * 500) + Math.round(fade * 100) * 1e5; if (k === st.k) return; st.k = k;
-      lis.forEach((li, i) => {
-        const d = i - st.f, ad = Math.abs(d), a = ACT - d * STEP;
-        st.tw[i].progress(Math.min(1, Math.max(0, (a - A0) / (A1 - A0))));
+      const lo = Math.max(0, Math.round(st.f) - 7), hi = Math.min(items.length - 1, lo + POOL - 1), used = new Set();
+      for (let i = lo; i <= hi; i++) { // seules les cartes autour du produit actif existent ; chacune est recyclée pour le produit suivant
+        const p = i % POOL, li = lis[p], d = i - st.f, ad = Math.abs(d), a = ACT - d * STEP; used.add(p);
+        if (li._i !== i || li._h !== items[i].handle) { const it = items[i], im = li.firstChild; li._i = i; li._h = it.handle; li.dataset.i = i; li.classList.toggle('cat', !!it.thumb); im.src = src(it); im.alt = it.title; }
+        st.tw[p].progress(Math.min(1, Math.max(0, (a - A0) / (A1 - A0))));
         const s = ad < 1 ? 1 - ad * 0.5 : Math.max(0.16, 0.5 - (ad - 1) * 0.14);
         li.style.setProperty('--s', s.toFixed(3)); li.style.setProperty('--r', `${(d < 0 ? d * -9 : d * 5).toFixed(2)}deg`);
         li.style.opacity = a < A0 + 6 || a > A1 - 6 ? 0 : fade; li.style.zIndex = 20 - Math.round(ad * 2);
         li.classList.toggle('is-cur', ad < 0.5);
-      });
+      }
+      lis.forEach((li, p) => { if (!used.has(p)) li.style.opacity = 0; });
       const i = Math.min(items.length - 1, Math.max(0, Math.round(st.f)));
       if (i !== st.cur) st.info(i);
       if (!st.drag) range.value = Math.max(0, raw);
@@ -103,18 +107,18 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     sec.addEventListener('click', (e) => {
       const li = e.target.closest('.arc__items li'); if (li && !li.classList.contains('is-cur')) return go(+li.dataset.i);
       const b = e.target.closest('.asz');
-      if (b && !b.disabled) { const it = items[st.cur], sz = b.textContent; b.classList.add('is-on'); cart && cart.addToCart(it, sz === 'One Size' ? '' : sz, lis[st.cur]); notify(it, sz); return; }
+      if (b && !b.disabled) { const it = items[st.cur], sz = b.textContent; b.classList.add('is-on'); cart && cart.addToCart(it, sz === 'One Size' ? '' : sz, lis[st.cur % POOL]); notify(it, sz); return; }
       if (e.target.closest('.arc__all')) {
         st.grid = !st.grid; sec.classList.toggle('is-grid', st.grid); q('.arc__grid').hidden = !st.grid;
-        if (st.grid && !st.full) { st.full = true; // « Alle anzeigen » : tout le catalogue de la catégorie
-          loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), want = { sneakers: (x) => x.category === 'sneakers', caps: (x) => x.category === 'casquettes', rugs: (x) => x.category === 'accessoires' && isRug(x), acc: (x) => x.category === 'accessoires' && !isRug(x) }[key];
-            q('.arc__grid').insertAdjacentHTML('beforeend', cat.filter((x) => want && want(x) && !have.has(x.handle)).map((it) => `<a class="acard acard--cat" href="${it.url}"><span class="acard__img"><img src="${IMG(it.thumb)}" alt="" loading="lazy" decoding="async" /></span><b>${esc(it.title)}</b><span>${money(it.price)}</span></a>`).join('')); st.measure(); lenis && lenis.resize && lenis.resize(); }); }
+        if (st.grid && st.full !== items.length) { st.full = items.length; q('.arc__grid').innerHTML = items.map((it) => `<a class="acard${it.thumb ? ' acard--cat' : ''}" href="${it.url}"><span class="acard__img"><img src="${src(it)}" alt="" loading="lazy" decoding="async" /></span><b>${esc(it.title)}</b><span>${money(it.price)}</span></a>`).join(''); }
         const btn = q('.arc__all'); btn.textContent = st.grid ? 'Zurück zum Bogen' : 'Alle anzeigen'; btn.setAttribute('aria-expanded', st.grid);
         st.measure(); dispatchEvent(new Event('resize')); lenis && lenis.resize && lenis.resize();
         const y = sec.offsetTop; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
         if (st.grid && !reduce) gsap.fromTo(sec.querySelectorAll('.acard'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.03, ease: 'power3.out' });
       }
     });
+    // tout le catalogue de la catégorie rejoint l'arc (sans doublon)
+    st.extend = (cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => want[key](x) && !have.has(x.handle)); if (!more.length) return; items.push(...more); range.max = items.length - 1; sec.querySelector('.arc__wheel span:last-child').textContent = pad(items.length); st.cur = -1; st.measure(); };
     return st;
   });
 
@@ -123,5 +127,6 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   // les images de chaque arc sont décodées dès que la section précédente approche
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.querySelectorAll('.arc__items img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); }), { rootMargin: '250% 0px' }); arcs.forEach((a) => io.observe(a.sec)); }
   addEventListener('resize', measure); addEventListener('load', measure); measure();
+  loadCatalogue(IMG).then((cat) => { if (!cat.length) return; arcs.forEach((a) => a.extend(cat)); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
   return { update: () => arcs.forEach((a) => a.update()), measure };
 }
