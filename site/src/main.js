@@ -1,5 +1,4 @@
 import { initChrome } from './chrome.js';
-import { loadCatalogue } from './catalogue.js';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
 import gsap from 'gsap';
@@ -10,7 +9,6 @@ import { initFil } from './fil.js';
 import { initArcs } from './arc.js';
 import { initSocial } from './social.js';
 import { initFiche } from './fiche.js';
-import { initRich } from './rich.js';
 import { initFx } from './fx.js';
 import { initFin } from './fin.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
@@ -165,7 +163,7 @@ const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
-loadCatalogue(IMG).then((cat) => initRich({ shop, IMG, money, esc, reduce, cart: ficheApi, cat }));
+document.querySelectorAll('#feature, #look').forEach((el) => el.remove()); // passe 14B : « Look der Woche » et « Looks » supprimés (ils remontraient des produits des arcs et de la corde)
 initFx({ shop, IMG, reduce });
 initFin({ content, reduce, shop, IMG });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
@@ -173,7 +171,7 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
 
 /* Menu catégories plein écran : catégories en très grand, révélées ligne par ligne, image du produit qui suit la catégorie survolée */
 {
-  const cats = [['Neuheiten', '#feature', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#fil', shop.tops[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
+  const cats = [['Neuheiten', '#feed', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#fil', shop.tops[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
   $('.header__l').insertAdjacentHTML('afterbegin', '<button class="tiny-link menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>');
   document.body.insertAdjacentHTML('beforeend', `<div class="menu" id="menu" hidden><nav aria-label="Menü">${cats.map(([t, h, it], i) => `<a href="${h}" data-i="${i}"><span>${t}</span></a>`).join('')}</nav><div class="menu__img">${cats.map(([t, h, it]) => `<img src="${IMG(it.image)}" alt="" loading="lazy" />`).join('')}</div></div>`);
   const menu = $('#menu'), btn = $('.menu-btn'), imgs = [...menu.querySelectorAll('img')];

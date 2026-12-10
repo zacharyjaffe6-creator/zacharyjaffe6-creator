@@ -146,7 +146,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   // Barre de stories : une pastille par rayon
   const bar2 = q('#stories');
   const find = (re) => all.find((x) => re.test(x.title)) || shop.accessories[0];
-  const st = [['Neuheiten', '#feature', shop.arrivals[0]], ['Kleidung', '#fil', items[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]],
+  const st = [['Neuheiten', '#feed', shop.arrivals[0]], ['Kleidung', '#fil', items[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]],
     ['Rugs', '#arc-rugs', find(/rug|teppich/i)], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', null]];
   const notes = { 0: 'Neue Drops', 2: 'Restock!' }; // petites notes au-dessus de certains ronds (démonstration)
   bar2.innerHTML = st.map(([l, h, it], i) => `<a class="story${i === 0 ? ' story--new' : ''}" href="${h}" role="button" aria-label="Story ${l} öffnen">${notes[i] ? `<span class="story__note">${notes[i]}</span>` : ''}<span class="story__ring"><span class="story__th">${it ? `<img src="${cut(it)}" alt="" loading="lazy" />` : '<b>SN</b>'}</span></span><span class="story__l">${l}</span></a>`).join('');

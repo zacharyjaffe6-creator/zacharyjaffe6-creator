@@ -111,7 +111,7 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
     ul.innerHTML = cart.length ? cart.map((c, i) => `<li class="ci${c.fresh ? ' is-new' : ''}" data-i="${i}"><button class="ci__del" type="button" aria-label="${esc(c.it.title)} entfernen">Entfernen</button>
       <div class="ci__row"><a class="ci__th" href="${c.it.url}" aria-label="${esc(c.it.title)}"><img src="${IMG(c.it.image)}" alt="" /></a><span class="ci__txt"><b>${esc(c.it.title.split(' – ')[0])}</b><small>${c.sz ? 'Grösse ' + esc(c.sz) + ' · ' : ''}${money(c.it.price)}</small></span>
       <span class="ci__q"><button type="button" class="ci__m" aria-label="Weniger">${ic(Minus)}</button><b aria-live="polite">${c.q}</b><button type="button" class="ci__p" aria-label="Mehr">${ic(Plus)}</button></span></div></li>`).join('')
-      : `<li class="drawer__empty"><span class="drawer__ill">${ic(ShoppingBag)}</span><b>Dein Warenkorb ist leer</b><a class="drawer__go" href="#feature">Entdecke Neuheiten</a></li>`;
+      : `<li class="drawer__empty"><span class="drawer__ill">${ic(ShoppingBag)}</span><b>Dein Warenkorb ist leer</b><a class="drawer__go" href="#feed">Entdecke Neuheiten</a></li>`;
     cart.forEach((c) => { c.fresh = false; });
     const base = cart[0] && cart[0].it, more = base ? similar(base, 6, cart.map((c) => c.it.handle)) : [];
     drawer.querySelector('.drawer__more').innerHTML = more.length ? `<p class="drawer__mh">Das könnte dir gefallen</p><div class="drawer__rounds">${more.map((x) => `<a class="story" href="${x.url}" data-kind="${kind(x)}"><span class="story__ring"><span class="story__th"><img src="${IMG(x.image)}" alt="" loading="lazy" /></span></span><span class="story__l">${esc(x.title.split(' – ')[0])}</span></a>`).join('')}</div>` : '';
@@ -123,7 +123,7 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   const remove = (i) => { const li = drawer.querySelector(`.ci[data-i="${i}"]`), go = () => { cart.splice(i, 1); badge(); drawCart(); }; if (!li || reduce) return go(); gsap.to(li, { height: 0, opacity: 0, duration: .3, ease: 'power2.out', onComplete: go }); };
   drawer.addEventListener('click', (e) => {
     if (e.target === drawer || e.target.closest('.drawer__x')) return closeDrawer();
-    if (e.target.closest('.drawer__go')) { e.preventDefault(); closeDrawer(); if (cur) close(); const el = document.querySelector('#feature'); return el && (lenis ? (lenis.start(), lenis.scrollTo(el, { duration: reduce ? 0 : 1.2 })) : el.scrollIntoView()); }
+    if (e.target.closest('.drawer__go')) { e.preventDefault(); closeDrawer(); if (cur) close(); const el = document.querySelector('#feed'); return el && (lenis ? (lenis.start(), lenis.scrollTo(el, { duration: reduce ? 0 : 1.2 })) : el.scrollIntoView()); }
     const li = e.target.closest('.ci'); if (!li) return; const i = +li.dataset.i, c = cart[i];
     if (e.target.closest('.ci__del')) return remove(i);
     if (e.target.closest('.ci__p')) { c.q++; badge(); return drawCart(); }

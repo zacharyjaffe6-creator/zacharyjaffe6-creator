@@ -1511,3 +1511,6 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 .fil__items li.cat:hover .g,.fil__items li.cat:focus-visible .g{filter:none}
 .acard--cat .acard__img img{mix-blend-mode:multiply}
 .wall{transition:opacity .4s}.fil.is-far .wall{opacity:0!important}
+#feature,#look{display:none!important}
+/* Passe 14B : le squelette de chargement ne s'anime plus (des dizaines à des centaines de tuiles hors écran animaient leur fond en continu) */
+.sk,.sk::before,.sk::after{animation:none!important}

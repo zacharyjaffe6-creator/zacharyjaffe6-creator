@@ -16,7 +16,7 @@ export function initChrome({ lenis }) {
   // ---------- menu : barre latérale gauche, icônes + libellés
   const menu = $('#menu'), btn = $('.menu-btn');
   if (menu && btn) { menu.classList.add('side');
-    const items = [['Start', House, '@top'], ['Suchen', Search, '@search'], ['Entdecken', Compass, '#explore'], ['Reels', Clapperboard, '#reels'], ['Neuheiten', Sparkles, '#feature'], ['Sneakers', Footprints, '#arc-sneakers'], ['Kleidung', Shirt, '@fil'], ['Accessoires', Gem, '#arc-acc'], ['Warenkorb', ShoppingBag, '@cart'], ['Profil', User, '#profil'], ['Über uns', Info, '#about']].filter(([, , h]) => h[0] === '@' || $(h));
+    const items = [['Start', House, '@top'], ['Suchen', Search, '@search'], ['Entdecken', Compass, '#explore'], ['Reels', Clapperboard, '#reels'], ['Neuheiten', Sparkles, '#feed'], ['Sneakers', Footprints, '#arc-sneakers'], ['Kleidung', Shirt, '@fil'], ['Accessoires', Gem, '#arc-acc'], ['Warenkorb', ShoppingBag, '@cart'], ['Profil', User, '#profil'], ['Über uns', Info, '#about']].filter(([, , h]) => h[0] === '@' || $(h));
     menu.querySelector('nav').innerHTML = `<p class="side__logo">${word.textContent}</p>` + items.map(([l, I, h]) => (h[0] === '@' ? `<button type="button" class="side__i" data-act="${h}">${ic(I)}<span>${l}</span></button>` : `<a class="side__i" href="${h}">${ic(I)}<span>${l}</span></a>`)).join('');
     // l'élément actif suit la section qui occupe le milieu de l'écran (Start en haut de page, Kleidung dans le fil des vêtements)
     const fil = $('#fil'), filAt = () => (fil ? fil.getBoundingClientRect().top + scrollY + innerHeight * .8 : 0), all = [...menu.querySelectorAll('.side__i')];

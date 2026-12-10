@@ -74,24 +74,10 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   ok('Reels: vidéo active entière (≤ 80 % de l\'écran, 9:16), voisins visibles',box.h<=.805&&box.in&&Math.abs(box.ratio-9/16)<.02&&box.vois>=2,JSON.stringify(box));
   const ld=r0.filter(x=>x.land); ok('Reels: paysage centré sur fond flou, non déformé',ld.length===2&&ld.every(x=>x.fit==='contain'&&x.bg)&&r0.filter(x=>!x.land).every(x=>x.fit==='cover'),ld.map(x=>x.who).join(' '));
   await pg.locator('.reel').nth(1).locator('.snd').click(); ok('Reels: bouton son',(await rs())[1].muted===false);
-  // 4 Look der Woche
-  await pg.evaluate(()=>document.querySelector('#feature .lw__board').scrollIntoView({block:'center'})); await pg.waitForTimeout(2600);
-  const lw=await pg.evaluate(()=>{const b=document.querySelector('.lw__board').getBoundingClientRect();return{h:document.querySelector('.lw__h').textContent,p:[...document.querySelectorAll('.lw__p')].map(e=>{const r=e.getBoundingClientRect();return r.left>=b.left-2&&r.right<=b.right+2&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&e.querySelector('img').naturalWidth>0}),tags:[...document.querySelectorAll('.lw__tag')].map(t=>+getComputedStyle(t).opacity),n0:document.querySelector('#cartN').textContent|0}});
-  ok('Look der Woche: look à plat (4 pièces entières) et étiquettes produit apparues',lw.h==='Look der Woche'&&lw.p.length===4&&lw.p.every(Boolean)&&lw.tags.every(o=>o>.9),JSON.stringify(lw));
-  await pg.click('.lw__add'); await pg.waitForTimeout(2600); const lwn=await pg.evaluate(()=>document.querySelector('#cartN').textContent|0);
-  ok('Look der Woche: « Ganzen Look in den Warenkorb » ajoute les 4 pièces',lwn===lw.n0+4,lw.n0+'→'+lwn);
-  // 5 lookbook : post carrousel empilé
-  await pg.evaluate(()=>document.querySelector('.lk__stage').scrollIntoView({block:'center'})); await pg.waitForTimeout(1200);
-  const k0=await pg.evaluate(()=>({n:document.querySelector('.lk__n').textContent,cards:document.querySelectorAll('.lk__card').length,rot:[...document.querySelectorAll('.lk__card')].slice(0,3).map(c=>{const m=new DOMMatrix(getComputedStyle(c).transform);return +(Math.atan2(m.b,m.a)*57.3).toFixed(1)}),tag:+getComputedStyle(document.querySelector('.lk__card.is-top .lk__tag')).opacity,dots:document.querySelectorAll('.lk__dots i').length}));
-  ok('Lookbook: pile de cartes décalées, compteur, étiquette produit, points',k0.n==='1/5'&&k0.cards===5&&k0.rot[0]===0&&k0.rot[1]>1&&k0.rot[2]>k0.rot[1]&&k0.tag>.9&&k0.dots===5,JSON.stringify(k0));
-  const kb=await pg.locator('.lk__stage').boundingBox(); await pg.mouse.move(kb.x+kb.width*.6,kb.y+kb.height*.4); await pg.mouse.down(); await pg.mouse.move(kb.x+kb.width*.6-220,kb.y+kb.height*.4,{steps:8}); await pg.mouse.up(); await pg.waitForTimeout(900);
-  const k1=await pg.evaluate(()=>document.querySelector('.lk__n').textContent); await pg.click('#lookNext'); await pg.waitForTimeout(500); const k2=await pg.evaluate(()=>document.querySelector('.lk__n').textContent); await pg.click('#lookPrev'); await pg.waitForTimeout(500); const k3=await pg.evaluate(()=>document.querySelector('.lk__n').textContent);
-  ok('Lookbook: glisser tire la carte, flèches ‹ ›',k1==='2/5'&&k2==='3/5'&&k3==='2/5',[k1,k2,k3].join(' '));
+  // Look der Woche, lookbook et « Looks » : supprimés en passe 14B (répétitions)
+  ok('14B: « Look der Woche » et « Looks » supprimés',await pg.evaluate(()=>!document.querySelector('#feature')&&!document.querySelector('#look')&&!document.querySelector('.lk__card')&&!document.querySelector('.lw__board')));
   { // Passe 8B (fin) : Looks, reels, footer
-    const lo=await pg.evaluate(()=>({h:document.querySelector('.lk .soc__h').textContent,sub:document.querySelector('.lk__sub').textContent,p:[...document.querySelectorAll('.lk__card')].map(c=>c.querySelectorAll('.lo__p img').length),hrefs:new Set([...document.querySelectorAll('.lo__p .lk__tag')].map(a=>a.href)).size,tags:document.querySelectorAll('.lo__p .lk__tag').length,btn:document.querySelector('.lk__card.is-top .lo__shop').textContent.trim()}));
-    ok('Looks: titre, 5 looks de 3-4 pièces réelles sans doublon, bouton « Look shoppen »',lo.h==='Looks'&&/Look antippen/.test(lo.sub)&&lo.p.length===5&&lo.p.every(n=>n>=3&&n<=4)&&lo.hrefs===lo.tags&&lo.btn==='Look shoppen',JSON.stringify(lo));
-    const c0=+(await pg.evaluate(()=>document.getElementById('cartN').textContent||0)),np=await pg.evaluate(()=>document.querySelectorAll('.lk__card.is-top .lo__p').length); await pg.click('.lk__card.is-top .lo__shop'); await pg.waitForTimeout(2600);
-    const c1=+(await pg.evaluate(()=>document.getElementById('cartN').textContent||0)); ok('Looks: « Look shoppen » ajoute toutes les pièces au panier',c1-c0===np,`${c0} -> ${c1} (${np})`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+ await pg.evaluate(()=>document.querySelector('#reels').scrollIntoView({block:'center'})); await pg.waitForTimeout(900);
     const rl=await pg.evaluate(()=>{const r=document.querySelector('.reel.is-cur'),nx=document.querySelector('.reel.is-cur ~ .reel');return{segs:r.querySelectorAll('.reel__segs i').length,n:document.querySelectorAll('.reel').length,cur:r.querySelectorAll('.reel__segs .cur').length,wave:!!r.querySelector('.reel__wave'),t3d:nx?getComputedStyle(nx).transform.startsWith('matrix3d'):true}});
     ok('Reels: barre segmentée (un segment par reel), onde, voisins en rotation 3D',rl.segs===rl.n&&rl.cur===1&&rl.wave&&rl.t3d,JSON.stringify(rl));
     await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight)); await pg.waitForTimeout(1800);
