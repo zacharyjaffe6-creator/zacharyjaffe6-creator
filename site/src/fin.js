@@ -4,7 +4,7 @@ import { createElement, MapPin, Mail, AtSign, Check } from 'lucide';
 const ic = (I) => createElement(I).outerHTML;
 const LNGLAT = [8.5439954, 47.3715081]; // Münstergasse 24, 8001 Zürich (géocodage OpenStreetMap / Nominatim, 09.12.2026)
 
-export function initFin({ content, reduce }) {
+export function initFin({ content, reduce, shop, IMG }) {
   const visit = document.querySelector('.footer__visit'), form = document.querySelector('#mailForm'); if (!visit || !form) return;
   const st = content.store;
   // ---------- Store besuchen = page « lieu »
@@ -43,4 +43,15 @@ export function initFin({ content, reduce }) {
   const word = document.querySelector('.footer__word');
   if (word) { word.innerHTML = [...word.textContent].map((ch, k) => `<span style="--k:${k}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
     if (reduce || !('IntersectionObserver' in window)) word.classList.add('is-rev'); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); word.classList.add('is-rev'); } }, { threshold: .35 }).observe(word); }
+  // ---------- Passe 9 : le footer devient une carte profil SN sur fond noir
+  const bottom = document.querySelector('.footer__bottom');
+  if (bottom && shop) { const seen = new Set(), items = []; [shop.arrivals, shop.pin, shop.tops, shop.caps, shop.accessories].forEach((v) => (Array.isArray(v) ? v : []).forEach((it) => { if (it && it.handle && it.image && !seen.has(it.handle)) { seen.add(it.handle); items.push(it); } }));
+    const six = [...items.filter((x) => x.is_new), ...items.filter((x) => !x.is_new)].slice(0, 6), wm = content.brand.wordmark, cur = document.querySelector('.header .cur');
+    bottom.className = 'footer__bottom fp';
+    bottom.innerHTML = `<p class="fp__wm" aria-hidden="true"><span>${`${wm} · `.repeat(4)}</span><span>${`${wm} · `.repeat(4)}</span></p>
+      <div class="fp__head"><span class="ava--spin fp__ava"><b>SN</b></span><p class="fp__id"><b>${st.instagram.label || 'snstore.ch'}</b><small>${st.address.join(', ')}</small></p><a class="fp__follow" href="${st.instagram.url}" target="_blank" rel="noopener">Folgen</a></div>
+      <div class="fp__grid">${six.map((it) => `<a href="${it.url}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${IMG(it.image)}" alt="" loading="lazy" /></a>`).join('')}</div>
+      <nav class="fp__pills" aria-label="Footer">${[['Neuheiten', '#feature'], ['Sneakers', '#arc-sneakers'], ['Kleidung', '#fil'], ['Accessoires', '#arc-acc'], ['Über uns', 'https://snstore.ch/pages/uber-uns'], ['Kontakt', 'https://snstore.ch/pages/kontakt']].map(([l, h]) => `<a href="${h}"${h[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${l}</a>`).join('')}</nav>
+      <div class="fp__end"><p class="ft__soc"><a href="${st.instagram.url}" target="_blank" rel="noopener" aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}" target="_blank" rel="noopener" aria-label="Route">${ic(MapPin)}</a></p><span class="fp__cur"></span><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p></div>`;
+    if (cur) bottom.querySelector('.fp__cur').append(cur); }
 }

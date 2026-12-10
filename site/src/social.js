@@ -39,7 +39,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   // carte produit qui se retourne en 3D : vue de dos si elle existe, sinon prix et tailles
   const shopItems = all.filter((x) => x.title && x.image && x.url), isRug = (x) => /rug|teppich/i.test(x.title);
   const flipCard = (it, k, _a, extra = '') => { const vs = vues[it.handle], back = vs && vs.length > 1 ? vs[1] : null, sz = (it.sizes_available || []).slice(0, 6).map((z) => String(z).replace(/^EU\s*/, '')).join(' · ');
-    return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.thumb || it.image)}" decoding="async" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}</span>
+    return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.thumb || it.image)}" decoding="async" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}<span class="xi" aria-hidden="true"><i>${ic(Heart)}</i><i>${ic(Bookmark)}</i></span><span class="xg"><b>${esc(it.title.split(' – ')[0])}</b><span class="xg__r"><em>${money(it.price)}</em>${(it.sizes_available || []).slice(0, 4).map((z) => `<i>${esc(String(z).replace(/^EU\s*/, ''))}</i>`).join('')}${(it.sizes_available || []).length > 4 ? `<i>+${it.sizes_available.length - 4}</i>` : ''}</span></span></span>
       <span class="flip__b${back ? ' has-back' : ''}">${back ? `<img src="${IMG(back)}" alt="" loading="lazy" />` : ''}<span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span>${back || !sz ? '' : `<small>${esc(sz)}</small>`}</span></span></span></a>`; };
   // Explorer : mosaïque de produits (un post par produit, ouvert en modale) et de reels
   { const seenP = new Set(); posts.forEach((p) => { p.items = p.items.filter((it) => !seenP.has(it.handle) && seenP.add(it.handle)); }); for (let k = posts.length - 1; k >= 0; k--) if (!posts[k].items.length) posts.splice(k, 1); posts.forEach((p, k) => { p.i = k; }); }
@@ -76,7 +76,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
     <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2>
       <div class="chips" role="toolbar" aria-label="Kategorien">${[['all', 'Alle'], ['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps'], ['rug', 'Rugs']].map(([k, l], i) => `<button type="button" class="chip${i ? '' : ' on'}" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
-      <div class="explore__grid">${(() => { const t = shopItems.map((it, k) => flipCard(it, k, null, ` xc${k % 7 === 2 ? ' cell--big' : ''} sk`));
+      <div class="explore__grid">${(() => { const t = shopItems.map((it, k) => flipCard(it, k, null, ` xc${k % 10 === 2 ? ' cell--big' : ''} sk`));
         reels.forEach((r, i) => t.splice(Math.min(t.length, 4 + i * 6), 0, `<button class="cell xc cell--reel sk" type="button" data-r="${i}" data-cat="reel" data-v="${IMG(r.video)}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
     ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
     <section class="prof" id="profil" aria-label="Profil">
@@ -121,7 +121,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
         if (grid.classList.contains('explore__grid')) [...grid.children].slice(base).forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
         skWatch(grid); lenis && lenis.resize && lenis.resize(); if (i >= extra.length) btn.remove(); else label(); };
       label(); btn.addEventListener('click', () => add(24)); return add; };
-    loadAllExplore =     fill(host.querySelector('.explore__grid'), (k) => ` xc${k % 7 === 2 ? ' cell--big' : ''} sk`); fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
+    loadAllExplore =     fill(host.querySelector('.explore__grid'), (k) => ` xc${k % 10 === 2 ? ' cell--big' : ''} sk`); fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
 
   const cards = [...host.querySelectorAll('.feed__grid .post')];
   if (reduce || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('in'));

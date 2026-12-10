@@ -1,3 +1,4 @@
+import { initChrome } from './chrome.js';
 import { loadCatalogue } from './catalogue.js';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
@@ -166,7 +167,7 @@ arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
 loadCatalogue(IMG).then((cat) => initRich({ shop, IMG, money, esc, reduce, cart: ficheApi, cat }));
 initFx({ shop, IMG, reduce });
-initFin({ content, reduce });
+initFin({ content, reduce, shop, IMG });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }).observe($('.footer__bottom'));
 
@@ -183,3 +184,4 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
   menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); toggle(false); const el = document.querySelector(a.getAttribute('href')); if (el) lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('on')) toggle(false); });
 }
+initChrome({ lenis }); // après la création du menu
