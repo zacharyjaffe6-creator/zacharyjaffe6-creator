@@ -181,7 +181,7 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
     if (on) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('on')); } else { menu.classList.remove('on'); setTimeout(() => { if (!menu.classList.contains('on')) menu.hidden = true; }, 700); } };
   btn.addEventListener('click', () => toggle(!menu.classList.contains('on')));
   menu.addEventListener('pointerover', (e) => { const a = e.target.closest('a'); if (a) imgs.forEach((im, i) => im.classList.toggle('on', i === +a.dataset.i)); });
-  menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); toggle(false); const el = document.querySelector(a.getAttribute('href')); if (el) lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView(); });
+  menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); toggle(false); const el = document.querySelector(a.getAttribute('href')); if (el) lenis ? lenis.scrollTo(el, { duration: 1.4, force: true }) : el.scrollIntoView(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('on')) toggle(false); });
 }
 initChrome({ lenis }); // après la création du menu

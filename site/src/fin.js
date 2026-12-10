@@ -29,6 +29,7 @@ export function initFin({ content, reduce, shop, IMG }) {
   // ---------- Newsletter = « Close Friends »
   form.classList.add('cf');
   form.innerHTML = `<div class="cf__top"><span class="cf__ava"><b>SN</b></span><div><p class="cf__k">Close Friends</p><h3 class="cf__t">Werde Teil der Close Friends. Drops, Restocks &amp; Raffles zuerst.</h3></div></div>
+    <ul class="cf__perks" aria-label="Vorteile"><li>Drops zuerst</li><li>Restock-Alarm</li><li>Raffles</li></ul>
     <div class="mail-row cf__row"><label class="sr" for="mail">E-Mail-Adresse</label><span class="cf__field"><input id="mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required /></span><button type="submit" class="cf__btn"><span>Beitreten</span></button></div>
     <p class="mail-msg" id="mailMsg" role="status"></p><p class="cf__demo">Demo: Es wird nichts gesendet.</p>`;
   form.addEventListener('input', () => { form.classList.remove('is-err'); form.querySelector('#mailMsg').textContent = ''; });

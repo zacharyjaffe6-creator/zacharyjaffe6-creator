@@ -1487,3 +1487,16 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 .fp__wm{top:auto;bottom:-.14em;transform:none;font-size:clamp(70px,10.5vw,170px);-webkit-text-stroke:1px rgba(255,255,255,.16)}
 .fp__ava.ava--spin b{position:relative;font-size:18px;font-weight:700;letter-spacing:0}
 .footer__top .cf{display:flex;flex-direction:column;justify-content:center}
+
+/* Passe 9 (suite) : carte Close Friends sans vide, cartes du bas moins hautes */
+.footer__visit.place .place__map{height:clamp(180px,24vh,230px)}
+.footer__top .cf{padding:clamp(24px,3.4vw,44px)}
+.footer__top .cf .cf__t{font-size:clamp(24px,2.7vw,40px);line-height:1.08}
+.footer__top .cf .cf__ava{width:clamp(72px,7vw,104px);height:clamp(72px,7vw,104px)}
+.cf__perks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.cf__perks li{padding:7px 14px;border:1px solid rgba(155,225,93,.4);border-radius:18px;font-size:13px;color:#d6f5bd}
+.footer__top .cf .cf__demo{margin-top:18px}
+/* le flou vitré n'est calculé que sur la tuile survolée (362 tuiles floutées en permanence faisaient chuter les images par seconde) */
+.xg,.xi i{-webkit-backdrop-filter:none;backdrop-filter:none}
+.explore__grid .flip.is-peek .xg,.explore__grid .flip:focus-visible .xg{-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+@media (hover:hover){.explore__grid .flip:hover .xg{-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}}
