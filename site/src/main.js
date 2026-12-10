@@ -1,3 +1,4 @@
+import { loadCatalogue } from './catalogue.js';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
 import gsap from 'gsap';
@@ -163,7 +164,7 @@ const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
-initRich({ shop, IMG, money, esc, reduce, cart: ficheApi });
+loadCatalogue(IMG).then((cat) => initRich({ shop, IMG, money, esc, reduce, cart: ficheApi, cat }));
 initFx({ shop, IMG, reduce });
 initFin({ content, reduce });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();

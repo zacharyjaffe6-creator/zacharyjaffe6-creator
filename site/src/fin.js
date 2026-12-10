@@ -39,4 +39,8 @@ export function initFin({ content, reduce }) {
       gsap.fromTo(p, { left: r.left + r.width / 2, top: r.top + r.height / 2, x: 0, y: 0, scale: .4, opacity: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d - 30, scale: 1, rotation: Math.random() * 200 - 100, opacity: 0, duration: 1 + Math.random() * .5, ease: 'power2.out', onComplete: () => p.remove() }); } });
   // ---------- Footer : liens sociaux (icônes génériques)
   document.querySelector('.footer__cols')?.insertAdjacentHTML('beforeend', `<div><p class="eyebrow">Folgen</p><p class="ft__soc"><a href="${st.instagram.url}" target="_blank" rel="noopener" aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}" target="_blank" rel="noopener" aria-label="Route">${ic(MapPin)}</a></p></div>`);
+  // ---------- Footer : le grand mot se révèle lettre par lettre à l'arrivée
+  const word = document.querySelector('.footer__word');
+  if (word) { word.innerHTML = [...word.textContent].map((ch, k) => `<span style="--k:${k}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+    if (reduce || !('IntersectionObserver' in window)) word.classList.add('is-rev'); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); word.classList.add('is-rev'); } }, { threshold: .35 }).observe(word); }
 }

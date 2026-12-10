@@ -67,9 +67,9 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const reelHtml = (r, i) => `<div class="reel${r.land ? ' reel--land' : ''}" data-r="${i}"><div class="reel__box">${r.land ? `<video class="reel__bg" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}" aria-hidden="true" tabindex="-1"></video>` : ''}<video class="reel__v" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}"></video>
     <span class="post__heart">${ic(Heart)}</span>
       <div class="reel__ov"><p class="reel__id"><span class="ava ava--sm"><b>${esc((r.account || who).slice(0, 2).toUpperCase())}</b></span><b>${esc(r.account || who)}</b><button class="reel__follow" type="button" aria-pressed="false">Folgen</button></p>${r.caption ? `<p class="reel__cap">${caption(r.caption)}</p>` : ''}
-        <p class="reel__audio"><span class="reel__disc">${ic(Disc3)}</span><span>Originalton · ${esc(r.account || who)}</span></p>
+        <p class="reel__audio"><span class="reel__disc">${ic(Disc3)}</span><span>Originalton · ${esc(r.account || who)}</span><span class="reel__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
         <button class="reel__shop" type="button" data-r="${i}">${ic(ShoppingBag)}<span>Produkte ansehen</span></button></div>
-      <div class="reel__prog"><i></i></div></div>
+      <div class="reel__prog"><i></i></div><div class="reel__segs" aria-hidden="true">${reels.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}"><b></b></i>`).join('')}</div></div>
     <div class="reel__side"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><a class="pb" href="${r.url}" target="_blank" rel="noopener" data-ext aria-label="Original ansehen">${ic(MessageCircle)}</a><button class="pb share" type="button" aria-label="Teilen" data-url="${r.url}">${ic(Send)}</button><button class="pb snd" type="button" aria-label="Ton einschalten" aria-pressed="false">${ic(VolumeX)}</button></div>
     <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div></div>`;
 
@@ -196,7 +196,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     const root = e.target.closest('.post, .reel'); if (!root) return;
     const tag = e.target.closest('.ptag'); if (tag) { modal.hidden = true; lenis && lenis.start(); return highlight(byH(tag.dataset.h)); }
     if (e.target.closest('.like')) return like(root);
-    const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('.reel__v'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); return; }
+    const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('.reel__v'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); snd.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten'); root.classList.toggle('is-snd', !v.muted); return; }
     const sh = e.target.closest('.share'); if (sh) { const url = sh.dataset.url || posts[+root.dataset.p].items[slideIdx(root)].url; return (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url)); }
     if (!root.classList.contains('post')) return;
     const p = posts[+root.dataset.p], it = p.items[Math.min(p.items.length - 1, slideIdx(root))];
@@ -218,7 +218,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
       if (best !== cur) { cur = best; for (const r of sc.children) r.classList.toggle('is-cur', r === cur); sync(); } }; // le reel actif est celui du centre
     let tick = 0; sc.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); }, { passive: true }); addEventListener('resize', pick); pick();
     new IntersectionObserver((es) => { secOn = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(sc);
-    sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration && v.classList.contains('reel__v')) v.closest('.reel').querySelector('.reel__prog i').style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`; }, true);
+    sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration && v.classList.contains('reel__v')) { const p = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`, r = v.closest('.reel'); r.querySelector('.reel__prog i').style.transform = p; r.querySelector('.reel__segs .cur b').style.transform = p; } }, true);
   }
 
   // ---------- Barre d'onglets mobile

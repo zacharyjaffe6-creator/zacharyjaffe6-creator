@@ -11,3 +11,6 @@ Logo/wordmark, vrais produits + prix + photos, adresse et horaires, devise, lien
 
 ## Newsletter « Close Friends » : démonstration
 Le formulaire du bas de page (« Werde Teil der Close Friends ») est une **démo** : l'adresse saisie est seulement validée dans le navigateur, **rien n'est envoyé ni enregistré**. Le service d'envoi et le texte officiel restent à fournir par SN Store.
+
+## Looks (passe 8B)
+La section « Looks » compose 5 tenues à partir de `public/catalogue.json` (haut, bas, sneakers, accessoire ou casquette ; même marque pour le haut et le bas quand c'est possible). La sélection est automatique : à faire valider ou remplacer par des looks choisis par SN Store. « Look shoppen » ajoute chaque pièce au panier dans la première taille disponible.
