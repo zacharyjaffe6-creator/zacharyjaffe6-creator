@@ -46,57 +46,6 @@ if (!reduce) gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger
 /* ---------- 2. Arcs : chaussures et accessoires (src/arc.js) ---------- */
 let arcApi = null;
 
-/* ---------- 4. Produit mis en avant ---------- */
-const F = shop.feature[0];
-$('#featureImg').innerHTML = `<img src="${IMG(F.image)}" alt="${esc(F.title)}" loading="lazy" decoding="async" draggable="false" />`;
-$('#featureName').textContent = F.title;
-$('#featureEye').textContent = [F.vendor, F.type].filter(Boolean).join(' · '); // référence : catégorie en sur-titre
-$('#featurePrice').innerHTML = priceHtml(F);
-$('#featureLink').href = F.url;
-const feat = $('#featureImg');
-
-/* ---------- 5. Lookbook horizontal ---------- */
-const look = $('#look'), lookTrack = $('#lookTrack');
-const looks = shop.look;
-looks.forEach((it, i) => {
-  const d = document.createElement('a');
-  d.className = 'look__card';
-  d.href = it.url; d.target = '_blank'; d.rel = 'noopener';
-  // index éditorial : numéro, nom et prix sous chaque image (produit entier, sans recadrage)
-  d.innerHTML = `<span class="look__img"><img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span><span class="look__cap"><span class="look__no">${String(i + 1).padStart(2, '0')}</span><span class="look__nm">${esc(it.title)}</span><span class="look__pr">${priceHtml(it)}</span></span>`;
-  lookTrack.append(d);
-});
-{ // carte de fin : lien vers le catalogue complet (aucun produit ajouté) ; allonge la course du lookbook
-  const e = document.createElement('a');
-  e.className = 'look__card look__card--all'; e.href = 'https://snstore.ch/collections/all'; e.target = '_blank'; e.rel = 'noopener';
-  e.innerHTML = `<span class="look__img"><span class="look__allin"><span class="look__allt">Ganzer Store</span><span class="underlined">Alle ansehen</span></span></span>`;
-  lookTrack.append(e);
-}
-let lookMax = 0;
-function measureLook() {
-  lookMax = Math.max(0, lookTrack.scrollWidth - innerWidth);
-  look.style.setProperty('--h', `${lookMax + innerHeight}px`);
-}
-const lookStep = () => (lookMax || 1) / (lookTrack.children.length - 1);
-const lookGo = (dir) => {
-  const y = scrollY + dir * lookStep() * 1.5;
-  lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
-};
-$('#lookPrev').addEventListener('click', () => lookGo(-1));
-$('#lookNext').addEventListener('click', () => lookGo(1));
-let lx = 0;
-function updateLook() {
-  const p = clamp((scrollY - look.offsetTop) / (look.offsetHeight - innerHeight || 1));
-  lx += (-p * lookMax - lx) * (reduce ? 1 : 0.16);
-  lookTrack.style.transform = `translate3d(${lx}px,0,0)`;
-  const mid = innerWidth / 2;
-  for (const c of lookTrack.children) {
-    const r = c.getBoundingClientRect();
-    const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / (innerWidth * 0.6));
-    c.style.transform = `scale(${1 - d * 0.07})`; // référence : cartes presque à la même échelle, légère mise en avant au centre
-  }
-}
-
 /* ---------- Contenu de marque (src/content.js) ---------- */
 document.title = content.brand.name;
 document.querySelectorAll('.wordmark,.footer__word').forEach((el) => (el.textContent = content.brand.wordmark));
@@ -128,19 +77,10 @@ if (!reduce) {
 
 /* ---------- Boucle ---------- */
 function frame() {
-  const vw = innerWidth, vh = innerHeight;
   arcApi && arcApi.update();
   filApi && filApi.update();
-  updateLook();
-  if (!feat.parentElement) return; // section remplacée par « Look der Woche »
-  const r = feat.parentElement.getBoundingClientRect();
-  if (!reduce) feat.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh) * -50}px,0)`;
 }
 gsap.ticker.add(frame);
-addEventListener('resize', () => { measureLook(); });
-addEventListener('load', measureLook);
-measureLook();
-document.fonts?.ready.then(measureLook);
 
 /* ---------- Passe 12 : titres en masque + cartes en relief ---------- */
 document.querySelectorAll('.shelf__title').forEach((h) => {
@@ -163,7 +103,6 @@ const ficheApi = initFiche({ shop, IMG, money, esc, reduce, lenis });
 filApi = initFil({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 arcApi = initArcs({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 initSocial({ shop, IMG, money, esc, reduce, lenis, fil: filApi, content });
-document.querySelectorAll('#feature, #look').forEach((el) => el.remove()); // passe 14B : « Look der Woche » et « Looks » supprimés (ils remontraient des produits des arcs et de la corde)
 initFx({ shop, IMG, reduce });
 initFin({ content, reduce, shop, IMG });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();

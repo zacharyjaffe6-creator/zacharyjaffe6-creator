@@ -56,7 +56,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       path.setAttribute('d', `M${P(A0)} A${R} ${R} 0 0 1 ${P(A1)}`);
       q('.arc__guide').setAttribute('viewBox', `0 0 ${w} ${h}`);
       const cs = sec.querySelectorAll('circle'); [R, R * 0.62].forEach((r, i) => { cs[i].setAttribute('cx', cx); cs[i].setAttribute('cy', cy); cs[i].setAttribute('r', r); });
-      st.step = items.length > 40 ? 150 : items.length > 12 ? innerHeight * 0.35 : innerHeight * 0.7; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
+      st.step = Math.min(innerHeight * 0.5, Math.max(44, (9000 - innerHeight) / Math.max(1, items.length - 1 + head + tail))); sec.dataset.step = st.step; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
       st.tw.forEach((t) => t.kill());
       st.tw = lis.map((li) => gsap.to(li, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1, paused: true }));
       st.cur = -1; st.k = -1;
