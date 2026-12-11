@@ -1,0 +1,43 @@
+{
+ "segments": [
+  {
+   "texte": "Chaque jour, les mêmes tâches reviennent. Et votre temps disparaît avec elles.",
+   "debut": 0.45,
+   "fin": 3.865
+  },
+  {
+   "texte": "Des demandes oubliées, des infos partout, des outils qui ne se parlent pas.",
+   "debut": 4.715,
+   "fin": 8.035
+  },
+  {
+   "texte": "Avec ELZAK, votre travail avance.",
+   "debut": 9.8,
+   "fin": 12.095
+  },
+  {
+   "texte": "On conçoit des outils à votre mesure : site, CRM, automatisations, assistant.",
+   "debut": 12.61,
+   "fin": 17.61
+  },
+  {
+   "texte": "Et ils travaillent ensemble.",
+   "debut": 17.62,
+   "fin": 18.86
+  },
+  {
+   "texte": "L'IA prépare. C'est vous qui validez. Et vous gardez le contrôle.",
+   "debut": 19.03,
+   "fin": 22.425
+  },
+  {
+   "texte": "C'est ça, ELZAK.",
+   "debut": 26.185,
+   "fin": 27.68
+  }
+ ],
+ "music_duck_db": -11.0,
+ "sfx_duck_db": -4.0,
+ "voice_gain_db": 5.0,
+ "voix_sur_fond_db": 11.7
+}
