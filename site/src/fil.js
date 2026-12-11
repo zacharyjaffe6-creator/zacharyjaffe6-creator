@@ -30,7 +30,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   function measure() {
     vw = innerWidth; mobile = vw < 760; m = Math.max(vw * 0.04, 20);
     sec.classList.toggle('is-mobile', mobile);
-    travel = Math.max(0, list.offsetWidth - vw); K = travel > 9000 ? 4 : 1; // beaucoup de pièces : le fil avance plus vite que le scroll, la section reste courte
+    travel = Math.max(0, list.offsetWidth - vw); K = lis.length > 20 ? Math.max(1, travel / lis.length / 120) : 1; // passe 15A : environ 120 px de scroll par pièce
     T = reduce ? 0 : innerHeight * 0.9; // course du fil qui se détend puis dessine l'arc
     sec.style.height = `${innerHeight + (mobile ? 0 : travel / K) + T}px`;
     const w = sticky.clientWidth, h = sticky.clientHeight;
@@ -90,9 +90,11 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     firstStr.style.height = `${(hang / sc).toFixed(1)}px`; firstStr.style.opacity = 1 - drop;
   }
 
+  // arrêt doux : quand le scroll s'arrête, la pièce la plus proche du centre s'y pose
+  if (lenis && !reduce) { let tS = 0; lenis.on('scroll', () => { clearTimeout(tS); tS = setTimeout(() => { if (mobile || open || lis.length < 20 || lenis.isStopped) return; const top = -sec.getBoundingClientRect().top; if (top < 40 || top > travel / K - 40) return; const c = top * K + vw / 2; let b = 0, bd = 1e9; for (let i = 0; i < off.length; i++) { const d = Math.abs(off[i] - c); if (d < bd) { bd = d; b = i; } } const y = sec.offsetTop + (off[b] - vw / 2) / K, d = Math.abs(y - scrollY); if (d > 1.5 && d < 200) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 170); }); }
   // tous les vêtements du catalogue rejoignent la corde (sans doublon)
   loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => x.category === 'vetements' && !have.has(x.handle)); if (!more.length) return; const n0 = items.length;
-    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(it.thumb.replace('img/c/t/', 'img/c/a/'))}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
+    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(`img/c/k/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
     items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('img'); lis.push(li); sw.push({ a: 0, v: 0 }); });
     measure(); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
 

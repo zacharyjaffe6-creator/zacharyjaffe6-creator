@@ -139,7 +139,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   sb.addEventListener('click', () => { sl.hidden = !sl.hidden; sb.setAttribute('aria-expanded', !sl.hidden); });
 
   const reelTo = (i) => { const sc = document.querySelector('.reels__scroll'), r = sc && sc.children[Math.max(0, Math.min(sc.children.length - 1, i))]; if (!r) return; const left = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2)); gsap.killTweensOf(sc);
-    if (reduce) { sc.scrollLeft = left; return; } sc.style.scrollSnapType = 'none'; gsap.to(sc, { scrollLeft: left, duration: .55, ease: 'power3.out', overwrite: true, onComplete: () => { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); };
+    if (reduce) { sc.scrollLeft = left; return; } sc.style.scrollSnapType = 'none';
+    // passe 15A : trajet piloté image par image, toujours dans le même sens et borné à la cible (plus de dépassement quand la page est chargée)
+    const s0 = sc.scrollLeft, dir = Math.sign(left - s0) || 1, t0 = performance.now(), id = (sc._mv = (sc._mv || 0) + 1); let last = s0;
+    const stepFn = (t) => { if (sc._mv !== id) return; const k = Math.min(1, Math.max(0, (t - t0) / 550)), e = 1 - Math.pow(1 - k, 3); let x = s0 + (left - s0) * e; x = dir > 0 ? Math.min(left, Math.max(last, x)) : Math.max(left, Math.min(last, x)); last = x; sc.scrollLeft = x; if (k < 1) requestAnimationFrame(stepFn); else { sc.scrollLeft = left; requestAnimationFrame(() => { if (sc._mv === id) { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); } };
+    requestAnimationFrame(stepFn); };
   // produits proposés avec chaque reel (choisis à l'œil : marque ou type de pièce visible)
   const reelItems = (r) => { const th = all.filter((x) => x.title && /thug club/i.test(`${x.vendor} ${x.title}`)); return (['03', '04', '05'].includes(String(r.n).padStart(2, '0')) && th.length ? th : by('sneakers')).slice(0, 4); };
   const sheet = document.createElement('div'); sheet.className = 'rsheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Produkte zum Reel'); document.body.append(sheet);

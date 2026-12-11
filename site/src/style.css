@@ -1505,11 +1505,15 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 .is-off,.is-off *,.is-off *::before,.is-off *::after,.is-off::before,.is-off::after{animation-play-state:paused!important}
 
 /* ===== Passe 14B : tout le catalogue dans les arcs et sur la corde (photos du catalogue fondues dans le fond) ===== */
-.arc__items li.cat img{aspect-ratio:1;width:100%;max-height:none;filter:none!important}
-.fil__items li.cat .g img{aspect-ratio:1;height:auto;max-height:none}
-.fil__items li.cat{width:calc(var(--w)*.8)}
-.fil__items li.cat:hover .g,.fil__items li.cat:focus-visible .g{filter:none}
-.acard--cat .acard__img img{mix-blend-mode:multiply}
 .wall{transition:opacity .4s}.fil.is-far .wall{opacity:0!important}
 /* Passe 14B : le squelette de chargement ne s'anime plus (des dizaines à des centaines de tuiles hors écran animaient leur fond en continu) */
 .sk,.sk::before,.sk::after{animation:none!important}
+/* Passe 15A : vrais détourages partout, même boîte pour chaque produit, aucune transition sur transform */
+.arc__items li{transition:opacity .2s}
+.arc__items img{aspect-ratio:1;width:100%;max-height:none;object-fit:contain;filter:drop-shadow(0 22px 16px rgba(0,0,0,.16))}
+.arc__items img[src*="/img/c/k/"],.fil__items img[src*="/img/c/k/"],.acard img[src*="/img/c/k/"]{mix-blend-mode:normal}
+.fil__items li.cat{width:calc(var(--w)*1.12)}
+.fil__items li.cat .g img{display:block;width:100%;height:auto;aspect-ratio:1/1.12;max-height:none;object-fit:contain;object-position:50% 0;filter:drop-shadow(0 14px 12px rgba(0,0,0,.13))}
+.acard img[src*="/img/c/k/"]{object-fit:contain}
+.reels__scroll{overflow-anchor:none}
+@media (max-width:759px){.arc__items li{width:50vw}}

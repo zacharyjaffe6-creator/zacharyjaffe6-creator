@@ -4,7 +4,7 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
   const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']}); /* Chrome : le Chromium de Playwright n'a pas le codec H.264 des reels */ const errs=[]; // GPU activé : le portant est en WebGL
   const pg=await b.newPage({viewport:{width:1440,height:810}});
   pg.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())}); pg.on('pageerror',e=>errs.push(String(e)));
-  const fails=[]; pg.on('requestfailed',r=>{ if(/\.mp4$|\/img\/c\/a\//.test(r.url())&&/ABORTED/.test((r.failure()||{}).errorText||'')) return; /* cartes recyclées de l'arc : un chargement de vignette interrompu quand la carte change de produit */ /* lecture vidéo : requêtes partielles annulées par le navigateur */ fails.push(r.url()); });
+  const fails=[]; pg.on('requestfailed',r=>{ if(/\.mp4$|\/img\/c\/k\//.test(r.url())&&/ABORTED/.test((r.failure()||{}).errorText||'')) return; /* cartes recyclées de l'arc : un chargement de vignette interrompu quand la carte change de produit */ /* lecture vidéo : requêtes partielles annulées par le navigateur */ fails.push(r.url()); });
   await pg.goto('http://localhost:4173'); await pg.waitForTimeout(3800);
   const W=i=>pg.evaluate(i=>document.querySelectorAll('#filItems li .g')[i].getBoundingClientRect().toJSON(),i);
   // 1 fil des vêtements
@@ -113,7 +113,22 @@ const res=[]; const ok=(n,c,d='')=>{res.push([c?'OK ':'KO ',n,d]);};
     const far=await pg.evaluate(()=>{const s=document.querySelector('#arc-sneakers'),c=s.querySelector('.arc__items li.is-cur'),im=c&&c.querySelector('img');return{count:s.querySelector('.arc__count').textContent,lis:s.querySelectorAll('.arc__items li').length,ok:!!im&&im.complete&&im.naturalWidth>0,vis:[...s.querySelectorAll('.arc__items li')].filter(l=>+l.style.opacity>0).length}});
     ok('14B: arc des sneakers au 121ᵉ produit : image chargée, toujours 15 cartes dans la page',far.count.startsWith('121')&&far.lis===15&&far.ok&&far.vis>=3,JSON.stringify(far)); await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
   }
-  { const hs=await pg.evaluate(()=>({page:document.documentElement.scrollHeight,arc:document.querySelector('#arc-sneakers').offsetHeight})); ok('14B: arc des sneakers ≤ 9 000 px, page ≤ 40 000 px',hs.arc<=9000&&hs.page<=40000,JSON.stringify(hs)); }
+  { // Passe 15A : détourages, même taille, mouvement lié au scroll, 120 px par produit, arrêt doux
+    const t0=await pg.evaluate(()=>document.querySelector('#arc-sneakers').offsetTop);
+    await pg.evaluate(t=>scrollTo(0,t+120*30),t0); await pg.waitForTimeout(1500);
+    const a15=await pg.evaluate(async()=>{const s=document.querySelector('#arc-sneakers'),lis=[...s.querySelectorAll('.arc__items li')].filter(l=>+l.style.opacity>0),ims=lis.map(l=>l.querySelector('img'));
+      const corner=async im=>{await im.decode().catch(()=>{});const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);return x.getImageData(1,1,1,1).data[3]+x.getImageData(c.width-2,1,1,1).data[3]};
+      const cur=s.querySelector('li.is-cur img');
+      return{step:+s.dataset.step,count:s.querySelector('.arc__count').textContent,k:ims.every(im=>/\/img\/c\/k\//.test(im.src)),alpha:(await Promise.all(ims.slice(0,4).map(corner))).reduce((x,y)=>x+y,0),box:[...new Set(ims.map(im=>im.offsetWidth+'x'+im.offsetHeight))],tr:[...s.querySelectorAll('.arc__items li, .arc__items img')].some(e=>/transform|all/.test(getComputedStyle(e).transitionProperty)),blend:getComputedStyle(cur).mixBlendMode,sh:(getComputedStyle(cur).filter.match(/drop-shadow/g)||[]).length}});
+    ok('15A: arc = 120 px par produit, images détourées (coins transparents), même boîte pour tous, ombre douce, aucune transition sur transform',a15.step===120&&a15.count.startsWith('31')&&a15.k&&a15.alpha===0&&a15.box.length===1&&!a15.tr&&a15.blend==='normal'&&a15.sh===1,JSON.stringify(a15));
+    await pg.evaluate(t=>scrollTo(0,t+120*50),t0); const now=await pg.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(document.querySelector('#arc-sneakers .arc__count').textContent)))));
+    ok('15A: le produit suit le scroll sans retard (bon produit dès l\'image suivante)',now.startsWith('51'),now);
+    await pg.evaluate(t=>scrollTo(0,t+120*60+44),t0); await pg.waitForTimeout(1400); const sn=await pg.evaluate(t=>Math.round(scrollY-t),t0);
+    ok('15A: arrêt doux sur le produit le plus proche',Math.abs(sn-120*60)<3,sn);
+    for(const id of ['caps','rugs','acc']){ const r=await pg.evaluate(async id=>{const s=document.getElementById('arc-'+id);scrollTo(0,s.offsetTop+ +s.dataset.step*2);await new Promise(r=>setTimeout(r,1300));const ims=[...s.querySelectorAll('.arc__items li')].filter(l=>+l.style.opacity>0).map(l=>l.querySelector('img'));return{n:ims.length,k:ims.every(im=>/\/img\/(c\/k|sticker)\//.test(im.src)&&im.complete&&im.naturalWidth>0),box:[...new Set(ims.map(im=>im.offsetWidth+'x'+im.offsetHeight))].length}},id); ok(`15A: arc ${id} détouré, même taille pour tous`,r.n>=2&&r.k&&r.box===1,JSON.stringify(r)); }
+    const c15=await pg.evaluate(async()=>{const f=document.querySelector('#fil');scrollTo(0,f.offsetTop+120*80);await new Promise(r=>setTimeout(r,1500));const vis=[...document.querySelectorAll('#filItems li.cat')].filter(l=>{const r=l.getBoundingClientRect();return r.right>0&&r.left<innerWidth});return{n:vis.length,k:vis.every(l=>{const im=l.querySelector('img');return /\/img\/c\/k\//.test(im.src)&&im.complete&&im.naturalWidth>0}),w:[...new Set(vis.map(l=>l.offsetWidth+'x'+l.querySelector('img').offsetHeight))].length,h:f.offsetHeight,all:document.querySelectorAll('#filItems li').length}});
+    ok('15A: corde détourée, même taille pour toutes les pièces, environ 120 px de scroll par pièce',c15.n>=3&&c15.k&&c15.w===1&&Math.abs((c15.h-810*1.9)/c15.all-120)<25,JSON.stringify(c15)); await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(500);
+  }
   // 6 footer
   await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await pg.waitForTimeout(1000);
   await pg.fill('#mail','pasunmail'); await pg.click('#mailForm button'); ok('Close Friends: e-mail invalide refusé en douceur',/Prüf bitte/.test(await pg.textContent('#mailMsg'))&&await pg.evaluate(()=>document.querySelector('#mailForm').classList.contains('is-err')));
