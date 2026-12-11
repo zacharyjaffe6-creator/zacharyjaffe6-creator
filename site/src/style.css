@@ -1517,3 +1517,4 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 .acard img[src*="/img/c/k/"]{object-fit:contain}
 .reels__scroll{overflow-anchor:none}
 @media (max-width:759px){.arc__items li{width:50vw}}
+.fil__items li.cat.tall{width:calc(var(--w)*1.12)}

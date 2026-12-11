@@ -57,7 +57,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
       path.setAttribute('d', `M${P(A0)} A${R} ${R} 0 0 1 ${P(A1)}`);
       q('.arc__guide').setAttribute('viewBox', `0 0 ${w} ${h}`);
       const cs = sec.querySelectorAll('circle'); [R, R * 0.62].forEach((r, i) => { cs[i].setAttribute('cx', cx); cs[i].setAttribute('cy', cy); cs[i].setAttribute('r', r); });
-      st.step = 120; /* passe 15A : environ 120 px de scroll par produit */ sec.dataset.step = st.step; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
+      st.step = 200; /* environ 200 px de scroll par produit (120 px était trop sensible) */ sec.dataset.step = st.step; sec.style.height = `${innerHeight + (items.length - 1 + head + tail) * st.step}px`;
       st.tw.forEach((t) => t.kill());
       st.tw = lis.map((li) => gsap.to(li, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1, paused: true }));
       st.cur = -1; st.k = -1;
@@ -126,7 +126,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   // les images de chaque arc sont décodées dès que la section précédente approche
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.querySelectorAll('.arc__items img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); }), { rootMargin: '250% 0px' }); arcs.forEach((a) => io.observe(a.sec)); }
   // arrêt doux : quand le scroll s'arrête dans un arc, il se pose sur le produit le plus proche
-  if (lenis && !reduce) { let tS = 0; const idle = () => { clearTimeout(tS); tS = setTimeout(() => { if (lenis.isStopped) return; const a = arcs.find((x) => !x.grid && x.sec.classList.contains('is-pinned') && x.raw > -0.5 && x.raw < x.items.length - 0.5 && x.sec.getBoundingClientRect().bottom > innerHeight); if (!a) return; const hd = a === arcs[0] ? 0 : 1, y = a.sec.offsetTop + (Math.round(a.raw) + hd) * a.step, d = Math.abs(y - scrollY); if (d > 1.5 && d < a.step) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 170); }; lenis.on('scroll', idle); addEventListener('scroll', idle, { passive: true }); }
+  if (lenis && !reduce) { let tS = 0; const idle = () => { clearTimeout(tS); tS = setTimeout(() => { if (lenis.isStopped) return; const a = arcs.find((x) => !x.grid && x.sec.classList.contains('is-pinned') && x.raw > -0.5 && x.raw < x.items.length - 0.5 && x.sec.getBoundingClientRect().bottom > innerHeight); if (!a) return; const hd = a === arcs[0] ? 0 : 1, y = a.sec.offsetTop + (Math.round(a.raw) + hd) * a.step, d = Math.abs(y - scrollY); if (d > 1.5 && d < a.step) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 220); }; lenis.on('scroll', idle); addEventListener('scroll', idle, { passive: true }); }
   addEventListener('resize', measure); addEventListener('load', measure); measure();
   loadCatalogue(IMG).then((cat) => { if (!cat.length) return; kset = new Set(cat.map((x) => x.handle)); arcs.forEach((a) => a.extend(cat)); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
   return { update: () => arcs.forEach((a) => a.update()), measure };
