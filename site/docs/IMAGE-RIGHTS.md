@@ -1,0 +1,123 @@
+# Inventaire des droits et origines des images (47 photos utilisées) — 2026-12-07
+
+Données complètes : `data/image-rights.json` (une entrée par photo : source, produit, marque, sections, groupe, preuves, statut).
+
+## Résumé
+
+| Groupe | Photos | Autorisées au détourage |
+|---|---|---|
+| 1 | 2 | 0 |
+| 2 | 6 | 0 |
+| 3 | 39 | 0 |
+
+**Images autorisées et traitées : 0.** Aucune confirmation écrite de SN Store n'existe encore, même pour le groupe 1.
+
+## Méthode et preuves
+
+- Originaux 2048×2048 téléchargés depuis cdn.shopify.com (cache temporaire, hors projet) et analysés : **EXIF, IPTC et XMP entièrement vides** sur les 47 (aucun auteur, copyright, appareil ni logiciel).
+- Toutes partagent le même format carré 2048 px et le même fond `#efefef`, avec des noms de fichiers en allemand (vorne, hinten, paar, gruen) : SN Store **normalise** ses visuels, ce qui ne dit pas qui les a photographiés.
+- Groupe 2 : le nom de fichier contient un code fournisseur (code article/style ou nom de fichier de collection de la marque).
+- Mentions légales snstore.ch : droits à SNEAKERZH GmbH « ou aux titulaires de droits expressément mentionnés » ; reproduction soumise à accord écrit.
+
+> Note : les 3 détourages de test (Thug Club, Vale Forever, BAPE — groupe 3) et leurs planches de comparaison ont été **retirés du dépôt** le 2026-12-07. Ils restent dans l'historique Git du commit `1eba72a` (voir ci-dessous). Procédure pour refaire le test : `CUTOUT-TEST.md`.
+
+## Groupe 1 — Titulaire présumé SN Store (marque propre) : candidat, confirmation écrite requise
+
+| Produit | Marque | Fichier | Preuves / indice |
+|---|---|---|---|
+| SN Zürich Crew Socks – Black | SN Zürich | `sn-zuerich-crew-socks-black-paar.jpg` | — |
+| SN Zürich Crew Socks – White | SN Zürich | `sn-zuerich-crew-socks-white-paar.jpg` | — |
+
+## Groupe 2 — Visuel probablement fourni par une marque tierce : autorisation de modification à obtenir
+
+| Produit | Marque | Fichier | Preuves / indice |
+|---|---|---|---|
+| Adidas Samba OG (W) – Crystal Linen/Ivory/Gum | Adidas | `adidas-samba-og-w-ki6669-giraffe-01.jpg` | code article adidas (KI6669) |
+| Adidas Samba OG (W) – Crystal Linen/Ivory/Gum | Adidas | `adidas-samba-og-w-ki6669-giraffe-02.jpg` | code article adidas (KI6669) |
+| BAPE ABC Camo Knit Cap – Blue | BAPE | `01-bape-001htm301002m-blue.jpg` | code article BAPE (001HTM301002M) |
+| Fox Racing Flexair Glove – Neon Pink | Fox Racing | `fox-racing-flexair-glove-neon-pink-38179-065-01-handruecken.jpg` | code style Fox Racing (38179-065) |
+| Vandy The Pink Beer Can Opener Hat – Navy | Vandy The Pink | `vtp-fw26-vd7129-103-vorderseite-20261007.jpg` | nom de fichier fournisseur Vandy The Pink (saison FW26, code VD…, date) |
+| Vandy The Pink Patches Hat – Black | Vandy The Pink | `vtp-fw26-vd7132-100-vorderseite-20261007.jpg` | nom de fichier fournisseur Vandy The Pink (saison FW26, code VD…, date) |
+
+## Groupe 3 — Produit de marque tierce, origine de la photo inconnue (SN Store ou marque ?)
+
+| Produit | Marque | Fichier | Preuves / indice |
+|---|---|---|---|
+| Asics Gel-NYC – Oatmeal/Bisque | Asics | `01-gel-nyc-oatmeal-bisque.jpg` | — |
+| Asics Gel-NYC – Oatmeal/Bisque | Asics | `02-gel-nyc-oatmeal-bisque.jpg` | — |
+| BAPE ABC Camo Shark Sweat Shorts – Blue | BAPE | `bape-abc-camo-shark-sweat-shorts-blue-1.jpg` | — |
+| BAPE ABC Camo Shark Sweat Shorts – Green | BAPE | `bape-abc-camo-shark-sweat-shorts-green-1.jpg` | — |
+| Billionaire Boys Club Astro Helmet Rug – Black/White | Billionaire Boys Club | `01-bbc-astro-helmet-rug-black-white.jpg` | — |
+| Billionaire Boys Club Astro Helmet Rug – Green/White | Billionaire Boys Club | `02-bbc-astro-helmet-rug-green-white.jpg` | — |
+| Billionaire Boys Club Astro Helmet Rug – Purple/Pink | Billionaire Boys Club | `02-bbc-astro-helmet-rug-purple-pink.jpg` | — |
+| Clarks Wallabee Boot GORE-TEX – Black Suede | Clarks | `clarks-wallabee-boot-gore-tex-black-suede-01.jpg` | — |
+| Clarks Wallabee Boot GORE-TEX – Black Suede | Clarks | `clarks-wallabee-boot-gore-tex-black-suede-02.jpg` | — |
+| Clarks Wallabee x SUPRAW – Maple Interest | Clarks | `01-clarks-wallabee-supraw-maple-interest-aussenseite.jpg` | — |
+| Clarks Wallabee x SUPRAW – Pink Interest | Clarks | `01-clarks-wallabee-supraw-pink-interest-aussenseite.jpg` | — |
+| Denim Tears The Cotton Wreath Short – Navy | Denim Tears | `denim-tears-the-cotton-wreath-short-navy-1.jpg` | — |
+| Denim Tears The Cotton Wreath Short – Pink | Denim Tears | `denim-tears-mono-cotton-wreath-short-pink-1.jpg` | — |
+| Fox Racing 360 Foundry Jersey – Hi Viz Yellow | Fox Racing | `01-fox-racing-360-foundry-jersey-hi-viz-yellow-front.jpg` | — |
+| Fox Racing Flexair LS Jersey TS57 SE – Pink | Fox Racing | `01-fox-racing-flexair-ls-jersey-ts57-se-pink-front.jpg` | — |
+| ICECREAM x HUF Triple Scoop Rug | Icecream | `01-icecream-x-huf-triple-scoop-rug.jpg` | — |
+| ICECREAM Running Dog Rug | Icecream | `01-icecream-running-dog-rug-gruen.jpg` | — |
+| Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red | Mizuno | `01-mizuno-wave-mg4-ls-sean-wotherspoon-estate-blue-white-high-risk-red-aussenseite.jpg` | — |
+| Mizuno Wave MG4 LS x Sean Wotherspoon – Estate Blue/White/High Risk Red | Mizuno | `02-mizuno-wave-mg4-ls-sean-wotherspoon-estate-blue-white-high-risk-red-innenseite.jpg` | — |
+| New Balance 740 PS – Black/Grey | New Balance | `new-balance-740-ps-black-grey-01.jpg` | — |
+| New Balance 740 PS – Black/Grey | New Balance | `new-balance-740-ps-black-grey-02.jpg` | — |
+| New Balance Premium Puffer Jacket – Wakame | New Balance | `nb-premium-puffer-wakame-1-vorne_5484ded0-e9b0-431f-8315-5e6182c026db.jpg` | — |
+| New Balance 1000 – Sandstone/Incense | New Balance | `new-balance-1000-sandstone-incense-01.jpg` | — |
+| New Balance Boston Puffer Jacket – Linen | New Balance | `nb-boston-puffer-linen-1-vorne_9efa6e25-94e6-4164-a6d8-d68a1e5844aa.jpg` | — |
+| Sp5der Arach NY Phobia Hoodie – Ash Grey | Sp5der | `sp5der-arach-ny-phobia-hoodie-1-vorne.jpg` | — |
+| Sp5der Arach NY Phobia Sweatpants – Ash Grey | Sp5der | `sp5der-arach-ny-phobia-sweatpants-1-vorne.jpg` | — |
+| Sp5der Web Sweatpants – Brown | Sp5der | `01-web-sweatpants.jpg` | — |
+| Sp5der Web Sweatpants – Brown | Sp5der | `02-web-sweatpants.jpg` | — |
+| Supreme x True Religion Beanie – Camouflage | Supreme | `01-supreme-x-true-religion-beanie-camouflage.jpg` | — |
+| Supreme x True Religion Beanie – Schwarz | Supreme | `01-supreme-x-true-religion-beanie-schwarz.jpg` | — |
+| Thug Club Basic Beanie – Black | Thug Club | `thug-club-basic-beanie-black-vorne.jpg` | — |
+| Thug Club Basic Beanie – White | Thug Club | `thug-club-basic-beanie-white-vorne-v2.jpg` | — |
+| Thug Club Heavy Jogger Pants – Black | Thug Club | `thug-club-heavy-jogger-pants-black-vorne-v4.jpg` | — |
+| Thug Club Heavy Jogger Pants – White | Thug Club | `thug-club-heavy-jogger-pants-white-vorne-v2.jpg` | — |
+| Thug Club Heavy Jogger Pants – White | Thug Club | `thug-club-heavy-jogger-pants-white-hinten-v2.jpg` | — |
+| Timberland Authentic Boat Shoe Woven – Black | Timberland | `timberland-authentic-boat-shoe-black-full-grain-woven-tb0a5pkt01v-01-seitenansicht-aussen.jpg` | — |
+| Timberland Authentic Boat Shoe Woven – Black | Timberland | `timberland-authentic-boat-shoe-black-full-grain-woven-tb0a5pkt01v-02-paar-schraeg-vorne.jpg` | — |
+| Vale Forever Legacy Gem Zip Up Hoodie – Black | Vale Forever | `vale-forever-legacy-gem-zip-up-hoodie-black-vorne.jpg` | — |
+| Vale Forever Sunny Zip Up Hoodie – Black | Vale Forever | `vale-forever-sunny-zip-up-hoodie-black-vorne.jpg` | — |
+
+## Pour débloquer (à faire confirmer par SN Store)
+
+1. **Groupe 1** : confirmer par écrit que SN Store a réalisé les photos des Crew Socks SN Zürich et peut les modifier.
+2. **Groupe 3** : indiquer, marque par marque, quelles photos SN Store a shootées elles-mêmes (→ groupe 1) et lesquelles proviennent des marques (→ groupe 2).
+3. **Groupe 2** : obtenir des marques (ou de leurs chartes revendeur) l'autorisation de **modifier** les visuels (détourage).
+
+Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/image-rights.json` pour les photos autorisées, puis lancer `scripts/cutout.py` (lots de 12, reprenables).
+
+
+## Passe 12 — crédits
+- Jambe de la section « paires au pied » : **illustration générée** (aucune personne réelle).
+- Paires détourées : versions dérivées dans `public/img/fit/`, originaux intacts.
+
+## Passe « réseau social » (9 décembre 2026) — à faire valider par SN Store avant toute mise en ligne publique
+- **Posts du feed et grille du profil** : uniquement les photos produits déjà présentes dans `public/img/p/` (mêmes réserves que ci-dessus). Légendes rédigées pour la maquette, à remplacer par celles de la boutique.
+- **TikTok** : tentative avec `yt-dlp` sur `https://www.tiktok.com/@sneakerszh.ch` puis `https://www.tiktok.com/@snstore.ch`, sans connexion. Aucune vidéo récupérée (yt-dlp n'a pas pu lister les comptes), aucun contournement tenté. `src/reels.json` est vide, la section Reels ne s'affiche pas.
+- **Instagram** : non consulté pendant cette passe.
+- **Compteurs** : aucun chiffre d'abonnés ni de mentions « j'aime » affiché ; « Beiträge » compte les posts réellement présents sur la page.
+- **Icônes** : Lucide (licence ISC). Aucun logo, nom ou icône d'un réseau social tiers.
+
+## Reels (9 décembre 2026) — vidéos fournies par Zachary, enregistrées depuis Instagram (`references/reels/SOURCES.txt`)
+- `r02`, `r04`, `r05` : compte @snstore.ch — à faire valider par SN Store.
+- `r01` : compte @outofshdw ; `r03` : compte @lyricsmagazin. **Ce ne sont pas des comptes de SN Store : droits à confirmer auprès de leurs auteurs avant toute mise en ligne publique, sinon les retirer.**
+- Légendes, vues et dates : non fournies, donc non affichées.
+
+## Vues multiples des produits (9 décembre 2026)
+- `public/img/vues/<produit>/` : vues publiques du même produit, récupérées comme un visiteur depuis le JSON produit public de snstore.ch (`scripts/fetch-vues.cjs`), pour 33 produits (113 vues ; un produit sans page publique, les autres n'ont qu'une vue). Photos de SN Store : à faire valider avant mise en ligne publique. Affichées dans le viewer multi-angles de la fiche produit.
+
+## Passe 8A — catalogue complet (09.12.2026)
+- **Source** : JSON public de la boutique (`https://snstore.ch/products.json`, lu comme un visiteur, sans connexion), relevé les 07–08.12.2026 et enregistré dans `data/catalog.json` (364 produits, 362 disponibles). Le 09.12.2026 l'adresse a répondu « 429 — retry-after: 60 » : pas d'insistance, le relevé du 07–08.12 est utilisé tel quel.
+- **Images** : première photo de chaque produit, téléchargée depuis `cdn.shopify.com` (largeur 1200), convertie en WebP 1200 px (`public/img/c/`) et en vignette 400 px (`public/img/c/t/`) par `scripts/build-catalogue.py`. 22 Mo au total. Les photos d'origine ne sont pas modifiées.
+- **Stickers** : `public/img/sticker/` (chaussettes), détourage par contour fermé (`scripts/derive-sticker.cjs`) à partir des photos de `public/img/p/`.
+- **Droits** : toutes ces photos appartiennent à SN Store ou aux marques. À faire valider par SN Store avant toute mise en ligne publique ; l'aperçu reste protégé par mot de passe.
+
+## Passe 8B — carte du magasin (09.12.2026)
+- **Carte** : MapLibre GL JS (licence BSD-3), fond « positron » d'OpenFreeMap (gratuit, sans clé), données © OpenStreetMap (ODbL) ; l'attribution reste affichée sur la carte.
+- **Position** : Münstergasse 24, 8001 Zürich, géocodée une fois via Nominatim (OpenStreetMap) : 47.3715081, 8.5439954. À faire confirmer par SN Store.
+- La carte charge ses tuiles depuis `tiles.openfreemap.org` au moment où le bas de page approche : c'est le seul appel externe ajouté.

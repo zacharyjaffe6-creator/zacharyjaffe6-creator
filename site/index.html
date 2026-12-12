@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SN Zurich</title>
+  <meta name="claude:search" content="Maquette de boutique en ligne de mode au design éditorial minimaliste : portant de vêtements interactif, collection épinglée qui défile au scroll, carrousels de produits, lookbook horizontal et pied de page avec newsletter. Contenu provisoire (placeholders). Aussi appelée prévisualisation de site e-commerce streetwear." />
+  <meta name="description" content="SN Zurich — boutique en ligne. Contenu provisoire." />
+  <meta name="theme-color" content="#efefef" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3ESN%3C/text%3E%3C/svg%3E" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <nav class="header__l" aria-label="Kategorien">
+      <a href="#arrivals" class="tiny-link nav-cat">Neuheiten</a>
+      <a href="#pin" class="tiny-link nav-cat">Sneakers</a>
+      <a href="#tops" class="tiny-link nav-cat">Kleidung</a>
+      <a href="#accessories" class="tiny-link nav-cat">Accessoires</a>
+      <a href="#about" class="tiny-link nav-about">Über uns</a>
+    </nav>
+    <a href="#top" class="wordmark" aria-label="SN Zürich — Startseite">SN ZÜRICH</a>
+    <div class="header__r">
+      <button class="cur" type="button" aria-label="Devise : CHF">
+        <svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="2" fill="#d52b1e"/><path d="M8.5 3h3v2.5H14v3h-2.5V11h-3V8.5H6v-3h2.5z" fill="#fff"/></svg>
+        CHF
+        <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="icon" type="button" aria-label="Rechercher"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button class="icon" type="button" aria-label="Compte"><svg viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 18c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button class="icon" type="button" aria-label="Panier"><svg viewBox="0 0 20 20"><path d="M2 3h2.5l2 10h9l1.5-7H5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="16.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="16.5" r="1.1" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Fil des vêtements -->
+    <section class="fil" id="fil" aria-label="Kleidung">
+      <div class="fil__sticky">
+        <nav class="stories" id="stories" aria-label="Kategorien"></nav>
+        <div class="fil__stage" id="filStage">
+          <svg class="fil__wire" id="filWire" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+          <ul class="fil__items" id="filItems"></ul>
+        </div>
+        <svg class="fil__morph" id="filMorph" aria-hidden="true"><path /></svg>
+        <div class="fil__first" id="filFirst" aria-hidden="true"><i></i><img alt="" /></div>
+        <p class="fil__caption" id="filCaption" aria-live="polite"></p>
+        <div class="fil__bar" aria-hidden="true"><i id="filBar"></i></div>
+        <p class="fil__hint">Jedes Teil hängt am Draht.<br />Anklicken, um es abzunehmen.</p>
+        <div class="fil__focus" id="filFocus" hidden>
+          <div class="fil__spot" id="filSpot"></div>
+          <div class="fil__info" id="filInfo"></div>
+          <button class="fil__x" id="filX" type="button">Schliessen ✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Arcs : sneakers, caps, rugs, accessoires (générés par src/arc.js) -->
+    <div id="arcs"></div>
+
+    <!-- 2b. Feed, reels, profil (générés par src/social.js) -->
+    <div id="social"></div>
+
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="footer__top">
+      <div class="footer__visit">
+        <p class="eyebrow">Store besuchen</p>
+        <address></address>
+        <p class="footer__hours"></p>
+        <p class="footer__contact"><a id="ftMail" href="#"></a><br /><span id="ftPhone"></span><br /><a id="ftInsta" href="#" target="_blank" rel="noopener"></a></p>
+        <a class="underlined" href="#" target="_blank" rel="noopener">Route planen</a>
+      </div>
+      <form class="footer__mail" id="mailForm" novalidate>
+        <p class="eyebrow">Newsletter</p>
+        <p class="footer__lead"></p>
+        <div class="mail-row">
+          <label class="sr" for="mail">E-Mail-Adresse</label>
+          <input id="mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required />
+          <button type="submit">Anmelden</button>
+        </div>
+        <p class="mail-msg" id="mailMsg" role="status"></p>
+      </form>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__word" aria-hidden="true">SN ZÜRICH</p>
+      <div class="footer__cols">
+        <div><p class="eyebrow">Shop</p><ul><li><a href="#arrivals">Neuheiten</a></li><li><a href="#pin">Sneakers</a></li><li><a href="https://snstore.ch/collections/all" target="_blank" rel="noopener">Alle Produkte</a></li></ul></div>
+        <div><p class="eyebrow">SN Zürich</p><ul><li><a href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Über uns</a></li><li><a href="https://snstore.ch/pages/kontakt" target="_blank" rel="noopener">Kontakt</a></li><li><a href="#chat">Chat</a></li></ul></div>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> SN Zürich · Münstergasse 24, 8001 Zürich</p>
+    </div>
+  </footer>
+
+  <a class="chat" id="chat" href="https://snstore.ch/pages/kontakt" target="_blank" rel="noopener" aria-label="Kontakt (Chat-Dienst à confirmer)"><svg viewBox="0 0 24 24"><path d="M12 4c4.6 0 8 3 8 7s-3.4 7-8 7c-1 0-2-.1-2.900-.4L5 19l1-3.200C4.700 14.700 4 13 4 11c0-4 3.400-7 8-7z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i>1</i></a>
+</body>
+</html>
