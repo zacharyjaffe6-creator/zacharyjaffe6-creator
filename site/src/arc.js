@@ -1,5 +1,6 @@
 // Refonte B : chaussures et accessoires avancent le long d'un grand arc (MotionPath), le produit actif pousse le précédent
 import { loadCatalogue } from './catalogue.js';
+import mul from './multiply.json'; // passe 16A : pièces dont le détourage a échoué au contrôle, photo d'origine en multiply
 import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -25,7 +26,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
   const pad = (n) => String(n).padStart(2, '0');
   let kset = null; // passe 15A : toutes les images sont de vrais détourages (scripts/derive-catalogue.py)
-  const src = (it) => (noRelief.includes(it.handle) ? cut(it) : it.thumb || (kset && kset.has(it.handle)) ? IMG(`img/c/k/${it.handle}.webp`) : cut(it)), want = { sneakers: (x) => x.category === 'sneakers', caps: (x) => x.category === 'casquettes', rugs: (x) => x.category === 'accessoires' && isRug(x), acc: (x) => x.category === 'accessoires' && !isRug(x) };
+  const src = (it) => (noRelief.includes(it.handle) ? cut(it) : it.thumb || (kset && kset.has(it.handle)) ? IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`) : cut(it)), want = { sneakers: (x) => x.category === 'sneakers', caps: (x) => x.category === 'casquettes', rugs: (x) => x.category === 'accessoires' && isRug(x), acc: (x) => x.category === 'accessoires' && !isRug(x) };
 
   const toast = document.createElement('div'); toast.className = 'atoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.append(toast);
   let toastT = 0;

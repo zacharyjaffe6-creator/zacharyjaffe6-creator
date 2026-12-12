@@ -1521,3 +1521,7 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 /* Correction 15A : aucun texte coupé — un mot plus long que la colonne passe à la ligne, le titre n'est plus tronqué */
 .arc__name{overflow-wrap:anywhere;hyphens:auto;display:block;overflow:visible;-webkit-line-clamp:unset;text-wrap:pretty}
 .fil__name,.fil__desc,.fil__cat{overflow-wrap:anywhere;max-width:100%}
+
+/* Passe 16A : pièces sans détourage (contrôle échoué) : photo d'origine fondue dans le fond, ombre du studio gardée, aucune ombre CSS */
+.arc__items img[src*="/img/c/m/"],.fil__items li.cat .g img[src*="/img/c/m/"],.acard img[src*="/img/c/m/"]{mix-blend-mode:multiply;filter:none}
+.acard img[src*="/img/c/m/"]{object-fit:contain}

@@ -1,4 +1,5 @@
 // Refonte A : les vêtements pendent à un fil tendu, défilement horizontal épinglé, mise en avant sur place (Flip)
+import mul from './multiply.json'; // passe 16A : photo d'origine en multiply quand le détourage échoue au contrôle
 import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
@@ -20,7 +21,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const q = (s) => sec.querySelector(s);
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
 
-  const kcut = (it) => (noRelief.includes(it.handle) ? cut(it) : IMG(`img/c/k/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
+  const kcut = (it) => (noRelief.includes(it.handle) ? cut(it) : IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
   list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" /></span></div></li>`).join('');
   list.querySelectorAll('img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); // toutes les images de la corde sont décodées avant d'entrer dans l'écran
   const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
@@ -95,7 +96,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   if (lenis && !reduce) { let tS = 0; const idle = () => { clearTimeout(tS); tS = setTimeout(() => { if (mobile || open || lis.length < 20 || lenis.isStopped) return; const top = -sec.getBoundingClientRect().top; if (top < 40 || top > travel / K - 40) return; const c = top * K + vw / 2; let b = 0, bd = 1e9; for (let i = 0; i < off.length; i++) { const d = Math.abs(off[i] - c); if (d < bd) { bd = d; b = i; } } const y = sec.offsetTop + (off[b] - vw / 2) / K, d = Math.abs(y - scrollY); if (d > 1.5 && d < 200) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 220); }; lenis.on('scroll', idle); addEventListener('scroll', idle, { passive: true }); }
   // tous les vêtements du catalogue rejoignent la corde (sans doublon)
   loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => x.category === 'vetements' && !have.has(x.handle)); if (!more.length) return; const n0 = items.length;
-    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(`img/c/k/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
+    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
     items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('img'); lis.push(li); sw.push({ a: 0, v: 0 }); });
     measure(); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
 

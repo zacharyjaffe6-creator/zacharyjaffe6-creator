@@ -1,0 +1,2550 @@
+{
+"180-air-taper-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"180-collect-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"180-shield-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.008,
+"flou": 0.0,
+"ok": true
+},
+"adidas-ki6669": {
+"trou": 0.0,
+"manque": 0.0251,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"arach-ny-phobia-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"arach-ny-phobia-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"asics-gel-nyc-white-smoke-grey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"astro-helmet-rug-black-white": {
+"trou": 0.0023,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"astro-helmet-rug-green-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.0,
+"flou": 0.0,
+"ok": true
+},
+"astro-helmet-rug-purple-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"bape-001htm301002m-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.0,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ltm301005m-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ltm301005m-pink": {
+"trou": 0.0,
+"manque": 0.0028,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ltm301006m-black": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ltm301006m-purple": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ltm301310m-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-001ppm301002m-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001spm301307m-purple": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001swm301010m-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-001swm301010m-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"bape-001swm301310m-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"bape-001swm301310m-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001tem301004m-white-x-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001tem301029m-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001tem301040m-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-001zpm301009m-black": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"bape-001zpm301304m-blue": {
+"trou": 0.0,
+"manque": 0.0001,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"bape-001zpm301308m-pink": {
+"trou": 0.0,
+"manque": 0.0021,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"bape-002tem301009m-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-002tem301011m-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"bape-002tem301012m-white-x-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-2nd-shark-full-zip-hoodie-green": {
+"trou": 0.0,
+"manque": 0.0012,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-2nd-shark-full-zip-hoodie-pink": {
+"trou": 0.0,
+"manque": 0.0065,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-bape-sta-pullover-hoodie-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-bape-sta-pullover-hoodie-pink": {
+"trou": 0.0,
+"manque": 0.0018,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-heavy-wash-cropped-fit-zip-hoodie-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-shark-sweat-shorts-blue": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-shark-sweat-shorts-green": {
+"trou": 0.0,
+"manque": 0.0007,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-abc-camo-shark-sweat-shorts-pink": {
+"trou": 0.0,
+"manque": 0.0408,
+"dents": 1.002,
+"flou": 0.0,
+"ok": false
+},
+"bape-bape-sta-1-m2-black": {
+"trou": 0.0,
+"manque": 0.0038,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"bape-bape-sta-1-m2-pink": {
+"trou": 0.0,
+"manque": 0.025,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"bape-bape-sta-5-m2-blue": {
+"trou": 0.0,
+"manque": 0.0007,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-bape-sta-5-m2-pink": {
+"trou": 0.0,
+"manque": 0.0058,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-crinkle-effect-color-camo-half-zip-hoodie-jacket-purple": {
+"trou": 0.0,
+"manque": 0.0072,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"bape-crystal-logo-pastel-color-camo-half-full-zip-hoodie-pink": {
+"trou": 0.0,
+"manque": 0.0059,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"bape-glitch-woodland-camo-short-snowboard-jacket-purple": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"bape-solid-1st-camo-garment-dyed-relaxed-fit-work-short-brown": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"bape-sta-2-m2-black": {
+"trou": 0.0,
+"manque": 0.0036,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"bape-sta-2-m2-pink": {
+"trou": 0.0,
+"manque": 0.0179,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-artemis-poster-ss-tee-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-camo-arch-hoodie-chipmunk": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-cargo-pants-beige": {
+"trou": 0.0007,
+"manque": 0.0,
+"dents": 1.02,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-dog-leash-black": {
+"trou": 0.003,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-earthling-shorts-gardenia": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-farewell-ss-tee-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-flagship-ii-pants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-heart-mind-stars-shorts-brilliant-blu": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-hyper-trail-jacket-black": {
+"trou": 0.0103,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"billionaire-boys-club-bb-physics-sweatpants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-poncho-army": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-script-lounge-pants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-script-lounge-pants-blue-depths": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-see-you-in-space-ss-knit-beige": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-therapy-s-s-tee-ivory-cream": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-therapy-s-s-tee-sunshine": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-thermal-shorts-nomad": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-trail-mix-shorts-toffee": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"billionaire-boys-club-bb-wonders-shorts-gardenia": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"chair-fly": {
+"trou": 0.0,
+"manque": 0.0011,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"clarks-m-wallabee-black-embossed": {
+"trou": 0.0,
+"manque": 0.0335,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"clarks-m-wallabee-boot-forest-green-weave": {
+"trou": 0.0,
+"manque": 0.0026,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-solsbury-mule-dark-sand-suede": {
+"trou": 0.0053,
+"manque": 0.0238,
+"dents": 1.005,
+"flou": 0.0,
+"ok": false
+},
+"clarks-mens-walla-boot-rb-white-leather": {
+"trou": 0.0,
+"manque": 0.0129,
+"dents": 1.0,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-wallabee-2604-navy-patent": {
+"trou": 0.0,
+"manque": 0.0124,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-wallabee-black-brush-off": {
+"trou": 0.0,
+"manque": 0.0045,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-wallabee-black-leather": {
+"trou": 0.0,
+"manque": 0.0062,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-wallabee-brown-brush-off": {
+"trou": 0.0,
+"manque": 0.0101,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"clarks-mens-wallabeeevo-olive-combi": {
+"trou": 0.0,
+"manque": 0.0025,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-w-torhill-bee-warm-sand-suede": {
+"trou": 0.0,
+"manque": 0.0142,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"clarks-w-wallabee-2604-silver-patent": {
+"trou": 0.0,
+"manque": 0.0369,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"clarks-w-wallabee-boot-brown-interest": {
+"trou": 0.0,
+"manque": 0.0097,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-w-wallabee-lite-dusty-pink-suede": {
+"trou": 0.0,
+"manque": 0.0139,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-walla-yukoner-black-combi-suede-26329281": {
+"trou": 0.0,
+"manque": 0.0054,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-26327511-tan-weave": {
+"trou": 0.0,
+"manque": 0.0068,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-boot-gore-tex-black-suede": {
+"trou": 0.0,
+"manque": 0.0123,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-boot-kids-maple-suede": {
+"trou": 0.0,
+"manque": 0.006,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-oakmoss-combi-26329290": {
+"trou": 0.0,
+"manque": 0.0029,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-off-white-26328055": {
+"trou": 0.0,
+"manque": 0.0031,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-x-supraw-maple-interest-26334190": {
+"trou": 0.0005,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabee-x-supraw-pink-interest-26334191": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"clarks-wallabeebt-gtx-rand-ink-suede-26328007": {
+"trou": 0.0012,
+"manque": 0.01,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-solsbury-mule-black-suede": {
+"trou": 0.0,
+"manque": 0.0072,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-solsbury-mule-cow-print": {
+"trou": 0.0022,
+"manque": 0.0197,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-solsbury-mule-dark-sand-suede": {
+"trou": 0.0038,
+"manque": 0.0118,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-torhill-bee-light-blue-patent-leather": {
+"trou": 0.0,
+"manque": 0.0163,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-torview-w-white-patent-leather": {
+"trou": 0.0,
+"manque": 0.0052,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-wallabee-baby-pink-leather": {
+"trou": 0.0,
+"manque": 0.0136,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-wallabee-blue-check": {
+"trou": 0.0,
+"manque": 0.0213,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"clarks-womens-wallabee-blue-interest": {
+"trou": 0.0,
+"manque": 0.0084,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-wallabee-tan-interest": {
+"trou": 0.0,
+"manque": 0.0058,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-wallabee-tiger-print": {
+"trou": 0.0,
+"manque": 0.0044,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"clarks-womens-yukoner-penny-black-combi-leather": {
+"trou": 0.0,
+"manque": 0.0112,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"cuffed-sweatpants-ss22-light-oatmeal": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"denim-tears-the-cotton-wreath-short-grey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"denim-tears-the-cotton-wreath-short-navy": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"denim-tears-the-cotton-wreath-short-neon-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"denim-tears-the-cotton-wreath-short-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"essentials-hoodie-seafoam": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"essentials-hoodie-wood": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"fleece-hoodie-state-fw24-military": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"fleece-hoodie-state-fw24-shell": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-180-hd38-jersey-black-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-180-honda-jersey-fluorescent-red": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-180-raid-glove-deep-fern": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-360-foundry-jersey-hi-viz-yellow": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-39750-329": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-40259-170": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-40659-005": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-40659-231": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-defend-ss-jersey-creation-galaxy-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-dirtpaw-glove-fluorescent-yellow": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-flexair-glove-neon-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-honda-195-original-ss-tee-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-honda-flc-po-off-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-pro-circuit-flc-po-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-ranger-tru-dri-ls-jersey-bronze": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-ranger-tru-dri-ls-jersey-pewter": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-ranger-tru-dri-ss-jersey-pewter": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-realtree-fleece-hoodie-multi-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-since-74-sasquatch-flc-zip-midnight": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.008,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-w-flexair-ls-jersey-ts57-se": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-w-flexair-thorn-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"fox-racing-w-fox-head-fleece-po": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"g19066pa": {
+"trou": 0.0,
+"manque": 0.0722,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"g5309lw": {
+"trou": 0.0,
+"manque": 0.0523,
+"dents": 1.017,
+"flou": 0.0,
+"ok": false
+},
+"g7402h8": {
+"trou": 0.0,
+"manque": 0.0016,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"g7404o9": {
+"trou": 0.0,
+"manque": 0.0039,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"gel-1130-white-bisque-w": {
+"trou": 0.0,
+"manque": 0.0001,
+"dents": 1.0,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-black-pure-silver": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-dried-leaf-green-pure-silver": {
+"trou": 0.0,
+"manque": 0.0001,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-soft-yellow-asics-blue": {
+"trou": 0.0,
+"manque": 0.0055,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-white-fjord": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-white-hinoki-beige": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-white-lime-green": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-white-menthol": {
+"trou": 0.0,
+"manque": 0.0004,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"gel-kayano-14-white-slate-grey": {
+"trou": 0.0,
+"manque": 0.0484,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"gel-nyc-oatmeal-bisque": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"gel-nyc-steel-grey-carrier-grey": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"glitch-woodland-camo-full-zip-hoodie-m": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"godspeed-artificial-love-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"godspeed-long-lonely-road-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"godspeed-miami-artlanta-shirt": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"havaianas-top-vjr-street-brilliant-blue": {
+"trou": 0.0824,
+"manque": 0.0,
+"dents": 1.018,
+"flou": 0.0,
+"ok": false
+},
+"havaianas-top-vjr-street-steel-grey": {
+"trou": 0.1001,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": false
+},
+"honda-blocked-flc-po": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"hoodie-ss22-dark-oatmeal": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"i-heart-sp5-souvenir-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"ice-cream-special-tee": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-2way-washed-denim-cargo-pants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-2way-washed-denim-cargo-pants-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-2way-washed-denim-cargo-pants-light-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-cart-ss-knit-oversized-fit-silver-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-dogtown-black-pants-vanilla-f-black-caramel": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-emboss-logo-baggy-denim-shorts-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"icecream-first-class-ss-tee-italian-straw": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-first-class-ss-tee-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-flag-hoodie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"icecream-greyhounds-ss-tee-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"icecream-hood-ss-knit-oversized-fit-cashew": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-huf-triple-scoop-rug": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-kick-rocks-ss-tee-italian-straw": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-kirigami-running-dog-flock-hoodie-red": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"icecream-monday-sweatpants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-running-check-shorts-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-running-check-shorts-french-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-running-dog-black-jean-blueberry-haze": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"icecream-the-drums-jeans-chocolate-fit-whipcream": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"icecream-the-legend-ls-knit-rhododendron": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"icecream-these-eyes-ls-knit-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"icecream-vacant-pants-vanilla-fit-incense": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-washed-denim-pants-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"icecream-world-tour-jeans-chocolate-fit-blueberry-haze": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"logo-sweatpant": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"maison-mihara-hank-og-sole-canvas-low-white": {
+"trou": 0.0,
+"manque": 0.064,
+"dents": 1.002,
+"flou": 0.0,
+"ok": false
+},
+"maison-mihara-yasuhiro-hank-og-sole-canvas-high-black-white": {
+"trou": 0.0,
+"manque": 0.0034,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"maison-mihara-yasuhiro-hank-og-sole-canvas-low-black": {
+"trou": 0.0,
+"manque": 0.0177,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"mizuno-fortis-ls-iron-gate-iron-gate-blackberry-cordial": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"mizuno-wave-mg4-ls-x-sean-wotherspoon-estate-blue-white-high-risk-red": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"mizuno-wave-prophecy-ls-black-sand-dapple-gray-graystone": {
+"trou": 0.0019,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"mizuno-wave-prophecy-ls-pristine-black-silver": {
+"trou": 0.0155,
+"manque": 0.0475,
+"dents": 1.006,
+"flou": 0.0,
+"ok": false
+},
+"mizuno-wave-prophecy-ls-spring-crocus-silver-black": {
+"trou": 0.0,
+"manque": 0.0356,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"mizuno-wave-prophecy-strap-2-iron-gate-black": {
+"trou": 0.0052,
+"manque": 0.0208,
+"dents": 1.029,
+"flou": 0.0,
+"ok": false
+},
+"mizuno-wave-rider-10-jewels-black-black-sand-quiet-shade": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"mizuno-wave-rider-10-jewels-cloudscape-silver-ultimate-gray": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1000-gs-vintage-indigo-light-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0012,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1890-faded-black-utility-green": {
+"trou": 0.0,
+"manque": 0.0056,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1906-angora-shadow-red-gs": {
+"trou": 0.0,
+"manque": 0.0399,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-1906-angora-shadow-red-ps": {
+"trou": 0.0,
+"manque": 0.0272,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-1906l-black-angora": {
+"trou": 0.0,
+"manque": 0.0027,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1906l-black": {
+"trou": 0.0,
+"manque": 0.004,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1906n-u19061op-black-black-cement": {
+"trou": 0.0,
+"manque": 0.0005,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1906r-primaloft-dark-olivine": {
+"trou": 0.0,
+"manque": 0.006,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-1906r-silver-metallic-black": {
+"trou": 0.0,
+"manque": 0.0595,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-1906r-u19069fg-moonbeam-mushroom": {
+"trou": 0.0,
+"manque": 0.0005,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-2000-truffle-salt-pink-salt": {
+"trou": 0.0,
+"manque": 0.0019,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-2002r-linen-concrete": {
+"trou": 0.0,
+"manque": 0.0076,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-204l-sea-salt-pink": {
+"trou": 0.0,
+"manque": 0.0056,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-204l-u204lcmb-timberwolf-light-gold-metallic": {
+"trou": 0.0,
+"manque": 0.0085,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-408-gs-white-pink": {
+"trou": 0.0,
+"manque": 0.0132,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-480-gs-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-530-beige-angora": {
+"trou": 0.0002,
+"manque": 0.0014,
+"dents": 1.014,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-530-infant-white-navy": {
+"trou": 0.0,
+"manque": 0.0247,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-530-pink-satin-shadow-red-gs": {
+"trou": 0.0052,
+"manque": 0.0024,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-530-pink-satin-shadow-red-infant": {
+"trou": 0.0097,
+"manque": 0.0062,
+"dents": 1.005,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-530-pink-satin-shadow-red-ps": {
+"trou": 0.0,
+"manque": 0.0103,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-530-white-black": {
+"trou": 0.0001,
+"manque": 0.0151,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-530-white-natural-indigo": {
+"trou": 0.0,
+"manque": 0.0234,
+"dents": 1.01,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-740-black-metallic-castlerock": {
+"trou": 0.0,
+"manque": 0.0129,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-gs-black-grey": {
+"trou": 0.0,
+"manque": 0.0027,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-gs-silver-metallic-black": {
+"trou": 0.0,
+"manque": 0.0127,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-gs-white-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0073,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-infant-black-grey": {
+"trou": 0.0,
+"manque": 0.0054,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-infant-silver-metallic-black": {
+"trou": 0.0,
+"manque": 0.0322,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-740-infant-white-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0454,
+"dents": 1.002,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-740-metallic-silver": {
+"trou": 0.0,
+"manque": 0.2271,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-740-ps-black-grey": {
+"trou": 0.0,
+"manque": 0.002,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-ps-silver-metallic-black": {
+"trou": 0.0,
+"manque": 0.0185,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-relic-brown-pumpernickel": {
+"trou": 0.0,
+"manque": 0.0175,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-740-timberwolf-nb-white": {
+"trou": 0.0,
+"manque": 0.0122,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-lone-star-grey-stoneware": {
+"trou": 0.0,
+"manque": 0.011,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-salt-water-rosewood-gs": {
+"trou": 0.0,
+"manque": 0.0044,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-salt-water-rosewood-ps": {
+"trou": 0.0,
+"manque": 0.0027,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-truffle-salt-timberwolf": {
+"trou": 0.0,
+"manque": 0.0034,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-vintage-indigo-apollo-gold-gs": {
+"trou": 0.0,
+"manque": 0.0032,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-9060-vintage-indigo-apollo-gold-ps": {
+"trou": 0.0,
+"manque": 0.0016,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-m20028zh-m2002dv1-sea-moss-raincloud": {
+"trou": 0.0,
+"manque": 0.0024,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-made-in-uk-991v2-insignia-blue-alloy": {
+"trou": 0.0,
+"manque": 0.0028,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-mr993gl-grey": {
+"trou": 0.0,
+"manque": 0.0217,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-p7407rc-740-bungee-lace-turtledove-linen": {
+"trou": 0.0,
+"manque": 0.0197,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-premium-puffer-jacket-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-premium-puffer-jacket-wakame": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u1000479-1000-sandstone-incense": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u18907p8-1890a-morel-black": {
+"trou": 0.0,
+"manque": 0.0012,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u19063ft-pink-chalk-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0008,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u19064z7-altitude-black": {
+"trou": 0.0,
+"manque": 0.0069,
+"dents": 1.022,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u19065ws-1906l-rosewood-rosewood": {
+"trou": 0.0,
+"manque": 0.014,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u19066qg-u1906fv1-punch-yellow-tangerine-heat-black": {
+"trou": 0.0083,
+"manque": 0.0022,
+"dents": 1.013,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-u19541r3-sea-salt-linen": {
+"trou": 0.0003,
+"manque": 0.0053,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u19543vu-black-black": {
+"trou": 0.0002,
+"manque": 0.0014,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u20004gm-2000-nb-white-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0125,
+"dents": 1.0,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u2000858-2000-limelight-dry-lime-faded-black": {
+"trou": 0.0,
+"manque": 0.0002,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u200085j-2000s-meteorite-neptune-grey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u201011n-u2010v1-raincloud-harbor-grey-white": {
+"trou": 0.0,
+"manque": 0.0551,
+"dents": 1.002,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-u20103to-2010-sport-green-wakame": {
+"trou": 0.0,
+"manque": 0.0165,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u20105ha-2010-gore-tex-light-mushroom-timberwolf": {
+"trou": 0.0,
+"manque": 0.0022,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u20106kc-u2010v1-neptune-grey-violet-crush-taro": {
+"trou": 0.0,
+"manque": 0.0131,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u2010892-u2010v1-black-shadow-grey-sea-salt": {
+"trou": 0.0,
+"manque": 0.0055,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u20109fv-u2010v1-rosewood-violet-crush-crystal-pink": {
+"trou": 0.0005,
+"manque": 0.0173,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u2010v1-black-pink-heat": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u204l5av-204l-lone-star-grey-sea-salt": {
+"trou": 0.0,
+"manque": 0.0101,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u204lfsp-204l-quicksand-bark": {
+"trou": 0.0,
+"manque": 0.0037,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u204lpp-truffle-salt-horizon-grey-silver-metal": {
+"trou": 0.0,
+"manque": 0.0121,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u50301uw-linen-pink-chalk": {
+"trou": 0.0,
+"manque": 0.0036,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u50308yw-5030-white-magic-blue": {
+"trou": 0.0,
+"manque": 0.0175,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u7401uw-740-dry-lime-linen": {
+"trou": 0.0,
+"manque": 0.0029,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u7403oo-740-linen-toasted-sesame": {
+"trou": 0.0,
+"manque": 0.0011,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u7404s4-740-pink-granite-pink-chalk": {
+"trou": 0.0,
+"manque": 0.003,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u740638-740-horizon-grey-truffle-metallic": {
+"trou": 0.0,
+"manque": 0.0112,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u7409di-740-linen-silver-metallic": {
+"trou": 0.0,
+"manque": 0.0542,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"new-balance-u90601ka-9060-sea-salt-magic-blue": {
+"trou": 0.0,
+"manque": 0.0077,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u90603eg-9060-breakfast-tea-angora": {
+"trou": 0.0,
+"manque": 0.0031,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u906040v-9060-rosewood-reflection": {
+"trou": 0.0,
+"manque": 0.0043,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u90607et-9060-nightwatch-green-angora": {
+"trou": 0.0,
+"manque": 0.0014,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-u906089j-9060-nb-navy-linen": {
+"trou": 0.0,
+"manque": 0.0001,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-ugtr8n3-gator-run-black-magnet": {
+"trou": 0.0002,
+"manque": 0.0039,
+"dents": 1.015,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-urc562do-rc56-nordic-green-stoneware": {
+"trou": 0.0,
+"manque": 0.0007,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"new-balance-w-boston-puffer-jacket-linen": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"og-web-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"og-web-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"p-nk-v2-hoodie": {
+"trou": 0.0,
+"manque": 0.001,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"p-nk-v2-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"p190662y": {
+"trou": 0.0,
+"manque": 0.0441,
+"dents": 1.002,
+"flou": 0.0,
+"ok": false
+},
+"p5304au": {
+"trou": 0.0,
+"manque": 0.039,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"p7403t8": {
+"trou": 0.0,
+"manque": 0.0406,
+"dents": 1.001,
+"flou": 0.0,
+"ok": false
+},
+"progrid-guide-7-white-peach": {
+"trou": 0.0,
+"manque": 0.0372,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"ranger-off-road-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"ranger-tru-dri-ss-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"running-dog-rug-teppich": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"saucony-progrid-guide-7-daikanyama-owl-aureate": {
+"trou": 0.0,
+"manque": 0.0186,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"saucony-progrid-omni-9-blue-brush": {
+"trou": 0.0,
+"manque": 0.014,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"saucony-progrid-omni-9-daikanyama-owl-multi": {
+"trou": 0.0,
+"manque": 0.021,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"saucony-progrid-omni-9-gtx-black-silver-s101176-1003": {
+"trou": 0.0,
+"manque": 0.0092,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"saucony-progrid-omni-9-gtx-ivory-s101176-1006": {
+"trou": 0.0,
+"manque": 0.2037,
+"dents": 1.009,
+"flou": 0.0,
+"ok": false
+},
+"saucony-progrid-omni-9-tech-premium-black-torte": {
+"trou": 0.0,
+"manque": 0.0075,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"sn-zuerich-crew-socks-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"sn-zuerich-crew-socks-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"sp5der-acai-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"sp5der-hooded-zip-flannel-shirt-jacket-blue-plaid": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"sp5der-hooded-zip-flannel-shirt-jacket-red": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"sp5der-tc-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"sp5der-wait-web-sweatpant": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"supreme-x-true-religion-beanie-camouflage": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"supreme-x-true-religion-beanie-pink": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"supreme-x-true-religion-beanie-schwarz": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"supreme-x-umbro-gradient-track-pant-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"supreme-x-umbro-gradient-track-pant-navy": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-armor-hoodie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-armor-hoodie-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-basic-beanie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-basic-beanie-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-bone-knit-cardigan-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-heavy-jogger-pants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-heavy-jogger-pants-white": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.001,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-infintry-knit-shorts-camo": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-infintry-knit-sweater-camo": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-rock-hoodie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.01,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-rock-hoodie-charcoal": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-tainted-camo-shorts-camo": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-tc-pk-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-tribal-denim-pants-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"thug-club-tribal-denim-pants-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"timberland-auth-boat-shoe-mdbrn-tb0300032141": {
+"trou": 0.0,
+"manque": 0.0299,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"timberland-auth-mid-lace-boot-mdbrn-tb0a2n4camx1": {
+"trou": 0.0,
+"manque": 0.0202,
+"dents": 1.009,
+"flou": 0.0,
+"ok": false
+},
+"timberland-authentic-boat-shoe-wheat-nubuck-tb0a41z7754": {
+"trou": 0.0,
+"manque": 0.0404,
+"dents": 1.011,
+"flou": 0.0,
+"ok": false
+},
+"timberland-authentic-boat-shoe-woven-black-tb0a5pkt01v": {
+"trou": 0.0,
+"manque": 0.0178,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"timberland-ehkr-lace-up-shoe-black-tb0a443zw021": {
+"trou": 0.0005,
+"manque": 0.0238,
+"dents": 1.006,
+"flou": 0.0,
+"ok": false
+},
+"timberland-ehkr-lace-up-shoe-btblu-tb0a443zeld1": {
+"trou": 0.0009,
+"manque": 0.0351,
+"dents": 1.017,
+"flou": 0.0,
+"ok": false
+},
+"timberland-ehkr-lace-up-shoe-dkbrn-tb0a443zw011": {
+"trou": 0.0,
+"manque": 0.0206,
+"dents": 1.045,
+"flou": 0.0,
+"ok": false
+},
+"timberland-ehkr-mid-lace-boot-black-tb0a2pusepv1": {
+"trou": 0.0,
+"manque": 0.0151,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"timberland-prem-6-in-lace-waterproof-boot-tb1100617131": {
+"trou": 0.0,
+"manque": 0.0195,
+"dents": 1.006,
+"flou": 0.0,
+"ok": true
+},
+"timberland-prem-6-in-lace-waterproof-boot-tb1100730011": {
+"trou": 0.0,
+"manque": 0.0092,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"timberland-prem-6-in-lace-waterproof-boot-tb1103617131": {
+"trou": 0.0,
+"manque": 0.0214,
+"dents": 1.006,
+"flou": 0.0,
+"ok": false
+},
+"timberland-prem-6-in-lace-waterproof-boot-tb18658a0011": {
+"trou": 0.0,
+"manque": 0.0045,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"timberland-premium-6-inch-boot-black-full-grain-tb0a5m5nw02": {
+"trou": 0.0,
+"manque": 0.0304,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"timberland-premium-6-inch-boot-woven-black-tb0a6fd6epv": {
+"trou": 0.0,
+"manque": 0.0101,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"u-1906-essentials": {
+"trou": 0.0,
+"manque": 0.0327,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"u-1906-late-summer": {
+"trou": 0.0,
+"manque": 0.0045,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"u-1906f-snake": {
+"trou": 0.0001,
+"manque": 0.0173,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"u-740-light": {
+"trou": 0.0,
+"manque": 0.0027,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"u-9060-spring-fashion": {
+"trou": 0.0,
+"manque": 0.0027,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"u9060aub": {
+"trou": 0.0,
+"manque": 0.0429,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"u990gr4": {
+"trou": 0.0,
+"manque": 0.103,
+"dents": 1.004,
+"flou": 0.0,
+"ok": false
+},
+"vale-forever-bipolar-zip-up-hoodie-blue": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vale-forever-legacy-gem-zip-up-hoodie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vale-forever-sunny-zip-up-hoodie-black": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd1113-101": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.002,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd3055-103": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.007,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd3056-100": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd3057-101": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd3064-115": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.008,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd3072-101": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd5062-103": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd5064-100": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd5065-100": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd6089-100": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd6091-113": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd6093-103": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd6094-100": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.005,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd6096-113": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.004,
+"flou": 0.0,
+"ok": true
+},
+"vandy-the-pink-vd7129-103": {
+"trou": 0.0,
+"manque": 0.0624,
+"dents": 1.003,
+"flou": 0.0,
+"ok": false
+},
+"vandy-the-pink-vd7132-100": {
+"trou": 0.0,
+"manque": 0.0088,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"web-hoodie": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+},
+"web-sweatpants": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.009,
+"flou": 0.0,
+"ok": true
+},
+"wmns-180-collect-jersey": {
+"trou": 0.0,
+"manque": 0.0,
+"dents": 1.003,
+"flou": 0.0,
+"ok": true
+}
+}
