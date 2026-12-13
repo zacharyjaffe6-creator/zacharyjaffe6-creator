@@ -1633,7 +1633,7 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
 .st3__s.on{opacity:1;transform:none;pointer-events:auto}
 .st3__s h2{margin:0 0 18px;font-size:clamp(38px,6.2vw,96px);line-height:.96;letter-spacing:-.035em;font-weight:680;text-wrap:balance}
 .st3__s p{margin:0;max-width:46ch;font-size:clamp(15px,1.25vw,19px);line-height:1.5;color:#45413c}
-.st3__more{justify-self:start;font-size:14px;color:inherit;text-underline-offset:4px}
+.st3__more{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}.st3__more a{color:inherit;text-underline-offset:4px}
 @media (max-width:760px){.st3__steps{max-width:none;min-height:54vh}.st3__arc{right:-46vh;opacity:.8}.st3__dot{width:44px;height:44px}.st3__s h2{font-size:11.4vw}}
 @media (prefers-reduced-motion:reduce){.st3{height:auto}.st3__pin{position:static;height:auto;padding-top:10vh;padding-bottom:10vh}.st3__arc,.st3__dot{display:none}.st3__steps{min-height:0;display:grid;gap:44px}.st3__s{position:static;opacity:1;transform:none;transition:none}}
 /* Carte du store : pleine largeur, fiche posée dessus */
@@ -1691,3 +1691,9 @@ button.more:hover,button.more:focus-visible{background:#111;color:#fff}
   .feed .feed__grid::-webkit-scrollbar{display:none}
   .feed .feed__grid .post{flex:0 0 82vw;scroll-snap-align:center;opacity:1;transform:none}
 }
+
+/* Passe 16-AUDIT : corrections rapides */
+@media (min-width:761px){.feed{padding-left:40px;padding-right:40px}}
+.ft2__end{padding-right:64px}
+@media (max-width:760px){.ft2__end{padding-right:0;padding-bottom:64px}}
+@media (max-width:760px){.arc__sizes{right:72px}}

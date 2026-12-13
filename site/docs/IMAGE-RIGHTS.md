@@ -140,4 +140,4 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 ## Passe 15C — Beiträge et profil (13.12.2026)
 - **Démo privée — droits à confirmer avec SN.** Photos des Lookbooks publics de snstore.ch (`/pages/lookbook/lookbook-1` à `-5`, autorisées par le robots.txt), recadrées en 4:5 par `scripts/derive-lookbook.py` dans `public/img/lb/`. Originaux non modifiés, non stockés dans le dépôt.
 - Légendes des Beiträge : titre du Lookbook et texte du look tels que publiés par SN. Produits étiquetés : ceux que SN associe au look.
-- Histoire SN : faits repris de `https://snstore.ch/pages/uber-uns` (SN Store, früher SneakerZH ; Münstergasse 24, Altstadt ; Auswahl, Zürich, Community ; abholen im Store). La page ne mentionne ni « Niederdörfli » ni « VISTO » : ces deux mots ne sont pas utilisés.
+- Histoire SN : faits repris de `https://snstore.ch/pages/uber-uns` (SN Store, früher SneakerZH ; Münstergasse 24, Altstadt ; Auswahl, Zürich, Community ; abholen im Store). « Niederdorf » et « VISTO » viennent du Journal public de SN (`/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf`).

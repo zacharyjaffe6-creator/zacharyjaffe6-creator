@@ -56,13 +56,13 @@ export function initFin({ content, reduce, shop, IMG }) {
     if (cur) bottom.querySelector('.fp__cur').append(cur); }
   // ---------- Passe 15C : histoire SN en 3 étapes liées au scroll (faits : snstore.ch/pages/uber-uns, rien d'inventé)
   { const steps = [['SN Store, früher SneakerZH.', 'Die Adresse in Zürich für Sneakers und Streetwear: ausgewählte Brands, limitierte Releases und ein Team, das die Kultur dahinter lebt.'],
-      ['Münstergasse 24, mitten in der Altstadt.', 'Unser Zuhause und unser Massstab. Grössen vergleichen, Fragen stellen, Pieces anfassen: im Store nehmen wir uns Zeit.'],
-      ['Auswahl. Zürich. Community.', 'Lieber wenige richtige Brands als alles. Dazu Release Days, Events und ehrliche Beratung, online wie im Store.']];
+      ['Münstergasse 24, im Niederdorf.', 'Mitten in der Altstadt: unser Zuhause und unser Massstab. Grössen vergleichen, Fragen stellen, Pieces anfassen: im Store nehmen wir uns Zeit.'],
+      ['Auswahl. Zürich. Community.', 'Lieber wenige richtige Brands als alles. Dazu Release Days, Events wie VISTO (Rap, Streetwear und Sneakerkultur im Store) und ehrliche Beratung, online wie im Store.']];
     const sec = document.createElement('section'); sec.className = 'st3'; sec.id = 'story'; sec.setAttribute('aria-label', 'Über SN');
     sec.innerHTML = `<div class="st3__pin"><p class="st3__k">Über SN</p>
       <svg class="st3__arc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" /><circle class="st3__run" cx="100" cy="100" r="96" pathLength="1" /></svg><span class="st3__dot" aria-hidden="true"><b>SN</b></span>
       <ol class="st3__steps">${steps.map(([h, t], i) => `<li class="st3__s${i ? '' : ' on'}"><h2>${h}</h2><p>${t}</p></li>`).join('')}</ol>
-      <a class="st3__more" href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Mehr auf snstore.ch</a></div>`;
+      <p class="st3__more"><a href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Über uns auf snstore.ch</a><a href="https://snstore.ch/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf" target="_blank" rel="noopener">VISTO im Journal</a></p></div>`;
     document.querySelector('.footer').before(sec);
     const run = sec.querySelector('.st3__run'), dot = sec.querySelector('.st3__dot'), lis = [...sec.querySelectorAll('.st3__s')], arc = sec.querySelector('.st3__arc');
     let last = -1; const upd = () => { const r = sec.getBoundingClientRect(), tr = r.height - innerHeight; if (r.bottom < -50 || r.top > innerHeight + 50) return; const p = tr > 0 ? Math.min(1, Math.max(0, -r.top / tr)) : 0;
