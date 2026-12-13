@@ -6,14 +6,30 @@ import {C, D, S, Grain, Orb, glass, Glass, Grad, MailRow, Cursor} from './Premiu
 // Film « Régies » ~16,5 s, calé sur la voix Founder M1 (brute, décalée de VO s).
 export const FPS = 30;
 export const VO = 0.3; // la voix démarre à 0,3 s
-export const DUREE = 16.5;
+export const DUREE = 20.0; // voix Manon (ElevenLabs) : parole jusqu'à 18,34 s + tenue de la fin de marque
 export const TOTAL = Math.round(DUREE * FPS);
 
 const useT = () => useCurrentFrame() / FPS;
 /** progression 0→1 entre t0 et t0+d secondes (temps du film) */
 const p = (t: number, t0: number, d: number, e = OUT) => P(t * FPS, t0 * FPS, d * FPS, e);
 /** temps de la voix → temps du film */
-const v = (s: number) => s + VO;
+// Les repères de l'animation ont été écrits sur la première voix (Founder M1). La voix retenue (Manon, ElevenLabs,
+// « logiciel client ») a un autre rythme : on convertit chaque repère par interpolation entre les mêmes mots des deux prises.
+const ANCRES: [number, number][] = [
+  [0, 0], [1.12, 1.06], [1.9, 2.02], [3.34, 3.5], [3.36, 3.56], [3.9, 4.64], [4.44, 5.3], [5.08, 5.84], [5.68, 6.52],
+  [6.34, 7.24], [6.88, 8.54], [7.24, 8.64], [8.14, 9.56], [8.72, 10.2], [8.9, 10.36], [9.5, 11.06], [9.82, 11.36],
+  [10.32, 11.68], [12.12, 13.8], [12.6, 14.6], [13.56, 16.02], [14.44, 17.58], [15.08, 18.34],
+];
+const warp = (s: number) => {
+  if (s <= ANCRES[0][0]) return s;
+  for (let i = 1; i < ANCRES.length; i++) {
+    const [a0, b0] = ANCRES[i - 1], [a1, b1] = ANCRES[i];
+    if (s <= a1) return b0 + ((s - a0) * (b1 - b0)) / (a1 - a0);
+  }
+  const [a, b] = ANCRES[ANCRES.length - 1];
+  return b + (s - a);
+};
+const v = (s: number) => warp(s) + VO;
 
 // ---------- texte animé : chaque mot monte, se défloute et apparaît ----------
 const Words: React.FC<{text: React.ReactNode[]; t: number; t0: number; step?: number; size: number; y: number; weight?: number; out?: number; color?: string; track?: string; lh?: number}> = ({text, t, t0, step = 0.08, size, y, weight = 800, out, color = C.ink, track = '-0.045em', lh = 0.95}) => {
@@ -122,8 +138,9 @@ const Plan2: React.FC<{t: number}> = ({t}) => {
   const sortie = p(t, v(7.0), 0.45, IN);
   return (
     <AbsoluteFill style={{opacity: 1 - sortie, filter: sortie > 0 ? `blur(${sortie * 18}px)` : undefined, transform: `scale(${1 + sortie * 0.12})`}}>
+      <Words t={t} t0={v(3.45)} y={250} size={128} step={0.3} out={v(4.3)} text={['Votre', 'assistant', '\n', <Grad key="a">ELZAK.</Grad>]} />
       <Words t={t} t0={v(4.5)} y={250} size={128} step={0.55} text={['Lu.', 'Trié.', '\n', <Grad key="c">Classé.</Grad>]} />
-      <Eyebrow t={t} t0={v(3.55)} y={560} c={C.violet}>Assistant ELZAK · CRM</Eyebrow>
+      <Eyebrow t={t} t0={v(3.55)} y={560} c={C.violet}>Assistant ELZAK · Logiciel client</Eyebrow>
       {COLS.map((c, i) => {
         const e = p(t, v(5.95) + i * 0.12, 0.9);
         return (
@@ -268,7 +285,7 @@ export const RegiesFilm: React.FC<{audio?: boolean}> = ({audio = true}) => {
       </Camera>
       <AbsoluteFill style={{background: 'radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(40,25,90,.16) 100%)'}} />
       <Grain />
-      {audio && <Sequence from={Math.round(VO * FPS)}><Audio src={staticFile('regies/voix_founder_m1.wav')} /></Sequence>}
+      {audio && <Sequence from={Math.round(VO * FPS)}><Audio src={staticFile('regies/voix_manon.wav')} /></Sequence>}
     </AbsoluteFill>
   );
 };
