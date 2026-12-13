@@ -1,6 +1,6 @@
 // Passe 8B — bas de page façon app : page « lieu » avec carte, newsletter « Close Friends », liens sociaux.
 import gsap from 'gsap';
-import { createElement, MapPin, Mail, AtSign, Check } from 'lucide';
+import { createElement, MapPin, Mail, AtSign, Check, Shirt, ShoppingBag } from 'lucide';
 const ic = (I) => createElement(I).outerHTML;
 const LNGLAT = [8.5439954, 47.3715081]; // Münstergasse 24, 8001 Zürich (géocodage OpenStreetMap / Nominatim, 09.12.2026)
 
@@ -28,8 +28,7 @@ export function initFin({ content, reduce, shop, IMG }) {
 
   // ---------- Newsletter = « Close Friends »
   form.classList.add('cf');
-  form.innerHTML = `<div class="cf__top"><span class="cf__ava"><b>SN</b></span><div><p class="cf__k">Close Friends</p><h3 class="cf__t">Werde Teil der Close Friends. Drops, Restocks &amp; Raffles zuerst.</h3></div></div>
-    <ul class="cf__perks" aria-label="Vorteile"><li>Drops zuerst</li><li>Restock-Alarm</li><li>Raffles</li></ul>
+  form.innerHTML = `<div class="cf__top"><span class="cf__ava"><b>SN</b></span><div><p class="cf__k">Close Friends</p><h3 class="cf__t">Drops, Restocks und Raffles zuerst.</h3></div></div>
     <div class="mail-row cf__row"><label class="sr" for="mail">E-Mail-Adresse</label><span class="cf__field"><input id="mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required /></span><button type="submit" class="cf__btn"><span>Beitreten</span></button></div>
     <p class="mail-msg" id="mailMsg" role="status"></p><p class="cf__demo">Demo: Es wird nichts gesendet.</p>`;
   form.addEventListener('input', () => { form.classList.remove('is-err'); form.querySelector('#mailMsg').textContent = ''; });
@@ -38,20 +37,38 @@ export function initFin({ content, reduce, shop, IMG }) {
     const ava = form.querySelector('.cf__ava'), r = ava.getBoundingClientRect(); gsap.fromTo(ava, { scale: .8 }, { scale: 1, duration: .8, ease: 'elastic.out(1,.4)' });
     for (let k = 0; k < 16; k++) { const p = document.createElement('span'); p.className = `cf__bit${k % 3 ? '' : ' cf__bit--h'}`; p.textContent = k % 3 ? '' : '♥'; document.body.append(p); const a = (k / 16) * Math.PI * 2, d = 50 + Math.random() * 70;
       gsap.fromTo(p, { left: r.left + r.width / 2, top: r.top + r.height / 2, x: 0, y: 0, scale: .4, opacity: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d - 30, scale: 1, rotation: Math.random() * 200 - 100, opacity: 0, duration: 1 + Math.random() * .5, ease: 'power2.out', onComplete: () => p.remove() }); } });
-  // ---------- Footer : liens sociaux (icônes génériques)
-  document.querySelector('.footer__cols')?.insertAdjacentHTML('beforeend', `<div><p class="eyebrow">Folgen</p><p class="ft__soc"><a href="${st.instagram.url}" target="_blank" rel="noopener" aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}" target="_blank" rel="noopener" aria-label="Route">${ic(MapPin)}</a></p></div>`);
-  // ---------- Footer : le grand mot se révèle lettre par lettre à l'arrivée
-  const word = document.querySelector('.footer__word');
-  if (word) { word.innerHTML = [...word.textContent].map((ch, k) => `<span style="--k:${k}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-    if (reduce || !('IntersectionObserver' in window)) word.classList.add('is-rev'); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); word.classList.add('is-rev'); } }, { threshold: .35 }).observe(word); }
-  // ---------- Passe 9 : le footer devient une carte profil SN sur fond noir
+  // ---------- Passe 15C : carte du store en pleine largeur, avec une fiche posée dessus (adresse, horaires, Route, essayer / retirer)
+  { const card = document.createElement('div'); card.className = 'place__card'; [...visit.children].forEach((c) => { if (c !== box) card.append(c); }); visit.append(card); visit.classList.add('place--wide');
+    card.querySelector('.underlined')?.remove(); { const ph = card.querySelector('#ftPhone'); if (ph && !/\d{3}/.test(ph.textContent)) { ph.previousElementSibling?.remove(); ph.remove(); } } // pas de numéro confirmé : la ligne n'est pas affichée
+    card.querySelector('.place__acts').insertAdjacentHTML('beforebegin', `<ul class="place__svc" aria-label="Im Store"><li>${ic(Shirt)}Im Store anprobieren und Grössen vergleichen</li><li>${ic(ShoppingBag)}Online bestellen, im Store abholen</li></ul>`); }
+  // ---------- Passe 15C : footer clair (liens utiles, horaires, adresse, réseaux) ; dégradé seulement sur l'anneau et « Folgen »
   const bottom = document.querySelector('.footer__bottom');
-  if (bottom && shop) { const seen = new Set(), items = []; [shop.arrivals, shop.pin, shop.tops, shop.caps, shop.accessories].forEach((v) => (Array.isArray(v) ? v : []).forEach((it) => { if (it && it.handle && it.image && !seen.has(it.handle)) { seen.add(it.handle); items.push(it); } }));
-    const six = [...items.filter((x) => x.is_new), ...items.filter((x) => !x.is_new)].slice(0, 6), wm = content.brand.wordmark, cur = document.querySelector('.header .cur');
-    bottom.className = 'footer__bottom fp';
-    bottom.innerHTML = `<p class="fp__wm" aria-hidden="true"><span>${`${wm} · `.repeat(4)}</span><span>${`${wm} · `.repeat(4)}</span></p>
-      <div class="fp__head"><span class="ava--spin fp__ava"><b>SN</b></span><p class="fp__id"><b>${st.instagram.label || 'snstore.ch'}</b><small>${st.address.join(', ')}</small></p><a class="fp__follow" href="${st.instagram.url}" target="_blank" rel="noopener">Folgen</a></div>
-      <nav class="fp__pills" aria-label="Footer">${[['Neuheiten', '#feed'], ['Sneakers', '#arc-sneakers'], ['Kleidung', '#fil'], ['Accessoires', '#arc-acc'], ['Über uns', 'https://snstore.ch/pages/uber-uns'], ['Kontakt', 'https://snstore.ch/pages/kontakt']].map(([l, h]) => `<a href="${h}"${h[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${l}</a>`).join('')}</nav>
-      <div class="fp__end"><p class="ft__soc"><a href="${st.instagram.url}" target="_blank" rel="noopener" aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}" target="_blank" rel="noopener" aria-label="Route">${ic(MapPin)}</a></p><span class="fp__cur"></span><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p></div>`;
+  if (bottom) { const cur = document.querySelector('.header .cur'), ext = ' target="_blank" rel="noopener"', li = (a) => a.map(([l, h]) => `<li><a href="${h}"${h[0] === '#' ? '' : ext}>${l}</a></li>`).join('');
+    bottom.className = 'footer__bottom ft2';
+    bottom.innerHTML = `<div class="ft2__brand"><span class="ft2__ring"><b>SN</b></span><p class="ft2__id"><b>@${(st.instagram.label || 'snstore.ch').replace(/^@/, '')}</b><small>Sneakers und Streetwear in Zürich</small></p><a class="ft2__follow" href="${st.instagram.url}"${ext}>Folgen</a></div>
+      <div class="ft2__cols">
+        <div><h3>Shop</h3><ul>${li([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Looks', '#tenues']])}</ul></div>
+        <div><h3>Store</h3><p>${st.address.join('<br />')}</p><p>${st.hours}</p><p><a href="${st.directionsUrl}"${ext}>Route planen</a></p></div>
+        <div><h3>SN</h3><ul>${li([['Über uns', 'https://snstore.ch/pages/uber-uns'], ['Lookbook', 'https://snstore.ch/pages/lookbook'], ['Kontakt', 'https://snstore.ch/pages/kontakt']])}</ul></div>
+        <div><h3>Kontakt</h3><p><a href="mailto:${st.email}">${st.email}</a></p><p class="ft__soc"><a href="${st.instagram.url}"${ext} aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}"${ext} aria-label="Route">${ic(MapPin)}</a></p></div>
+      </div>
+      <div class="ft2__end"><span class="fp__cur"></span><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p></div>`;
     if (cur) bottom.querySelector('.fp__cur').append(cur); }
+  // ---------- Passe 15C : histoire SN en 3 étapes liées au scroll (faits : snstore.ch/pages/uber-uns, rien d'inventé)
+  { const steps = [['SN Store, früher SneakerZH.', 'Die Adresse in Zürich für Sneakers und Streetwear: ausgewählte Brands, limitierte Releases und ein Team, das die Kultur dahinter lebt.'],
+      ['Münstergasse 24, mitten in der Altstadt.', 'Unser Zuhause und unser Massstab. Grössen vergleichen, Fragen stellen, Pieces anfassen: im Store nehmen wir uns Zeit.'],
+      ['Auswahl. Zürich. Community.', 'Lieber wenige richtige Brands als alles. Dazu Release Days, Events und ehrliche Beratung, online wie im Store.']];
+    const sec = document.createElement('section'); sec.className = 'st3'; sec.id = 'story'; sec.setAttribute('aria-label', 'Über SN');
+    sec.innerHTML = `<div class="st3__pin"><p class="st3__k">Über SN</p>
+      <svg class="st3__arc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" /><circle class="st3__run" cx="100" cy="100" r="96" pathLength="1" /></svg><span class="st3__dot" aria-hidden="true"><b>SN</b></span>
+      <ol class="st3__steps">${steps.map(([h, t], i) => `<li class="st3__s${i ? '' : ' on'}"><h2>${h}</h2><p>${t}</p></li>`).join('')}</ol>
+      <a class="st3__more" href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Mehr auf snstore.ch</a></div>`;
+    document.querySelector('.footer').before(sec);
+    const run = sec.querySelector('.st3__run'), dot = sec.querySelector('.st3__dot'), lis = [...sec.querySelectorAll('.st3__s')], arc = sec.querySelector('.st3__arc');
+    let last = -1; const upd = () => { const r = sec.getBoundingClientRect(), tr = r.height - innerHeight; if (r.bottom < -50 || r.top > innerHeight + 50) return; const p = tr > 0 ? Math.min(1, Math.max(0, -r.top / tr)) : 0;
+      // même geste que les arcs : la pastille SN parcourt le cercle au rythme du scroll, le trait se remplit derrière elle
+      run.style.strokeDashoffset = (1 - p).toFixed(4); const a = -Math.PI / 2 + p * Math.PI * 2, b = arc.getBoundingClientRect(), pb = sec.firstElementChild.getBoundingClientRect(), R = b.width / 2 * .96;
+      dot.style.transform = `translate(${(b.left - pb.left + b.width / 2 + Math.cos(a) * R).toFixed(1)}px,${(b.top - pb.top + b.height / 2 + Math.sin(a) * R).toFixed(1)}px) translate(-50%,-50%)`;
+      const k = Math.min(steps.length - 1, Math.floor(p * steps.length)); if (k !== last) { last = k; lis.forEach((l, i) => { l.classList.toggle('on', i === k); l.classList.toggle('was', i < k); }); } };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); requestAnimationFrame(upd); }
 }

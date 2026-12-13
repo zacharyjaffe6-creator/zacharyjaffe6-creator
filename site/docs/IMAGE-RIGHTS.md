@@ -136,3 +136,8 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 | `img/tenues/blackweek-1.webp` | `Lookbook4-Look1-BlackWeek.jpg` | https://snstore.ch/pages/lookbook/lookbook-4 | billionaire-boys-club-bb-therapy-s-s-tee-sunshine, sp5der-tc-sweatpants, bape-sta-2-m2-pink |
 | `img/tenues/thug-all-white.webp` | `Lookbook5-Look2-Desktop-Thugclub.jpg` | https://snstore.ch/pages/lookbook/lookbook-5 | thug-club-armor-hoodie-white, thug-club-heavy-jogger-pants-white, timberland-premium-6-inch-boot-black-full-grain-tb0a5m5nw02 |
 | `img/tenues/blackweek-3.webp` | `Lookbook4-Look3-BlackWeek.jpg` | https://snstore.ch/pages/lookbook/lookbook-4 | bape-solid-1st-camo-garment-dyed-relaxed-fit-work-short-brown, clarks-m-wallabee-boot-forest-green-weave |
+
+## Passe 15C — Beiträge et profil (13.12.2026)
+- **Démo privée — droits à confirmer avec SN.** Photos des Lookbooks publics de snstore.ch (`/pages/lookbook/lookbook-1` à `-5`, autorisées par le robots.txt), recadrées en 4:5 par `scripts/derive-lookbook.py` dans `public/img/lb/`. Originaux non modifiés, non stockés dans le dépôt.
+- Légendes des Beiträge : titre du Lookbook et texte du look tels que publiés par SN. Produits étiquetés : ceux que SN associe au look.
+- Histoire SN : faits repris de `https://snstore.ch/pages/uber-uns` (SN Store, früher SneakerZH ; Münstergasse 24, Altstadt ; Auswahl, Zürich, Community ; abholen im Store). La page ne mentionne ni « Niederdörfli » ni « VISTO » : ces deux mots ne sont pas utilisés.

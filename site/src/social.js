@@ -4,6 +4,7 @@ import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
 import { createElement, Disc3, MapPin, Mail, LayoutGrid, Tag, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
 import reels from './reels.json';
+import lookbook from './lookbook.json';
 import { loadCatalogue } from './catalogue.js';
 import vues from './vues.json';
 
@@ -25,26 +26,14 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const toastEl = document.createElement('div'); toastEl.className = 'stoast'; toastEl.setAttribute('role', 'status'); toastEl.hidden = true; document.body.append(toastEl);
   let toastT = 0; const toast = (t) => { toastEl.textContent = t; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, 2200); };
 
-  // ---------- Posts (photos produits de la boutique, en attendant ses vraies publications)
-  const posts = [
-    [by('sneakers').slice(0, 3), 'Neue Paare im Regal. Komm vorbei und probier sie an der Münstergasse an. #sneakers #zürich #snstore'],
-    [by('vetements').slice(0, 2), 'Hoodie-Wetter in Zürich: weich, schwer, gemacht für die kalten Tage. #streetwear #hoodie #zürich'],
-    [by('casquettes').slice(0, 3), 'Kopfsache: Beanies und Caps, die den Winter mitmachen. #beanie #caps #snstore'],
-    [by('sneakers').slice(3, 5), 'Zwei Paare, zwei Farben. Welches nimmst du mit? #wallabee #sneakers #zürich'],
-    [by('accessoires').slice(0, 3), 'Kleine Dinge, grosse Wirkung: von Socken bis Teppich. #accessoires #snstore'],
-    [by('vetements').slice(5, 8), 'Von Kopf bis Fuss, direkt vom Draht. #outfit #streetwear #zürich'],
-    [by('sneakers').slice(5, 8), 'Drei Silhouetten für jeden Tag. Welche trägst du zuerst? #sneakers #newbalance #zürich'],
-    [by('casquettes').slice(3, 6), 'Caps mit Charakter, frisch eingetroffen. #caps #streetwear #snstore'],
-  ].filter((p) => p[0].length).map(([items, cap], i) => ({ i, items, cap, liked: false }));
+  // ---------- Posts (passe 15C) : 5 Lookbooks réels de SN, photos des shootings, produits étiquetés = ceux que SN associe au look
+  const posts = lookbook.posts.map((p, i) => ({ i, items: p.items, cap: p.cap, title: p.title, source: p.source, liked: false }));
   // carte produit qui se retourne en 3D : vue de dos si elle existe, sinon prix et tailles
   const shopItems = all.filter((x) => x.title && x.image && x.url), isRug = (x) => /rug|teppich/i.test(x.title);
   const flipCard = (it, k, _a, extra = '') => { const vs = vues[it.handle], back = vs && vs.length > 1 ? vs[1] : null, sz = (it.sizes_available || []).slice(0, 6).map((z) => String(z).replace(/^EU\s*/, '')).join(' · ');
     return `<a class="cell flip${extra}" href="${it.url}" data-cat="${isRug(it) ? 'rug' : it.category}" data-h="${it.handle}"><span class="flip__in"><span class="flip__f"><img src="${IMG(it.thumb || it.image)}" decoding="async" alt="${esc(it.title)}" loading="lazy" />${it.is_new ? '<em class="neu">NEU</em>' : ''}<span class="xi" aria-hidden="true"><i>${ic(Heart)}</i><i>${ic(Bookmark)}</i></span><span class="xg"><b>${esc(it.title.split(' – ')[0])}</b><span class="xg__r"><em>${money(it.price)}</em>${(it.sizes_available || []).slice(0, 4).map((z) => `<i>${esc(String(z).replace(/^EU\s*/, ''))}</i>`).join('')}${(it.sizes_available || []).length > 4 ? `<i>+${it.sizes_available.length - 4}</i>` : ''}</span></span></span>
       <span class="flip__b${back ? ' has-back' : ''}">${back ? `<img src="${IMG(back)}" alt="" loading="lazy" />` : ''}<span class="xc__o"><b>${esc(it.title.split(' – ')[0])}</b><span>${money(it.price)}</span>${back || !sz ? '' : `<small>${esc(sz)}</small>`}</span></span></span></a>`; };
-  // Explorer : mosaïque de produits (un post par produit, ouvert en modale) et de reels
-  { const seenP = new Set(); posts.forEach((p) => { p.items = p.items.filter((it) => !seenP.has(it.handle) && seenP.add(it.handle)); }); for (let k = posts.length - 1; k >= 0; k--) if (!posts[k].items.length) posts.splice(k, 1); posts.forEach((p, k) => { p.i = k; }); }
-  const feedPosts = posts.slice(), inFeed = new Set(feedPosts.map((p) => p.items[0].handle));
-  const xp = all.filter((x) => !inFeed.has(x.handle)).slice(0, 14).map((it, k) => ({ i: feedPosts.length + k, items: [it], cap: it.title, liked: false })); posts.push(...xp);
+  const feedPosts = posts.slice();
   const caption = (t) => esc(t).replace(/#[\p{L}\d]+/gu, (h) => `<span class="tagh">${h}</span>`);
   const postHtml = (p) => `<article class="post" data-p="${p.i}">
     <header class="post__head"><span class="ava ava--ring"><b>SN</b></span><span class="post__who"><b>${esc(who)}</b><small>Zürich</small></span><button class="pb post__more" type="button" aria-label="Im Shop ansehen">${ic(Ellipsis)}</button></header>
@@ -58,7 +47,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     <div class="post__bar"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><button class="pb cmt" type="button" aria-label="Produkt ansehen">${ic(MessageCircle)}</button><button class="pb share" type="button" aria-label="Teilen">${ic(Send)}</button><button class="pb save" type="button" aria-label="Speichern" aria-pressed="false">${ic(Bookmark)}</button></div>
     <p class="post__likes">Gefällt dir das? Doppelklick aufs Bild.</p>
     <p class="post__cap"><b>${esc(who)}</b> ${caption(p.cap)}</p><button class="post__mehr" type="button">… mehr</button>
-    <p class="post__date">${p.items.some((it) => it.is_new) ? 'Neu im Shop' : 'Im Shop erhältlich'}</p>
+    <p class="post__date"><a href="${p.source}" target="_blank" rel="noopener" data-ext>Ganzes Lookbook auf snstore.ch</a></p>
   </article>`;
 
   // ---------- Reels (vidéos publiques de la boutique, si récupérées)
@@ -83,20 +72,13 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
         <p class="prof__nums"><span><b>${shopItems.length}</b> Produkte</span><span><b>${reels.length}</b> Reels</span></p></div></header>
       <div class="prof__acts"><a class="pa pa--main" href="${content.store.instagram.url}" target="_blank" rel="noopener" data-ext>Folgen</a><a class="pa" href="${content.store.directionsUrl}" target="_blank" rel="noopener" data-ext>${ic(MapPin)}Route</a><a class="pa" href="mailto:${content.store.email}" data-ext>${ic(Mail)}E-Mail</a><button class="pa pa--share" type="button">${ic(Send)}Teilen</button></div>
       <div class="prof__hl">${[['Store', 'Über uns', by('accessoires')[0]], ['Releases', 'Neuheiten', by('sneakers')[1]], ['Sneakers', 'Sneakers', by('sneakers')[0]], ['Caps', 'Caps & Beanies', by('casquettes')[0]]].map(([l, st, it]) => `<button class="hl" type="button" data-s="${st}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</button>`).join('')}</div>
-      <div class="ptabs" role="tablist" aria-label="Profil">${[['posts', 'Beiträge', LayoutGrid], ['reels', 'Reels', Clapperboard], ['tagged', 'Markiert', Tag]].map(([k, l, I], i) => `<button type="button" role="tab" class="ptab${i ? '' : ' on'}" aria-selected="${!i}" data-t="${k}">${ic(I)}<span>${l}</span></button>`).join('')}<i class="ptabs__line"></i></div>
-      <div class="prof__grid" data-pane="posts">${shopItems.map(flipCard).join('')}</div>
-      <div class="prof__grid prof__grid--reels" data-pane="reels" hidden>${reels.map((r, i) => `<button class="cell cell--reel sk" type="button" data-r="${i}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`).join('')}</div>
-      <div class="prof__grid" data-pane="tagged" hidden>${shop.look.map((it) => `<a class="cell tg" href="${it.url}"><img src="${IMG(it.image2 || it.image)}" alt="${esc(it.title)}" loading="lazy" /><span class="tg__l">${ic(Tag)}${esc(it.title.split(' – ')[0])}</span></a>`).join('')}</div>
+      <div class="prof__grid prof__six" aria-label="Aus den Lookbooks">${lookbook.profil.map((x) => `<a class="cell pg sk" href="${x.url}" target="_blank" rel="noopener" data-ext aria-label="${esc(x.title)} auf snstore.ch"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" decoding="async" /></a>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
   const skWatch = (root) => root.querySelectorAll('.sk').forEach((cell) => { const im = cell.querySelector('img'); if (!im || cell.dataset.w) return; cell.dataset.w = 1; const ok = () => cell.classList.remove('sk'); if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
   skWatch(host);
   // catalogue complet : Explorer et profil se remplissent par paquets à l'approche du bas de la grille
   loadCatalogue(IMG).then((cat) => { const extra = cat.filter((x) => !uniq.has(x.handle)); if (!extra.length) return; extra.forEach((x) => uniq.set(x.handle, x));
-    // posts tirés de tout le catalogue : nouveautés d'abord, catégories alternées, jamais un produit déjà posté
-    { const usedP = new Set(posts.flatMap((p) => p.items.map((x) => x.handle))), pick = [], cats = ['sneakers', 'vetements', 'casquettes', 'accessoires'], pool = Object.fromEntries(cats.map((c) => [c, extra.filter((x) => x.category === c && !usedP.has(x.handle))]));
-      for (let k = 0; pick.length < 6 && k < 24; k++) { const it = pool[cats[k % 4]].shift(); if (it) pick.push(it); }
-      const grid = host.querySelector('.feed__grid'); pick.forEach((it) => { const p = { i: posts.length, items: [it], cap: `${it.is_new ? 'Neu im Store: ' : ''}${it.title}. Jetzt an der Münstergasse und online. #${it.vendor.toLowerCase().replace(/[^a-z0-9]/g, '')} #snstore #zürich`, liked: false }; posts.push(p); grid.insertAdjacentHTML('beforeend', postHtml(p)); grid.lastElementChild.classList.add('in'); }); skWatch(grid); }
     // recherche sur tout le catalogue (nom, marque, type)
     { const sr = document.createElement('div'); sr.className = 'srch'; sr.hidden = true; sr.setAttribute('role', 'dialog'); sr.setAttribute('aria-modal', 'true'); sr.setAttribute('aria-label', 'Suche');
       sr.innerHTML = `<div class="srch__bar"><input id="srchIn" type="search" placeholder="Sneakers, Marken, Hoodies …" aria-label="Im Katalog suchen" autocomplete="off" /><button type="button" class="srch__x" aria-label="Schliessen">${ic(X)}</button></div><p class="srch__n" aria-live="polite"></p><div class="srch__grid" data-lenis-prevent></div>`; document.body.append(sr);
@@ -109,14 +91,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
       document.querySelector('.header__r .icon[aria-label="Rechercher"]')?.addEventListener('click', open); inp.addEventListener('input', draw);
       sr.addEventListener('click', (e) => { if (e.target.closest('.srch__x') || e.target === sr) return close(); if (e.target.closest('.srch__c')) close(); }, true); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); }
     const nb = host.querySelector('.prof__nums b'); if (nb) nb.textContent = shopItems.length + extra.length;
-    // bouton « Mehr anzeigen » (24 par clic) : la page ne s'allonge que si le visiteur le demande ; un filtre charge tout le reste d'un coup
-    const fill = (grid, cls) => { let i = 0; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'more'; grid.after(btn);
-      const label = () => { btn.textContent = `Mehr anzeigen (${extra.length - i})`; };
-      const add = (n) => { const base = grid.children.length; if (i >= extra.length) return;
-        grid.insertAdjacentHTML('beforeend', extra.slice(i, i + n).map((it, k) => flipCard(it, base + k, null, cls(base + k))).join('')); i += n;
-        skWatch(grid); lenis && lenis.resize && lenis.resize(); if (i >= extra.length) btn.remove(); else label(); };
-      label(); btn.addEventListener('click', () => add(24)); return add; };
-    fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
+  });
 
   const cards = [...host.querySelectorAll('.feed__grid .post')];
   if (reduce || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('in'));
@@ -148,7 +123,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.rsheet__x') || e.target.closest('a')) closeSheet(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
   // profil : onglets avec soulignement animé, badge « ouvert / fermé » calculé sur les horaires officiels (heure de Zurich)
-  const line = host.querySelector('.ptabs__line'), moveLine = () => { const on = host.querySelector('.ptab.on'); if (on) { line.style.width = `${on.offsetWidth}px`; line.style.transform = `translateX(${on.offsetLeft}px)`; } };
+  const line = host.querySelector('.ptabs__line'), moveLine = () => { const on = line && host.querySelector('.ptab.on'); if (on) { line.style.width = `${on.offsetWidth}px`; line.style.transform = `translateX(${on.offsetLeft}px)`; } };
   const setTab = (pt) => { host.querySelectorAll('.ptab').forEach((b) => { b.classList.toggle('on', b === pt); b.setAttribute('aria-selected', b === pt); }); host.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== pt.dataset.t; }); moveLine(); host.querySelectorAll('[data-pane]:not([hidden]) .sk').forEach((x) => x.classList.remove('sk')); };
   requestAnimationFrame(moveLine); addEventListener('resize', moveLine); document.fonts && document.fonts.ready.then(moveLine);
   { const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], sched = {}; // « Mo–Fr 11–19 · Sa 10–18 »
@@ -185,7 +160,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     if (cell) { if (cell.dataset.r !== undefined) { goTo('#reels'); const sc = document.querySelector('.reels__scroll'); return sc && reelTo(+cell.dataset.r); }
       modal.querySelector('.pmodal__in').innerHTML = postHtml(posts[+cell.dataset.p]); modal.querySelectorAll('.sk').forEach((s) => s.classList.remove('sk')); modal.hidden = false; lenis && lenis.stop(); return modal.querySelector('.pmodal__x').focus(); }
     const root = e.target.closest('.post, .reel'); if (!root) return;
-    const tag = e.target.closest('.ptag'); if (tag) { modal.hidden = true; lenis && lenis.start(); return highlight(byH(tag.dataset.h)); }
+    const tag = e.target.closest('.ptag'); if (tag) { modal.hidden = true; lenis && lenis.start(); return highlight(byH(tag.dataset.h) || posts.flatMap((x) => x.items).find((x) => x.handle === tag.dataset.h)); }
     if (e.target.closest('.like')) return like(root);
     const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('.reel__v'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); snd.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten'); root.classList.toggle('is-snd', !v.muted); return; }
     const sh = e.target.closest('.share'); if (sh) { const url = sh.dataset.url || posts[+root.dataset.p].items[slideIdx(root)].url; return (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url)); }
