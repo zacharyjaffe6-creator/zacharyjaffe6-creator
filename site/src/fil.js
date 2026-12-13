@@ -1,6 +1,5 @@
 // Refonte A : les vêtements pendent à un fil tendu, défilement horizontal épinglé, mise en avant sur place (Flip)
 import mul from './multiply.json'; // passe 16A : photo d'origine en multiply quand le détourage échoue au contrôle
-import noRelief from './norelief.json'; // produits dont le détourage déforme l'image : photo d'origine
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
@@ -17,11 +16,11 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const seen = new Map();
   all.forEach((it) => { if (it.category === 'vetements' && !seen.has(it.handle)) seen.set(it.handle, it); });
   const items = [...seen.values()];
-  const cut = (it) => (noRelief.includes(it.handle) ? IMG(`img/sticker/${it.handle}-1.webp`) : IMG(it.image.replace('img/p/', 'img/derive/').replace(/\.jpg$/, '.webp')));
+  const cut = (it) => IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`); // passe 16B : toutes les pièces, premières comprises, viennent du lot BiRefNet contrôlé (scripts/integre-birefnet.py)
   const q = (s) => sec.querySelector(s);
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
 
-  const kcut = (it) => (noRelief.includes(it.handle) ? cut(it) : IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
+  const kcut = (it) => (IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
   list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><i class="str"></i><span class="tag">${money(it.price)}</span><span class="g"><img src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" /></span></div></li>`).join('');
   list.querySelectorAll('img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); // toutes les images de la corde sont décodées avant d'entrer dans l'écran
   const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
