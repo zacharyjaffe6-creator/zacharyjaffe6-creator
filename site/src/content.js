@@ -5,7 +5,7 @@ export const content = {
   // Coordonnées reprises du site officiel snstore.ch (pages /pages/kontakt et pied de page), relevées le 08.12.2026.
   store: {
     address: ['Münstergasse 24', '8001 Zürich'],
-    hours: 'Mo–Fr 11–19 · Sa 10–18',
+    hours: 'Mo–Fr 11–19 · Sa 11–18',                       // snstore.ch/pages/store, relevé du 13.12.2026
     phone: 'à confirmer',                                        // aucun numéro publié sur snstore.ch
     email: 'store@sneakerzh.ch',
     instagram: { label: '@snstore.ch', url: 'https://www.instagram.com/snstore.ch/' },

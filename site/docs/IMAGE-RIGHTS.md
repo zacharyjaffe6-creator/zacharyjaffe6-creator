@@ -141,3 +141,10 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - **Démo privée — droits à confirmer avec SN.** Photos des Lookbooks publics de snstore.ch (`/pages/lookbook/lookbook-1` à `-5`, autorisées par le robots.txt), recadrées en 4:5 par `scripts/derive-lookbook.py` dans `public/img/lb/`. Originaux non modifiés, non stockés dans le dépôt.
 - Légendes des Beiträge : titre du Lookbook et texte du look tels que publiés par SN. Produits étiquetés : ceux que SN associe au look.
 - Histoire SN : faits repris de `https://snstore.ch/pages/uber-uns` (SN Store, früher SneakerZH ; Münstergasse 24, Altstadt ; Auswahl, Zürich, Community ; abholen im Store). « Niederdorf » et « VISTO » viennent du Journal public de SN (`/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf`).
+
+## Passe 18 — pages de contenu (13.12.2026)
+- **Démo privée — droits à confirmer avec SN.** `seite.html` refait les pages publiques de snstore.ch dans le style du site : Shop (362 produits de `catalogue.json`), Brands, Lookbook, Events, Journal, Store, Über uns, Versand & Rückgabe, FAQ, Kontakt, Grössentabelle, Rechtliches.
+- Faits (horaires, tarifs d'envoi, délais, conditions de retour, dates et contenus des events, titres et dates du Journal, UID et adresse de SNEAKERZH GmbH, tableau ASICS hommes) repris des pages publiques `/pages/store`, `/pages/versand`, `/pages/faq`, `/pages/events`, `/pages/kontakt`, `/pages/uber-uns`, `/pages/impressum`, `/pages/asics-grossentabelle` et `/blogs/was-gibts-neues` (autorisées par le robots.txt). Textes reformulés et raccourcis, pas recopiés.
+- AGB, Datenschutzerklärung, Rückerstattungsrichtlinie et articles du Journal : non recopiés, liens vers les originaux.
+- Photos : uniquement celles déjà listées plus haut (Lookbooks, tenues détourées, catalogue). Aucune nouvelle image.
+- Formulaire de contact : démonstration, rien n'est envoyé.

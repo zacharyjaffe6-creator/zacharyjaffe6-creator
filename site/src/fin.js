@@ -43,13 +43,13 @@ export function initFin({ content, reduce, shop, IMG }) {
     card.querySelector('.place__acts').insertAdjacentHTML('beforebegin', `<ul class="place__svc" aria-label="Im Store"><li>${ic(Shirt)}Im Store anprobieren und Grössen vergleichen</li><li>${ic(ShoppingBag)}Online bestellen, im Store abholen</li></ul>`); }
   // ---------- Passe 15C : footer clair (liens utiles, horaires, adresse, réseaux) ; dégradé seulement sur l'anneau et « Folgen »
   const bottom = document.querySelector('.footer__bottom');
-  if (bottom) { const cur = document.querySelector('.header .cur'), ext = ' target="_blank" rel="noopener"', li = (a) => a.map(([l, h]) => `<li><a href="${h}"${h[0] === '#' ? '' : ext}>${l}</a></li>`).join('');
+  if (bottom) { const cur = document.querySelector('.header .cur'), ext = ' target="_blank" rel="noopener"', li = (a) => a.map(([l, h]) => `<li><a href="${h}"${/^https?:/.test(h) ? ext : ''}>${l}</a></li>`).join('');
     bottom.className = 'footer__bottom ft2';
     bottom.innerHTML = `<div class="ft2__brand"><span class="ft2__ring"><b>SN</b></span><p class="ft2__id"><b>@${(st.instagram.label || 'snstore.ch').replace(/^@/, '')}</b><small>Sneakers und Streetwear in Zürich</small></p><a class="ft2__follow" href="${st.instagram.url}"${ext}>Folgen</a></div>
       <div class="ft2__cols">
-        <div><h3>Shop</h3><ul>${li([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Looks', '#tenues']])}</ul></div>
+        <div><h3>Shop</h3><ul>${li([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Looks', '#tenues'], ['Alle Produkte', 'seite.html#/shop'], ['Brands', 'seite.html#/brands']])}</ul></div>
         <div><h3>Store</h3><p>${st.address.join('<br />')}</p><p>${st.hours}</p><p><a href="${st.directionsUrl}"${ext}>Route planen</a></p></div>
-        <div><h3>SN</h3><ul>${li([['Über uns', 'https://snstore.ch/pages/uber-uns'], ['Lookbook', 'https://snstore.ch/pages/lookbook'], ['Kontakt', 'https://snstore.ch/pages/kontakt']])}</ul></div>
+        <div><h3>SN</h3><ul>${li([['Über uns', 'seite.html#/uber-uns'], ['Store', 'seite.html#/store'], ['Lookbook', 'seite.html#/lookbook'], ['Events', 'seite.html#/events'], ['Journal', 'seite.html#/journal'], ['Versand & Rückgabe', 'seite.html#/versand'], ['FAQ', 'seite.html#/faq'], ['Kontakt', 'seite.html#/kontakt'], ['Rechtliches', 'seite.html#/rechtliches']])}</ul></div>
         <div><h3>Kontakt</h3><p><a href="mailto:${st.email}">${st.email}</a></p><p class="ft__soc"><a href="${st.instagram.url}"${ext} aria-label="${st.instagram.label}">${ic(AtSign)}</a><a href="mailto:${st.email}" aria-label="E-Mail">${ic(Mail)}</a><a href="${st.directionsUrl}"${ext} aria-label="Route">${ic(MapPin)}</a></p></div>
       </div>
       <div class="ft2__end"><span class="fp__cur"></span><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p></div>`;
@@ -64,7 +64,7 @@ export function initFin({ content, reduce, shop, IMG }) {
       <div class="dk__stage"><span class="dk__tag dk__tag--l">Release Days</span><span class="dk__tag dk__tag--r">VISTO im Store</span>
         ${cards.map(([n, h, im, c], i) => `<a class="dk__c${i === 5 ? ' dk__c--p' : ''}" href="${h}" aria-label="${n}"><span class="dk__ci" style="--c:${c}"><img src="${im}" alt="" loading="lazy" decoding="async"><b class="dk__pill">${n}</b></span></a>`).join('')}</div>
       <p class="dk__txt">Münstergasse 24, im Niederdorf. Lieber wenige richtige Brands als alles, dazu Release Days, Events wie VISTO und ehrliche Beratung, online wie im Store.</p>
-      <p class="dk__more"><a class="dk__cta" href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Über uns</a><a class="dk__lnk" href="https://snstore.ch/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf" target="_blank" rel="noopener">VISTO im Journal</a></p>`;
+      <p class="dk__more"><a class="dk__cta" href="seite.html#/uber-uns">Über uns</a><a class="dk__lnk" href="https://snstore.ch/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf" target="_blank" rel="noopener">VISTO im Journal</a></p>`;
     document.querySelector('.footer').before(sec);
     const stage = sec.querySelector('.dk__stage'), cs = [...sec.querySelectorAll('.dk__c')], lines = sec.querySelectorAll('.dk__l > span'), tags = sec.querySelectorAll('.dk__tag'), rest = sec.querySelectorAll('.dk__txt,.dk__more');
     const Y = [14, -26, -6, -30, 10, -16], R = [-7, 5, -1, -3, 6, 3]; let tl = null, seen = false;

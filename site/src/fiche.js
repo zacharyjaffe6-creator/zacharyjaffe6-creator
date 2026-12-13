@@ -11,7 +11,7 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   const all = new Map(); const add = (it) => { if (it && it.handle && it.image && !all.has(it.handle)) all.set(it.handle, it); };
   Object.values(shop).forEach((v) => (Array.isArray(v) ? v.forEach(add) : add(v)));
   const list = [...all.values()], byUrl = new Map(list.map((it) => [it.url, it]));
-  loadCatalogue(IMG).then((cat) => cat.forEach((it) => { if (all.has(it.handle)) return; all.set(it.handle, it); list.push(it); byUrl.set(it.url, it); })); // tout le catalogue s'ouvre en fiche
+  loadCatalogue(IMG).then((cat) => { cat.forEach((it) => { if (all.has(it.handle)) return; all.set(it.handle, it); list.push(it); byUrl.set(it.url, it); }); const m = location.hash.match(/^#\/p\/(.+)$/); if (m && !cur && all.get(m[1])) open(all.get(m[1]), null, false); }); // tout le catalogue s'ouvre en fiche, aussi par lien direct (pages Shop)
   const similar = (it, n = 6, skip = []) => { const ok = (x) => x.handle !== it.handle && !skip.includes(x.handle); const a = list.filter((x) => ok(x) && kind(x) === kind(it)); if (a.length >= 3) return a.slice(0, Math.min(n, a.length - (a.length % 3))); // assez de la même famille : rien d'autre (bonnet → bonnets), toujours un multiple de 3
     return a.concat(list.filter((x) => ok(x) && x.category === it.category && !a.includes(x))).slice(0, n).slice(0, Math.max(3, n - (n % 3))); };
   const EASE = 'expo.out', cartBtn = document.querySelector('.header__r .icon[aria-label="Panier"]');
