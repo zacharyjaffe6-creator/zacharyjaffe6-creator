@@ -9,3 +9,5 @@ output/seg/
 output/draft-*.mp4
 !output/ELZAK-V2-*.mp4
 !output/ELZAK-V2.1-*.mp4
+work/regies/film/apercu/
+work/regies/film/render.log

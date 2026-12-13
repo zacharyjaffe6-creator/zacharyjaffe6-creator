@@ -2,22 +2,22 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 
 // Planche de style PREMIUM « Régies » : verre dépoli, lumière colorée, profondeur de champ, grain, typographie éditoriale.
-const C = {ink: '#0B0A12', text2: '#4A4858', mute: '#8E8B9E', violet: '#5B4BF0', magenta: '#DE72E8', mag2: '#C93FD4', red: '#F0444C', green: '#22B573'};
-const D = "'Hanken Grotesk', sans-serif";
-const S = "'Inter', sans-serif";
+export const C = {ink: '#0B0A12', text2: '#4A4858', mute: '#8E8B9E', violet: '#5B4BF0', magenta: '#DE72E8', mag2: '#C93FD4', red: '#F0444C', green: '#22B573'};
+export const D = "'Hanken Grotesk', sans-serif";
+export const S = "'Inter', sans-serif";
 
-const Grain: React.FC = () => (
+export const Grain: React.FC = () => (
   <AbsoluteFill style={{mixBlendMode: 'overlay', opacity: 0.35, pointerEvents: 'none'}}>
     <svg width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0" /></filter><rect width="100%" height="100%" filter="url(#g)" /></svg>
   </AbsoluteFill>
 );
 
-const Orb: React.FC<{x: number; y: number; r: number; c: string; o?: number}> = ({x, y, r, c, o = 1}) => (
+export const Orb: React.FC<{x: number; y: number; r: number; c: string; o?: number}> = ({x, y, r, c, o = 1}) => (
   <div style={{position: 'absolute', left: x - r * 1.6, top: y - r * 1.6, width: r * 3.2, height: r * 3.2, opacity: o,
     background: `radial-gradient(circle, ${c} 0%, ${c}CC 18%, ${c}66 38%, ${c}22 56%, ${c}00 70%)`}} />
 );
 
-const Stage: React.FC<{children: React.ReactNode; warm?: boolean}> = ({children, warm}) => (
+export const Stage: React.FC<{children: React.ReactNode; warm?: boolean}> = ({children, warm}) => (
   <AbsoluteFill style={{background: 'linear-gradient(180deg,#F7F5FC 0%,#EEEAF8 55%,#E6E1F4 100%)', overflow: 'hidden'}}>
     <Orb x={880} y={260} r={420} c="#B9B0FF" o={0.55} />
     <Orb x={120} y={1650} r={520} c={warm ? '#FF8F9A' : '#F2A9F8'} o={warm ? 0.5 : 0.45} />
@@ -28,28 +28,28 @@ const Stage: React.FC<{children: React.ReactNode; warm?: boolean}> = ({children,
   </AbsoluteFill>
 );
 
-const glass = (a = 0.5): React.CSSProperties => ({
+export const glass = (a = 0.5): React.CSSProperties => ({
   background: `linear-gradient(155deg, rgba(255,255,255,${a + 0.25}) 0%, rgba(255,255,255,${a}) 45%, rgba(255,255,255,${a - 0.15}) 100%)`,
   backdropFilter: 'blur(36px) saturate(170%)', WebkitBackdropFilter: 'blur(36px) saturate(170%)',
   border: '1.5px solid rgba(255,255,255,.85)',
   boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -20px 40px -20px rgba(120,100,220,.18), 0 60px 90px -40px rgba(45,25,110,.45), 0 18px 30px -12px rgba(45,25,110,.18)',
 });
 
-const Glass: React.FC<{x: number; y: number; w: number; h?: number; t?: string; blur?: number; o?: number; r?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({x, y, w, h, t = '', blur = 0, o = 1, r = 48, children, style}) => (
+export const Glass: React.FC<{x: number; y: number; w: number; h?: number; t?: string; blur?: number; o?: number; r?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({x, y, w, h, t = '', blur = 0, o = 1, r = 48, children, style}) => (
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, transform: `translate(-50%,-50%) ${t}`, borderRadius: r, ...glass(), filter: blur ? `blur(${blur}px)` : undefined, opacity: o, ...style}}>{children}</div>
 );
 
-const Eyebrow: React.FC<{children: React.ReactNode; y: number; c?: string}> = ({children, y, c = C.text2}) => (
+export const Eyebrow: React.FC<{children: React.ReactNode; y: number; c?: string}> = ({children, y, c = C.text2}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: S, fontWeight: 600, fontSize: 30, letterSpacing: '0.32em', textTransform: 'uppercase', color: c}}>{children}</div>
 );
-const Title: React.FC<{children: React.ReactNode; y: number; size?: number}> = ({children, y, size = 150}) => (
+export const Title: React.FC<{children: React.ReactNode; y: number; size?: number}> = ({children, y, size = 150}) => (
   <div style={{position: 'absolute', left: 60, right: 60, top: y, textAlign: 'center', fontFamily: D, fontWeight: 800, fontSize: size, lineHeight: 0.95, letterSpacing: '-0.045em', color: C.ink}}>{children}</div>
 );
-const Grad: React.FC<{children: React.ReactNode; a?: string; b?: string}> = ({children, a = C.violet, b = C.mag2}) => (
+export const Grad: React.FC<{children: React.ReactNode; a?: string; b?: string}> = ({children, a = C.violet, b = C.mag2}) => (
   <span style={{backgroundImage: `linear-gradient(100deg, ${a}, ${b})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{children}</span>
 );
 
-const Signal: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 26}) => (
+export const Signal: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 26}) => (
   <>
     <Orb x={x} y={y} r={r * 5} c={C.magenta} o={0.35} />
     <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%',
@@ -58,7 +58,7 @@ const Signal: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 26}) =>
   </>
 );
 
-const MailRow: React.FC<{who: string; sub: string; w: number}> = ({who, sub, w}) => (
+export const MailRow: React.FC<{who: string; sub: string; w: number}> = ({who, sub, w}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '0 38px', height: '100%', width: w, boxSizing: 'border-box'}}>
     <div style={{width: 64, height: 64, borderRadius: 20, background: 'linear-gradient(145deg,#FFD9DC,#FFB3B8)', display: 'grid', placeItems: 'center', fontFamily: D, fontWeight: 800, fontSize: 28, color: C.red, flex: 'none'}}>@</div>
     <div style={{minWidth: 0, fontFamily: S}}>
@@ -129,7 +129,7 @@ const P2: React.FC = () => (
 );
 
 // 3 · La validation humaine
-const Cursor: React.FC<{x: number; y: number}> = ({x, y}) => (
+export const Cursor: React.FC<{x: number; y: number}> = ({x, y}) => (
   <svg style={{position: 'absolute', left: x, top: y, filter: 'drop-shadow(0 14px 18px rgba(20,10,60,.35))'}} width="84" height="110" viewBox="0 0 24 32">
     <path d="M2 2v24l6.5-6.2 4.2 9.6 4-1.8-4.1-9.3H21L2 2z" fill="#0B0A12" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
   </svg>
