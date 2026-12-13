@@ -20,12 +20,13 @@ const Words: React.FC<{text: React.ReactNode[]; t: number; t0: number; step?: nu
   const o = out !== undefined ? 1 - p(t, out, 0.35, IN) : 1;
   return (
     <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', fontFamily: D, fontWeight: weight, fontSize: size, letterSpacing: track, lineHeight: lh, color, opacity: o,
-      transform: `translateY(${-(1 - o) * 60}px)`, filter: o < 1 ? `blur(${(1 - o) * 14}px)` : undefined}}>
+      transform: `translateY(${-(1 - o) * 60}px)`}}>
       {text.map((w, i) => {
         if (w === '\n') return <br key={i} />;
         const k = p(t, t0 + i * step, 0.55);
         return (
-          <span key={i} style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 0.45 * size}px) scale(${0.96 + 0.04 * k})`, filter: k < 1 ? `blur(${(1 - k) * 16}px)` : undefined, marginRight: '0.22em'}}>{w}</span>
+          <span key={i} style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 0.45 * size}px) scale(${0.96 + 0.04 * k})`,
+            filter: k < 1 && typeof w === 'string' ? `blur(${(1 - k) * 16}px)` : undefined, marginRight: '0.22em'}}>{w}</span>
         );
       })}
     </div>
@@ -96,7 +97,7 @@ const Plan1: React.FC<{t: number}> = ({t}) => {
         background: 'radial-gradient(circle at 35% 30%, #FF8A90, #F0444C 60%, #C8222B)', boxShadow: '0 0 60px rgba(240,68,76,.55), inset 0 2px 0 rgba(255,255,255,.6)',
         fontFamily: D, fontWeight: 800, fontSize: 70, color: '#fff', letterSpacing: '-0.04em'}}>{compteur}</div>
       <Eyebrow t={t} t0={v(0)} y={250} out={v(3.2)}>Lundi · 08 h 00</Eyebrow>
-      <Words t={t} t0={v(0.0)} y={320} size={150} out={v(0.9)} text={['Lundi', '\n', <Grad key="m">matin.</Grad>]} step={0.3} />
+      <Words t={t} t0={v(0.0)} y={320} size={150} out={v(0.95)} text={['Lundi', '\n', <Grad key="m">matin.</Grad>]} step={0.2} />
       <Words t={t} t0={v(1.05)} y={320} size={150} out={v(3.15)} text={['Quarante', '\n', <Grad key="g" a="#F0444C" b="#C93FD4">e-mails.</Grad>]} step={0.32} />
       <Eyebrow t={t} t0={v(1.9)} y={1690} c={C.mute} out={v(3.2)}>De locataires</Eyebrow>
     </AbsoluteFill>
@@ -118,7 +119,7 @@ const COLS = [
   {x: 870, rot: -22, title: 'Baux', n: 5, c: C.mag2, items: ['Résiliation', 'Avenant']},
 ];
 const Plan2: React.FC<{t: number}> = ({t}) => {
-  const sortie = p(t, v(7.55), 0.6, IN);
+  const sortie = p(t, v(7.0), 0.45, IN);
   return (
     <AbsoluteFill style={{opacity: 1 - sortie, filter: sortie > 0 ? `blur(${sortie * 18}px)` : undefined, transform: `scale(${1 + sortie * 0.12})`}}>
       <Words t={t} t0={v(4.5)} y={250} size={128} step={0.55} text={['Lu.', 'Trié.', '\n', <Grad key="c">Classé.</Grad>]} />
@@ -170,8 +171,8 @@ const SignalVivant: React.FC<{t: number}> = ({t}) => {
 // ================= PLAN 3 · 7,8 → 10,6 s : « …et prépare chaque réponse. Vous validez, c'est tout. » =================
 const REPONSE = 'Bonjour Madame Rey, un sanitaire passera demain entre 8 h et 10 h. Nous vous confirmons le rendez-vous par SMS.';
 const Plan3: React.FC<{t: number}> = ({t}) => {
-  const e = p(t, v(7.5), 0.8);
-  const sortie = p(t, v(10.05), 0.5, IN);
+  const e = p(t, v(7.25), 0.8);
+  const sortie = p(t, v(9.95), 0.4, IN);
   const tape = Math.round(REPONSE.length * p(t, v(7.75), 0.9, INOUT));
   const clic = v(9.15);
   const cx = L(L(900, 760, p(t, v(8.5), 0.6, INOUT)), 745, p(t, clic - 0.15, 0.15)), cy = L(L(1500, 1075, p(t, v(8.5), 0.6, INOUT)), 1080, p(t, clic - 0.15, 0.15));
@@ -208,7 +209,7 @@ const Plan3: React.FC<{t: number}> = ({t}) => {
 
 // ================= PLAN 4 · 10,3 → 12,8 s : « Vos gérants retrouvent du temps pour l'essentiel. » =================
 const Plan4: React.FC<{t: number}> = ({t}) => {
-  const e = p(t, v(10.0), 0.6);
+  const e = p(t, v(10.3), 0.6);
   const sortie = p(t, v(12.2), 0.5, IN);
   const n = Math.round(40 * (1 - p(t, v(10.2), 1.3, INOUT)));
   return (
