@@ -75,5 +75,7 @@ export function initTenues({ IMG, money, esc, reduce, lenis, cart }) {
     if (e.target.closest('.tn__add') && panel._it && cart) { const s = panel.querySelector('.tn__sz.on')?.textContent || ''; cart.addToCart(panel._it, s === 'One Size' ? '' : s, thumbs.children[sel] || null); } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) hide(); });
   lenis && lenis.resize && lenis.resize();
+  // Passe 17 : entrée du titre (les deux mots sortent de leur masque, le « & » tourne) à la première arrivée dans l'écran
+  { const sec = document.querySelector('#tenues'); if (reduce) sec.classList.add('is-in'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(sec); }
   return { go, hide };
 }

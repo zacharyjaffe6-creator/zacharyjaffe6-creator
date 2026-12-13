@@ -54,21 +54,33 @@ export function initFin({ content, reduce, shop, IMG }) {
       </div>
       <div class="ft2__end"><span class="fp__cur"></span><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p></div>`;
     if (cur) bottom.querySelector('.fp__cur').append(cur); }
-  // ---------- Passe 15C : histoire SN en 3 étapes liées au scroll (faits : snstore.ch/pages/uber-uns, rien d'inventé)
-  { const steps = [['SN Store, früher SneakerZH.', 'Die Adresse in Zürich für Sneakers und Streetwear: ausgewählte Brands, limitierte Releases und ein Team, das die Kultur dahinter lebt.'],
-      ['Münstergasse 24, im Niederdorf.', 'Mitten in der Altstadt: unser Zuhause und unser Massstab. Grössen vergleichen, Fragen stellen, Pieces anfassen: im Store nehmen wir uns Zeit.'],
-      ['Auswahl. Zürich. Community.', 'Lieber wenige richtige Brands als alles. Dazu Release Days, Events wie VISTO (Rap, Streetwear und Sneakerkultur im Store) und ehrliche Beratung, online wie im Store.']];
-    const sec = document.createElement('section'); sec.className = 'st3'; sec.id = 'story'; sec.setAttribute('aria-label', 'Über SN');
-    sec.innerHTML = `<div class="st3__pin"><p class="st3__k">Über SN</p>
-      <svg class="st3__arc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" /><circle class="st3__run" cx="100" cy="100" r="96" pathLength="1" /></svg><span class="st3__dot" aria-hidden="true"><b>SN</b></span>
-      <ol class="st3__steps">${steps.map(([h, t], i) => `<li class="st3__s${i ? '' : ' on'}"><h2>${h}</h2><p>${t}</p></li>`).join('')}</ol>
-      <p class="st3__more"><a href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Über uns auf snstore.ch</a><a href="https://snstore.ch/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf" target="_blank" rel="noopener">VISTO im Journal</a></p></div>`;
+  // ---------- Passe 17 : histoire SN = éventail de cartes (reproduction de la référence « Collections », analysis/animations.md)
+  // une carte monte, devient une pile, la pile s'ouvre en éventail pendant que le titre sort de son masque. Faits : snstore.ch (Über uns, Journal).
+  { const K = (h) => IMG(`img/c/k/${h}.webp`);
+    const cards = [['Kleidung', '#fil', K('og-web-hoodie'), '#F4B321'], ['Sneakers', '#arc-sneakers', K('new-balance-204l-sea-salt-pink'), '#D4532A'], ['Caps & Beanies', '#arc-caps', K('supreme-x-true-religion-beanie-camouflage'), '#F1C9A5'],
+      ['Rugs', '#arc-rugs', K('astro-helmet-rug-purple-pink'), '#2F93A3'], ['Accessoires', '#arc-acc', K('fox-racing-flexair-glove-neon-pink'), '#141210'], ['Looks', '#tenues', IMG('img/tenues/bape-womens.webp'), '#EE7B30']];
+    const sec = document.createElement('section'); sec.className = 'dk'; sec.id = 'story'; sec.setAttribute('aria-label', 'Über SN');
+    sec.innerHTML = `<h2 class="dk__title"><span class="dk__l dk__l--a"><span>Früher SneakerZH, heute</span></span><span class="dk__l dk__l--b"><span>SN Zürich</span></span></h2>
+      <div class="dk__stage"><span class="dk__tag dk__tag--l">Release Days</span><span class="dk__tag dk__tag--r">VISTO im Store</span>
+        ${cards.map(([n, h, im, c], i) => `<a class="dk__c${i === 5 ? ' dk__c--p' : ''}" href="${h}" aria-label="${n}"><span class="dk__ci" style="--c:${c}"><img src="${im}" alt="" loading="lazy" decoding="async"><b class="dk__pill">${n}</b></span></a>`).join('')}</div>
+      <p class="dk__txt">Münstergasse 24, im Niederdorf. Lieber wenige richtige Brands als alles, dazu Release Days, Events wie VISTO und ehrliche Beratung, online wie im Store.</p>
+      <p class="dk__more"><a class="dk__cta" href="https://snstore.ch/pages/uber-uns" target="_blank" rel="noopener">Über uns</a><a class="dk__lnk" href="https://snstore.ch/blogs/was-gibts-neues/visto-bei-sn-zurich-rap-streetwear-und-sneakerkultur-im-niederdorf" target="_blank" rel="noopener">VISTO im Journal</a></p>`;
     document.querySelector('.footer').before(sec);
-    const run = sec.querySelector('.st3__run'), dot = sec.querySelector('.st3__dot'), lis = [...sec.querySelectorAll('.st3__s')], arc = sec.querySelector('.st3__arc');
-    let last = -1; const upd = () => { const r = sec.getBoundingClientRect(), tr = r.height - innerHeight; if (r.bottom < -50 || r.top > innerHeight + 50) return; const p = tr > 0 ? Math.min(1, Math.max(0, -r.top / tr)) : 0;
-      // même geste que les arcs : la pastille SN parcourt le cercle au rythme du scroll, le trait se remplit derrière elle
-      run.style.strokeDashoffset = (1 - p).toFixed(4); const a = -Math.PI / 2 + p * Math.PI * 2, b = arc.getBoundingClientRect(), pb = sec.firstElementChild.getBoundingClientRect(), R = b.width / 2 * .96;
-      dot.style.transform = `translate(${(b.left - pb.left + b.width / 2 + Math.cos(a) * R).toFixed(1)}px,${(b.top - pb.top + b.height / 2 + Math.sin(a) * R).toFixed(1)}px) translate(-50%,-50%)`;
-      const k = Math.min(steps.length - 1, Math.floor(p * steps.length)); if (k !== last) { last = k; lis.forEach((l, i) => { l.classList.toggle('on', i === k); l.classList.toggle('was', i < k); }); } };
-    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); requestAnimationFrame(upd); }
+    const stage = sec.querySelector('.dk__stage'), cs = [...sec.querySelectorAll('.dk__c')], lines = sec.querySelectorAll('.dk__l > span'), tags = sec.querySelectorAll('.dk__tag'), rest = sec.querySelectorAll('.dk__txt,.dk__more');
+    const Y = [14, -26, -6, -30, 10, -16], R = [-7, 5, -1, -3, 6, 3]; let tl = null, seen = false;
+    const build = () => { const done = tl ? tl.progress() === 1 : false; if (tl) tl.kill(); gsap.set([...cs, ...lines, ...tags, ...rest], { clearProps: 'all' });
+      const W = stage.clientWidth, cw = cs[0].offsetWidth, step = Math.min(cw * .84, (W - cw) / 5), k = cw / 230;
+      tl = gsap.timeline({ paused: true });
+      tl.set(cs, { opacity: 0, rotation: -6, x: 0, y: 0, zIndex: (i) => 10 - i }).set(cs[1], { opacity: 1, y: innerHeight * .6 })
+        .to(cs[1], { y: 0, duration: .6, ease: 'power3.out' })                                   // 1. une carte monte (18 images)
+        .addLabel('pile', '+=1.5')                                                                // pause
+        .set(cs, { opacity: 1 }, 'pile').to(cs, { x: (i) => i * 6 * k, rotation: (i) => -6 + i * 2.2, duration: .3, ease: 'back.out(2)' }, 'pile')   // 2. la pile
+        .addLabel('fan', 'pile+=.6')
+        .to(cs, { x: (i) => (i - 2.5) * step, y: (i) => Y[i] * k, rotation: (i) => R[i], duration: .8, ease: 'expo.out', stagger: .02 }, 'fan')        // 3. l'éventail (24 images)
+        .from(tags, { opacity: 0, scale: .5, duration: .45, ease: 'back.out(2)', stagger: .1 }, 'fan-=.2')
+        .from(lines, { yPercent: 135, duration: .55, ease: 'power3.out', stagger: .2 }, 'fan+=.1')
+        .from(rest, { opacity: 0, y: 40, duration: .6, ease: 'power3.out', stagger: .08 }, 'fan+=.15');
+      if (reduce || done) tl.progress(1); else if (seen) tl.play(0); };
+    build(); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(build, 200); });
+    if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting && e.intersectionRatio >= .45) { if (!seen) { seen = true; tl.play(0); } } else if (!e.isIntersecting && seen) { seen = false; tl.pause(0); } }, { threshold: [0, .45] }).observe(sec); }
 }

@@ -112,7 +112,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     if (reduce) { sc.scrollLeft = left; return; } sc.style.scrollSnapType = 'none';
     // passe 15A : trajet piloté image par image, toujours dans le même sens et borné à la cible (plus de dépassement quand la page est chargée)
     const s0 = sc.scrollLeft, dir = Math.sign(left - s0) || 1, t0 = performance.now(), id = (sc._mv = (sc._mv || 0) + 1); let last = s0;
-    const stepFn = (t) => { if (sc._mv !== id) return; const k = Math.min(1, Math.max(0, (t - t0) / 550)), e = 1 - Math.pow(1 - k, 3); let x = s0 + (left - s0) * e; x = dir > 0 ? Math.min(left, Math.max(last, x)) : Math.max(left, Math.min(last, x)); last = x; sc.scrollLeft = x; if (k < 1) requestAnimationFrame(stepFn); else { sc.scrollLeft = left; requestAnimationFrame(() => { if (sc._mv === id) { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); } };
+    const stepFn = (t) => { if (sc._mv !== id) return; const k = Math.min(1, Math.max(0, (t - t0) / 720)), e = 1 - Math.pow(1 - k, 4); let x = s0 + (left - s0) * e; x = dir > 0 ? Math.min(left, Math.max(last, x)) : Math.max(left, Math.min(last, x)); last = x; sc.scrollLeft = x; if (k < 1) requestAnimationFrame(stepFn); else { sc.scrollLeft = left; requestAnimationFrame(() => { if (sc._mv === id) { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); } };
     requestAnimationFrame(stepFn); };
   // produits proposés avec chaque reel (choisis à l'œil : marque ou type de pièce visible)
   const reelItems = (r) => { const th = all.filter((x) => x.title && /thug club/i.test(`${x.vendor} ${x.title}`)); return (['03', '04', '05'].includes(String(r.n).padStart(2, '0')) && th.length ? th : by('sneakers')).slice(0, 4); };
@@ -182,7 +182,20 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     const sync = () => sc.querySelectorAll('video').forEach((v) => { if (v.closest('.reel') === cur && secOn) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
     const pick = () => { const c = sc.scrollLeft + sc.clientWidth / 2; let best = null, d = 1e9; for (const r of sc.children) { const k = Math.abs(r.offsetLeft + r.offsetWidth / 2 - c); if (k < d) { d = k; best = r; } }
       if (best !== cur) { cur = best; for (const r of sc.children) r.classList.toggle('is-cur', r === cur); sync(); } }; // le reel actif est celui du centre
-    let tick = 0; sc.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); }, { passive: true }); addEventListener('resize', pick); pick();
+    // Passe 17 : coverflow continu. La position de chaque reel (--d, en nombre de reels par rapport au centre) suit le défilement
+    // image par image : rotation, recul et recouvrement se font pendant le geste, plus par bascule de classe.
+    const flow = () => { const c = sc.scrollLeft + sc.clientWidth / 2, a0 = sc.children[0], a1 = sc.children[1], step = a1 ? a1.offsetLeft - a0.offsetLeft : a0.offsetWidth;
+      for (const r of sc.children) { const d = Math.max(-2.5, Math.min(2.5, (r.offsetLeft + r.offsetWidth / 2 - c) / step)); r.style.setProperty('--d', d.toFixed(3)); r.style.setProperty('--a', Math.abs(d).toFixed(3)); r.style.zIndex = 10 - Math.round(Math.abs(d) * 3); } };
+    if (!reduce) for (const r of sc.children) r.classList.add('fl');
+    let tick = 0; const onSc = () => { if (!reduce) flow(); cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); };
+    sc.addEventListener('scroll', onSc, { passive: true }); addEventListener('resize', onSc); pick(); if (!reduce) flow();
+    // glisser à la souris : le carrousel suit la main, puis se pose sur le reel le plus proche (ou le suivant si le geste est lancé)
+    { let on = false, x0 = 0, s0 = 0, moved = 0, lx = 0, lt = 0, v = 0;
+      sc.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('button,a,input')) return; on = true; x0 = lx = e.clientX; s0 = sc.scrollLeft; moved = 0; v = 0; lt = e.timeStamp; sc._mv = (sc._mv || 0) + 1; });
+      addEventListener('pointermove', (e) => { if (!on) return; const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx)); if (moved < 6) return; sc.style.scrollSnapType = 'none'; sc.classList.add('is-drag'); sc.scrollLeft = s0 - dx; const dt = e.timeStamp - lt; if (dt > 0) { v = (e.clientX - lx) / dt; lx = e.clientX; lt = e.timeStamp; } });
+      addEventListener('pointerup', () => { if (!on) return; on = false; if (moved < 6) return; sc.classList.remove('is-drag'); const kids = [...sc.children], c = sc.scrollLeft + sc.clientWidth / 2; let i = 0, best = 1e9; kids.forEach((r, j) => { const k = Math.abs(r.offsetLeft + r.offsetWidth / 2 - c); if (k < best) { best = k; i = j; } });
+        const from = Math.round(kids.findIndex((r) => r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2 >= s0 - 2)); if (Math.abs(v) > .35 && i === from) i += v < 0 ? 1 : -1; reelTo(i); });
+      sc.addEventListener('click', (e) => { if (moved >= 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true); }
     new IntersectionObserver((es) => { secOn = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(sc);
     sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration && v.classList.contains('reel__v')) { const p = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`, r = v.closest('.reel'); r.querySelector('.reel__prog i').style.transform = p; r.querySelector('.reel__segs .cur b').style.transform = p; } }, true);
   }
