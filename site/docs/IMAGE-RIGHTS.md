@@ -121,3 +121,18 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - **Carte** : MapLibre GL JS (licence BSD-3), fond « positron » d'OpenFreeMap (gratuit, sans clé), données © OpenStreetMap (ODbL) ; l'attribution reste affichée sur la carte.
 - **Position** : Münstergasse 24, 8001 Zürich, géocodée une fois via Nominatim (OpenStreetMap) : 47.3715081, 8.5439954. À faire confirmer par SN Store.
 - La carte charge ses tuiles depuis `tiles.openfreemap.org` au moment où le bas de page approche : c'est le seul appel externe ajouté.
+
+## Passe 15B — section « Looks » (13.12.2026)
+- **Démo privée — droits à confirmer avec SN.**
+- **Source** : pages Lookbook publiques de snstore.ch (`/pages/lookbook/lookbook-1` à `-5`), lues comme un visiteur, sans connexion. Le `robots.txt` du site autorise `/pages/` et `/products/` (relevé le 13.12.2026).
+- **Personnes** : ce sont les vraies photos des shootings SN. Aucun humain généré par IA. Les photos d'origine ne sont pas modifiées ni stockées dans le dépôt ; seuls les détourages (BiRefNet, `scripts/derive-tenues.py`) sont dans `public/img/tenues/`.
+- **Produits liés** : ceux que la page Lookbook de SN associe elle-même à chaque look (« Shop the look »), avec les prix du catalogue.
+
+| fichier dérivé | photo d'origine (cdn snstore.ch) | page source | produits |
+|---|---|---|---|
+| `img/tenues/vandy-womens.webp` | `Lookbook1-Look3-Desktop-Vandythepink-2.jpg` | https://snstore.ch/pages/lookbook/lookbook-1 | vandy-the-pink-vd5064-100, vandy-the-pink-vd6094-100 |
+| `img/tenues/thug-armor-tribal.webp` | `Lookbook5-Look10-Desktop-Thugclub.jpg` | https://snstore.ch/pages/lookbook/lookbook-5 | thug-club-armor-hoodie-black, thug-club-tribal-denim-pants-blue, timberland-premium-6-inch-boot-woven-black-tb0a6fd6epv |
+| `img/tenues/bape-womens.webp` | `Lookbook3-Look2-Desktop-Bape.jpg` | https://snstore.ch/pages/lookbook/lookbook-3 | bape-abc-camo-bape-sta-pullover-hoodie-blue, icecream-emboss-logo-baggy-denim-shorts-black |
+| `img/tenues/blackweek-1.webp` | `Lookbook4-Look1-BlackWeek.jpg` | https://snstore.ch/pages/lookbook/lookbook-4 | billionaire-boys-club-bb-therapy-s-s-tee-sunshine, sp5der-tc-sweatpants, bape-sta-2-m2-pink |
+| `img/tenues/thug-all-white.webp` | `Lookbook5-Look2-Desktop-Thugclub.jpg` | https://snstore.ch/pages/lookbook/lookbook-5 | thug-club-armor-hoodie-white, thug-club-heavy-jogger-pants-white, timberland-premium-6-inch-boot-black-full-grain-tb0a5m5nw02 |
+| `img/tenues/blackweek-3.webp` | `Lookbook4-Look3-BlackWeek.jpg` | https://snstore.ch/pages/lookbook/lookbook-4 | bape-solid-1st-camo-garment-dyed-relaxed-fit-work-short-brown, clarks-m-wallabee-boot-forest-green-weave |

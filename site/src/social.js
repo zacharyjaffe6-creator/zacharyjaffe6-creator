@@ -74,10 +74,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div></div>`;
 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
-    <section class="explore" id="explore" aria-label="Entdecken"><h2 class="soc__h">Entdecken</h2>
-      <div class="chips" role="toolbar" aria-label="Kategorien">${[['all', 'Alle'], ['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps'], ['rug', 'Rugs']].map(([k, l], i) => `<button type="button" class="chip${i ? '' : ' on'}" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
-      <div class="explore__grid">${(() => { const t = shopItems.map((it, k) => flipCard(it, k, null, ` xc${k % 10 === 2 ? ' cell--big' : ''} sk`));
-        reels.forEach((r, i) => t.splice(Math.min(t.length, 4 + i * 6), 0, `<button class="cell xc cell--reel sk" type="button" data-r="${i}" data-cat="reel" data-v="${IMG(r.video)}" aria-label="Reel öffnen"><img src="${IMG(r.poster)}" alt="" loading="lazy" />${ic(Clapperboard)}</button>`)); return t.join(''); })()}</div></section>
+    <section class="tenues" id="tenues" aria-label="Looks"></section>
     ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
     <section class="prof" id="profil" aria-label="Profil">
       <header class="prof__head"><span class="ava ava--xl ava--spin"><b>SN</b></span><div class="prof__id"><h2 class="prof__name">${esc(who)}</h2>
@@ -95,7 +92,6 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const skWatch = (root) => root.querySelectorAll('.sk').forEach((cell) => { const im = cell.querySelector('img'); if (!im || cell.dataset.w) return; cell.dataset.w = 1; const ok = () => cell.classList.remove('sk'); if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
   skWatch(host);
   // catalogue complet : Explorer et profil se remplissent par paquets à l'approche du bas de la grille
-  let loadAllExplore = null;
   loadCatalogue(IMG).then((cat) => { const extra = cat.filter((x) => !uniq.has(x.handle)); if (!extra.length) return; extra.forEach((x) => uniq.set(x.handle, x));
     // posts tirés de tout le catalogue : nouveautés d'abord, catégories alternées, jamais un produit déjà posté
     { const usedP = new Set(posts.flatMap((p) => p.items.map((x) => x.handle))), pick = [], cats = ['sneakers', 'vetements', 'casquettes', 'accessoires'], pool = Object.fromEntries(cats.map((c) => [c, extra.filter((x) => x.category === c && !usedP.has(x.handle))]));
@@ -116,12 +112,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     // bouton « Mehr anzeigen » (24 par clic) : la page ne s'allonge que si le visiteur le demande ; un filtre charge tout le reste d'un coup
     const fill = (grid, cls) => { let i = 0; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'more'; grid.after(btn);
       const label = () => { btn.textContent = `Mehr anzeigen (${extra.length - i})`; };
-      const add = (n) => { const f = host.querySelector('.chip.on')?.dataset.f || 'all', base = grid.children.length; if (i >= extra.length) return;
+      const add = (n) => { const base = grid.children.length; if (i >= extra.length) return;
         grid.insertAdjacentHTML('beforeend', extra.slice(i, i + n).map((it, k) => flipCard(it, base + k, null, cls(base + k))).join('')); i += n;
-        if (grid.classList.contains('explore__grid')) [...grid.children].slice(base).forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
         skWatch(grid); lenis && lenis.resize && lenis.resize(); if (i >= extra.length) btn.remove(); else label(); };
       label(); btn.addEventListener('click', () => add(24)); return add; };
-    loadAllExplore =     fill(host.querySelector('.explore__grid'), (k) => ` xc${k % 10 === 2 ? ' cell--big' : ''} sk`); fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
+    fill(host.querySelector('[data-pane="posts"]'), () => ' sk'); });
 
   const cards = [...host.querySelectorAll('.feed__grid .post')];
   if (reduce || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('in'));
@@ -152,14 +147,6 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('on')); sheet.querySelector('.rsheet__x').focus({ preventScroll: true }); };
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.rsheet__x') || e.target.closest('a')) closeSheet(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
-  // Entdecken : chips qui filtrent la mosaïque avec réorganisation animée (Flip) ; aperçu muet des vidéos au survol
-  { const grid = host.querySelector('.explore__grid');
-    host.querySelector('.chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c || c.classList.contains('on')) return; const f = c.dataset.f;
-      host.querySelectorAll('.chip').forEach((b) => { b.classList.toggle('on', b === c); b.setAttribute('aria-pressed', b === c); });
-      if (f !== 'all' && loadAllExplore) loadAllExplore(1e4); const cells = [...grid.children], st = reduce || cells.length > 90 ? null : Flip.getState(cells); cells.forEach((el) => { el.hidden = !(f === 'all' || el.dataset.cat === f); });
-      st && Flip.from(st, { duration: .55, ease: 'power3.inOut', absolute: true, stagger: .008, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: .8, duration: .25 }) }); });
-    grid.addEventListener('pointerover', (e) => { const c = e.target.closest('.cell--reel'); if (!c || c.querySelector('video') || e.pointerType === 'touch' || reduce) return; const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.dataset.v; c.append(v); v.play().catch(() => {}); });
-    grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.cell--reel'); if (c && !c.contains(e.relatedTarget)) c.querySelector('video')?.remove(); }); }
   // profil : onglets avec soulignement animé, badge « ouvert / fermé » calculé sur les horaires officiels (heure de Zurich)
   const line = host.querySelector('.ptabs__line'), moveLine = () => { const on = host.querySelector('.ptab.on'); if (on) { line.style.width = `${on.offsetWidth}px`; line.style.transform = `translateX(${on.offsetLeft}px)`; } };
   const setTab = (pt) => { host.querySelectorAll('.ptab').forEach((b) => { b.classList.toggle('on', b === pt); b.setAttribute('aria-selected', b === pt); }); host.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== pt.dataset.t; }); moveLine(); host.querySelectorAll('[data-pane]:not([hidden]) .sk').forEach((x) => x.classList.remove('sk')); };
