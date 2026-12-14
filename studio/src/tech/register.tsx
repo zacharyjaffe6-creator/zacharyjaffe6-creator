@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {TechFilm, FPS, TOTAL} from './Film';
 import {TechFilm2} from './Film2';
+import {TechFilm3, TOTAL3} from './Film3';
 
 // Tech-Tableur : version à publier (voix + effets, sans musique : le son « Let Him Cook » s'ajoute dans Instagram, démarré à 0:00).
 // Tech-Tableur-Musique : copie de contrôle avec la musique, pour vérifier le calage.
@@ -11,5 +12,7 @@ export const TechCompositions: React.FC = () => (
     <Composition id="Tech-Tableur-Musique" component={TechFilm} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} defaultProps={{musique: true}} />
     <Composition id="Tech-Tableur-V2" component={TechFilm2} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} defaultProps={{musique: false}} />
     <Composition id="Tech-Tableur-V2-Musique" component={TechFilm2} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} defaultProps={{musique: true}} />
+    <Composition id="Tech-Tableur-V3" component={TechFilm3} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: false}} />
+    <Composition id="Tech-Tableur-V3-Musique" component={TechFilm3} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: true}} />
   </>
 );
