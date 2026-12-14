@@ -12,3 +12,5 @@ output/draft-*.mp4
 work/regies/film/apercu/
 work/regies/film/render.log
 work/regies/film/qa/
+work/dev/qa/
+work/dev/render.log

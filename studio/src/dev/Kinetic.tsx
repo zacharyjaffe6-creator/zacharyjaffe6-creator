@@ -1,0 +1,224 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Img, random, staticFile, useCurrentFrame} from 'remotion';
+import {P, L, clamp, OUT, INOUT} from '../elzak2/fx';
+
+/** « Je ne code pas. » : typo cinétique calée sur musique_v1 (120 BPM, temps à 0,04 + 0,5·k s, arrêt sec à 12,3 s). */
+export const FPS = 30;
+export const DUREE = 15.0;
+export const TOTAL = Math.round(DUREE * FPS);
+
+const C = {
+  paper: '#F3F1F4',
+  ink: '#07060A',
+  mag: '#DE72E8',
+  mag2: '#C93FD4',
+  violet: '#5B4BF0',
+};
+const D = "'Hanken Grotesk', sans-serif";
+const S = "'Inter', sans-serif";
+
+type Mode = 'slam' | 'type' | 'warp' | 'slide' | 'grow' | 'glitch';
+type Mot = {t: number; txt: string; dark: boolean; mode?: Mode; size?: number; accent?: boolean; y?: number};
+
+// Temps de la musique : 0,04 s + n × 0,5 s (demi-temps à +0,25).
+const b = (n: number) => 0.04 + n * 0.5;
+
+const MOTS: Mot[] = [
+  {t: b(0), txt: 'je', dark: false, size: 200},
+  {t: b(0.5), txt: 'ne', dark: false, size: 200},
+  {t: b(1), txt: 'code', dark: false, size: 230},
+  {t: b(2), txt: 'pas.', dark: true, size: 300, mode: 'grow'},
+  {t: b(4), txt: 'je', dark: false, size: 220},
+  {t: b(4.5), txt: 'construis.', dark: true, size: 190, mode: 'warp', accent: true},
+  {t: b(8), txt: 'logiciels.', dark: false, size: 170},
+  {t: b(9), txt: 'CRM.', dark: true, size: 260, mode: 'slide'},
+  {t: b(10), txt: 'automatisations.', dark: false, size: 118, mode: 'type'},
+  {t: b(11), txt: 'agents IA.', dark: true, size: 170},
+  {t: b(12), txt: 'sur mesure.', dark: false, size: 160},
+  {t: b(13), txt: 'précision.', dark: true, size: 165},
+  {t: b(14), txt: 'vitesse.', dark: false, size: 185, mode: 'slide'},
+  {t: b(15), txt: 'ton temps.', dark: true, size: 170},
+  {t: b(17), txt: 'rendu.', dark: false, size: 260, mode: 'grow', accent: true},
+  {t: b(19), txt: 'je suis', dark: true, size: 180},
+  {t: b(20), txt: 'développeur.', dark: true, size: 140, mode: 'type'},
+  {t: b(22), txt: 'chez', dark: false, size: 200},
+  {t: b(22.5), txt: 'ELZAK.', dark: true, size: 250, mode: 'glitch', accent: true},
+];
+const FIN = 12.3; // arrêt sec de la musique → carton final
+
+/** Le point final en magenta : la signature visuelle de toute la vidéo. */
+const Txt: React.FC<{txt: string; accent?: boolean; dark: boolean; n?: number}> = ({txt, accent, dark, n}) => {
+  const vis = n === undefined ? txt : txt.slice(0, n);
+  const point = vis.endsWith('.');
+  const corps = point ? vis.slice(0, -1) : vis;
+  const fg = accent ? C.mag : dark ? '#FFFFFF' : C.ink;
+  return (
+    <span style={{color: fg}}>
+      {corps}
+      {point && <span style={{color: accent ? (dark ? '#FFFFFF' : C.ink) : C.mag}}>.</span>}
+    </span>
+  );
+};
+
+const Etoiles: React.FC<{t: number; dark: boolean}> = ({t, dark}) => (
+  <AbsoluteFill>
+    {Array.from({length: 70}).map((_, i) => {
+      const x = random('x' + i) * 1080;
+      const y0 = random('y' + i) * 1920;
+      const v = 6 + random('v' + i) * 22;
+      const s = 1.5 + random('s' + i) * 3;
+      const y = (((y0 - t * v) % 1920) + 1920) % 1920;
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * (1 + random('w' + i) * 3) + i));
+      return <div key={i} style={{position: 'absolute', left: x, top: y, width: s, height: s, borderRadius: 9, background: dark ? '#fff' : C.ink, opacity: (dark ? 0.55 : 0.28) * tw}} />;
+    })}
+  </AbsoluteFill>
+);
+
+const Grain: React.FC = () => (
+  <AbsoluteFill style={{opacity: 0.07, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
+    <svg width="100%" height="100%">
+      <filter id="g">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={useCurrentFrame() % 8} />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#g)" />
+    </svg>
+  </AbsoluteFill>
+);
+
+/** Repère discret en haut à droite, comme la référence (mais pour ELZAK). */
+const Repere: React.FC<{dark: boolean}> = ({dark}) => (
+  <div style={{position: 'absolute', top: 300, right: 96, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 14}}>
+    <Img src={staticFile('elzak/logo/elzak-mark.svg')} style={{width: 54, height: 54, filter: dark ? 'none' : 'brightness(0.9)'}} />
+    <div style={{fontFamily: S, fontWeight: 600, fontSize: 22, letterSpacing: '0.12em', color: dark ? 'rgba(255,255,255,0.85)' : 'rgba(7,6,10,0.75)'}}>ELZAK · DEV</div>
+  </div>
+);
+
+const MotVue: React.FC<{m: Mot; t: number; tFin: number}> = ({m, t, tFin}) => {
+  const lt = t - m.t; // temps local
+  const mode = m.mode ?? 'slam';
+  const size = m.size ?? 180;
+  const y = m.y ?? 820;
+  let tf = '';
+  let filtre = '';
+  let n: number | undefined;
+  let op = 1;
+
+  if (mode === 'slam') {
+    const p = P(lt * FPS, 0, 6, OUT);
+    tf = `scale(${L(1.35, 1, p)})`;
+    filtre = `blur(${(1 - p) * 16}px)`;
+    op = clamp(p * 3);
+  } else if (mode === 'grow') {
+    const p = P(lt * FPS, 0, 7, OUT);
+    const lent = lt * 0.05;
+    tf = `scale(${L(0.6, 1, p) + lent})`;
+    filtre = `blur(${(1 - p) * 12}px)`;
+  } else if (mode === 'slide') {
+    const p = P(lt * FPS, 0, 7, OUT);
+    const sortie = P((t - (tFin - 0.12)) * FPS, 0, 4, INOUT);
+    tf = `translateX(${(1 - p) * 520 - sortie * 700}px) skewX(${(1 - p) * -12 + sortie * 12}deg)`;
+    filtre = `blur(${(1 - p) * 10 + sortie * 14}px)`;
+  } else if (mode === 'type') {
+    const lettres = [...m.txt].length;
+    n = Math.min(lettres, Math.floor(lt * FPS * 1.6) + 1);
+    tf = `scale(${1 + lt * 0.02})`;
+  } else if (mode === 'warp' || mode === 'glitch') {
+    const p = P(lt * FPS, 0, 8, OUT);
+    tf = `scale(${L(1.12, 1, p) + lt * 0.035})`;
+    filtre = `url(#warp-${mode})`;
+  }
+
+  // Curseur de saisie pour les mots tapés.
+  const curseur = mode === 'type' && Math.floor(t * 4) % 2 === 0;
+
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.6, display: 'flex', justifyContent: 'center', opacity: op}}>
+      <div style={{fontFamily: D, fontWeight: 800, fontSize: size, letterSpacing: '-0.055em', lineHeight: 1.05, whiteSpace: 'nowrap', transform: tf, filter: filtre || undefined}}>
+        <Txt txt={m.txt} accent={m.accent} dark={m.dark} n={n} />
+        {mode === 'type' && <span style={{display: 'inline-block', width: size * 0.07, height: size * 0.82, marginLeft: size * 0.06, verticalAlign: '-8%', background: C.mag, opacity: curseur ? 1 : 0}} />}
+      </div>
+    </div>
+  );
+};
+
+/** Filtres SVG : distorsion « liquide » qui se résorbe (construis.) et déchirure glitch (ELZAK.). */
+const Filtres: React.FC<{t: number}> = ({t}) => {
+  const mw = MOTS.find((m) => m.mode === 'warp')!;
+  const mg = MOTS.find((m) => m.mode === 'glitch')!;
+  const lw = t - mw.t;
+  const lg = t - mg.t;
+  const warp = Math.max(0, 70 * Math.exp(-lw * 3.2)) + 4 * Math.max(0, Math.sin(lw * 6)) * (lw < 1.75 ? 1 : 0);
+  const pulse = lg < 0 ? 0 : (Math.floor(lg * 15) % 5 === 0 ? 46 : 0) * Math.exp(-lg * 1.2) + Math.max(0, 60 * Math.exp(-lg * 6));
+  return (
+    <svg width="0" height="0" style={{position: 'absolute'}}>
+      <filter id="warp-warp" x="-20%" y="-40%" width="140%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency={`0.008 ${0.02 + 0.01 * Math.sin(lw * 3)}`} numOctaves="2" seed="4" />
+        <feDisplacementMap in="SourceGraphic" scale={warp} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="warp-glitch" x="-20%" y="-40%" width="140%" height="180%">
+        <feTurbulence type="turbulence" baseFrequency="0.0001 0.18" numOctaves="1" seed={Math.floor(lg * 15) % 9} />
+        <feDisplacementMap in="SourceGraphic" scale={pulse} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+  );
+};
+
+/** Carton final : arrêt sec de la musique → logo ELZAK + elzak.ch. */
+const Fin: React.FC<{t: number}> = ({t}) => {
+  const lt = t - FIN;
+  const flash = Math.max(0, 1 - lt * 6);
+  const pm = P(lt * FPS, 0, 14, OUT);
+  const pw = P(lt * FPS, 6, 16, OUT);
+  const pu = P(lt * FPS, 16, 16, OUT);
+  const ps = P(lt * FPS, 26, 16, OUT);
+  const sortie = P((t - 14.5) * FPS, 0, 14, INOUT);
+  return (
+    <AbsoluteFill style={{background: C.ink, alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', width: 1400, height: 1400, left: -160, top: 260, borderRadius: '50%', background: `radial-gradient(circle, rgba(222,114,232,${0.28 * pm}) 0%, rgba(91,75,240,${0.14 * pm}) 38%, rgba(7,6,10,0) 68%)`}} />
+      <Etoiles t={t} dark />
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: 1 - sortie, transform: `translateY(-60px) scale(${1 - sortie * 0.04})`}}>
+        <Img src={staticFile('elzak/logo/elzak-mark.svg')} style={{width: 250, height: 250, transform: `scale(${L(0.4, 1, pm)}) rotate(${(1 - pm) * -30}deg)`, opacity: clamp(pm * 2)}} />
+        <div style={{marginTop: 60, fontFamily: D, fontWeight: 700, fontSize: 200, letterSpacing: `${L(0.3, 0.06, pw)}em`, lineHeight: 1, opacity: pw, filter: `blur(${(1 - pw) * 14}px)`, color: '#fff'}}>
+          ELZAK
+        </div>
+        <div style={{marginTop: 46, height: 4, width: 420 * pu, borderRadius: 4, background: `linear-gradient(90deg, ${C.violet}, ${C.mag})`}} />
+        <div style={{marginTop: 46, fontFamily: S, fontWeight: 500, fontSize: 58, letterSpacing: '0.02em', color: '#fff', opacity: pu, transform: `translateY(${(1 - pu) * 24}px)`}}>
+          elzak.ch
+        </div>
+        <div style={{marginTop: 22, fontFamily: S, fontWeight: 500, fontSize: 30, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.55)', opacity: ps}}>
+          LOGICIELS SUR MESURE · SION
+        </div>
+      </div>
+      <AbsoluteFill style={{background: '#fff', opacity: flash}} />
+    </AbsoluteFill>
+  );
+};
+
+export const DevKinetic: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / FPS;
+  const i = MOTS.reduce((acc, m, k) => (t >= m.t ? k : acc), 0);
+  const m = MOTS[i];
+  const tFin = i + 1 < MOTS.length ? MOTS[i + 1].t : FIN;
+  // Micro-secousse caméra sur chaque coup (kick).
+  const ph = ((((t - 0.04) % 0.5) + 0.5) % 0.5);
+  const kick = Math.exp(-ph * 18);
+  const sh = t < FIN ? kick * 5 : 0;
+
+  return (
+    <AbsoluteFill style={{background: C.ink}}>
+      <Filtres t={t} />
+      {t < FIN ? (
+        <AbsoluteFill style={{background: m.dark ? C.ink : C.paper, transform: `translate(${sh * (random('sx' + i) - 0.5)}px, ${sh}px)`}}>
+          <Etoiles t={t} dark={m.dark} />
+          <Repere dark={m.dark} />
+          <MotVue key={i} m={m} t={t} tFin={tFin} />
+        </AbsoluteFill>
+      ) : (
+        <Fin t={t} />
+      )}
+      <Grain />
+      <Audio src={staticFile('dev/musique_v1.mp3')} />
+    </AbsoluteFill>
+  );
+};
