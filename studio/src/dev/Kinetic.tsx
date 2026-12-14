@@ -23,7 +23,7 @@ type Mot = {t: number; txt: string; dark: boolean; mode?: Mode; size?: number; a
 // Temps de la musique : 0,04 s + n × 0,5 s (demi-temps à +0,25).
 const b = (n: number) => 0.04 + n * 0.5;
 
-const MOTS: Mot[] = [
+const MOTS_V1: Mot[] = [
   {t: b(0), txt: 'je', dark: false, size: 200},
   {t: b(0.5), txt: 'ne', dark: false, size: 200},
   {t: b(1), txt: 'code', dark: false, size: 230},
@@ -44,7 +44,47 @@ const MOTS: Mot[] = [
   {t: b(22), txt: 'chez', dark: false, size: 200},
   {t: b(22.5), txt: 'ELZAK.', dark: true, size: 250, mode: 'glitch', accent: true},
 ];
-const FIN = 12.3; // arrêt sec de la musique → carton final
+const FIN_V1 = 12.3; // arrêt sec de la musique → carton final
+
+// V2 : « Original audio » de souphics (Instagram). Le morceau accélère : coups de 0,8 s → 0,25 s.
+// Coups mesurés (s, après découpe à 1,80 s de l'enregistrement) :
+const K = [0.06, 0.87, 1.71, 2.47, 3.15, 3.7, 4.26, 4.77, 5.24, 5.7, 6.12, 6.51, 6.91, 7.28, 7.63, 8.0, 8.33, 8.65, 8.98, 9.3, 9.56, 9.88, 10.16, 10.44, 10.72, 10.95, 11.23, 11.48, 11.74, 11.97, 12.2];
+const MOTS_V2: Mot[] = [
+  {t: K[0], txt: 'je', dark: false, size: 200},
+  {t: K[1], txt: 'ne', dark: false, size: 200},
+  {t: K[2], txt: 'code', dark: false, size: 230},
+  {t: K[3], txt: 'pas.', dark: true, size: 300, mode: 'grow'},
+  {t: K[4], txt: 'je', dark: false, size: 220},
+  {t: K[5], txt: 'construis.', dark: true, size: 190, mode: 'warp', accent: true},
+  {t: K[6], txt: 'logiciels.', dark: false, size: 170},
+  {t: K[7], txt: 'CRM.', dark: true, size: 260, mode: 'slide'},
+  {t: K[8], txt: 'automatisations.', dark: false, size: 118},
+  {t: K[9], txt: 'agents IA.', dark: true, size: 170},
+  {t: K[10], txt: 'applis.', dark: false, size: 200},
+  {t: K[11], txt: 'sur mesure.', dark: true, size: 160},
+  {t: K[12], txt: 'API.', dark: false, size: 260, mode: 'slide'},
+  {t: K[13], txt: 'data.', dark: true, size: 240},
+  {t: K[14], txt: 'design.', dark: false, size: 210},
+  {t: K[15], txt: 'précision.', dark: true, size: 165},
+  {t: K[16], txt: 'vitesse.', dark: false, size: 185, mode: 'slide'},
+  {t: K[17], txt: 'fiable.', dark: true, size: 210},
+  {t: K[18], txt: 'simple.', dark: false, size: 210},
+  {t: K[19], txt: 'ton', dark: true, size: 240},
+  {t: K[20], txt: 'temps.', dark: true, size: 240},
+  {t: K[21], txt: 'rendu.', dark: false, size: 260, mode: 'grow', accent: true},
+  {t: K[23], txt: 'je suis', dark: true, size: 190},
+  {t: K[24], txt: 'développeur.', dark: false, size: 140},
+  {t: K[26], txt: 'chez', dark: true, size: 210},
+  {t: K[27], txt: 'EL', dark: true, size: 250, accent: true},
+  {t: K[28], txt: 'ELZ', dark: true, size: 250, accent: true},
+  {t: K[29], txt: 'ELZA', dark: true, size: 250, accent: true},
+  {t: K[30], txt: 'ELZAK.', dark: true, size: 250, mode: 'glitch', accent: true},
+];
+const FIN_V2 = 12.46;
+
+export type Version = {mots: Mot[]; fin: number; audio: string; coups: number[]};
+export const V1: Version = {mots: MOTS_V1, fin: FIN_V1, audio: 'dev/musique_v1.mp3', coups: Array.from({length: 25}, (_, n) => 0.04 + n * 0.5)};
+export const V2: Version = {mots: MOTS_V2, fin: FIN_V2, audio: 'dev/song_souphics.wav', coups: K};
 
 /** Le point final en magenta : la signature visuelle de toute la vidéo. */
 const Txt: React.FC<{txt: string; accent?: boolean; dark: boolean; n?: number}> = ({txt, accent, dark, n}) => {
@@ -142,9 +182,9 @@ const MotVue: React.FC<{m: Mot; t: number; tFin: number}> = ({m, t, tFin}) => {
 };
 
 /** Filtres SVG : distorsion « liquide » qui se résorbe (construis.) et déchirure glitch (ELZAK.). */
-const Filtres: React.FC<{t: number}> = ({t}) => {
-  const mw = MOTS.find((m) => m.mode === 'warp')!;
-  const mg = MOTS.find((m) => m.mode === 'glitch')!;
+const Filtres: React.FC<{t: number; mots: Mot[]}> = ({t, mots}) => {
+  const mw = mots.find((m) => m.mode === 'warp')!;
+  const mg = mots.find((m) => m.mode === 'glitch')!;
   const lw = t - mw.t;
   const lg = t - mg.t;
   const warp = Math.max(0, 70 * Math.exp(-lw * 3.2)) + 4 * Math.max(0, Math.sin(lw * 6)) * (lw < 1.75 ? 1 : 0);
@@ -164,8 +204,8 @@ const Filtres: React.FC<{t: number}> = ({t}) => {
 };
 
 /** Carton final : arrêt sec de la musique → logo ELZAK + elzak.ch. */
-const Fin: React.FC<{t: number}> = ({t}) => {
-  const lt = t - FIN;
+const Fin: React.FC<{t: number; fin: number}> = ({t, fin}) => {
+  const lt = t - fin;
   const flash = Math.max(0, 1 - lt * 6);
   const pm = P(lt * FPS, 0, 14, OUT);
   const pw = P(lt * FPS, 6, 16, OUT);
@@ -194,20 +234,23 @@ const Fin: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-export const DevKinetic: React.FC = () => {
+export const DevKinetic: React.FC<{v: Version}> = ({v}) => {
+  const MOTS = v.mots;
+  const FIN = v.fin;
   const f = useCurrentFrame();
   const t = f / FPS;
   const i = MOTS.reduce((acc, m, k) => (t >= m.t ? k : acc), 0);
   const m = MOTS[i];
   const tFin = i + 1 < MOTS.length ? MOTS[i + 1].t : FIN;
   // Micro-secousse caméra sur chaque coup (kick).
-  const ph = ((((t - 0.04) % 0.5) + 0.5) % 0.5);
+  const dernier = v.coups.reduce((acc, c) => (t >= c ? c : acc), -1);
+  const ph = dernier < 0 ? 9 : t - dernier;
   const kick = Math.exp(-ph * 18);
   const sh = t < FIN ? kick * 5 : 0;
 
   return (
     <AbsoluteFill style={{background: C.ink}}>
-      <Filtres t={t} />
+      <Filtres t={t} mots={MOTS} />
       {t < FIN ? (
         <AbsoluteFill style={{background: m.dark ? C.ink : C.paper, transform: `translate(${sh * (random('sx' + i) - 0.5)}px, ${sh}px)`}}>
           <Etoiles t={t} dark={m.dark} />
@@ -215,10 +258,10 @@ export const DevKinetic: React.FC = () => {
           <MotVue key={i} m={m} t={t} tFin={tFin} />
         </AbsoluteFill>
       ) : (
-        <Fin t={t} />
+        <Fin t={t} fin={FIN} />
       )}
       <Grain />
-      <Audio src={staticFile('dev/musique_v1.mp3')} />
+      <Audio src={staticFile(v.audio)} />
     </AbsoluteFill>
   );
 };
