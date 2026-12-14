@@ -18,7 +18,7 @@ const D = "'Hanken Grotesk', sans-serif";
 const S = "'Inter', sans-serif";
 
 type Mode = 'slam' | 'type' | 'warp' | 'slide' | 'grow' | 'glitch';
-type Mot = {t: number; txt: string; dark: boolean; mode?: Mode; size?: number; accent?: boolean; y?: number};
+type Mot = {t: number; txt: string; dark: boolean; mode?: Mode; size?: number; accent?: boolean; y?: number; col?: string};
 
 // Temps de la musique : 0,04 s + n × 0,5 s (demi-temps à +0,25).
 const b = (n: number) => 0.04 + n * 0.5;
@@ -82,16 +82,52 @@ const MOTS_V2: Mot[] = [
 ];
 const FIN_V2 = 12.46;
 
-export type Version = {mots: Mot[]; fin: number; audio: string; coups: number[]};
+// V3 : même son, texte pour les régies immobilières romandes.
+const ROUGE = '#F0444C';
+const MOTS_V3: Mot[] = [
+  {t: K[0], txt: 'lundi.', dark: false, size: 220},
+  {t: K[1], txt: '8h.', dark: false, size: 300, mode: 'grow'},
+  {t: K[2], txt: '40 e-mails.', dark: true, size: 175, col: ROUGE},
+  {t: K[3], txt: 'déjà.', dark: false, size: 240, mode: 'grow'},
+  {t: K[4], txt: 'locataires.', dark: true, size: 160},
+  {t: K[5], txt: 'pannes.', dark: false, size: 210, mode: 'slide'},
+  {t: K[6], txt: 'chauffage.', dark: true, size: 170},
+  {t: K[7], txt: 'baux.', dark: false, size: 240},
+  {t: K[8], txt: 'visites.', dark: true, size: 200},
+  {t: K[9], txt: 'dossiers.', dark: false, size: 180},
+  {t: K[10], txt: 'relances.', dark: true, size: 180, mode: 'slide'},
+  {t: K[11], txt: 'garanties.', dark: false, size: 170},
+  {t: K[12], txt: 'états des lieux.', dark: true, size: 125},
+  {t: K[13], txt: 'décomptes.', dark: false, size: 160},
+  {t: K[14], txt: 'clés.', dark: true, size: 240},
+  {t: K[15], txt: 'urgences.', dark: false, size: 180, col: ROUGE},
+  {t: K[16], txt: 'encore.', dark: true, size: 170},
+  {t: K[17], txt: 'encore.', dark: false, size: 215},
+  {t: K[18], txt: 'encore.', dark: true, size: 265},
+  {t: K[19], txt: 'STOP.', dark: false, size: 330, mode: 'grow', accent: true},
+  {t: K[21], txt: 'votre régie', dark: true, size: 160},
+  {t: K[22], txt: 'trie.', dark: false, size: 250},
+  {t: K[23], txt: 'répond.', dark: true, size: 230},
+  {t: K[24], txt: 'classe.', dark: false, size: 230},
+  {t: K[25], txt: 'toute seule.', dark: true, size: 165, accent: true},
+  {t: K[26], txt: 'vous validez.', dark: false, size: 150},
+  {t: K[27], txt: 'EL', dark: true, size: 250, accent: true},
+  {t: K[28], txt: 'ELZ', dark: true, size: 250, accent: true},
+  {t: K[29], txt: 'ELZA', dark: true, size: 250, accent: true},
+  {t: K[30], txt: 'ELZAK.', dark: true, size: 250, mode: 'glitch', accent: true},
+];
+
+export type Version = {mots: Mot[]; fin: number; audio: string; coups: number[]; sous?: string};
 export const V1: Version = {mots: MOTS_V1, fin: FIN_V1, audio: 'dev/musique_v1.mp3', coups: Array.from({length: 25}, (_, n) => 0.04 + n * 0.5)};
 export const V2: Version = {mots: MOTS_V2, fin: FIN_V2, audio: 'dev/song_souphics.wav', coups: K};
+export const V3: Version = {mots: MOTS_V3, fin: FIN_V2, audio: 'dev/song_souphics.wav', coups: K, sous: 'POUR LES RÉGIES ROMANDES'};
 
 /** Le point final en magenta : la signature visuelle de toute la vidéo. */
-const Txt: React.FC<{txt: string; accent?: boolean; dark: boolean; n?: number}> = ({txt, accent, dark, n}) => {
+const Txt: React.FC<{txt: string; accent?: boolean; dark: boolean; n?: number; col?: string}> = ({txt, accent, dark, n, col}) => {
   const vis = n === undefined ? txt : txt.slice(0, n);
   const point = vis.endsWith('.');
   const corps = point ? vis.slice(0, -1) : vis;
-  const fg = accent ? C.mag : dark ? '#FFFFFF' : C.ink;
+  const fg = col ?? (accent ? C.mag : dark ? '#FFFFFF' : C.ink);
   return (
     <span style={{color: fg}}>
       {corps}
@@ -174,7 +210,7 @@ const MotVue: React.FC<{m: Mot; t: number; tFin: number}> = ({m, t, tFin}) => {
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.6, display: 'flex', justifyContent: 'center', opacity: op}}>
       <div style={{fontFamily: D, fontWeight: 800, fontSize: size, letterSpacing: '-0.055em', lineHeight: 1.05, whiteSpace: 'nowrap', transform: tf, filter: filtre || undefined}}>
-        <Txt txt={m.txt} accent={m.accent} dark={m.dark} n={n} />
+        <Txt txt={m.txt} accent={m.accent || !!m.col} dark={m.dark} n={n} col={m.col} />
         {mode === 'type' && <span style={{display: 'inline-block', width: size * 0.07, height: size * 0.82, marginLeft: size * 0.06, verticalAlign: '-8%', background: C.mag, opacity: curseur ? 1 : 0}} />}
       </div>
     </div>
@@ -183,10 +219,10 @@ const MotVue: React.FC<{m: Mot; t: number; tFin: number}> = ({m, t, tFin}) => {
 
 /** Filtres SVG : distorsion « liquide » qui se résorbe (construis.) et déchirure glitch (ELZAK.). */
 const Filtres: React.FC<{t: number; mots: Mot[]}> = ({t, mots}) => {
-  const mw = mots.find((m) => m.mode === 'warp')!;
-  const mg = mots.find((m) => m.mode === 'glitch')!;
-  const lw = t - mw.t;
-  const lg = t - mg.t;
+  const mw = mots.find((m) => m.mode === 'warp');
+  const mg = mots.find((m) => m.mode === 'glitch');
+  const lw = mw ? t - mw.t : 99;
+  const lg = mg ? t - mg.t : -1;
   const warp = Math.max(0, 70 * Math.exp(-lw * 3.2)) + 4 * Math.max(0, Math.sin(lw * 6)) * (lw < 1.75 ? 1 : 0);
   const pulse = lg < 0 ? 0 : (Math.floor(lg * 15) % 5 === 0 ? 46 : 0) * Math.exp(-lg * 1.2) + Math.max(0, 60 * Math.exp(-lg * 6));
   return (
@@ -204,7 +240,7 @@ const Filtres: React.FC<{t: number; mots: Mot[]}> = ({t, mots}) => {
 };
 
 /** Carton final : arrêt sec de la musique → logo ELZAK + elzak.ch. */
-const Fin: React.FC<{t: number; fin: number}> = ({t, fin}) => {
+const Fin: React.FC<{t: number; fin: number; sous?: string}> = ({t, fin, sous}) => {
   const lt = t - fin;
   const flash = Math.max(0, 1 - lt * 6);
   const pm = P(lt * FPS, 0, 14, OUT);
@@ -226,7 +262,7 @@ const Fin: React.FC<{t: number; fin: number}> = ({t, fin}) => {
           elzak.ch
         </div>
         <div style={{marginTop: 22, fontFamily: S, fontWeight: 500, fontSize: 30, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.55)', opacity: ps}}>
-          LOGICIELS SUR MESURE · SION
+          {sous ?? 'LOGICIELS SUR MESURE · SION'}
         </div>
       </div>
       <AbsoluteFill style={{background: '#fff', opacity: flash}} />
@@ -258,7 +294,7 @@ export const DevKinetic: React.FC<{v: Version}> = ({v}) => {
           <MotVue key={i} m={m} t={t} tFin={tFin} />
         </AbsoluteFill>
       ) : (
-        <Fin t={t} fin={FIN} />
+        <Fin t={t} fin={FIN} sous={v.sous} />
       )}
       <Grain />
       <Audio src={staticFile(v.audio)} />
