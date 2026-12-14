@@ -17,11 +17,15 @@ def reset(fond=ROUGE, res=50, fin=1):
     sc.render.fps = 30
     sc.frame_start, sc.frame_end = 1, fin
     e = sc.eevee
-    e.taa_render_samples = 48
+    import os
+    apercu = os.environ.get('QUALITE', 'apercu') == 'apercu'
+    e.taa_render_samples = 16 if apercu else 48
+    e.volumetric_samples = 24 if apercu else 64
+    e.volumetric_tile_size = '16' if apercu else '8'
     e.use_gtao = True; e.gtao_distance = 0.6; e.gtao_factor = 1.2
     e.use_ssr = True; e.use_ssr_refraction = False
     e.use_bloom = True; e.bloom_intensity = 0.03; e.bloom_threshold = 1.2
-    e.use_soft_shadows = True; e.shadow_cube_size = '2048'; e.shadow_cascade_size = '2048'
+    e.use_soft_shadows = True; e.shadow_cube_size = '1024' if apercu else '2048'; e.shadow_cascade_size = '1024' if apercu else '2048'
     sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in sc.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
     sc.view_settings.look = 'None'
     w = bpy.data.worlds.new('monde'); sc.world = w; w.use_nodes = True
@@ -59,7 +63,7 @@ def biseau(o, w=0.03, seg=4):
 def boite(dim, loc=(0, 0, 0), m=None, bev=0.04):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
     o = bpy.context.object; o.scale = dim
-    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     biseau(o, bev)
     if m: donner(o, m)
     return o

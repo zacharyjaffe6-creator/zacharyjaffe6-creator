@@ -20,3 +20,6 @@ work/dev/qa4/
 work/dev/qa4b/
 blender/tests/
 __pycache__/
+work/suisse/rendu/
+studio/public/suisse/rendu
+work/suisse/controle_plans*.png
