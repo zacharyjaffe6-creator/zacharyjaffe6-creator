@@ -7,15 +7,15 @@ export const FPS = 30;
 export const DUREE = 15.0;
 export const TOTAL = Math.round(DUREE * FPS);
 
-const C = {
+export const C = {
   paper: '#F3F1F4',
   ink: '#07060A',
   mag: '#DE72E8',
   mag2: '#C93FD4',
   violet: '#5B4BF0',
 };
-const D = "'Hanken Grotesk', sans-serif";
-const S = "'Inter', sans-serif";
+export const D = "'Hanken Grotesk', sans-serif";
+export const S = "'Inter', sans-serif";
 
 type Mode = 'slam' | 'type' | 'warp' | 'slide' | 'grow' | 'glitch';
 type Mot = {t: number; txt: string; dark: boolean; mode?: Mode; size?: number; accent?: boolean; y?: number; col?: string};
@@ -48,7 +48,7 @@ const FIN_V1 = 12.3; // arrêt sec de la musique → carton final
 
 // V2 : « Original audio » de souphics (Instagram). Le morceau accélère : coups de 0,8 s → 0,25 s.
 // Coups mesurés (s, après découpe à 1,80 s de l'enregistrement) :
-const K = [0.06, 0.87, 1.71, 2.47, 3.15, 3.7, 4.26, 4.77, 5.24, 5.7, 6.12, 6.51, 6.91, 7.28, 7.63, 8.0, 8.33, 8.65, 8.98, 9.3, 9.56, 9.88, 10.16, 10.44, 10.72, 10.95, 11.23, 11.48, 11.74, 11.97, 12.2];
+export const K = [0.06, 0.87, 1.71, 2.47, 3.15, 3.7, 4.26, 4.77, 5.24, 5.7, 6.12, 6.51, 6.91, 7.28, 7.63, 8.0, 8.33, 8.65, 8.98, 9.3, 9.56, 9.88, 10.16, 10.44, 10.72, 10.95, 11.23, 11.48, 11.74, 11.97, 12.2];
 const MOTS_V2: Mot[] = [
   {t: K[0], txt: 'je', dark: false, size: 200},
   {t: K[1], txt: 'ne', dark: false, size: 200},
@@ -80,7 +80,7 @@ const MOTS_V2: Mot[] = [
   {t: K[29], txt: 'ELZA', dark: true, size: 250, accent: true},
   {t: K[30], txt: 'ELZAK.', dark: true, size: 250, mode: 'glitch', accent: true},
 ];
-const FIN_V2 = 12.46;
+export const FIN_V2 = 12.46;
 
 // V3 : même son, texte pour les régies immobilières romandes.
 const ROUGE = '#F0444C';
@@ -136,7 +136,7 @@ const Txt: React.FC<{txt: string; accent?: boolean; dark: boolean; n?: number; c
   );
 };
 
-const Etoiles: React.FC<{t: number; dark: boolean}> = ({t, dark}) => (
+export const Etoiles: React.FC<{t: number; dark: boolean}> = ({t, dark}) => (
   <AbsoluteFill>
     {Array.from({length: 70}).map((_, i) => {
       const x = random('x' + i) * 1080;
@@ -150,7 +150,7 @@ const Etoiles: React.FC<{t: number; dark: boolean}> = ({t, dark}) => (
   </AbsoluteFill>
 );
 
-const Grain: React.FC = () => (
+export const Grain: React.FC = () => (
   <AbsoluteFill style={{opacity: 0.07, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
     <svg width="100%" height="100%">
       <filter id="g">
@@ -162,7 +162,7 @@ const Grain: React.FC = () => (
 );
 
 /** Repère discret en haut à droite, comme la référence (mais pour ELZAK). */
-const Repere: React.FC<{dark: boolean}> = ({dark}) => (
+export const Repere: React.FC<{dark: boolean}> = ({dark}) => (
   <div style={{position: 'absolute', top: 300, right: 96, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 14}}>
     <Img src={staticFile('elzak/logo/elzak-mark.svg')} style={{width: 54, height: 54, filter: dark ? 'none' : 'brightness(0.9)'}} />
     <div style={{fontFamily: S, fontWeight: 600, fontSize: 22, letterSpacing: '0.12em', color: dark ? 'rgba(255,255,255,0.85)' : 'rgba(7,6,10,0.75)'}}>ELZAK · DEV</div>
@@ -240,7 +240,7 @@ const Filtres: React.FC<{t: number; mots: Mot[]}> = ({t, mots}) => {
 };
 
 /** Carton final : arrêt sec de la musique → logo ELZAK + elzak.ch. */
-const Fin: React.FC<{t: number; fin: number; sous?: string}> = ({t, fin, sous}) => {
+export const Fin: React.FC<{t: number; fin: number; sous?: string}> = ({t, fin, sous}) => {
   const lt = t - fin;
   const flash = Math.max(0, 1 - lt * 6);
   const pm = P(lt * FPS, 0, 14, OUT);
