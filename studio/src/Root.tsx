@@ -4,6 +4,7 @@ import {Elzak2Compositions} from './elzak2/register';
 import {RegiesCompositions} from './regies/register';
 import {DevCompositions} from './dev/register';
 import {SuisseCompositions} from './suisse/register';
+import {TechCompositions} from './tech/register';
 
 // Chaque film enregistre ses formats dans son propre register.tsx.
 // (L'exemple du skill motion-video reste dans src/motion/ comme référence ; il n'est pas enregistré ici.)
@@ -14,5 +15,6 @@ export const Root: React.FC = () => (
     <RegiesCompositions />
     <DevCompositions />
     <SuisseCompositions />
+    <TechCompositions />
   </>
 );
