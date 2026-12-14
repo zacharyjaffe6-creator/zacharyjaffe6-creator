@@ -7,19 +7,19 @@ import {Fonts, P, L, clamp, OUT, INOUT, color} from '../elzak2/fx';
 
 export const FPS = 30;
 export const TOTAL = 30 * FPS;
-const T = (s: number) => Math.round(s * FPS);
+export const T = (s: number) => Math.round(s * FPS);
 /** progression 0→1 entre deux instants en secondes */
-const p = (f: number, a: number, d: number, e = OUT) => P(f, T(a), Math.max(1, T(d)), e);
-const entre = (f: number, a: number, b: number) => f >= T(a) && f < T(b);
+export const p = (f: number, a: number, d: number, e = OUT) => P(f, T(a), Math.max(1, T(d)), e);
+export const entre = (f: number, a: number, b: number) => f >= T(a) && f < T(b);
 
-const VIOLET = color.accent; // #5B4BF0
-const BLEU = '#4468DE';
+export const VIOLET = color.accent; // #5B4BF0
+export const BLEU = '#4468DE';
 const LAV = '#9C92FF';
-const SANS = 'Inter, sans-serif';
+export const SANS = 'Inter, sans-serif';
 
 // ---------------------------------------------------------------- texte
 /** mot qui arrive flou → net, en montant légèrement */
-const Mot: React.FC<{t: number; children: React.ReactNode; col?: string; style?: React.CSSProperties; d?: number; dy?: number}> = ({t, children, col, style, d = 0.28, dy = 26}) => {
+export const Mot: React.FC<{t: number; children: React.ReactNode; col?: string; style?: React.CSSProperties; d?: number; dy?: number}> = ({t, children, col, style, d = 0.28, dy = 26}) => {
   const f = useCurrentFrame();
   const k = p(f, t, d);
   return (
@@ -30,7 +30,7 @@ const Mot: React.FC<{t: number; children: React.ReactNode; col?: string; style?:
 };
 
 /** lettres révélées de gauche à droite, chacune floue → nette */
-const Lettres: React.FC<{t: number; txt: string; d?: number; col?: string | ((i: number, n: number) => string); pas?: number}> = ({t, txt, d = 0.3, col, pas = 0.03}) => {
+export const Lettres: React.FC<{t: number; txt: string; d?: number; col?: string | ((i: number, n: number) => string); pas?: number}> = ({t, txt, d = 0.3, col, pas = 0.03}) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -47,10 +47,10 @@ const Lettres: React.FC<{t: number; txt: string; d?: number; col?: string | ((i:
 };
 
 // ---------------------------------------------------------------- téléphone
-const PW = 500;
-const PH = 1040;
+export const PW = 500;
+export const PH = 1040;
 
-const Tableur: React.FC = () => {
+export const Tableur: React.FC = () => {
   const lignes = [
     ['M. Keller', '4.1', "1'850", 'Payé'], ['Mme Girard', '2.3', "1'420", 'À relancer'], ['M. Roux', '5.2', "2'100", 'Payé'],
     ['M. Keller', '4.1', "1'850", 'Payé'], ['Mme Blanc', '1.4', "1'290", 'En attente'], ['M. Weber', '3.2', "1'980", 'À relancer'],
@@ -86,7 +86,7 @@ const Tableur: React.FC = () => {
   );
 };
 
-const Telephone: React.FC<{rx: number; ry?: number; rz?: number; s?: number; x?: number; y?: number; flou?: number; ombre?: number}> = ({rx, ry = 0, rz = 0, s = 1, x = 0, y = 0, flou = 0, ombre = 1}) => {
+export const Telephone: React.FC<{rx: number; ry?: number; rz?: number; s?: number; x?: number; y?: number; flou?: number; ombre?: number}> = ({rx, ry = 0, rz = 0, s = 1, x = 0, y = 0, flou = 0, ombre = 1}) => {
   const couches = 16;
   return (
     <>
@@ -120,8 +120,8 @@ const Telephone: React.FC<{rx: number; ry?: number; rz?: number; s?: number; x?:
 };
 
 // ---------------------------------------------------------------- notifications
-type N = {nom: string; msg: string; h: string; lueur: string; badge?: string};
-const MAILS: N[] = [
+export type N = {nom: string; msg: string; h: string; lueur: string; badge?: string};
+export const MAILS: N[] = [
   {nom: 'Locataire · Appt 3.2', msg: "Fuite sous l'évier, quelqu'un peut passer ?", h: '08:12', lueur: '#36D57A', badge: '2'},
   {nom: 'M. Keller', msg: 'Re: Re: Décompte de charges', h: '08:15', lueur: '#F5C542', badge: '3'},
   {nom: 'Gérance', msg: 'Quelle version du tableur est la bonne ?', h: '08:21', lueur: '#FF5A5F', badge: '1'},
@@ -134,7 +134,7 @@ const MAILS: N[] = [
 const initiales = (n: string) => n.replace(/^(M\.|Mme)\s/, '').split(/[\s·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const teinte = (n: string) => ['#7C8CFF', '#F59E6B', '#5CC8A8', '#C38BFF', '#FF8FA3', '#6BB6F5'][n.length % 6];
 
-const Notif: React.FC<{n: N; w?: number}> = ({n, w = 620}) => (
+export const Notif: React.FC<{n: N; w?: number}> = ({n, w = 620}) => (
   <div style={{width: w, display: 'flex', alignItems: 'center', gap: 18, padding: '18px 22px', borderRadius: 30, background: 'rgba(255,255,255,0.9)',
     border: `2px solid ${n.lueur}AA`, boxShadow: `0 0 34px ${n.lueur}66, 0 18px 40px rgba(0,0,0,.12)`, fontFamily: SANS}}>
     <div style={{width: 64, height: 64, borderRadius: 32, flex: 'none', background: `linear-gradient(150deg, ${teinte(n.nom)}, #2A2F45)`, color: '#fff',
@@ -152,7 +152,7 @@ const Notif: React.FC<{n: N; w?: number}> = ({n, w = 620}) => (
 );
 
 /** fiche identique recopiée dans trois outils */
-const Fiche: React.FC<{outil: string; teinteBarre: string}> = ({outil, teinteBarre}) => (
+export const Fiche: React.FC<{outil: string; teinteBarre: string}> = ({outil, teinteBarre}) => (
   <div style={{width: 560, borderRadius: 30, overflow: 'hidden', background: 'rgba(255,255,255,0.93)', boxShadow: '0 24px 60px rgba(0,0,0,.16), 0 0 0 2px rgba(255,255,255,.9)', fontFamily: SANS}}>
     <div style={{background: teinteBarre, color: '#fff', padding: '14px 24px', fontWeight: 600, fontSize: 22, display: 'flex', gap: 10, alignItems: 'center'}}>
       <span style={{opacity: 0.6, letterSpacing: 3}}>●●●</span>{outil}
@@ -166,9 +166,9 @@ const Fiche: React.FC<{outil: string; teinteBarre: string}> = ({outil, teinteBar
 );
 
 // ---------------------------------------------------------------- décors
-const FondBlanc: React.FC = () => <AbsoluteFill style={{background: 'radial-gradient(90% 60% at 50% 40%, #FFFFFF 0%, #F2F2F5 100%)'}} />;
+export const FondBlanc: React.FC = () => <AbsoluteFill style={{background: 'radial-gradient(90% 60% at 50% 40%, #FFFFFF 0%, #F2F2F5 100%)'}} />;
 
-const FondClair: React.FC<{t0: number}> = ({t0}) => {
+export const FondClair: React.FC<{t0: number}> = ({t0}) => {
   const f = useCurrentFrame();
   const r = (f - T(t0)) * 0.12;
   return (
@@ -185,7 +185,7 @@ const FondClair: React.FC<{t0: number}> = ({t0}) => {
   );
 };
 
-const FondViolet: React.FC = () => {
+export const FondViolet: React.FC = () => {
   const f = useCurrentFrame();
   const a = f * 0.012;
   return (
@@ -197,7 +197,7 @@ const FondViolet: React.FC = () => {
   );
 };
 
-const Orbe: React.FC<{x: number; y: number; r: number; pulse?: number; anneau?: number}> = ({x, y, r, pulse = 0, anneau = 1}) => {
+export const Orbe: React.FC<{x: number; y: number; r: number; pulse?: number; anneau?: number}> = ({x, y, r, pulse = 0, anneau = 1}) => {
   const f = useCurrentFrame();
   const rot = f * 3;
   return (
@@ -214,7 +214,7 @@ const Orbe: React.FC<{x: number; y: number; r: number; pulse?: number; anneau?: 
   );
 };
 
-const Onde: React.FC<{t0: number; y: number}> = ({t0, y}) => {
+export const Onde: React.FC<{t0: number; y: number}> = ({t0, y}) => {
   const f = useCurrentFrame();
   const k = p(f, t0, 0.4);
   return (
@@ -229,10 +229,10 @@ const Onde: React.FC<{t0: number; y: number}> = ({t0, y}) => {
   );
 };
 
-const Icone: React.FC<{d: string}> = ({d}) => (
+export const Icone: React.FC<{d: string}> = ({d}) => (
   <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
-const ICONES = {
+export const ICONES = {
   fidu: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 20h16',
   regie: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5',
   garage: 'M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1',
