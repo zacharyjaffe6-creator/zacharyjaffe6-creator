@@ -19,3 +19,4 @@ work/dev/qa3/
 work/dev/qa4/
 work/dev/qa4b/
 blender/tests/
+__pycache__/
