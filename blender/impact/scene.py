@@ -1,5 +1,5 @@
 import bpy, math, sys, os
-argv=sys.argv[sys.argv.index('--')+1:]; quoi=argv[0]; out=argv[1]
+argv=sys.argv[sys.argv.index('--')+1:]; quoi=argv[0]; out=argv[1]; sombre=len(argv)>2 and argv[2]=='sombre'
 D=os.path.dirname(os.path.abspath(__file__))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.samples=192; sc.cycles.use_denoising=True
@@ -70,4 +70,16 @@ else:
     lum('bas',(0,-0.6,-0.6),6,0.8,(math.radians(-120),0,0))
     cam.location=(0,-1.2,0.08); cam.rotation_euler=(math.radians(88),0,0); cam.data.lens=100
     sc.render.resolution_x=1200; sc.render.resolution_y=500
+if sombre:
+    bg.inputs[0].default_value=(0.01,0.01,0.012,1); bg.inputs[1].default_value=1.0
+    for o in list(sc.objects):
+        if o.type=='LIGHT': bpy.data.objects.remove(o)
+    k=1.0 if quoi=='canette' else 0.12
+    lum('strip_g',(-2.2*k*(1 if quoi=='canette' else 8),0.6*k*8 if quoi!='canette' else 0.6,1.0*(1 if quoi=='canette' else 0.15)),900*k*k*(1 if quoi=='canette' else 25),0.25*(1 if quoi=='canette' else 0.2),(0,math.radians(-80),math.radians(10)))
+    lum('strip_d',(2.2*k*(1 if quoi=='canette' else 8),0.6*k*8 if quoi!='canette' else 0.6,1.0*(1 if quoi=='canette' else 0.15)),1100*k*k*(1 if quoi=='canette' else 25),0.25*(1 if quoi=='canette' else 0.2),(0,math.radians(80),math.radians(-10)))
+    lum('haut',(0,-1.0*(1 if quoi=='canette' else 0.15),3.0*(1 if quoi=='canette' else 0.25)),260*(1 if quoi=='canette' else 0.4),2.0*(1 if quoi=='canette' else 0.3),(math.radians(20),0,0))
+    for l in sc.objects:
+        if l.type=='LIGHT' and l.name.startswith('strip'):
+            l.data.shape='RECTANGLE'; l.data.size=0.12 if quoi=='canette' else 0.03; l.data.size_y=3.0 if quoi=='canette' else 0.4
+            l.data.color=(1.0,0.86,0.72) if l.name=='strip_d' else (0.75,0.8,1.0)
 sc.render.filepath=out; bpy.ops.render.render(write_still=True)
