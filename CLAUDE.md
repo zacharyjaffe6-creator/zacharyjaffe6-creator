@@ -308,6 +308,12 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   « exemple » gardé. Verdict sur les 6 styleframes V3 : message reçu avec le gabarit non rempli → question reposée,
   animatic NON lancée.
 
+- **15.12.2026 (11)** — **Styleframes V3 VALIDÉES** (« Je valide les 6 »). Film complet fait : `studio/src/outil/Film.tsx`
+  (comps Outil-Film = son + flou de mouvement, Outil-Film-Brouillon = sans), 1050 images à 60 i/s, calé sur la carte des
+  temps. Son : `work/glovo/sfx/mix_outil.py` → `studio/public/outil/mix.wav` (53 sons placés, riser 13,95–14,80, silence,
+  hit 15,18) + `cues_outil.json`. QA : `work/glovo/qa_outil.py` (dossier qa/ hors git). Livrables : `work/glovo/final/`
+  (MP4 CRF 17, couverture, description + 1er commentaire, rapport QA). EN ATTENTE du retour de Zachary.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
