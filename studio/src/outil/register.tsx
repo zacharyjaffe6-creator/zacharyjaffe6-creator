@@ -1,6 +1,8 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {TestBarre, DUREE_TEST} from './TestBarre';
+import {O3Logo, O3Barre, O3Liste, O3Devis, O3Fin} from './Styleframes3';
+import {O3Carte} from './CarteOSM';
 import {O2Logo, O2Barre, O2Liste, O2Devis, O2Carte, O2Fin} from './Styleframes2';
 import {OSF1Logo, OSF2Barre, OSF3Liste, OSF4Devis, OSF5Carte, OSF6Fin} from './Styleframes';
 
@@ -20,6 +22,13 @@ export const OutilCompositions: React.FC = () => (
     <Still id="O2-SF4-Devis" component={O2Devis} width={1080} height={1920} />
     <Still id="O2-SF5-Carte" component={O2Carte} width={1080} height={1920} />
     <Still id="O2-SF6-Fin" component={O2Fin} width={1080} height={1920} />
+    {/* V3 : vrais assets */}
+    <Still id="O3-SF1-Logo" component={O3Logo} width={1080} height={1920} />
+    <Still id="O3-SF2-Barre" component={O3Barre} width={1080} height={1920} />
+    <Still id="O3-SF3-Liste" component={O3Liste} width={1080} height={1920} />
+    <Still id="O3-SF4-Devis" component={O3Devis} width={1080} height={1920} />
+    <Still id="O3-SF5-Carte" component={O3Carte} width={1080} height={1920} />
+    <Still id="O3-SF6-Fin" component={O3Fin} width={1080} height={1920} />
     {/* test de mouvement : barre de recherche (réf. 2,00 → 5,00 s) */}
     <Composition id="O-Test-Barre" component={TestBarre} durationInFrames={DUREE_TEST} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
     <Composition id="O-Test-Barre-Brouillon" component={TestBarre} durationInFrames={DUREE_TEST} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />

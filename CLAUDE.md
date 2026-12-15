@@ -238,6 +238,34 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   (`public/outil/captures/` : accueil, /super-agent, /devis, réalisations crm-garage [données fictives indiquées sur la
   page], nordlys, agrumi, verge, pouterby). Bruts : `work/glovo/elzak-site/` (hors git).
 
+- **Verdict test de mouvement : VALIDÉ** (easing, caméra, flou, sons). Décisions : on garde ses vraies captures, la
+  règle « pas de logos tiers » reste ; frappe trop rapide → phrase plus courte à frapper (proposition de Zachary :
+  « Un site ? Un CRM ? Un agent IA ? »). Agrumi / Verge / Pouterby / Nordlys : réponse non tranchée dans son message
+  (gabarit laissé tel quel) → par prudence marqués « exemple » / « démo ».
+- **Styleframes V3 (vrais assets)** — `outil/Styleframes3.tsx` + `outil/CarteOSM.tsx`, stills O3-SF*, images
+  `work/glovo/styleframes-v3/`, comparaisons `work/glovo/comparaison-v3/` (hors git). Assets et sources :
+  1. Logo : dessin réel du robot d'elzak.ch (SVG du site, data-URI de l'en-tête ; même tracé) en version monochrome
+     (règle signature sombre). Le logo du site est en dégradé bleu/violet/rose : non utilisé en couleur.
+  2. Barre : barre type recherche Google/iOS (blanche, ombre 0 1px 6px, curseur, suggestions). Autour, vraies captures
+     Playwright 15.12.2026 : elzak.ch (accueil), /super-agent, /devis, démo CRM garage, captures produit du site
+     /captures/sa-supervision-1200.webp et sa-taches-1200.webp (marquées « démo » ; le site les indique « Prototype de
+     démonstration, données fictives »).
+  3. Liste : chaque ligne = vraie capture de la page de service correspondante d'elzak.ch (/creation-site-internet,
+     /outils-sur-mesure-entreprise, /crm-sur-mesure, /automatisation-entreprise, /assistant-ia-entreprise) + son URL réelle.
+  4. Devis : document A4 type PDF (en-tête ELZAK, Sion, elzak.ch, support@elzak.ch — coordonnées publiques du site),
+     3 prestations formulées d'après les pages de services, AUCUN prix, tampon « DONNÉES D'EXEMPLE », « N° exemple ·
+     Client : ton entreprise », « Réponse sous 24 heures en semaine » (phrase du site).
+  5. Carte : vraies données OpenStreetMap (© OpenStreetMap contributors, ODbL) lues sur le miroir officiel Overture Maps
+     (s3 overturemaps-us-west-2, release 2026-11-18.0, lecture pyarrow) : 38 325 tronçons de routes, 4 037 surfaces /
+     cours d'eau, 24 localités. Trajet = plus court chemin réel sur le réseau autoroutier (networkx) Genève → Lausanne →
+     Montreux → Martigny → Sion. Rendu vectoriel maison style clair (tuiles OSM/CARTO bloquées par le réseau ; CARTO
+     demande en plus une licence pour l'usage commercial). Scripts : `work/glovo/osm/extrait3.py`, `construit_carte.py`
+     → `studio/public/outil/carte.json`. Attribution affichée dans l'image.
+  6. Fin : identique à la V2 (aucun asset externe).
+  Photos libres de droits : aucune scène n'en demande pour l'instant (tout est capture réelle ou donnée réelle).
+  Écarts restants vs référence : vignettes de la liste petites (196 px) et toutes violettes (pages du site dans la même
+  charte) ; la carte n'a pas de couverture du sol (forêts, relief) comme Google Maps ; la fin reste typographique.
+
 ---
 
 # Journal de bord
@@ -271,6 +299,9 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 
 - **15.12.2026 (8)** — V2 refusée → V3 avec vrais assets. Test de mouvement 3 s livré
   (`work/glovo/test-mouvement/`). EN ATTENTE du verdict sur le mouvement avant les styleframes V3.
+
+- **15.12.2026 (9)** — Test de mouvement VALIDÉ. Styleframes V3 (vrais assets) faites et envoyées côte à côte.
+  EN ATTENTE du verdict sur les 6 avant toute animation.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
