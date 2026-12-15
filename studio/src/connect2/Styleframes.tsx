@@ -16,7 +16,7 @@ const Cadre: React.FC<{children: React.ReactNode; lumiere?: number}> = ({childre
   </Fonts>
 );
 
-const phrase = (size: number): React.CSSProperties => ({
+export const phrase = (size: number): React.CSSProperties => ({
   fontFamily: DISPLAY,
   fontWeight: 600,
   fontSize: size,
@@ -115,7 +115,7 @@ export const SFChaos: React.FC = () => (
 );
 
 /* ------------------------------------------------------------------ 3. PRODUIT */
-const Compteur: React.FC<{n: string; label: string}> = ({n, label}) => (
+export const Compteur: React.FC<{n: string; label: string}> = ({n, label}) => (
   <div style={{flex: 1, background: C.surface2, border: `1.5px solid ${C.ligne}`, borderRadius: 24, padding: '22px 24px'}}>
     <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 96, lineHeight: 1, color: C.blanc, fontVariantNumeric: 'tabular-nums', letterSpacing: -3}}>{n}</div>
     <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 30, color: C.gris, marginTop: 10, lineHeight: 1.15}}>{label}</div>
@@ -155,7 +155,7 @@ const LigneDevis: React.FC<{num: string; client: string; etat: 'ok' | 'attente' 
   </div>
 );
 
-const Notif: React.FC<{texte: string; detail: string; icone: string; style?: React.CSSProperties}> = ({texte, detail, icone, style}) => (
+export const Notif: React.FC<{texte: string; detail: string; icone: string; style?: React.CSSProperties}> = ({texte, detail, icone, style}) => (
   <div
     style={{
       display: 'flex',

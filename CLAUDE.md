@@ -116,6 +116,10 @@ Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P
   texte fantôme = effet « brouillard ») → phrase en haut sur le noir, chaos qui déborde en dessous ; 6 recadré ; pointeur
   sur « Accepté » ; écran produit incliné légèrement. EN ATTENTE du verdict de Zachary (« je la posterais telle quelle ? »).
   Après validation seulement : animatic 60 i/s, 4 sons ElevenLabs, QA image par image, rendu final CRF 16–18.
+- **15.12.2026 (3)** — **Verdict de Zachary : les 4 styleframes sont VALIDÉES** (« je valide les 4 styleframes »).
+  Feu vert : animatic complète, 4 sons ElevenLabs, QA image par image, rendu final 1080x1920 60 i/s CRF 16–18.
+  Livrables demandés : MP4 final, couverture JPG, description Instagram + hashtags locaux + 1er commentaire à épingler,
+  rapport QA.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
