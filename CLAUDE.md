@@ -87,7 +87,10 @@ V1 = `studio/src/connect/Film.tsx` (comps Connect / Connect-Son), conservée. V2
   l'écran se rétracte en carte de fin.
 - Storyboard détaillé : voir la section ci-dessous (à valider).
 
-## Storyboard V2 (proposé le 15.12.2026 — EN ATTENTE DE VALIDATION)
+## Storyboard V2 (VALIDÉ le 15.12.2026)
+Précisions validées : violet seul accent ; robot petit monochrome en haut à gauche à côté de « ELZAK » ;
+« Données d'exemple » lisible sur téléphone (≥ 32 px) et compteurs/notifications marqués « exemple » ;
+à la fin, « PME du Valais et de Suisse romande » sous elzak.ch.
 Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P = pop.
 | # | Temps | Image | Son |
 |---|---|---|---|
@@ -108,6 +111,11 @@ Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P
   Installation : skills Remotion officielles, cinetic, motion-design (LottieFiles), GSAP, plugin remotion@remotion.
   ElevenLabs joignable via le proxy (HTTP 200). Analyse V1 + référence écrites ci-dessus. Storyboard V2 proposé.
   Prochaine étape : validation du storyboard, puis 4 styleframes (hook, chaos, écran produit, fin).
+- **15.12.2026 (2)** — Storyboard validé. Styleframes faites : `studio/src/connect2/{ui,Styleframes,register}.tsx`
+  (Stills C2-SF1…4), images dans `work/connect2/styleframes/`. Autocritique : chaos v1 refaite (phrase posée sur du
+  texte fantôme = effet « brouillard ») → phrase en haut sur le noir, chaos qui déborde en dessous ; 6 recadré ; pointeur
+  sur « Accepté » ; écran produit incliné légèrement. EN ATTENTE du verdict de Zachary (« je la posterais telle quelle ? »).
+  Après validation seulement : animatic 60 i/s, 4 sons ElevenLabs, QA image par image, rendu final CRF 16–18.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
