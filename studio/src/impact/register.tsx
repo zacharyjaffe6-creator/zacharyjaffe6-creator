@@ -5,6 +5,7 @@ import {ImpactFilm2, TOTAL as TOTAL2} from './Film2';
 import {ImpactFilm3, TOTAL as TOTAL3} from './Film3';
 import {ImpactFilm4} from './Film4';
 import {ImpactFilm5} from './Film5';
+import {ImpactFilm6} from './Film6';
 
 // Impact : version à publier (voix + effets, sans musique : « Let Him Cook » s'ajoute dans Instagram, démarré à 0:00).
 // Impact-Musique : copie de contrôle avec la musique.
@@ -23,5 +24,8 @@ export const ImpactCompositions: React.FC = () => (
     {/* V5 : mêmes trajets que la V4, animations internes « interface premium ». */}
     <Composition id="Impact-V5" component={ImpactFilm5} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: false}} />
     <Composition id="Impact-V5-Musique" component={ImpactFilm5} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: true}} />
+    {/* V6 : fond sobre, balle qui avance, son recréé d'après la référence, parcours de drone entre des scènes qui montrent une action. */}
+    <Composition id="Impact-V6" component={ImpactFilm6} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: false}} />
+    <Composition id="Impact-V6-Musique" component={ImpactFilm6} durationInFrames={TOTAL3} fps={FPS} width={1080} height={1920} defaultProps={{musique: true}} />
   </>
 );
