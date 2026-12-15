@@ -225,6 +225,19 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   6. Fin : fond blanc, signature robot encre en haut à gauche, « Commente » 168 px, « DEVIS » 350 px violet plein.
      Écart : la carte finale de la réf. est gris foncé (carte du créateur) ; on garde le blanc de la pub (12,90 s).
 
+- **V2 refusée** (« tout est redessiné, donc tout fait copie »). Exigence V3 : vrais assets (vraie carte OSM/CARTO avec
+  attribution, vraie barre type Google/iOS avec suggestions, vraies captures elzak.ch, vrai devis type PDF, vraies photos
+  libres de droits), niveau Apple / Linear / Raycast / Arc / Stripe. Ordre imposé : **test de mouvement 3 s d'abord**,
+  puis styleframes V3 (source de chaque asset notée), animatic, QA, final.
+- **Test de mouvement** (`outil/TestBarre.tsx`, comp O-Test-Barre, réf. 2,00 → 5,00 s, 180 images) : logo → barre (W 2,55),
+  captures réelles qui surgissent (p 2,66 / 2,80), gros plan caméra ×1,9 qui suit la frappe (W 2,97, p 3,15/3,42/3,57),
+  clic (P 3,72), retour large + suggestions qui descendent posées sur I 4,12, la barre se replie en « Choisis ton outil »
+  (W 4,63). Flou de mouvement réel : @remotion/motion-blur (CameraMotionBlur, 10 échantillons, 180°).
+  Son : `work/glovo/sfx/mix_test_barre.py` → `public/outil/test-barre.wav` (4 sons ElevenLabs de Connect V2 réutilisés).
+- **Assets réels utilisés** : captures Playwright 1440x900 @2x du site public elzak.ch, faites le 15.12.2026
+  (`public/outil/captures/` : accueil, /super-agent, /devis, réalisations crm-garage [données fictives indiquées sur la
+  page], nordlys, agrumi, verge, pouterby). Bruts : `work/glovo/elzak-site/` (hors git).
+
 ---
 
 # Journal de bord
@@ -255,6 +268,9 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 - **15.12.2026 (7)** — **Styleframes V1 REFUSÉES** (fond noir = « motion mal fait »). Nouvelle direction : lumière de
   la référence. Styleframes V2 faites (O2-SF1…6), comparées côte à côte à la référence, écarts notés ci-dessus.
   Animatic INTERDITE tant que les 6 ne sont pas validées. EN ATTENTE du verdict.
+
+- **15.12.2026 (8)** — V2 refusée → V3 avec vrais assets. Test de mouvement 3 s livré
+  (`work/glovo/test-mouvement/`). EN ATTENTE du verdict sur le mouvement avant les styleframes V3.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
