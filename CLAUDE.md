@@ -106,6 +106,99 @@ Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P
 
 ---
 
+# Projet en cours : « Choisis ton outil » — adaptation ELZAK de la pub Glovo (kreatively.ke)
+
+Référence : `references/reference-kreatively.mp4` (hors git, vidéo d'un tiers) — 1080x608 (16:9 !), 30 i/s, 18,8 s.
+Analyses : `work/glovo/ana/` (hors git). Notre version : 9:16 1080x1920, 60 i/s, 17,5 s = 1050 images, mêmes timings.
+La pub s'arrête à 14,0 s ; 14,0–14,8 = « made by » du créateur ; 14,8+ = sa carte Instagram (hit à 15,18 s).
+
+## Analyse du son de la référence
+- Piste = **voix off anglaise** (« Introducing Glovo… order anything », 0,0–14,3 s) + lit musical (~108 BPM) + bruitages.
+  On ne reprend ni la voix, ni la musique, ni leurs fichiers : seulement les **instants** des bruitages, rejoués avec nos
+  4 sons ElevenLabs.
+- La voix masque l'analyse par attaques seules → méthode : (1) attaques et bandes de fréquence (librosa), (2) transitoires
+  au-dessus de 14 kHz (la voix/musique est coupée vers 14 kHz par la compression, les bruitages ajoutés dépassent),
+  (3) énergie de mouvement image par image de la vidéo. Un bruitage = un pic sonore qui tombe sur un événement visuel.
+- Grands repères : impact grave le plus fort de la pub à 1,16 s (logo) ; whoosh le plus fort à 7,30 s (rayures) ;
+  vrai silence 14,85–15,15 s ; hit final 15,18 s (le plus fort de toute la piste).
+
+## Carte des temps (référence = notre version, à l'image près, 60 i/s)
+W = whoosh · I = impact grave · R = riser · P = pop (gain faible si « p »)
+| t (s) | image | son | ce qui se passe dans la référence |
+|---|---|---|---|
+| 0,11 · 0,27 · 0,43 · 0,56 | 7 · 16 · 26 · 33 | p ×4 | « Introducing » : lettres qui apparaissent dans le désordre |
+| 0,95 | 57 | W | « Introducing » sort en flou de mouvement horizontal |
+| 1,16 | 70 | I | le carré du logo apparaît d'un coup |
+| 1,39 | 83 | p | onde lumineuse autour du logo |
+| 1,60 | 96 | P | le pictogramme du logo « claque » |
+| 1,85 | 111 | W court | le nom sort de derrière le logo (flou) |
+| 2,08 | 125 | p | le logo complet se pose |
+| 2,55 | 153 | W | le logo s'étire en barre de recherche |
+| 2,66 · 2,80 | 160 · 168 | p ×2 | les icônes apparaissent autour |
+| 2,97 | 178 | W | coupe : gros plan dans la barre |
+| 3,15 · 3,42 · 3,57 | 189 · 205 · 214 | p ×3 | frappe dans la barre |
+| 3,72 | 223 | P | le curseur clique la loupe |
+| 4,12 | 247 | I | retour plan large, phrase complète |
+| 4,63 | 278 | W fort | la barre se replie en carte |
+| 5,00 · 5,13 · 5,23 · 5,39 | 300 · 308 · 314 · 323 | p ×4 | la liste se remplit ligne par ligne |
+| 5,90 · 6,07 · 6,17 | 354 · 364 · 370 | P ×3 | la sélection descend d'une ligne à chaque fois |
+| 6,35 | 381 | I | coupe : carte en gros plan inclinée + texte à gauche |
+| 6,60 · 7,00 | 396 · 420 | p ×2 | mots du texte de gauche |
+| 7,30 | 438 | W très fort | balayage de rayures diagonales |
+| 7,60 · 7,95 | 456 · 477 | P ×2 | la carte panier apparaît puis devient nette |
+| 8,55 | 513 | P | clic sur le bouton |
+| 8,70 · 8,77 | 522 · 526 | W + I | éclats sombres qui passent devant la caméra |
+| 8,95 | 537 | W | tout se replie |
+| 9,15 · 9,22 · 9,31 | 549 · 553 · 559 | P ×3 | les épingles tombent |
+| 9,67 · 9,92 · 10,17 · 10,34 | 580 · 595 · 610 · 620 | p ×4 | frappe de l'adresse |
+| 10,25 · 10,52 | 615 · 631 | P ×2 | les épingles changent de couleur |
+| 10,85 | 651 | W | épingles et barre disparaissent |
+| 11,13 | 668 | I | carte + grand texte (la caméra recule) |
+| 11,99 | 719 | P | le texte se pose |
+| 12,40 | 744 | W | fondu vers le logo final |
+| 12,66 | 760 | P | le pictogramme du logo final claque |
+| 13,95 → 14,80 | 837 → 888 | R | (réf. : « made by ») → chez nous : montée vers la fin |
+| 14,80 → 15,18 | 888 → 911 | silence | vrai silence dans la référence |
+| 15,18 | 911 | I fort (hit) | carte de fin (chez nous : « Commente DEVIS ») |
+
+## Scènes de la référence et mouvement exact (30 i/s, observé image par image)
+1. **0,00–1,07 Introducing** — texte centré, lettres en ordre aléatoire avec flou (0,1–0,5), légère poussée (+5 %),
+   sortie 0,85–1,07 : flou de mouvement horizontal + agrandissement ×1,6 + disparition. Halo jaune en bas qui respire.
+2. **1,10–2,45 Logo qui se construit** — carré arrondi plein en 2 images (1,10), pictogramme 1,20, onde 1,30–1,45,
+   « claque » du picto 1,5–1,6, nom qui glisse de derrière le logo avec flou 1,70–2,00, le groupe se recentre, pose 2,2.
+3. **2,45–4,60 Barre de recherche** — le logo s'étire ×3 en largeur (flou) et devient une barre sombre (2,5–2,6), elle
+   s'allonge, icônes illustrées qui surgissent (2,6–2,8), frappe ; 2,97 coupe sur gros plan ×3,5 qui suit le texte
+   (panoramique flou) ; curseur main 3,7, clic loupe ; 4,03 retour large, halo jaune, icônes qui flottent.
+4. **4,60–7,10 Liste des magasins** — barre + icônes aspirées en une carte sombre (flou fort, 4,6–4,75), grand disque
+   jaune derrière ; titre + 5 lignes qui arrivent une par une (0,1 s d'écart) ; bouton jaune ; la sélection descend
+   (~0,2 s par ligne) ; 6,27 coupe : carte géante inclinée en 3D à droite, texte à gauche mot par mot, défilement vertical.
+5. **7,10–8,95 Panier** — rayures diagonales noires en flou de mouvement (7,1–7,35), carte floue dans un disque, mise
+   au point 7,5–7,9, curseur et clic sur le bouton 8,55, éclats sombres au premier plan 8,4–8,95.
+6. **8,95–10,85 Adresse** — épingles qui tombent avec flou (9,0–9,2), barre d'adresse qui s'ouvre du centre (9,2–9,4),
+   frappe 9,9–10,7, épingles rouge → orange → jaune, tout rétrécit et disparaît 10,7–10,85.
+7. **10,85–12,35 Carte** — carte avec trajet, texte géant, la caméra recule en continu ×3,5 → ×1 (flou de mouvement),
+   mot accentué, petites cartes « 12 min », fondu blanc 12,0–12,35.
+8. **12,35–13,95 Logo final** — nom géant flou qui rétrécit et devient net (12,4–12,6), picto qui claque 12,65, tenue.
+9. **13,95–18,8 Créateur** — « made by », coupes, carte Instagram, hit 15,18 (non repris : remplacé par notre fin).
+
+## Storyboard ELZAK (PROPOSÉ — en attente de validation)
+Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken Grotesk énorme, icônes au trait gris/blanc.
+| # | Temps | ELZAK |
+|---|---|---|
+| 1 | 0,00–1,07 | « Voici » géant (≈ 300 px), lettres dans le désordre, sortie en flou horizontal |
+| 2 | 1,10–2,45 | Logo robot monochrome : tuile sombre (I 1,16), robot tracé, onde violette discrète, antenne qui s'allume violet (P 1,60), « ELZAK » glisse de derrière. Signature (robot 170 px), jamais mascotte |
+| 3 | 2,45–4,60 | Le logo s'étire en barre : « De quoi ton entreprise a besoin ? » ; icônes métier au trait autour (site, clients, factures, planning, automatisation, agent IA) ; gros plan 2,97 ; clic 3,72 ; plan large 4,12 |
+| 4 | 4,60–7,10 | Carte « Choisis ton outil » : Site web, Logiciel sur mesure, CRM, Automatisation, Agent IA ; sélection violette qui descend ; 6,35 carte inclinée + « Sur mesure, conçu à Sion » mot par mot |
+| 5 | 7,10–8,95 | Rayures ; carte « Votre devis ELZAK » + « Données d'exemple » (32 px) ; clic « Demander mon devis » 8,55 ; éclats sombres |
+| 6 | 8,95–10,85 | Épingles qui tombent ; « Où est ton entreprise ? » → « Sion, Valais » ; épingles grises → violettes |
+| 7 | 10,85–12,35 | Carte stylisée de Suisse romande (Léman, Rhône, Genève → Sion), trajet violet, « Pour les PME du Valais et de Suisse romande » géant, la caméra recule |
+| 8 | 12,35–13,95 | Logo ELZAK (robot + nom) : flou géant → net, antenne violette 12,66 |
+| 9 | 13,95–14,80 | Le logo glisse en signature en haut à gauche ; riser |
+| 10 | 14,80–15,18 | Presque immobile, silence |
+| 11 | 15,18–17,50 | HIT : « Commente DEVIS », puis elzak.ch, PME du Valais et de Suisse romande, @zachary.cmj · Sion, Valais |
+
+---
+
 # Journal de bord
 - **15.12.2026** — Connect V1 livrée (20 s, son de la référence). Zachary demande une V2 niveau studio.
   Installation : skills Remotion officielles, cinetic, motion-design (LottieFiles), GSAP, plugin remotion@remotion.
@@ -125,6 +218,9 @@ Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P
   `work/connect2/sfx/mix.py` → `studio/public/connect2/mix.wav`. QA (`work/connect2/qa_final.py`) conforme : 0 écrêtage,
   impacts à 0,06 image près, 0 image figée, zones de sécurité OK. Livrables dans `work/connect2/final/` : MP4 CRF 17,
   couverture JPG, description Instagram + 1er commentaire, rapport QA. EN ATTENTE du retour de Zachary.
+- **15.12.2026 (5)** — Nouveau projet « Choisis ton outil » (adaptation pub Glovo / kreatively.ke). Analyse son
+  (voix off + musique + bruitages ; méthode >14 kHz + mouvement image par image) et analyse image par image faites ;
+  carte des temps + storyboard proposés ci-dessus. EN ATTENTE de validation. Connect V2 : livré, retour de Zachary attendu.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
