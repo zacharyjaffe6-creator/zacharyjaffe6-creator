@@ -202,11 +202,11 @@ const PhraseChaos: React.FC<{t: number}> = ({t}) => {
     <>
       <AbsoluteFill style={{opacity: voile, background: 'linear-gradient(180deg, rgba(7,7,10,1) 0%, rgba(7,7,10,0.96) 26%, rgba(7,7,10,0) 36%)'}} />
       <div style={{position: 'absolute', left: 76, top: 270}}>
-        <Masque t={t} debut={3.2} sortie={T.morph - 0.02} style={phrase(150)}>
+        <Masque t={t} debut={3.2} sortie={T.morph - 0.12} style={phrase(150)}>
           Et tu recopies
         </Masque>
         <div style={{height: 8}} />
-        <Masque t={t} debut={3.3} sortie={T.morph + 0.03} style={phrase(150)}>
+        <Masque t={t} debut={3.3} sortie={T.morph - 0.08} style={phrase(150)}>
           tout<span style={{color: C.violet}}>.</span>
         </Masque>
       </div>
@@ -287,7 +287,8 @@ const Produit: React.FC<{t: number}> = ({t}) => {
   const oy = keys(t, [[6.35, 820], [7.0, 830], [7.95, 900]]);
   const recul = p(t, T.recul, 0.45, IO);
   const retrait = p(t, T.retrait, 0.9, IN);
-  const sc = camS * L(1, 0.86, recul) * L(1, 0.42, retrait);
+  const creep = 1 + 0.06 * p(t, 4.95, 4.6, [0.3, 0.15, 0.7, 0.85]);
+  const sc = camS * creep * L(1, 0.86, recul) * L(1, 0.42, retrait);
   const rx = L(0, 10, recul) + retrait * 8;
   const ty = -retrait * 180;
   const lumiere = L(1, 0.38, recul);
@@ -435,7 +436,7 @@ const Produit: React.FC<{t: number}> = ({t}) => {
 const PhraseTourne: React.FC<{t: number}> = ({t}) => {
   if (t < 9.25 || t > 10.5) return null;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center'}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', transform: `scale(${1 + 0.06 * p(t, 9.36, 0.9, [0.3, 0.2, 0.6, 1])})`}}>
       <Masque t={t} debut={9.36} sortie={T.retrait} style={{...phrase(150), textAlign: 'center'}}>
         Ça tourne
       </Masque>

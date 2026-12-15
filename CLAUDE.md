@@ -120,6 +120,11 @@ Durée 13,5 s = 810 images à 60 i/s. W = whoosh, I = impact grave, R = riser, P
   Feu vert : animatic complète, 4 sons ElevenLabs, QA image par image, rendu final 1080x1920 60 i/s CRF 16–18.
   Livrables demandés : MP4 final, couverture JPG, description Instagram + hashtags locaux + 1er commentaire à épingler,
   rapport QA.
+- **15.12.2026 (4)** — Animatic → final livré : `studio/src/connect2/Film.tsx` (comps ConnectV2 / ConnectV2-Muet, 60 i/s,
+  810 images). Sons : 4 ElevenLabs (`work/connect2/sfx/sfx_*.wav`, flux pcm_48000 = stéréo !), mix par
+  `work/connect2/sfx/mix.py` → `studio/public/connect2/mix.wav`. QA (`work/connect2/qa_final.py`) conforme : 0 écrêtage,
+  impacts à 0,06 image près, 0 image figée, zones de sécurité OK. Livrables dans `work/connect2/final/` : MP4 CRF 17,
+  couverture JPG, description Instagram + 1er commentaire, rapport QA. EN ATTENTE du retour de Zachary.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
