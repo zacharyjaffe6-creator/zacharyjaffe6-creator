@@ -199,6 +199,32 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 | 10 | 14,80–15,18 | Presque immobile, silence |
 | 11 | 15,18–17,50 | HIT : « Commente DEVIS », puis elzak.ch, PME du Valais et de Suisse romande, @zachary.cmj · Sion, Valais |
 
+## Styleframes « Choisis ton outil »
+- **V1 (fond noir, `outil/Styleframes.tsx`, stills O-SF*) : REFUSÉES** (« motion mal fait, pas designer » : noir vide,
+  cartes petites et plates, icônes minuscules, lueur violette amateur, carte illisible).
+- **Nouvelle direction imposée** : lumière de la référence. Fond blanc #FDFBFC, objets à 85–90 % de la largeur,
+  perspective légère, ombres douces en couches, matière (verre, carte premium), typo énorme, icônes grandes à
+  plusieurs profondeurs avec flou réaliste, aucune lueur ni effet absent de la référence. Violet = accent, robot = signature.
+- Méthode : image de référence extraite par scène (`work/glovo/ref-frames/`, hors git), comparaison côte à côte
+  (`work/glovo/comparaison/`, hors git), écarts notés ici et corrigés avant envoi.
+- **V2 (`outil/Styleframes2.tsx`, stills O2-SF*, images `work/glovo/styleframes-v2/`)** — écart restant / corrigé :
+  1. Logo (réf. 2,25 s) : tuile anthracite brillante + robot blanc, antenne violette, ELZAK encre, bloc = 82 % de la
+     largeur. Corrigé : plus de halo ni d'anneau. Écart : la réf. a un logo couleur ; le nôtre reste sombre (règle Zachary).
+  2. Barre (réf. 4,30 s) : barre anthracite 980 px (91 %), lavis lavande très pâle (transposition du lavis jaune de la
+     réf.), 6 icônes-objets 3D (176–320 px), 2 floutées (profondeur). Écart : la réf. a des illustrations couleur ;
+     nous avons des tuiles blanches au trait (pas d'illustrations d'un tiers, accent unique).
+  3. Liste (réf. 5,95 s) : carte sombre 940 px (87 %) comme la réf., disque pâle derrière, logos sur tuiles blanches,
+     texte 56 px, ligne choisie violette, perspective −5°/4°. Écart : titre blanc (le violet sur sombre se lit mal).
+  4. Devis (réf. 8,55 s) : carte verre clair 950 px, lignes blanches, vignettes anthracite, aucun prix, « Données
+     d'exemple » 34 px, curseur sur le bouton. Corrigé : éclats sombres d'abord nets (flou coupé par clip-path) →
+     flou appliqué après découpe + copies décalées = flou de mouvement comme la réf.
+  5. Carte (réf. 11,70 s) : vraie carte claire (terre, Léman bleu-gris, Rhône, routes blanches), trajet violet épais
+     Genève → Lausanne → Montreux → Martigny → Sion, étiquette « Sion, Valais » en carte blanche (comme « 12 min »),
+     texte 128 px. Corrigé : un aplat « montagnes » à bord dur faisait tache → retiré. Écart : moins de détail qu'une
+     vraie carte (pas de noms de quartiers, pas de relief).
+  6. Fin : fond blanc, signature robot encre en haut à gauche, « Commente » 168 px, « DEVIS » 350 px violet plein.
+     Écart : la carte finale de la réf. est gris foncé (carte du créateur) ; on garde le blanc de la pub (12,90 s).
+
 ---
 
 # Journal de bord
@@ -225,6 +251,10 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   carte des temps + storyboard proposés ci-dessus. EN ATTENTE de validation. Connect V2 : livré, retour de Zachary attendu.
 - **15.12.2026 (6)** — **Verdict : storyboard + carte des temps VALIDÉS.** Frappe gardée, devis sans prix.
   Styleframes demandées (logo, barre, liste, devis, carte, fin) : code `studio/src/outil/`, images `work/glovo/styleframes/`.
+
+- **15.12.2026 (7)** — **Styleframes V1 REFUSÉES** (fond noir = « motion mal fait »). Nouvelle direction : lumière de
+  la référence. Styleframes V2 faites (O2-SF1…6), comparées côte à côte à la référence, écarts notés ci-dessus.
+  Animatic INTERDITE tant que les 6 ne sont pas validées. EN ATTENTE du verdict.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.

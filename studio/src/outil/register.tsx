@@ -1,5 +1,6 @@
 import React from 'react';
 import {Still} from 'remotion';
+import {O2Logo, O2Barre, O2Liste, O2Devis, O2Carte, O2Fin} from './Styleframes2';
 import {OSF1Logo, OSF2Barre, OSF3Liste, OSF4Devis, OSF5Carte, OSF6Fin} from './Styleframes';
 
 // « Choisis ton outil » (adaptation pub Glovo / kreatively.ke) : styleframes.
@@ -11,5 +12,12 @@ export const OutilCompositions: React.FC = () => (
     <Still id="O-SF4-Devis" component={OSF4Devis} width={1080} height={1920} />
     <Still id="O-SF5-Carte" component={OSF5Carte} width={1080} height={1920} />
     <Still id="O-SF6-Fin" component={OSF6Fin} width={1080} height={1920} />
+    {/* V2 : lumière de la référence */}
+    <Still id="O2-SF1-Logo" component={O2Logo} width={1080} height={1920} />
+    <Still id="O2-SF2-Barre" component={O2Barre} width={1080} height={1920} />
+    <Still id="O2-SF3-Liste" component={O2Liste} width={1080} height={1920} />
+    <Still id="O2-SF4-Devis" component={O2Devis} width={1080} height={1920} />
+    <Still id="O2-SF5-Carte" component={O2Carte} width={1080} height={1920} />
+    <Still id="O2-SF6-Fin" component={O2Fin} width={1080} height={1920} />
   </>
 );
