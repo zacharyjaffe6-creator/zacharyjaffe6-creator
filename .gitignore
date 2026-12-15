@@ -56,3 +56,4 @@ work/glovo/ref-frames/
 work/glovo/comparaison/
 work/glovo/elzak-site/
 work/glovo/comparaison-v3/
+work/glovo/osm/*.geojson
