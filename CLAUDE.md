@@ -181,7 +181,9 @@ W = whoosh · I = impact grave · R = riser · P = pop (gain faible si « p »)
 8. **12,35–13,95 Logo final** — nom géant flou qui rétrécit et devient net (12,4–12,6), picto qui claque 12,65, tenue.
 9. **13,95–18,8 Créateur** — « made by », coupes, carte Instagram, hit 15,18 (non repris : remplacé par notre fin).
 
-## Storyboard ELZAK (PROPOSÉ — en attente de validation)
+## Storyboard ELZAK (VALIDÉ le 15.12.2026, avec la carte des temps)
+Décisions de Zachary : frappe lettre par lettre GARDÉE ici (gros plan, phrases courtes, vitesse naturelle ;
+l'interdiction valait pour Connect V2 seulement). Devis SANS AUCUN PRIX : prestations seules + « Données d'exemple ».
 Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken Grotesk énorme, icônes au trait gris/blanc.
 | # | Temps | ELZAK |
 |---|---|---|
@@ -221,6 +223,8 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 - **15.12.2026 (5)** — Nouveau projet « Choisis ton outil » (adaptation pub Glovo / kreatively.ke). Analyse son
   (voix off + musique + bruitages ; méthode >14 kHz + mouvement image par image) et analyse image par image faites ;
   carte des temps + storyboard proposés ci-dessus. EN ATTENTE de validation. Connect V2 : livré, retour de Zachary attendu.
+- **15.12.2026 (6)** — **Verdict : storyboard + carte des temps VALIDÉS.** Frappe gardée, devis sans prix.
+  Styleframes demandées (logo, barre, liste, devis, carte, fin) : code `studio/src/outil/`, images `work/glovo/styleframes/`.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.

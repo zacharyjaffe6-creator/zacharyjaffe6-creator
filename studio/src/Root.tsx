@@ -9,6 +9,7 @@ import {DevChercheCompositions} from './dev_cherche/register';
 import {ImpactCompositions} from './impact/register';
 import {ConnectCompositions} from './connect/register';
 import {Connect2Compositions} from './connect2/register';
+import {OutilCompositions} from './outil/register';
 
 // Chaque film enregistre ses formats dans son propre register.tsx.
 // (L'exemple du skill motion-video reste dans src/motion/ comme référence ; il n'est pas enregistré ici.)
@@ -24,5 +25,6 @@ export const Root: React.FC = () => (
     <ImpactCompositions />
       <ConnectCompositions />
       <Connect2Compositions />
+      <OutilCompositions />
   </>
 );
