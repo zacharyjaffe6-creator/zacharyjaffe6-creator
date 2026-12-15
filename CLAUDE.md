@@ -303,6 +303,11 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 - **15.12.2026 (9)** — Test de mouvement VALIDÉ. Styleframes V3 (vrais assets) faites et envoyées côte à côte.
   EN ATTENTE du verdict sur les 6 avant toute animation.
 
+- **15.12.2026 (10)** — **Frappe VALIDÉE** : « De quoi ton entreprise a besoin ? » en texte gris (placeholder) dans la
+  barre vide, puis frappe de « Un CRM ? » seulement, à vitesse humaine. Agrumi / Verge / Pouterby / Nordlys : marquage
+  « exemple » gardé. Verdict sur les 6 styleframes V3 : message reçu avec le gabarit non rempli → question reposée,
+  animatic NON lancée.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
