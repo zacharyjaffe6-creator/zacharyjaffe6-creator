@@ -2,7 +2,8 @@
 import json, subprocess, sys, numpy as np, soundfile as sf
 V = sys.argv[1]
 FPS = 60
-Q = '/home/user/zacharyjaffe6-creator/work/glovo/qa/final'
+import os
+Q = os.environ.get('QA_DIR', '/home/user/zacharyjaffe6-creator/work/glovo/qa/final')
 subprocess.run(['mkdir', '-p', Q])
 R = []
 def log(s): print(s); R.append(s)
@@ -29,7 +30,7 @@ log(f"SAUTS (> 18/255 en moyenne d'une image à l'autre) : {[('%.2fs' % (i / FPS
 # zones de sécurité : pixels sombres (texte encre / violet) dans les 230 px du haut et 384 px du bas
 haut, bas = int(230 / 4), int((1920 - 384) / 4)
 VOULU = [(2.45, 4.62, 'captures qui débordent (décor)'), (6.22, 7.45, 'carte inclinée + rayures (décor)'),
-         (7.08, 7.45, 'rayures'), (8.38, 9.0, 'éclats'), (8.95, 9.4, 'épingles qui tombent'), (10.8, 12.4, 'carte OSM pleine page')]
+         (7.08, 7.45, 'rayures'), (8.38, 9.0, 'éclats'), (8.95, 9.4, 'épingles qui tombent'), (10.8, 12.4, 'carte OSM pleine page'), (12.4, 14.7, 'captures en orbite (fin V2, décor)')]
 pb = []
 for i in range(0, n, 3):
     t = i / FPS

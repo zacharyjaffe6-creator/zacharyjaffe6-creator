@@ -314,6 +314,20 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   hit 15,18) + `cues_outil.json`. QA : `work/glovo/qa_outil.py` (dossier qa/ hors git). Livrables : `work/glovo/final/`
   (MP4 CRF 17, couverture, description + 1er commentaire, rapport QA). EN ATTENTE du retour de Zachary.
 
+- **16.12.2026 (12)** — Zachary : « on ne publie pas encore » → 4 améliorations demandées. V2 = nouveaux fichiers
+  (V1 intacte) : `outil/Film2.tsx` (comps Outil-Film-V2 / -V2-Brouillon), `outil/Vignettes.tsx`, `outil/CarteOSM2.tsx`.
+  1. Texte tapé + bouton + curseur rendus sur un calque SANS flou de mouvement (le flou reste sur caméra et fond),
+     arrêt net 3,60–3,64, la caméra s'écarte (×1,06) pour montrer texte + bouton au clic 3,72.
+  2. Vignettes : vraie capture recadrée par outil (Agrumi, fiche client démo, plan garage démo, tâches démo, robot
+     Super Agent), vrai titre H1 de la page, couleur propre (orange, bleu #3155CE, vert, magenta #C93FD4, violet).
+  3. Carte : fond raster `public/outil/fond-carte.jpg` = couverture du sol OSM (Overture base/land, land_use, water :
+     forêts, prairies, vignes, bâti, glaciers, roches, cours d'eau) + ombrage du relief (AWS Terrain Tiles z11,
+     s3 elevation-tiles-prod). Scripts `work/glovo/osm/extrait4.py`, `dem.py`, `fond_carte.py`.
+  4. Fin : logo construit comme au début + 8 vraies captures en orbite (profondeur de champ), rangement sur le riser,
+     même silence, hit 15,18.
+  Styleframes côte à côte `work/glovo/styleframes-v4/` → **VALIDÉES** (« Je valide »). Rendu final + QA conformes :
+  livrables `work/glovo/final-v2/` (MP4 CRF 17, couverture, description, rapport QA). Même mix.wav. EN ATTENTE du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
