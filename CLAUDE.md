@@ -392,6 +392,13 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
   Son `work/bk/sfx/mix3.py` → `public/connais/mix3.wav`. Livré `work/bk/final/` (V3 + couverture + APERCU musique hors git).
   EN ATTENTE du retour.
 
+- **16.12.2026 (20)** — Morceau « Body » complet fourni (`work/bk/ana/c48.wav`, hors git ; c48 = b48 − 0,19 s) → aperçus complets.
+  Zachary : plus d'entrain, effet « vent » de la réf. (caméra qui pousse, flou de vitesse, jamais de coupe), liquid glass.
+  V4 = `connais/Film4.tsx` (comps Connais4-Film / -Brouillon), 23,8 s : 6 bulles courtes portées par le vent (composant `Vent` =
+  flou gaussien directionnel SVG proportionnel à la vitesse), transitions continues carrousel → devis → pilule → ordinateur →
+  slogan, verre liquide simulé (dégradés + bord + reflet mobile ; backdrop-filter retiré car il raye sous le flou).
+  Son `work/bk/sfx/mix4.py` → `public/connais/mix4.wav`. Livré `work/bk/final/` (V4 + couverture + APERCU). EN ATTENTE du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
