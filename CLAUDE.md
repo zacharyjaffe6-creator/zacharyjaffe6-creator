@@ -328,6 +328,15 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   Styleframes côte à côte `work/glovo/styleframes-v4/` → **VALIDÉES** (« Je valide »). Rendu final + QA conformes :
   livrables `work/glovo/final-v2/` (MP4 CRF 17, couverture, description, rapport QA). Même mix.wav. EN ATTENTE du retour.
 
+- **16.12.2026 (13)** — V3 demandée : voix Anna P + sous-titres cinétiques, **option A = aucune musique intégrée**
+  (« Let Him Cook » ajoutée par Zachary dans Instagram ; départ conseillé 0:18,3 du morceau `studio/public/tech/musique_ref.wav`,
+  ses accents tombent à ±0,06 s sur nos impacts 1,16 · 4,12 · 6,35 · 8,77 · 11,13 · 15,18). Voix : `work/glovo/voix/`
+  (gen_anna.py, 2 prises par phrase, ≈ 460 caractères ; journal.json). Prises retenues : p1_1 (coupée au silence entre
+  « Voici » et « Elzak »), p2_2, p3c_1, p4_2, p5_2, p6_2. Raccourcis : « Un logiciel pensé pour toi. » ; « Choisis ton outil,
+  on le construit. » (« sur mesure » retiré : débordait de 0,1 s). Aucune accélération. Code : `outil/Film3.tsx`
+  (comps Outil-Film-V3 / -V3-Brouillon), mix `work/glovo/sfx/mix_outil_voix.py` → `public/outil/mix_voix.wav` (−14,2 LUFS,
+  −1,2 dBTP) + `voix/voix_mots.json`. Test 5 s : `work/glovo/test-v3/`. EN ATTENTE de validation avant le rendu complet.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
