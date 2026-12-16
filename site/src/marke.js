@@ -1,17 +1,14 @@
 // Passe 19 — les blocs signés SN, partagés par la page d'accueil et les autres pages :
 // 1. Release Pass (newsletter)  2. carte du quartier  3. footer dont le nom se laisse marcher dessus.
 import gsap from 'gsap';
-import { createElement, ArrowUpRight, MapPin } from 'lucide';
 import { openNow } from './zeiten.js';
 import WEGE from './wege.json';
-const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
 const ext = ' target="_blank" rel="noopener"';
 const FARBEN = ['#F4B321', '#D4532A', '#2F93A3', '#EE7B30'];
 const K = (IMG, h) => IMG(`img/c/k/${h}.webp`);
+// bouton de la marque : une étiquette tissée, cousue (passe 20)
+export const etk = (l, h) => `<a class="etk" href="${h}"${/^https?:/.test(h) ? ext : ''}><span>${l}</span></a>`;
 export const PAARE = ['bape-bape-sta-5-m2-blue', 'clarks-wallabee-x-supraw-pink-interest-26334191', 'timberland-prem-6-in-lace-waterproof-boot-tb1100617131', 'bape-bape-sta-5-m2-pink'];
-
-// « Folgen » : un autocollant qu'on décolle, le compte est écrit dessous
-export const peel = (st) => `<a class="peel" href="${st.instagram.url}"${ext} aria-label="${st.instagram.label} folgen"><span class="peel__b" aria-hidden="true">${st.instagram.label}</span><span class="peel__f" aria-hidden="true">Folgen</span><i class="peel__c" aria-hidden="true"></i></a>`;
 
 // ---------- 1. Release Pass
 export const passHtml = (IMG) => `<div class="np__say"><h2>Zuerst da, wenn es droppt.</h2><p>Drops, Restocks und Raffles kommen zuerst per E-Mail. Trag dich ein und hol dir deinen Pass.</p></div>
@@ -37,9 +34,8 @@ export function mountPass(form, { IMG, reduce }) { if (!form) return; form.class
 
 // ---------- 2. Carte : rendu maison aux couleurs SN (tuiles libres OpenFreeMap / OpenStreetMap)
 export const LNGLAT = [8.5439954, 47.3715081]; // Münstergasse 24 (géocodage OpenStreetMap, 09.12.2026)
-const badge = () => { const [a, b, on] = openNow(); return `<p class="mp__open${on ? ' is-open' : ''}" role="status"><i></i>${a}${b ? ` · ${b}` : ''}</p>`; };
 export const mapHtml = (st, more = '') => `<div class="mp__map" id="placeMap" role="img" aria-label="Karte: ${st.address.join(', ')}, zu Fuss von Central und Bellevue"></div>
-  <div class="mp__card">${badge()}<address>${st.address.join('<br />')}</address><p class="mp__h">Montag bis Freitag 11 bis 19 Uhr<br />Samstag 11 bis 18 Uhr</p><p class="mp__w">5 Minuten zu Fuss ab Bellevue oder Central.</p><p class="mp__a"><a class="mp__btn" href="${st.directionsUrl}"${ext}>${ic(MapPin)}Route planen</a>${more}</p></div>`;
+  <div class="mp__card"><address>${st.address.join('<br />')}</address><p class="mp__h">${openNow().slice(0, 2).filter(Boolean).join(', ')}.<br />Montag bis Freitag 11 bis 19 Uhr, Samstag 11 bis 18 Uhr.</p><p class="mp__a">${etk('Route planen', st.directionsUrl)}${more}</p></div>`;
 export function mountMap(root, { IMG, reduce }) { const box = root.querySelector('.mp__map'); if (!box) return;
   const start = async () => { try { const [mod] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]), ml = mod.Map ? mod : mod.default; if (!box.isConnected) return;
       ml.setWorkerUrl && ml.setWorkerUrl((await import('maplibre-gl/dist/maplibre-gl-worker.mjs?url')).default);
@@ -85,7 +81,7 @@ export function mountMap(root, { IMG, reduce }) { const box = root.querySelector
 
 // ---------- 3. Footer
 export const footHtml = ({ st, cols, home, IMG }) => `<div class="fs"><div class="fs__word" role="img" aria-label="SN Sneakers">${[...'SN SNEAKERS'].map((c) => (c === ' ' ? '<i class="fs__sp"></i>' : `<span class="fs__l" aria-hidden="true">${c}</span>`)).join('')}<img class="fs__foot" src="${K(IMG, PAARE[0])}" alt="" /><img class="fs__foot" src="${K(IMG, PAARE[0])}" alt="" /></div>
-  <div class="fs__go"><a href="mailto:${st.email}" style="--c:#F4B321"><small>Schreib uns</small><b>${st.email}</b>${ic(ArrowUpRight)}</a><a href="${st.directionsUrl}"${ext} style="--c:#EE7B30"><small>Komm vorbei</small><b>${st.address[0]}</b>${ic(ArrowUpRight)}</a><div><small>Bleib dran</small>${peel(st)}</div></div>
+  <div class="fs__go"><div><small>Schreib uns</small>${etk(st.email, 'mailto:' + st.email)}</div><div><small>Komm vorbei</small>${etk(st.address[0], st.directionsUrl)}</div><div><small>Bleib dran</small>${etk('Folgen', st.instagram.url)}</div></div>
   <div class="fs__cols">${cols.map(([h, a]) => `<div><h3>${h}</h3><ul>${a.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>`).join('')}</div>
   <div class="fs__end"><p class="footer__copy">© ${new Date().getFullYear()} SN Zürich · ${st.address.join(', ')}</p><span class="fs__cur"></span></div></div>`;
 // une paire de sneakers marche sur les lettres et suit le curseur ; la lettre sous la semelle s'écrase

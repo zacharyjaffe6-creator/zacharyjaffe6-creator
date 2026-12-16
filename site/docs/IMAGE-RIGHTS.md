@@ -155,3 +155,12 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - Carte : tuiles OpenFreeMap / OpenMapTiles, données © OpenStreetMap (ODbL), itinéraires à pied calculés sur OpenStreetMap (`src/wege.json`). Attribution affichée sur la carte.
 - `public/img/derive/wand.webp`, `licht.webp` : mur et lumière calculés par `scripts/derive-buehne.py`, sans photo ni générateur d'images.
 - `thug-armor-tribal.webp`, `blackweek-1.webp` : mêmes photos des Lookbooks SN, détourage refait (`scripts/derive-cheveux.py`). Aucun humain généré.
+
+## Passe 20 (16.12.2026)
+
+Démo privée — droits à confirmer avec SN.
+
+- `public/rundgang/` : quatre photos 360° publiques de snstore.ch (page Store), balance des blancs corrigée, relief calculé en local. Des personnes y sont visibles.
+- `public/img/store/` : vitrine, rayon et Lookbook Vandy The Pink, photos publiques de snstore.ch.
+- `public/reels/` : mêmes vidéos qu’avant (@snstore.ch, @outofshdw, @lyricsmagazin), incrustation de l’export masquée, crédit affiché sur le site.
+- Trajet à pied : données OpenStreetMap (ODbL), tuiles OpenFreeMap ; façades dessinées en code.

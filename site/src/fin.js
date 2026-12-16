@@ -1,12 +1,14 @@
 // Bas de page : Release Pass (newsletter), carte, footer (src/marke.js), et l'histoire SN en éventail de cartes.
 import gsap from 'gsap';
-import { mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.js';
+import { wegHtml, mountWeg } from './weg.js';
+import { etk, mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.js';
 
 export function initFin({ content, reduce, shop, IMG }) {
   const visit = document.querySelector('.footer__visit'), form = document.querySelector('#mailForm'); if (!visit || !form) return;
   const st = content.store, top = visit.parentNode;
   mountPass(form, { IMG, reduce }); top.prepend(form);
-  visit.className = 'footer__visit mp'; visit.innerHTML = mapHtml(st, '<a class="mp__btn mp__btn--l" href="seite.html#/store">Store ansehen</a>'); mountMap(visit, { IMG, reduce });
+  // passe 20 : la carte est un trajet à pied ; sans animation demandée, la carte simple
+  if (reduce) { visit.className = 'footer__visit mp'; visit.innerHTML = mapHtml(st, etk('Store ansehen', 'seite.html#/store')); mountMap(visit, { IMG, reduce }); } else { visit.className = 'footer__visit wg'; visit.innerHTML = wegHtml(st); mountWeg(visit, { IMG }); }
   const bottom = document.querySelector('.footer__bottom'), cur = document.querySelector('.header .cur'), P = (a) => a.map(([l, h]) => [l, h[0] === '#' ? h : `seite.html#/${h}`]);
   bottom.className = 'footer__bottom'; bottom.innerHTML = footHtml({ st, IMG, cols: [['Shop', P([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Alle Produkte', 'shop']])],
     ['Entdecken', P([['Looks', '#tenues'], ['Brands', 'brands'], ['Lookbook', 'lookbook'], ['Events', 'events'], ['Journal', 'journal']])], ['SN', P([['Über uns', 'uber-uns'], ['Store', 'store'], ['Kontakt', 'kontakt'], ['Rechtliches', 'rechtliches']])], ['Hilfe', P([['Versand & Rückgabe', 'versand'], ['FAQ', 'faq'], ['Grössentabelle', 'groessen']])]] });

@@ -6,14 +6,17 @@ import './style.css';
 import '@fontsource-variable/archivo/wdth.css';
 import './pages.css';
 import './passe19.css';
+import './passe20.css';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
 import { initSearch, chipHtml, satz } from './suche-ui.js';
-import { HOURS, openNow } from './zeiten.js';
 import { JOURNAL, RECHT } from './journal.js';
-import { mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.js';
+import { etk, mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.js';
 import { ueberUns, mountUeber } from './ueber.js';
 import gsap from 'gsap';
+import mul from './multiply.json';
+import { ladenHtml, mountLaden } from './laden.js';
+import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
 import lookbook from './lookbook.json';
@@ -24,7 +27,8 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const money = (v) => 'CHF ' + Number(v).toFixed(2);
 const ic = (I) => createElement(I).outerHTML;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st = content.store, HOME = IMG('index.html'), KM = (h) => IMG(`img/c/k/${h}.webp`); gsap.registerPlugin(ScrollTrigger); gsap.config({ nullTargetWarn: false });
+const MUL = new Set(mul), VOLL = new Set(['bape-abc-camo-shark-sweat-shorts-pink', 'billionaire-boys-club-bb-hyper-trail-jacket-black', 'vandy-the-pink-vd7129-103']); // passe 20 : photo d’origine à fond blanc quand le détourage a échoué au contrôle
+const st = content.store, HOME = IMG('index.html'), KM = (h) => IMG(`img/c/${!MUL.has(h) ? 'k' : VOLL.has(h) ? 'v' : 'm'}/${h}.webp`); gsap.registerPlugin(ScrollTrigger); gsap.config({ nullTargetWarn: false });
 const ext = ' target="_blank" rel="noopener"';
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -100,13 +104,7 @@ let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).th
 const R = {
   'uber-uns': async () => ({ title: 'Über uns', html: ueberUns({ IMG, esc, cat: await catalogue(), EVENTS, JOURNAL, cta, st }), after: (root) => mountUeber(root, { IMG, reduce }) }),
 
-  store: () => { const [a, b, on] = openNow(); return { title: 'Store', html: hero(['Der Store an der', 'Münstergasse.'], 'Münstergasse 24, 8001 Zürich. 5 Minuten ab Bellevue oder Central.', ['Zürich Altstadt', 'Niederdorf'])
-    + `<section class="mp">${mapHtml(st)}</section><section class="pgrid2"><article class="pcard rv"><h2>Öffnungszeiten</h2><p class="pbadge${on ? ' on' : ''}"><i></i>${a}${b ? ' · ' + b : ''}</p><table class="phours">${HOURS.map(([n, x, y], i) => `<tr${(new Date().getDay() + 6) % 7 === i ? ' class="today"' : ''}><th>${n}</th><td>${y ? `${x}:00 – ${y}:00` : 'geschlossen'}</td></tr>`).join('')}</table>
-      <h3>Festtage</h3><ul class="phol">${HOLIDAYS.map(([d, h]) => `<li><b>${d}</b><span>${h}</span></li>`).join('')}</ul></article>
-      <article class="pcard pcard--ink rv"><h2>Adresse</h2><address>SN Store<br>${st.address.join('<br>')}</address><p class="prow">${cta(ic(MapPin) + 'Route planen', mapsUrl, ' pbtn--w')}${cta(ic(Mail) + 'E-Mail', 'mailto:' + st.email, ' pbtn--g')}</p><p class="pmute">${st.email}<br>Instagram ${st.instagram.label}</p></article></section>`
-    + `<section class="ptour"><h2 class="rv">Einmal durch den Store</h2><ol>${[['Eingang', 'Von der Tür in den Laden.'], ['Kasse', 'Hinter dem Tresen, Caps und Socken griffbereit.'], ['Streetwear-Ecke', 'Hoodies, Tees und die Puppen im Schaufenster.'], ['Sneaker-Wand', 'Das Regal bei der Wendeltreppe.']].map(([h, t], i) => `<li class="rv" style="--r:${[-3, 2, -1.5, 2.5][i]}deg"><i>${i + 1}</i><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol></section>`
-    + facts([[Ruler, 'Beratung und Anprobe', 'Grössen direkt vergleichen, mit Tipps vom Team.'], [StoreIc, 'Abholung im Store', 'Online bestellen, innert 1 Stunde abholen.'], [RotateCcw, 'Grössenfrage?', 'Passt die Grösse nicht, sucht das Team auf Kulanz eine Lösung.'], [Sparkles, 'Releases und Events', 'Neue Drops gleichzeitig im Store und online.']])
-    + `<p class="pend rv">${cta('Events ansehen', '#/events')}${cta('Was ist neu?', '#/shop/neu', ' pbtn--l')}</p>`, after: (root) => mountMap(root, { IMG, reduce }) }; },
+  store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS, etk, mapHtml }), after: (root) => { mountMap(root, { IMG, reduce }); return mountStore(root, { IMG, reduce }); } }),
 
   kontakt: () => ({ title: 'Kontakt', html: hero(['Schreib', 'uns.'], 'Fragen zu Grössen, Bestellungen oder Releases. Antwort in der Regel innert 1 Werktag.')
     + `<section class="pgrid2"><form class="pcard pform rv" id="kForm" novalidate><h2>Nachricht schreiben</h2><label>Name<input name="n" autocomplete="name" required></label><label>E-Mail-Adresse<input name="e" type="email" autocomplete="email" required></label><label>Bestellnummer (optional)<input name="o" inputmode="numeric"></label><label>Nachricht<textarea name="m" rows="5" required></textarea></label><button class="pbtn" type="submit">Senden</button><p class="pform__msg" role="status" aria-live="polite"></p></form>
@@ -144,22 +142,9 @@ const R = {
   rechtliches: ([k0]) => { const k = RECHT[k0] ? k0 : 'impressum', [h, sub, L] = RECHT[k]; return { title: h, html: hero(['Rechtliches:', h + '.'], sub)
     + `<nav class="pchips" aria-label="Dokumente">${Object.entries(RECHT).map(([s, [l]]) => `<a href="#/rechtliches/${s}" class="pchip${s === k ? ' on' : ''}"${s === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><dl class="recht">${L.map(([a, b]) => `<div class="rv"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="pnote rv">Das ist eine verständliche Kurzfassung. Rechtlich verbindlich ist der Originaltext der SNEAKERZH GmbH.</p>` }; },
 
-  shop: async (args) => { const c = await catalogue(); const f = { k: null, m: null, flag: null }; if (args[0] === 'k') f.k = args[1]; else if (args[0] === 'm') f.m = args[1]; else if (args[0] === 'neu' || args[0] === 'sale') f.flag = args[0];
-    const brand = f.m && c.find((p) => slug(p.vendor) === f.m)?.vendor, kn = f.k && CATS.find((x) => x[0] === f.k)?.[1];
-    const title = brand || kn || (f.flag === 'neu' ? 'Neuheiten' : f.flag === 'sale' ? 'Sale' : 'Alle Produkte');
-    const brands = [...new Set(c.map((p) => p.vendor))].sort();
-    return { title, html: hero(title.length > 12 && title.includes(' ') ? [esc(title.split(' ').slice(0, Math.ceil(title.split(' ').length / 2)).join(' ')), esc(title.split(' ').slice(Math.ceil(title.split(' ').length / 2)).join(' ')) + '.'] : ['Shop', esc(title) + '.'], '')
-      + `<div class="pshop"><nav class="pchips" aria-label="Filter">${[['Alle', '#/shop', !f.k && !f.m && !f.flag], ['Neu', '#/shop/neu', f.flag === 'neu'], ...CATS.map(([k, l]) => [l, '#/shop/k/' + k, f.k === k]), ['Sale', '#/shop/sale', f.flag === 'sale']].map(([l, h, on]) => `<a href="${h}" class="pchip${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-        <div class="ptools"><label class="psearch">${ic(Search)}<input id="shopQ" type="search" placeholder="Zum Beispiel: black hoodie, rosa Sneaker 38" aria-label="Im Shop suchen"></label><select id="shopM" aria-label="Marke"><option value="">Alle Marken</option>${brands.map((b) => `<option value="${slug(b)}"${slug(b) === f.m ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select><select id="shopS" aria-label="Sortierung"><option value="neu">Neueste zuerst</option><option value="auf">Preis aufsteigend</option><option value="ab">Preis absteigend</option></select></div>
-        <div class="srch__ideen srch__ideen--p" id="shopI">${IDEEN.map((x) => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="pcount" id="shopN" aria-live="polite"></p><div class="pgrid" id="shopG"></div><p class="pend"><button class="pbtn" id="shopMore" type="button" hidden>Mehr laden</button></p></div>`,
-      after: (root) => { const g = root.querySelector('#shopG'), n = root.querySelector('#shopN'), more = root.querySelector('#shopMore'), q = root.querySelector('#shopQ'), s = root.querySelector('#shopS'); let list = [], shown = 0, engine = null; loadDetails(IMG).then((d) => { engine = makeSearch(c, d); if (q.value.trim()) draw(true); });
-        const draw = (reset) => { if (reset) { const t = q.value.trim(), r = t && engine ? engine.search(t) : null; list = (r ? r.list : c).filter((p) => (!f.k || p.category === f.k) && (!f.m || slug(p.vendor) === f.m) && (f.flag !== 'neu' || p.is_new) && (f.flag !== 'sale' || p.on_sale));
-            if (!r || s.value !== 'neu') list.sort(s.value === 'auf' ? (a, b) => a.price - b.price : s.value === 'ab' ? (a, b) => b.price - a.price : (a, b) => (b.published_at || '').localeCompare(a.published_at || '')); g.innerHTML = ''; shown = 0; n.innerHTML = r ? `${list.length ? satz({ ...r, list }, t, esc) : 'Nichts gefunden.'} ${chipHtml(r, esc)}` : `${list.length} ${list.length === 1 ? 'Produkt' : 'Produkte'}`; }
-          const part = list.slice(shown, shown + 48); shown += part.length;
-          g.insertAdjacentHTML('beforeend', part.map(card2).join(''));
-          more.hidden = shown >= list.length; if (!list.length) g.innerHTML = '<p class="pnote">Nichts gefunden. Anderen Begriff versuchen oder Filter zurücksetzen.</p>'; };
-        q.addEventListener('input', () => draw(true)); root.querySelector('#shopI').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) { q.value = b.dataset.q; draw(true); } }); s.addEventListener('change', () => draw(true)); more.addEventListener('click', () => draw(false));
-        root.querySelector('#shopM').addEventListener('change', (e) => { location.hash = e.target.value ? '#/shop/m/' + e.target.value : '#/shop'; }); draw(true); } }; },
+  shop: async (args) => { const c = await catalogue(), brand = args[0] === 'm' && c.find((p) => slug(p.vendor) === args[1])?.vendor;
+    return { title: brand || (args[0] === 'k' && CATS.find((x) => x[0] === args[1])?.[1]) || (args[0] === 'neu' ? 'Neuheiten' : args[0] === 'sale' ? 'Sale' : 'Shop'), html: ladenHtml(esc, IDEEN),
+      after: (root) => mountLaden(root, { IMG, HOME, K: KM, money, esc, reduce, c, slug, card: card2, chipHtml, satz, args, loadEngine: async () => makeSearch(c, await loadDetails(IMG)) }) }; },
 };
 
 // ---------- gabarit : en-tête, menu, footer
@@ -184,12 +169,13 @@ let tapeRaf = 0; const runTape = () => { cancelAnimationFrame(tapeRaf); const t 
   const loop = () => { if (!t.isConnected) return; const d = scrollY - ly; ly = scrollY; if (d) dir = d > 0 ? 1 : -1; vel += (Math.min(60, Math.abs(d)) - vel) * .15; pos = (pos + dir * (.6 + vel * .22)) % w; t.style.transform = `translate3d(${-(((pos % w) + w) % w)}px,0,0)`; tapeRaf = requestAnimationFrame(loop); }; loop(); };
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 
-let seq = 0;
+let seq = 0, live = null;
 async function route() { const id = ++seq, parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), name = R[parts[0]] ? parts[0] : 'shop';
-  const page = await R[name](parts.slice(1)); if (id !== seq) return;
-  ScrollTrigger.getAll().forEach((t) => t.kill()); document.title = `${page.title} · SN Zürich`; view.innerHTML = page.html; view.dataset.page = name; scrollTo(0, 0);
+  const page = await R[name](parts.slice(1)); if (id !== seq) return; document.title = `${page.title} · SN Zürich`;
+  if (name === 'shop' && view.dataset.page === 'shop' && live) { live.set(parts.slice(1)); return; } live && live.kill && live.kill(); live = null;
+  ScrollTrigger.getAll().forEach((t) => t.kill()); view.innerHTML = page.html; view.dataset.page = name; scrollTo(0, 0);
   document.querySelectorAll('.phd__n a,.pmenu a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#/' + name));
-  page.after && page.after(view);
+  live = (page.after && page.after(view)) || null; window.__sn = live;
   view.querySelectorAll('.rv').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
   if (!reduce && view.querySelector('.ph__l')) { gsap.from(view.querySelectorAll('.ph__l > span'), { yPercent: 135, duration: .7, ease: 'power3.out', stagger: .12 }); gsap.from(view.querySelectorAll('.ph__s,.ptag2'), { opacity: 0, y: 24, duration: .5, ease: 'power3.out', stagger: .07, delay: .25, clearProps: 'transform,opacity' }); }
   runTape(); ScrollTrigger.refresh(); }

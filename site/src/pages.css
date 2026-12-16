@@ -1,5 +1,5 @@
 /* Passe 18 — pages de contenu (seite.html). Mêmes police, fond et accents que la page d'accueil. */
-body.pg{background:#f6f3ee;color:#141210;overflow-x:hidden}
+body.pg{background:#f6f3ee;color:#141210;overflow-x:clip}
 .pskip{position:absolute;left:-999px}.pskip:focus{left:12px;top:12px;z-index:99;background:#141210;color:#fff;padding:10px 14px;border-radius:8px}
 .pg .phd{position:fixed;height:64px;grid-template-columns:auto 1fr auto;gap:28px;background:rgba(246,243,238,.82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid #e6e1d8}
 .pg .phd .header__l{display:flex;align-items:center;gap:18px}

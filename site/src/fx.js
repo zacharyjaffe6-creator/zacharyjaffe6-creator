@@ -26,9 +26,4 @@ export function initFx({ shop, IMG, reduce }) {
     const up = () => { if (!d) return; const t = d.thumb; d = null; if (t) return; s.classList.remove('is-drag'); gsap.to(s, { x: 0, y: 0, rotation: rot, scale: 1, duration: reduce ? 0 : 1.1, ease: 'elastic.out(1,.4)' }); };
     s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); });
 
-  // ---------- Passe 19 : fond d'accueil = un studio. Mur enduit, lumière de fenêtre, rien d'autre derrière les vêtements.
-  const sticky = document.querySelector('.fil__sticky'); if (!sticky) return;
-  const b = document.createElement('div'); b.className = 'buehne'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i class="buehne__licht"></i>'; sticky.prepend(b);
-  if (reduce || !matchMedia('(hover:hover)').matches) return; const li = b.firstChild, x = gsap.quickTo(li, 'x', { duration: 1.6, ease: 'power2' }), y = gsap.quickTo(li, 'y', { duration: 1.6, ease: 'power2' });
-  addEventListener('pointermove', (e) => { if (scrollY > innerHeight) return; x((e.clientX / innerWidth - .5) * -46); y((e.clientY / innerHeight - .5) * -22); }, { passive: true });
 }

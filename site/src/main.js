@@ -2,6 +2,7 @@ import { initChrome } from './chrome.js';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
 import './passe19.css';
+import './passe20.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
