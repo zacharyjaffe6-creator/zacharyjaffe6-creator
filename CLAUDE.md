@@ -345,6 +345,14 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   Mix `sfx/mix_outil_voix2.py` → `public/outil/mix_voix2.wav` (−14,1 LUFS, −1,2 dBTP). Film3 recalé sur ces mots.
   Test : `test-v3/ELZAK-outil-V3-test-5s-voix2.mp4`. EN ATTENTE de validation.
 
+- **16.12.2026 (15)** — Zachary : voix « trop séquencée », veut le rendu fluide de Dev-Cherche + musique. Voix posée
+  D'UN SEUL BLOC (prise v3_prise_1 traitée, décalage +0,15 s, seule coupe avant « Commente devis » à 15,26 s), sous-titres
+  recalés (`voix/voix_mots3.json`). Mix `sfx/mix_outil_voix3.py` → `public/outil/mix_voix3.wav` (−14,1 LUFS) + aperçu
+  `mix_voix3_musique.wav` (Let Him Cook dès 0:18,3, −24 LUFS, ducking, coupée dans le silence ; HORS git, contrôle seulement).
+  Comps Outil-Film-V3 / -V3-Musique. Rendu complet + QA (`qa_voix_v3.py` : texte complet, écart médian +0,09 s) → livrables
+  `work/glovo/final-v3/` (MP4 sans musique, couverture, description avec réglage musique, rapport) + APERCU avec musique
+  (hors git). EN ATTENTE du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
