@@ -353,6 +353,9 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   `work/glovo/final-v3/` (MP4 sans musique, couverture, description avec réglage musique, rapport) + APERCU avec musique
   (hors git). EN ATTENTE du retour.
 
+- **16.12.2026 (16)** — **« Choisis ton outil » ABANDONNÉ par Zachary** (« celle-là elle est nulle »). Fichiers conservés,
+  ne plus y travailler. Nouvelle vidéo à venir : attendre son brief.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
