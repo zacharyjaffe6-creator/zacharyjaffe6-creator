@@ -193,5 +193,49 @@
   "texte": "Choisis ton outil, on le construit.",
   "sha256": "52f1beddaef6c70108a5ca110b3cc49d9aaefcbdb41c24ccb4a557f3936832b1",
   "date": "2026-12-16"
+ },
+ "v3_prise_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[excited] Voici Elzak. [curious] Un site, un CRM, un agent IA ? [confident] Choisis ton outil, on le construit. Un logiciel pensé pour toi. Conçu à Sion, pour les PME du Valais et de Suisse romande. [warm] Commente devis.",
+  "sha256": "e218b24043267225766f4d1e8f5ab6f3da4192c2802175bda60e76a6ff31b7e3",
+  "date": "2026-12-16"
+ },
+ "v3_prise_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[excited] Voici Elzak. [curious] Un site, un CRM, un agent IA ? [confident] Choisis ton outil, on le construit. Un logiciel pensé pour toi. Conçu à Sion, pour les PME du Valais et de Suisse romande. [warm] Commente devis.",
+  "sha256": "fd940442fd295c4f2a0fe66736fe0ddf1af684893429a181bdf0f57cca29b3b1",
+  "date": "2026-12-16"
+ },
+ "v3_p5_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[confident] Conçu à Sion, pour les PME du Valais et de Suisse romande.",
+  "sha256": "4efcbce393efb4bb2b0a4cfedd009c60e12998edc3d8bb68ec75c3502fe2fe13",
+  "date": "2026-12-16"
+ },
+ "v3_p5_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[confident] Conçu à Sion, pour les PME du Valais et de Suisse romande.",
+  "sha256": "3ccc359e69ad96c1f93b90b9e07b7ca6ad1aa523c09e472cbe806393b74a66bc",
+  "date": "2026-12-16"
  }
 }

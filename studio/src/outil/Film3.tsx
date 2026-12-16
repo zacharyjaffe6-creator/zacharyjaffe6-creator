@@ -9,8 +9,8 @@ import {CarteOSM2, Attribution2} from './CarteOSM2';
 import {OUTILS2, Vignette} from './Vignettes';
 
 // V3 (16.12.2026) : voix Anna P (ElevenLabs) + sous-titres en typographie cinétique, mot par mot, calés sur
-// l'alignement de la voix (work/glovo/voix/voix_mots.json), un mot violet par phrase, rendus nets hors flou de mouvement.
-// Sans musique (ajoutée dans Instagram). Son : outil/mix_voix.wav. Base = Film2 (V2 intacte).
+// l'alignement de la voix (work/glovo/voix/voix_mots2.json), un mot violet par phrase, rendus nets hors flou de mouvement.
+// Sans musique (ajoutée dans Instagram). Son : outil/mix_voix2.wav (voix des dernières vidéos : eleven_v3 + chaîne « pub »). Base = Film2 (V2 intacte).
 // V2 (16.12.2026) : 1) texte tapé net (calque sans flou de mouvement) + temps d'arrêt avant le clic ;
 // 2) vignettes de la liste différenciées ; 3) carte avec couverture du sol OSM + relief ; 4) fin avec logo construit
 // et vraies captures en orbite. Carte des temps sonores inchangée (même mix.wav).
@@ -362,7 +362,7 @@ const BarreListe: React.FC<{t: number}> = ({t}) => {
                 <div style={{position: 'absolute', left: 0, top: 0, width: CARTE.w, transform: `translateY(${-defile * 150}px)`}}>
                   <div style={{position: 'absolute', left: 54, top: 56, overflow: 'hidden', height: 110}}>
                     <div style={{fontFamily: DISPLAY, fontWeight: 650, fontSize: 88, color: L.encre, letterSpacing: -2.5, lineHeight: 1.15, display: 'flex', gap: '0.24em'}}>
-                      {([['Choisis', 4.93], ['ton', 5.336], ['outil', 5.534]] as const).map(([m, d]) => (
+                      {([['Choisis', 5.06], ['ton', 5.46], ['outil', 5.62]] as const).map(([m, d]) => (
                         <span key={m} style={{display: 'inline-block', transform: `translateY(${(1 - p(t, d - 0.06, d + 0.3)) * 110}%)`}}>{m}</span>
                       ))}
                     </div>
@@ -471,7 +471,7 @@ const BarreListe: React.FC<{t: number}> = ({t}) => {
           <Masque t={t} a={6.236}>
             <div style={titre(170)}>On le</div>
           </Masque>
-          <Masque t={t} a={6.36}>
+          <Masque t={t} a={6.34}>
             <div style={titre(170, L.violet)}>construit.</div>
           </Masque>
         </div>
@@ -775,13 +775,13 @@ const Fin: React.FC<{t: number}> = ({t}) => {
 // temps = début de chaque mot dans la voix (voix_mots.json) ; chaque mot monte de son masque 0,06 s avant d'être dit
 type Mot = [string, number, boolean?];
 const GROUPES: {a: number; b: number; x: number; y: number; fs: number; lignes: Mot[][]}[] = [
-  {a: 2.6, b: 4.52, x: 70, y: 270, fs: 112, lignes: [[['Un', 2.64], ['site,', 2.826], ['un', 3.197], ['CRM,', 3.29, true]], [['un', 3.766], ['agent', 3.894], ['IA ?', 4.138]]]},
-  {a: 7.36, b: 8.84, x: 70, y: 250, fs: 128, lignes: [[['Un', 7.4], ['logiciel', 7.563]], [['pensé', 8.062], ['pour', 8.34], ['toi.', 8.538, true]]]},
-  {a: 9.0, b: 9.8, x: 70, y: 280, fs: 128, lignes: [[['Conçu', 9.05], ['à', 9.456], ['Sion,', 9.538]]]},
-  {a: 9.82, b: 12.0, x: 70, y: 280, fs: 128, lignes: [[['Pour', 9.863], ['les', 10.037], ['PME', 10.141]], [['du', 10.478], ['Valais', 10.641, true], ['et', 11.059], ['de', 11.268]], [['Suisse', 11.384], ['romande.', 11.651]]]},
+  {a: 2.56, b: 4.66, x: 70, y: 270, fs: 112, lignes: [[['Un', 2.6], ['site,', 2.69], ['un', 3.18], ['CRM,', 3.28, true]], [['un', 4.04], ['agent', 4.2], ['IA ?', 4.44]]]},
+  {a: 7.12, b: 8.84, x: 70, y: 250, fs: 128, lignes: [[['Un', 7.16], ['logiciel', 7.27]], [['pensé', 7.86], ['pour', 8.24], ['toi.', 8.47, true]]]},
+  {a: 8.86, b: 9.88, x: 70, y: 280, fs: 128, lignes: [[['Conçu', 8.9], ['à', 9.3], ['Sion,', 9.4]]]},
+  {a: 9.9, b: 12.0, x: 70, y: 280, fs: 128, lignes: [[['Pour', 9.96], ['les', 10.11], ['PME', 10.26]], [['du', 10.64], ['Valais', 10.82, true], ['et', 11.34], ['de', 11.46]], [['Suisse', 11.6], ['romande.', 11.9]]]},
 ];
 const Mots: React.FC<{t: number}> = ({t}) => {
-  const voile = p(t, 2.6, 2.8) * (1 - p(t, 4.5, 4.66, EI));
+  const voile = p(t, 2.56, 2.76) * (1 - p(t, 4.62, 4.78, EI));
   return (
     <AbsoluteFill>
       {/* voile clair en haut pendant la barre : les mots restent lisibles sur les captures */}
@@ -850,7 +850,7 @@ export const OutilFilm3: React.FC<{son?: boolean; flou?: boolean}> = ({son = tru
           </CalqueCtx.Provider>
         )}
         <Mots t={t} />
-        {son && <Audio src={staticFile('outil/mix_voix.wav')} />}
+        {son && <Audio src={staticFile('outil/mix_voix2.wav')} />}
       </AbsoluteFill>
     </Fonts>
   );
