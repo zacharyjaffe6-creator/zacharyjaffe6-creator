@@ -164,3 +164,8 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/store/` : vitrine, rayon et Lookbook Vandy The Pink, photos publiques de snstore.ch.
 - `public/reels/` : mêmes vidéos qu’avant (@snstore.ch, @outofshdw, @lyricsmagazin), incrustation de l’export masquée, crédit affiché sur le site.
 - Trajet à pied : données OpenStreetMap (ODbL), tuiles OpenFreeMap ; façades dessinées en code.
+- `public/img/store/ev-*`, `visto-*`, `lb-*`, `clarks-supraw`, `br-*` : photos d’events, vignettes VISTO (LYRICS Magazin) et couvertures de Lookbook, publiques sur snstore.ch. Personnes reconnaissables : accord à confirmer.
+- `public/img/store/in-*` : vues planes tirées des photos 360° de SN.
+- `public/img/logo/` : logos des marques pris sur Wikipedia / Wikimedia (BAPE, Billionaire Boys Club, Fox Racing et Saucony y sont classés « fair use »). Marques déposées : à remplacer par les fichiers des distributeurs avant une mise en ligne publique.
+- `public/img/relief/` : photos produits existantes, relief calculé en local. `public/rundgang/haeuser.json` : maisons OpenStreetMap (ODbL).
+- VISTO : lecteur YouTube sans cookies, chargé seulement au clic.

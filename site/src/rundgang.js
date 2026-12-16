@@ -8,7 +8,7 @@ export const PANOS = RAUM.panos;
 // vue = { p: numéro de photo (0 à 3), f, r: pas en avant / à droite depuis l'appareil (m), yaw: cap dans la photo, pitch, fov }
 export const sicht = (v) => { const P = PANOS[v.p], yaw = v.yaw + P.yaw, a = yaw * D, f = v.f || 0, r = v.r || 0; return { p: v.p, x: P.x + Math.sin(a) * f + Math.cos(a) * r, z: P.z + Math.cos(a) * f - Math.sin(a) * r, y: RAUM.h + (v.u || 0), yaw, pitch: v.pitch || 0, fov: v.fov || 75 }; };
 const near = (a, b) => a + (((b - a + 180) % 360) + 360) % 360 - 180;
-export function misch(a, b, t) { const e = t; return { a: a.p, b: b.p, m: a.p === b.p ? 0 : ss(.36, .64, t), x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, yaw: a.yaw + (near(a.yaw, b.yaw) - a.yaw) * e, pitch: a.pitch + (b.pitch - a.pitch) * e, fov: a.fov + (b.fov - a.fov) * e }; }
+export function misch(a, b, t) { const e = t; return { a: a.p, b: b.p, m: a.p === b.p ? 0 : ss(.43, .57, t), x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, yaw: a.yaw + (near(a.yaw, b.yaw) - a.yaw) * e, pitch: a.pitch + (b.pitch - a.pitch) * e, fov: a.fov + (b.fov - a.fov) * e }; }
 export async function rundgang(canvas, { IMG, onReady }) {
   const small = matchMedia('(max-width:760px)').matches, gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); gl.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75)); gl.outputColorSpace = THREE.SRGBColorSpace; gl.setClearColor(0x2a211a); gl.autoClear = false;
   const cam = new THREE.PerspectiveCamera(75, 1, .05, 60); cam.rotation.order = 'YXZ'; const scenes = PANOS.map(() => new THREE.Scene()), mats = [], state = { ready: [] }; let cur = null, dead = false, dirty = true;
@@ -26,8 +26,8 @@ export async function rundgang(canvas, { IMG, onReady }) {
   const api = { state, get dirty() { return dirty; }, set(v) { cur = v; dirty = true; },
     draw() { if (!cur || !dirty || dead) return; dirty = false; cam.rotation.set(cur.pitch * D, -cur.yaw * D, 0); const ar = cam.aspect; cam.fov = ar >= 1.5 ? 2 * Math.atan(Math.tan(cur.fov * D / 2) / ar) / D : 2 * Math.atan(Math.tan(cur.fov * D / 2) / Math.max(1, ar * 1.25 + .18)) / D; cam.updateProjectionMatrix();
       const a = cur.a ?? cur.p, b = cur.b ?? a, m = cur.m || 0; gl.clear();
-      // au-delà d'un mètre du point de prise de vue, la photo s'étire : le pas est amorti en douceur
-      const ort = (i) => { const P = PANOS[i], dx = cur.x - P.x, dz = cur.z - P.z, l = Math.hypot(dx, dz) || 1, k = Math.tanh(l / .95) * .95 / l; cam.position.set(P.x + dx * k, cur.y, -(P.z + dz * k)); cam.updateMatrixWorld(); };
+      // au-delà de 70 cm du point de prise de vue, la photo s'étire : le pas est amorti en douceur
+      const ort = (i) => { const P = PANOS[i], dx = cur.x - P.x, dz = cur.z - P.z, l = Math.hypot(dx, dz) || 1, k = Math.tanh(l / .7) * .7 / l; cam.position.set(P.x + dx * k, cur.y, -(P.z + dz * k)); cam.updateMatrixWorld(); };
       if (m < 1 && mats[a]) { mats[a].opacity = 1; ort(a); gl.render(scenes[a], cam); } if (m > 0 && mats[b]) { gl.clearDepth(); ort(b); mats[b].opacity = mats[a] ? m : 1; gl.render(scenes[b], cam); } const h = m > .5 ? b : a; mats[h] && mats[h].userData.hd && mats[h].userData.hd(); },
     punkt(x, y, z) { const v = new THREE.Vector3(x, y, -z).project(cam); return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, ok: v.z < 1 }; },
     // point de la pièce vu depuis une photo : cap, hauteur d'angle, distance

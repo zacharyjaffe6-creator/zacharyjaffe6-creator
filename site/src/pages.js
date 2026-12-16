@@ -16,6 +16,8 @@ import { ueberUns, mountUeber } from './ueber.js';
 import gsap from 'gsap';
 import mul from './multiply.json';
 import { ladenHtml, mountLaden } from './laden.js';
+import { lookHtml, mountLook } from './lookbuch.js';
+import { brandsHtml, mountBrands, journalHtml, mountJournal, player, bilder, BILDER, YT, eventsHtml, mountEvents } from './seiten20.js';
 import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
@@ -102,7 +104,7 @@ const card2 = (p) => `<a class="pp2" href="${HOME}#/p/${p.handle}"><span class="
 // ---------- pages
 let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).then((r) => r.json()).catch(() => []));
 const R = {
-  'uber-uns': async () => ({ title: 'Über uns', html: ueberUns({ IMG, esc, cat: await catalogue(), EVENTS, JOURNAL, cta, st }), after: (root) => mountUeber(root, { IMG, reduce }) }),
+  'uber-uns': async () => ({ title: 'Über uns', html: ueberUns({ IMG, esc, cat: await catalogue(), st }), after: (root) => mountUeber(root, { IMG, reduce }) }),
 
   store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS, etk, mapHtml }), after: (root) => { mountMap(root, { IMG, reduce }); return mountStore(root, { IMG, reduce }); } }),
 
@@ -114,26 +116,17 @@ const R = {
 
   faq: () => ({ title: 'FAQ', html: hero(['Gute', 'Frage.'], 'Die häufigsten Antworten zu Bestellung, Zahlung, Grössen und Store.') + acc(Q.faq) + `<p class="pend rv">${cta('Versand & Rückgabe', '#/versand')}${cta('Kontakt', '#/kontakt', ' pbtn--l')}</p>` }),
 
-  events: () => { const now = new Date().toISOString().slice(0, 10), up = EVENTS.filter((e) => e[0] >= now), past = EVENTS.filter((e) => e[0] < now);
-    const card = ([d, a, b, h, t, k, j], isUp) => { const dt = new Date(d + 'T12:00:00'); return `<article class="pev rv${isUp ? ' pev--up' : ''}"><time datetime="${d}"><b>${String(dt.getDate()).padStart(2, '0')}</b><span>${dt.toLocaleDateString('de-CH', { month: 'short' }).replace('.', '')} ${dt.getFullYear()}</span></time><div><p class="pev__k">${k}${isUp ? ' · Eintritt frei' : ' · Rückblick'}</p><h2>${h}</h2><p>${t}</p><p class="pev__m">Sa · ${a} bis ${b} · SN Store, Münstergasse 24</p><p class="prow">${isUp ? `<button class="pbtn" type="button" data-ics="${d}|${a}|${b}|${esc(h)}">${ic(CalendarPlus)}Im Kalender speichern</button>${cta('Route', mapsUrl, ' pbtn--l')}` : j ? cta('Rückblick lesen', `#/journal/${j}`, ' pbtn--l') : ''}</p></div></article>`; };
-    return { title: 'Events', html: hero(['Events an der', 'Münstergasse.'], 'Releases, Store-Abende und mehr. Eintritt frei, einfach vorbeikommen.', ['Release Days', 'VISTO'])
-      + (up.length ? `<section class="pevs"><h2 class="psec rv">Kommende Events</h2>${up.map((e) => card(e, true)).join('')}</section>` : `<p class="pnote rv">Aktuell ist kein neuer Termin angekündigt. Neue Events stehen zuerst im Newsletter und auf Instagram ${st.instagram.label}.</p>`)
-      + `<section class="pevs"><h2 class="psec rv">Rückblick</h2>${past.map((e) => card(e, false)).join('')}</section>` }; },
+  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { reduce }) }; },
 
-  lookbook: () => { const groups = new Map(); [...lookbook.posts.flatMap((p) => p.items.map((i) => [p.title, p.source, i.image])), ...lookbook.profil.map((p) => [p.title, p.url, p.image]), ...tenues.map((t) => [null, t.source, 'img/lb/' + t.file.toLowerCase().replace(/\.jpe?g$/, '.webp')])].forEach(([t, u, im]) => { const g = groups.get(u) || { t, u, ims: [] }; g.t ||= t; if (!g.ims.includes(im)) g.ims.push(im); groups.set(u, g); });
-    return { title: 'Lookbook', html: hero(['Look', 'book.'], 'Die Shootings von SN: echte Outfits aus dem Sortiment.', ['FW26'])
-      + [...groups.values()].sort((a, b) => b.u.localeCompare(a.u)).map((g) => `<section class="plb"><div class="plb__h rv"><h2>${esc((g.t || 'Lookbook').replace(/ Lookbook.*| Shooting/g, ''))}</h2></div><div class="plb__r">${g.ims.map((im, i) => `<figure class="rv" style="--r:${[-1.5, 1, -0.5, 1.5][i % 4]}deg"><img src="${IMG(im)}" alt="${esc(g.t || 'Lookbook')}" loading="lazy" onerror="this.closest('figure').remove()"></figure>`).join('')}</div></section>`).join('')
-      + `<p class="pend rv">${cta('Looks shoppen', HOME + '#tenues')}</p>` }; },
+  lookbook: async () => { const c = await catalogue(), H = new Map(c.map((p) => [p.handle, p])), teile = (q) => { const l = new Map(); [...lookbook.posts.filter((p) => p.source.endsWith(q)).flatMap((p) => p.items.map((i) => i.handle)), ...tenues.filter((x) => x.source.endsWith(q)).flatMap((x) => x.products)].forEach((h) => { const p = H.get(h); if (p) l.set(h, { t: p.title.replace(p.vendor + ' ', '').replace(/ [–-] .*/, '').slice(0, 34), p: money(p.price) }); }); return [...l.values()]; };
+    return { title: 'Lookbook', html: lookHtml({ IMG }), after: (root) => mountLook(root, { IMG, reduce, teile }) }; },
 
-  journal: async ([slugA]) => { const J = JOURNAL.find((x) => x[0] === slugA), FC = ['#F4B321', '#141210', '#2F93A3', '#EE7B30', '#F1C9A5', '#D4532A', '#141210'];
-    const tile = ([s, d, k, h, t], i) => `<a class="pjn__a rv" href="#/journal/${s}" style="--c:${FC[i % 7]}"><span class="pjn__k">${k}</span><time>${d}</time><h2>${h}</h2><p>${t}</p></a>`;
-    if (!J) return { title: 'Journal', html: hero(['Was gibts', 'Neues?'], 'Brands, Events und die Reihe VISTO: Rap, Streetwear und Sneakerkultur im Store.') + `<section class="pjn">${JOURNAL.map(tile).join('')}</section>` };
-    const [s, d, k, h, t, P, v, quelle] = J, i = JOURNAL.indexOf(J), c = v ? (await catalogue()).filter((p) => p.vendor === v && p.sizes_available.length).slice(0, 4) : [], next = [1, 2, 3].map((n) => JOURNAL[(i + n) % JOURNAL.length]);
-    return { title: h, html: `<article class="art"><header style="--c:${FC[i % 7]}"${[1, 2, 5, 6].includes(i % 7) ? ' class="dark"' : ''}><p><a href="#/journal">Journal</a> <span>${k}</span> <time>${d}</time></p><h1>${h}</h1><p class="art__l">${t}</p></header><div class="art__t">${P.map((x) => `<p>${x}</p>`).join('')}<p class="pmute">${quelle || 'Nach dem Journal von SN.'}</p></div></article>`
-      + (c.length ? `<section class="artp"><h2 class="psec">${esc(v)} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></section>` : '') + `<section><h2 class="psec">Weiterlesen</h2><div class="pjn">${next.map((x) => tile(x, JOURNAL.indexOf(x))).join('')}</div></section>` }; },
+  journal: async ([slugA]) => { const J = JOURNAL.find((x) => x[0] === slugA); if (!J) return { title: 'Journal', html: journalHtml({ J: JOURNAL, IMG }), after: (root) => mountJournal(root, { J: JOURNAL, IMG, reduce }) };
+    const [s, d, , h, t, P, v, quelle] = J, i = JOURNAL.indexOf(J), c = v ? (await catalogue()).filter((p) => p.vendor === v && p.sizes_available.length).slice(0, 4) : [], next = [1, 2, 3].map((n) => JOURNAL[(i + n) % JOURNAL.length]), B = BILDER[s][0], G = bilder(s, IMG, h);
+    return { title: h, html: `<article class="az"><header>${YT[s] ? player(s, h, IMG, ' vt__p--a') : `<img src="${IMG(`img/store/${B}.webp`)}" alt="${h}">`}<div><p><a href="#/journal">Journal</a><time>${d}</time></p><h1>${h}</h1><p class="az__l">${t}</p></div></header><div class="az__t">${P.map((x) => `<p>${x}</p>`).join('')}<p class="pmute">${quelle || 'Nach dem Journal von SN.'}</p></div>${G ? `<div class="az__g">${G}</div>` : ''}</article>`
+      + (c.length ? `<section class="artp"><h2 class="psec">${esc(v)} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></section>` : '') + `<section class="az__w"><h2 class="psec">Weiterlesen</h2><div>${next.map((x) => `<a href="#/journal/${x[0]}"><img src="${IMG(`img/store/${BILDER[x[0]][0]}.webp`)}" alt="" loading="lazy"><b>${x[3]}</b></a>`).join('')}</div></section>`, after: (root) => mountJournal(root, { J: JOURNAL, IMG, reduce }) }; },
 
-  brands: async () => { const c = await catalogue(), m = new Map(); c.forEach((p) => m.set(p.vendor, (m.get(p.vendor) || 0) + 1));
-    return { title: 'Brands', html: hero(['Alle', 'Brands.'], `${m.size} Marken im Onlineshop, direkt von den Brands und ihren offiziellen Vertriebspartnern.`) + `<section class="pbr">${[...m].sort((a, b) => a[0].localeCompare(b[0])).map(([v, n], i) => `<a class="pbr__a rv" href="#/shop/m/${slug(v)}" style="--r:${[-1, 1, 0][i % 3]}deg"><b>${esc(v)}</b><span>${n}</span></a>`).join('')}</section>` }; },
+  brands: async () => ({ title: 'Brands', html: brandsHtml({ c: await catalogue(), K: KM, IMG, esc }), after: (root) => mountBrands(root, { reduce }) }),
 
   groessen: () => ({ title: 'Grössentabelle', html: hero(['Welche', 'Grösse?'], 'ASICS Grössentabelle (EU, US, UK, Fusslänge). Bei anderen Marken hilft die Tabelle des Herstellers oder das Team im Store.')
     + `<section class="pgrid2"><article class="pcard rv"><h2>So misst du</h2><ol class="psteps"><li>Fuss flach auf ein Blatt Papier stellen, Ferse an der Wand.</li><li>Ferse und längsten Zeh markieren, Abstand messen.</li><li>Mit dem anderen Fuss wiederholen und den grösseren Wert nehmen.</li></ol><p class="pmute">Am besten am Abend messen: Füsse werden im Lauf des Tages etwas grösser.</p></article>
