@@ -377,6 +377,15 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
   musique). Film `studio/src/crayon/Film.tsx` (comps Crayon-Film / Crayon-Brouillon). Livré : `work/crayon/final/`. EN ATTENTE
   du retour.
 
+- **16.12.2026 (18)** — Nouveau projet « Connais » (adaptation de la pub Burger King de kreatively.ke, musique « Body »
+  ajoutée par Zachary dans Instagram, jamais intégrée). Dialogue en bulles → barre elzak.ch → carrousel → devis sans prix →
+  pilule → téléphone → slogan → logo → « Commente DEVIS ». V1 (`connais/Film.tsx`, captures fixes) refusée avant rendu.
+  V2 = option C : cartes animées explicatives (`connais/Cartes2.tsx`, 5 services, données « exemple ») + vrai enregistrement
+  mobile d'elzak.ch dans le téléphone (`work/bk/site/enregistre.cjs` → `public/connais/site.mp4`). `connais/Film2.tsx`
+  (comps Connais2-Film / Connais2-Brouillon), 21,1 s à 60 i/s. Son `work/bk/sfx/mix2.py` → `public/connais/mix2.wav`
+  (+ aperçu `mix2_musique.wav` hors git). Livrables `work/bk/final/` (MP4 CRF 17, couverture, APERCU avec musique).
+  EN ATTENTE du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
