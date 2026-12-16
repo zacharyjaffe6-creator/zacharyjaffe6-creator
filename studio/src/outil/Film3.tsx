@@ -9,8 +9,8 @@ import {CarteOSM2, Attribution2} from './CarteOSM2';
 import {OUTILS2, Vignette} from './Vignettes';
 
 // V3 (16.12.2026) : voix Anna P (ElevenLabs) + sous-titres en typographie cinétique, mot par mot, calés sur
-// l'alignement de la voix (work/glovo/voix/voix_mots2.json), un mot violet par phrase, rendus nets hors flou de mouvement.
-// Sans musique (ajoutée dans Instagram). Son : outil/mix_voix2.wav (voix des dernières vidéos : eleven_v3 + chaîne « pub »). Base = Film2 (V2 intacte).
+// l'alignement de la voix (work/glovo/voix/voix_mots3.json, prise posée d'un seul bloc), un mot violet par phrase, rendus nets hors flou de mouvement.
+// Sans musique (ajoutée dans Instagram). Son : outil/mix_voix3.wav (voix continue) ; variante musique = aperçu de contrôle seulement (voix des dernières vidéos : eleven_v3 + chaîne « pub »). Base = Film2 (V2 intacte).
 // V2 (16.12.2026) : 1) texte tapé net (calque sans flou de mouvement) + temps d'arrêt avant le clic ;
 // 2) vignettes de la liste différenciées ; 3) carte avec couverture du sol OSM + relief ; 4) fin avec logo construit
 // et vraies captures en orbite. Carte des temps sonores inchangée (même mix.wav).
@@ -362,7 +362,7 @@ const BarreListe: React.FC<{t: number}> = ({t}) => {
                 <div style={{position: 'absolute', left: 0, top: 0, width: CARTE.w, transform: `translateY(${-defile * 150}px)`}}>
                   <div style={{position: 'absolute', left: 54, top: 56, overflow: 'hidden', height: 110}}>
                     <div style={{fontFamily: DISPLAY, fontWeight: 650, fontSize: 88, color: L.encre, letterSpacing: -2.5, lineHeight: 1.15, display: 'flex', gap: '0.24em'}}>
-                      {([['Choisis', 5.06], ['ton', 5.46], ['outil', 5.62]] as const).map(([m, d]) => (
+                      {([['Choisis', 4.69], ['ton', 5.09], ['outil', 5.25]] as const).map(([m, d]) => (
                         <span key={m} style={{display: 'inline-block', transform: `translateY(${(1 - p(t, d - 0.06, d + 0.3)) * 110}%)`}}>{m}</span>
                       ))}
                     </div>
@@ -471,7 +471,7 @@ const BarreListe: React.FC<{t: number}> = ({t}) => {
           <Masque t={t} a={6.236}>
             <div style={titre(170)}>On le</div>
           </Masque>
-          <Masque t={t} a={6.34}>
+          <Masque t={t} a={6.3}>
             <div style={titre(170, L.violet)}>construit.</div>
           </Masque>
         </div>
@@ -775,13 +775,13 @@ const Fin: React.FC<{t: number}> = ({t}) => {
 // temps = début de chaque mot dans la voix (voix_mots.json) ; chaque mot monte de son masque 0,06 s avant d'être dit
 type Mot = [string, number, boolean?];
 const GROUPES: {a: number; b: number; x: number; y: number; fs: number; lignes: Mot[][]}[] = [
-  {a: 2.56, b: 4.66, x: 70, y: 270, fs: 112, lignes: [[['Un', 2.6], ['site,', 2.69], ['un', 3.18], ['CRM,', 3.28, true]], [['un', 4.04], ['agent', 4.2], ['IA ?', 4.44]]]},
-  {a: 7.12, b: 8.84, x: 70, y: 250, fs: 128, lignes: [[['Un', 7.16], ['logiciel', 7.27]], [['pensé', 7.86], ['pour', 8.24], ['toi.', 8.47, true]]]},
-  {a: 8.86, b: 9.88, x: 70, y: 280, fs: 128, lignes: [[['Conçu', 8.9], ['à', 9.3], ['Sion,', 9.4]]]},
-  {a: 9.9, b: 12.0, x: 70, y: 280, fs: 128, lignes: [[['Pour', 9.96], ['les', 10.11], ['PME', 10.26]], [['du', 10.64], ['Valais', 10.82, true], ['et', 11.34], ['de', 11.46]], [['Suisse', 11.6], ['romande.', 11.9]]]},
+  {a: 2.01, b: 4.6, x: 70, y: 270, fs: 112, lignes: [[['Un', 2.05], ['site,', 2.14], ['un', 2.63], ['CRM,', 2.73, true]], [['un', 3.49], ['agent', 3.65], ['IA ?', 3.89]]]},
+  {a: 7.03, b: 8.84, x: 70, y: 250, fs: 128, lignes: [[['Un', 7.07], ['logiciel', 7.18]], [['pensé', 7.77], ['pour', 8.15], ['toi.', 8.38, true]]]},
+  {a: 8.91, b: 9.93, x: 70, y: 280, fs: 128, lignes: [[['Conçu', 8.95], ['à', 9.35], ['Sion,', 9.45]]]},
+  {a: 9.95, b: 12.0, x: 70, y: 280, fs: 128, lignes: [[['Pour', 10.01], ['les', 10.16], ['PME', 10.31]], [['du', 10.69], ['Valais', 10.87, true], ['et', 11.39], ['de', 11.51]], [['Suisse', 11.65], ['romande.', 11.95]]]},
 ];
 const Mots: React.FC<{t: number}> = ({t}) => {
-  const voile = p(t, 2.56, 2.76) * (1 - p(t, 4.62, 4.78, EI));
+  const voile = p(t, 2.0, 2.2) * (1 - p(t, 4.58, 4.74, EI));
   return (
     <AbsoluteFill>
       {/* voile clair en haut pendant la barre : les mots restent lisibles sur les captures */}
@@ -789,7 +789,7 @@ const Mots: React.FC<{t: number}> = ({t}) => {
       {GROUPES.map((g, gi) => {
         if (t < g.a - 0.1 || t > g.b + 0.4) return null;
         const sortie = g.b >= 12 ? 0 : p(t, g.b, g.b + 0.14, EI);
-        const fondu = g.b >= 12 ? 1 - p(t, 12.0, 12.3, EIO) : 1;
+        const fondu = g.b >= 12 ? 1 - p(t, 12.2, 12.42, EIO) : 1;
         return (
           <div key={gi} style={{position: 'absolute', left: g.x, top: g.y, opacity: (1 - sortie) * fondu, transform: `translateY(${-sortie * 60}px)`}}>
             {g.lignes.map((l, li) => (
@@ -828,7 +828,7 @@ const Scene: React.FC<{net?: boolean}> = ({net = false}) => {
   );
 };
 
-export const OutilFilm3: React.FC<{son?: boolean; flou?: boolean}> = ({son = true, flou = true}) => {
+export const OutilFilm3: React.FC<{son?: boolean; flou?: boolean; musique?: boolean}> = ({son = true, flou = true, musique = false}) => {
   const t = useCurrentFrame() / FPS;
   const fenetre = t >= NET_A && t < NET_B;
   return (
@@ -850,7 +850,7 @@ export const OutilFilm3: React.FC<{son?: boolean; flou?: boolean}> = ({son = tru
           </CalqueCtx.Provider>
         )}
         <Mots t={t} />
-        {son && <Audio src={staticFile('outil/mix_voix2.wav')} />}
+        {son && <Audio src={staticFile(musique ? 'outil/mix_voix3_musique.wav' : 'outil/mix_voix3.wav')} />}
       </AbsoluteFill>
     </Fonts>
   );

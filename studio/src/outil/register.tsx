@@ -39,6 +39,7 @@ export const OutilCompositions: React.FC = () => (
     <Composition id="Outil-Film-V2" component={OutilFilm2} durationInFrames={DUREE_FILM2} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
     <Composition id="Outil-Film-V2-Brouillon" component={OutilFilm2} durationInFrames={DUREE_FILM2} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />
     <Composition id="Outil-Film-V3" component={OutilFilm3} durationInFrames={DUREE_FILM3} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
+    <Composition id="Outil-Film-V3-Musique" component={OutilFilm3} durationInFrames={DUREE_FILM3} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true, musique: true}} />
     <Composition id="Outil-Film-V3-Brouillon" component={OutilFilm3} durationInFrames={DUREE_FILM3} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />
     <Still id="O4-SF5-Carte" component={O4Carte} width={1080} height={1920} />
     {/* test de mouvement : barre de recherche (réf. 2,00 → 5,00 s) */}
