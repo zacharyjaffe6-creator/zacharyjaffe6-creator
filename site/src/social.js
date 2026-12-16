@@ -2,11 +2,14 @@
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
-import { createElement, Disc3, MapPin, Mail, LayoutGrid, Tag, Heart, MessageCircle, Send, Bookmark, Ellipsis, Volume2, VolumeX, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
+import { createElement, MapPin, Mail, Heart, MessageCircle, Send, Bookmark, Ellipsis, House, Search, Clapperboard, ShoppingBag, User, ChevronLeft, ChevronRight, X } from 'lucide';
 import reels from './reels.json';
 import lookbook from './lookbook.json';
 import { loadCatalogue } from './catalogue.js';
 import vues from './vues.json';
+import { loadDetails } from './suche.js';
+import { initSearch } from './suche-ui.js';
+import { videosHtml, mountVideos } from './videos.js';
 
 const ic = (I) => { const el = createElement(I); el.setAttribute('aria-hidden', 'true'); return el.outerHTML; };
 
@@ -19,7 +22,10 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   const deep = (o, k) => { if (!o || typeof o !== 'object') return null; if (o[k]) return o[k]; for (const v of Object.values(o)) { const r = deep(v, k); if (r) return r; } return null; };
   const insta = deep(content, 'instagram') || {}, address = deep(content, 'address') || [], hours = deep(content, 'hours') || '';
   const who = (insta.label || 'snstore.ch').replace(/^@/, ''), follow = insta.url || 'https://snstore.ch';
-  const goTo = (sel) => { const el = document.querySelector(sel); if (el) lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.2 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  // va à une section ; si le trajet a été coupé (long défilement, machine lente) sans geste de la personne, on termine à l'arrivée
+  let gT = 0; const goTo = (sel) => { const el = document.querySelector(sel); if (!el) return; clearTimeout(gT); let user = false; const stop = () => { user = true; }; ['touchstart', 'wheel', 'keydown'].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+    lenis ? lenis.scrollTo(el, { duration: reduce ? 0 : 1.2, force: true }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    gT = setTimeout(() => { ['touchstart', 'wheel', 'keydown'].forEach((t) => removeEventListener(t, stop)); if (user || Math.abs(el.getBoundingClientRect().top) < 60) return; lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView(); }, 1500); };
   const openFiche = (it) => { const a = document.createElement('a'); a.href = it.url; a.hidden = true; document.body.append(a); a.click(); a.remove(); };
   const highlight = (it) => { if (!(fil && fil.showByHandle && fil.showByHandle(it.handle))) openFiche(it); };
 
@@ -47,32 +53,20 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     <div class="post__bar"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><button class="pb cmt" type="button" aria-label="Produkt ansehen">${ic(MessageCircle)}</button><button class="pb share" type="button" aria-label="Teilen">${ic(Send)}</button><button class="pb save" type="button" aria-label="Speichern" aria-pressed="false">${ic(Bookmark)}</button></div>
     <p class="post__likes">Gefällt dir das? Doppelklick aufs Bild.</p>
     <p class="post__cap"><b>${esc(who)}</b> ${caption(p.cap)}</p><button class="post__mehr" type="button">… mehr</button>
-    <p class="post__date"><a href="${p.source}" target="_blank" rel="noopener" data-ext>Ganzes Lookbook auf snstore.ch</a></p>
+    <p class="post__date"><a href="seite.html#/lookbook">Ganzes Lookbook ansehen</a></p>
   </article>`;
-
-  // ---------- Reels (vidéos publiques de la boutique, si récupérées)
-  const nf = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} Mio.` : n >= 1e3 ? `${(n / 1e3).toFixed(1)} Tsd.` : String(n));
-  const ago = (ts) => { const d = Math.max(1, Math.round((Date.now() / 1000 - ts) / 86400)); return d < 7 ? `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}` : d < 60 ? `vor ${Math.round(d / 7)} Wochen` : `vor ${Math.round(d / 30)} Monaten`; };
-  const reelHtml = (r, i) => `<div class="reel${r.land ? ' reel--land' : ''}" data-r="${i}"><div class="reel__box">${r.land ? `<video class="reel__bg" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}" aria-hidden="true" tabindex="-1"></video>` : ''}<video class="reel__v" muted loop playsinline preload="none" poster="${IMG(r.poster)}" data-src="${IMG(r.video)}"></video>
-    <span class="post__heart">${ic(Heart)}</span>
-      <div class="reel__ov"><p class="reel__id"><span class="ava ava--sm"><b>${esc((r.account || who).slice(0, 2).toUpperCase())}</b></span><b>${esc(r.account || who)}</b><button class="reel__follow" type="button" aria-pressed="false">Folgen</button></p>${r.caption ? `<p class="reel__cap">${caption(r.caption)}</p>` : ''}
-        <p class="reel__audio"><span class="reel__disc">${ic(Disc3)}</span><span>Originalton · ${esc(r.account || who)}</span><span class="reel__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
-        <button class="reel__shop" type="button" data-r="${i}">${ic(ShoppingBag)}<span>Produkte ansehen</span></button></div>
-      <div class="reel__prog"><i></i></div><div class="reel__segs" aria-hidden="true">${reels.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}"><b></b></i>`).join('')}</div></div>
-    <div class="reel__side"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><a class="pb" href="${r.url}" target="_blank" rel="noopener" data-ext aria-label="Original ansehen">${ic(MessageCircle)}</a><button class="pb share" type="button" aria-label="Teilen" data-url="${r.url}">${ic(Send)}</button><button class="pb snd" type="button" aria-label="Ton einschalten" aria-pressed="false">${ic(VolumeX)}</button></div>
-    <div class="reel__txt"><b class="reel__who">@${esc(r.account || who)}</b>${r.caption ? `<p>${caption(r.caption)}</p>` : ''}<small>${[r.views != null ? `${nf(r.views)} Aufrufe` : '', r.ts ? ago(r.ts) : ''].filter(Boolean).join(' · ')}</small></div></div>`;
 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
     <section class="tenues" id="tenues" aria-label="Looks"></section>
-    ${reels.length ? `<section class="reels" id="reels" aria-label="Reels"><h2 class="soc__h">Reels</h2><div class="reels__wrap"><button class="reels__nav reels__nav--p" type="button" aria-label="Voriges Reel">${ic(ChevronLeft)}</button><div class="reels__scroll" data-lenis-prevent-horizontal tabindex="0">${reels.map(reelHtml).join('')}</div><button class="reels__nav reels__nav--n" type="button" aria-label="Nächstes Reel">${ic(ChevronRight)}</button></div></section>` : ''}
+    ${reels.length ? videosHtml(reels, IMG, esc) : ''}
     <section class="prof" id="profil" aria-label="Profil">
       <header class="prof__head"><span class="ava ava--xl ava--spin"><b>SN</b></span><div class="prof__id"><h2 class="prof__name">${esc(who)}</h2>
         <p class="prof__open" id="profOpen" role="status"><i></i><span></span></p>
         <p class="prof__bio"><b>SN Zürich</b> · Sneakers, Kleidung und Caps<br />${content.store.address.map(esc).join(', ')}<br />${esc(content.store.hours)}</p>
-        <p class="prof__nums"><span><b>${shopItems.length}</b> Produkte</span><span><b>${reels.length}</b> Reels</span></p></div></header>
+        <p class="prof__nums"><span><b>${shopItems.length}</b> Produkte</span><span><b>${reels.length}</b> Videos</span></p></div></header>
       <div class="prof__acts"><a class="pa pa--main" href="${content.store.instagram.url}" target="_blank" rel="noopener" data-ext>Folgen</a><a class="pa" href="${content.store.directionsUrl}" target="_blank" rel="noopener" data-ext>${ic(MapPin)}Route</a><a class="pa" href="mailto:${content.store.email}" data-ext>${ic(Mail)}E-Mail</a><button class="pa pa--share" type="button">${ic(Send)}Teilen</button></div>
       <div class="prof__hl">${[['Store', 'Über uns', by('accessoires')[0]], ['Releases', 'Neuheiten', by('sneakers')[1]], ['Sneakers', 'Sneakers', by('sneakers')[0]], ['Caps', 'Caps & Beanies', by('casquettes')[0]]].map(([l, st, it]) => `<button class="hl" type="button" data-s="${st}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</button>`).join('')}</div>
-      <div class="prof__grid prof__six" aria-label="Aus den Lookbooks">${lookbook.profil.map((x) => `<a class="cell pg sk" href="${x.url}" target="_blank" rel="noopener" data-ext aria-label="${esc(x.title)} auf snstore.ch"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" decoding="async" /></a>`).join('')}</div>
+      <div class="prof__grid prof__six" aria-label="Aus den Lookbooks">${lookbook.profil.map((x) => `<a class="cell pg sk" href="seite.html#/lookbook" aria-label="${esc(x.title)} ansehen"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" decoding="async" /></a>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
   const skWatch = (root) => root.querySelectorAll('.sk').forEach((cell) => { const im = cell.querySelector('img'); if (!im || cell.dataset.w) return; cell.dataset.w = 1; const ok = () => cell.classList.remove('sk'); if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
@@ -80,16 +74,9 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   // catalogue complet : Explorer et profil se remplissent par paquets à l'approche du bas de la grille
   loadCatalogue(IMG).then((cat) => { const extra = cat.filter((x) => !uniq.has(x.handle)); if (!extra.length) return; extra.forEach((x) => uniq.set(x.handle, x));
     // recherche sur tout le catalogue (nom, marque, type)
-    { const sr = document.createElement('div'); sr.className = 'srch'; sr.hidden = true; sr.setAttribute('role', 'dialog'); sr.setAttribute('aria-modal', 'true'); sr.setAttribute('aria-label', 'Suche');
-      sr.innerHTML = `<div class="srch__bar"><input id="srchIn" type="search" placeholder="Sneakers, Marken, Hoodies …" aria-label="Im Katalog suchen" autocomplete="off" /><button type="button" class="srch__x" aria-label="Schliessen">${ic(X)}</button></div><p class="srch__n" aria-live="polite"></p><div class="srch__grid" data-lenis-prevent></div>`; document.body.append(sr);
-      const inp = sr.querySelector('input'), grid = sr.querySelector('.srch__grid'), cnt = sr.querySelector('.srch__n'), list = [...uniq.values()].filter((x) => x.title && x.image && x.url), norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const hay = list.map((x) => norm(`${x.title} ${x.vendor} ${x.type}`));
-      const draw = () => { const q = norm(inp.value.trim()).split(/\s+/).filter(Boolean), res = q.length ? list.filter((_, k) => q.every((w) => hay[k].includes(w))) : list.filter((x) => x.is_new);
-        cnt.textContent = q.length ? (res.length ? `${res.length} Treffer` : `Nichts gefunden für „${inp.value.trim()}". Versuch es mit einer Marke oder „Hoodie".`) : 'Neu im Store';
-        grid.innerHTML = res.slice(0, 60).map((it) => `<a class="srch__c" href="${it.url}"><span><img src="${IMG(it.thumb || it.image)}" alt="" loading="lazy" decoding="async" /></span><b>${esc(it.title)}</b><small>${money(it.price)}</small></a>`).join(''); };
-      const close = () => { if (sr.hidden) return; sr.hidden = true; lenis && lenis.start(); }, open = () => { sr.hidden = false; lenis && lenis.stop(); draw(); inp.focus(); };
-      document.querySelector('.header__r .icon[aria-label="Rechercher"]')?.addEventListener('click', open); inp.addEventListener('input', draw);
-      sr.addEventListener('click', (e) => { if (e.target.closest('.srch__x') || e.target === sr) return close(); if (e.target.closest('.srch__c')) close(); }, true); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); }
+    loadDetails(IMG).then((details) => { const list = [...uniq.values()].filter((x) => x.title && x.image && x.url);
+      const api = initSearch({ items: list, details, IMG, money, esc, href: (it) => it.url, onOpen: () => lenis && lenis.stop(), onClose: () => lenis && lenis.start() });
+      document.querySelector('.header__r .icon[aria-label="Rechercher"]')?.addEventListener('click', () => api.open()); });
     const nb = host.querySelector('.prof__nums b'); if (nb) nb.textContent = shopItems.length + extra.length;
   });
 
@@ -108,17 +95,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   drawSaved();
   sb.addEventListener('click', () => { sl.hidden = !sl.hidden; sb.setAttribute('aria-expanded', !sl.hidden); });
 
-  const reelTo = (i) => { const sc = document.querySelector('.reels__scroll'), r = sc && sc.children[Math.max(0, Math.min(sc.children.length - 1, i))]; if (!r) return; const left = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2)); gsap.killTweensOf(sc);
-    if (reduce) { sc.scrollLeft = left; return; } sc.style.scrollSnapType = 'none';
-    // passe 15A : trajet piloté image par image, toujours dans le même sens et borné à la cible (plus de dépassement quand la page est chargée)
-    const s0 = sc.scrollLeft, dir = Math.sign(left - s0) || 1, t0 = performance.now(), id = (sc._mv = (sc._mv || 0) + 1); let last = s0;
-    const stepFn = (t) => { if (sc._mv !== id) return; const k = Math.min(1, Math.max(0, (t - t0) / 720)), e = 1 - Math.pow(1 - k, 4); let x = s0 + (left - s0) * e; x = dir > 0 ? Math.min(left, Math.max(last, x)) : Math.max(left, Math.min(last, x)); last = x; sc.scrollLeft = x; if (k < 1) requestAnimationFrame(stepFn); else { sc.scrollLeft = left; requestAnimationFrame(() => { if (sc._mv === id) { sc.scrollLeft = left; sc.style.scrollSnapType = ''; } }); } };
-    requestAnimationFrame(stepFn); };
   // produits proposés avec chaque reel (choisis à l'œil : marque ou type de pièce visible)
   const reelItems = (r) => { const th = all.filter((x) => x.title && /thug club/i.test(`${x.vendor} ${x.title}`)); return (['03', '04', '05'].includes(String(r.n).padStart(2, '0')) && th.length ? th : by('sneakers')).slice(0, 4); };
-  const sheet = document.createElement('div'); sheet.className = 'rsheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Produkte zum Reel'); document.body.append(sheet);
+  const sheet = document.createElement('div'); sheet.className = 'rsheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Passende Teile'); document.body.append(sheet);
   const closeSheet = () => { if (sheet.hidden) return; sheet.classList.remove('on'); setTimeout(() => { sheet.hidden = true; }, reduce ? 0 : 320); };
-  const openSheet = (r) => { sheet.innerHTML = `<div class="rsheet__in"><header><b>Passend zu diesem Reel</b><button type="button" class="rsheet__x" aria-label="Schliessen">${ic(X)}</button></header><ul>${reelItems(r).map((it) => `<li><a href="${it.url}"><span class="rsheet__th"><img src="${IMG(it.image)}" alt="" /></span><span><b>${esc(it.title.split(' – ')[0])}</b><small>${money(it.price)}</small></span></a></li>`).join('')}</ul></div>`;
+  const openSheet = (r) => { sheet.innerHTML = `<div class="rsheet__in"><header><b>Passende Teile</b><button type="button" class="rsheet__x" aria-label="Schliessen">${ic(X)}</button></header><ul>${reelItems(r).map((it) => `<li><a href="${it.url}"><span class="rsheet__th"><img src="${IMG(it.image)}" alt="" /></span><span><b>${esc(it.title.split(' – ')[0])}</b><small>${money(it.price)}</small></span></a></li>`).join('')}</ul></div>`;
     sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('on')); sheet.querySelector('.rsheet__x').focus({ preventScroll: true }); };
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.rsheet__x') || e.target.closest('a')) closeSheet(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
@@ -144,25 +125,19 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     const l = root.querySelector('.post__likes'); if (l) l.textContent = now ? 'Gefällt 1 Mal' : 'Gefällt dir das? Doppelklick aufs Bild.'; };
   const slideIdx = (post) => { const t = post.querySelector('.post__track'); return Math.round(t.scrollLeft / t.clientWidth); };
   let clickT = 0;
-  document.addEventListener('dblclick', (e) => { const m = e.target.closest('.post__media, .reel'); if (!m || e.target.closest('.pb, .ptag, .post__nav')) return; clearTimeout(clickT); const root = m.closest('.post') || m; like(root, true); pulse(root); });
+  document.addEventListener('dblclick', (e) => { const m = e.target.closest('.post__media'); if (!m || e.target.closest('.pb, .ptag, .post__nav')) return; clearTimeout(clickT); const root = m.closest('.post') || m; like(root, true); pulse(root); });
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#savedList, #savedBtn')) { sl.hidden = true; sb.setAttribute('aria-expanded', 'false'); }
     if (e.target.closest('.pmodal__x') || e.target === modal) { modal.hidden = true; lenis && lenis.start(); return; }
-    const rn = e.target.closest('.reels__nav'); if (rn) { const c = document.querySelector('.reel.is-cur'); return reelTo((c ? +c.dataset.r : 0) + (rn.classList.contains('reels__nav--n') ? 1 : -1)); }
-    const side = e.target.closest('.reel:not(.is-cur)'); if (side && !e.target.closest('.pb')) return reelTo(+side.dataset.r);
-    const rs = e.target.closest('.reel__shop'); if (rs) return openSheet(reels[+rs.dataset.r]);
-    const rf = e.target.closest('.reel__follow'); if (rf) { const on = rf.getAttribute('aria-pressed') !== 'true'; rf.setAttribute('aria-pressed', on); rf.textContent = on ? 'Gefolgt' : 'Folgen'; return; }
     const hs = e.target.closest('.hl[data-s]'); if (hs) return fil.openStory(hs.dataset.s, hs);
     const pt = e.target.closest('.ptab'); if (pt) return setTab(pt);
     if (e.target.closest('.pa--share')) { const u = location.origin + location.pathname + '#profil'; return (navigator.share ? navigator.share({ title: 'SN Zürich', url: u }) : navigator.clipboard.writeText(u)).then(() => navigator.share || toast('Link kopiert')).catch(() => {}); }
     const hl = e.target.closest('.hl'); if (hl) { e.preventDefault(); return goTo(hl.getAttribute('href')); }
     const cell = e.target.closest('button.cell'); // les tuiles produit sont des liens : la fiche s'en charge
-    if (cell) { if (cell.dataset.r !== undefined) { goTo('#reels'); const sc = document.querySelector('.reels__scroll'); return sc && reelTo(+cell.dataset.r); }
-      modal.querySelector('.pmodal__in').innerHTML = postHtml(posts[+cell.dataset.p]); modal.querySelectorAll('.sk').forEach((s) => s.classList.remove('sk')); modal.hidden = false; lenis && lenis.stop(); return modal.querySelector('.pmodal__x').focus(); }
-    const root = e.target.closest('.post, .reel'); if (!root) return;
+    if (cell) { modal.querySelector('.pmodal__in').innerHTML = postHtml(posts[+cell.dataset.p]); modal.querySelectorAll('.sk').forEach((s) => s.classList.remove('sk')); modal.hidden = false; lenis && lenis.stop(); return modal.querySelector('.pmodal__x').focus(); }
+    const root = e.target.closest('.post'); if (!root) return;
     const tag = e.target.closest('.ptag'); if (tag) { modal.hidden = true; lenis && lenis.start(); return highlight(byH(tag.dataset.h) || posts.flatMap((x) => x.items).find((x) => x.handle === tag.dataset.h)); }
     if (e.target.closest('.like')) return like(root);
-    const snd = e.target.closest('.snd'); if (snd) { const v = root.querySelector('.reel__v'); v.muted = !v.muted; snd.setAttribute('aria-pressed', !v.muted); snd.innerHTML = ic(v.muted ? VolumeX : Volume2); snd.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten'); root.classList.toggle('is-snd', !v.muted); return; }
     const sh = e.target.closest('.share'); if (sh) { const url = sh.dataset.url || posts[+root.dataset.p].items[slideIdx(root)].url; return (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url)); }
     if (!root.classList.contains('post')) return;
     const p = posts[+root.dataset.p], it = p.items[Math.min(p.items.length - 1, slideIdx(root))];
@@ -175,34 +150,11 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
   document.addEventListener('scroll', (e) => { const t = e.target; if (!t.classList || !t.classList.contains('post__track')) return; const k = Math.round(t.scrollLeft / t.clientWidth); t.closest('.post').querySelectorAll('.post__dots i').forEach((d, j) => d.classList.toggle('on', j === k)); }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) { modal.hidden = true; lenis && lenis.start(); } });
 
-  // ---------- Lecture des reels : seule la vidéo visible joue
-  const sc = document.querySelector('.reels__scroll');
-  if (sc) {
-    let secOn = false, cur = null;
-    const sync = () => sc.querySelectorAll('video').forEach((v) => { if (v.closest('.reel') === cur && secOn) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
-    const pick = () => { const c = sc.scrollLeft + sc.clientWidth / 2; let best = null, d = 1e9; for (const r of sc.children) { const k = Math.abs(r.offsetLeft + r.offsetWidth / 2 - c); if (k < d) { d = k; best = r; } }
-      if (best !== cur) { cur = best; for (const r of sc.children) r.classList.toggle('is-cur', r === cur); sync(); } }; // le reel actif est celui du centre
-    // Passe 17 : coverflow continu. La position de chaque reel (--d, en nombre de reels par rapport au centre) suit le défilement
-    // image par image : rotation, recul et recouvrement se font pendant le geste, plus par bascule de classe.
-    const flow = () => { const c = sc.scrollLeft + sc.clientWidth / 2, a0 = sc.children[0], a1 = sc.children[1], step = a1 ? a1.offsetLeft - a0.offsetLeft : a0.offsetWidth;
-      for (const r of sc.children) { const d = Math.max(-2.5, Math.min(2.5, (r.offsetLeft + r.offsetWidth / 2 - c) / step)); r.style.setProperty('--d', d.toFixed(3)); r.style.setProperty('--a', Math.abs(d).toFixed(3)); r.style.zIndex = 10 - Math.round(Math.abs(d) * 3); } };
-    if (!reduce) for (const r of sc.children) r.classList.add('fl');
-    let tick = 0; const onSc = () => { if (!reduce) flow(); cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); };
-    sc.addEventListener('scroll', onSc, { passive: true }); addEventListener('resize', onSc); pick(); if (!reduce) flow();
-    // glisser à la souris : le carrousel suit la main, puis se pose sur le reel le plus proche (ou le suivant si le geste est lancé)
-    { let on = false, x0 = 0, s0 = 0, moved = 0, lx = 0, lt = 0, v = 0;
-      sc.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('button,a,input')) return; on = true; x0 = lx = e.clientX; s0 = sc.scrollLeft; moved = 0; v = 0; lt = e.timeStamp; sc._mv = (sc._mv || 0) + 1; });
-      addEventListener('pointermove', (e) => { if (!on) return; const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx)); if (moved < 6) return; sc.style.scrollSnapType = 'none'; sc.classList.add('is-drag'); sc.scrollLeft = s0 - dx; const dt = e.timeStamp - lt; if (dt > 0) { v = (e.clientX - lx) / dt; lx = e.clientX; lt = e.timeStamp; } });
-      addEventListener('pointerup', () => { if (!on) return; on = false; if (moved < 6) return; sc.classList.remove('is-drag'); const kids = [...sc.children], c = sc.scrollLeft + sc.clientWidth / 2; let i = 0, best = 1e9; kids.forEach((r, j) => { const k = Math.abs(r.offsetLeft + r.offsetWidth / 2 - c); if (k < best) { best = k; i = j; } });
-        const from = Math.round(kids.findIndex((r) => r.offsetLeft - (sc.clientWidth - r.offsetWidth) / 2 >= s0 - 2)); if (Math.abs(v) > .35 && i === from) i += v < 0 ? 1 : -1; reelTo(i); });
-      sc.addEventListener('click', (e) => { if (moved >= 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true); }
-    new IntersectionObserver((es) => { secOn = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(sc);
-    sc.addEventListener('timeupdate', (e) => { const v = e.target; if (v.duration && v.classList.contains('reel__v')) { const p = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`, r = v.closest('.reel'); r.querySelector('.reel__prog i').style.transform = p; r.querySelector('.reel__segs .cur b').style.transform = p; } }, true);
-  }
+  mountVideos({ reduce, onShop: (i) => openSheet(reels[i]) });
 
   // ---------- Barre d'onglets mobile
   const tabs = document.createElement('nav'); tabs.className = 'tabs'; tabs.setAttribute('aria-label', 'Schnellzugriff');
-  tabs.innerHTML = [['Start', House, '#fil'], ['Suche', Search, '@search'], ...(reels.length ? [['Reels', Clapperboard, '#reels']] : [['Feed', Clapperboard, '#feed']]), ['Warenkorb', ShoppingBag, '@cart'], ['Profil', User, '#profil']].map(([l, I, h]) => `<button type="button" data-h="${h}" aria-label="${l}">${ic(I)}<span>${l}</span></button>`).join('');
+  tabs.innerHTML = [['Start', House, '#fil'], ['Suche', Search, '@search'], ...(reels.length ? [['Videos', Clapperboard, '#reels']] : [['Feed', Clapperboard, '#feed']]), ['Warenkorb', ShoppingBag, '@cart'], ['Profil', User, '#profil']].map(([l, I, h]) => `<button type="button" data-h="${h}" aria-label="${l}">${ic(I)}<span>${l}</span></button>`).join('');
   document.body.append(tabs);
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const h = b.dataset.h;
     if (h === '@cart') return cartBtn && cartBtn.click(); if (h === '@search') return document.querySelector('.header__r .icon[aria-label="Rechercher"]')?.click();

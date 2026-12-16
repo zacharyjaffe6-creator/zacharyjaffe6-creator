@@ -31,8 +31,8 @@ out = []
 for p, ok in zip(P, got):
     if not ok or not yes(p['available']): continue
     out.append({'handle': p['handle'], 'url': p['url'], 'title': p['title'], 'vendor': p['vendor'], 'type': p['type'], 'category': CAT.get(p['type'], 'accessoires'),
-                'price': num(p['price_chf']), 'price_max': num(p['price_max_chf']), 'compare_at': num(p['compare_at_chf']), 'options': lit(p['options']), 'sizes_available': lit(p['sizes_available']),
-                'is_new': yes(p['is_new']), 'on_sale': yes(p['on_sale']), 'published_at': p['published_at'], 'image': f"img/c/{p['handle']}.webp", 'thumb': f"img/c/t/{p['handle']}.webp", 'n_images': len(lit(p['images']))})
+                'price': num(p['price_chf']), 'price_max': num(p['price_max_chf']), 'compare_at': num(p['compare_at_chf']) if p['compare_at_chf'] and float(p['compare_at_chf']) > float(p['price_chf']) else None, 'options': lit(p['options']), 'sizes_available': lit(p['sizes_available']),
+                'is_new': yes(p['is_new']), 'on_sale': yes(p['on_sale']) and float(p['compare_at_chf'] or 0) > float(p['price_chf']), 'published_at': p['published_at'], 'image': f"img/c/{p['handle']}.webp", 'thumb': f"img/c/t/{p['handle']}.webp", 'n_images': len(lit(p['images']))})
 out.sort(key=lambda x: (not x['is_new'], x['published_at']), reverse=False); out.sort(key=lambda x: x['published_at'], reverse=True); out.sort(key=lambda x: not x['is_new'])
 json.dump(out, open(f'{ROOT}/public/catalogue.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 import collections; print(len(out), 'produits', dict(collections.Counter(x['category'] for x in out)), flush=True)

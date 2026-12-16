@@ -1,6 +1,7 @@
 import { initChrome } from './chrome.js';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
 import './style.css';
+import './passe19.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
@@ -64,12 +65,6 @@ $('#ftInsta').href = content.store.instagram.url; $('#ftInsta').textContent = `I
 
 /* ---------- Footer ---------- */
 $('#year').textContent = new Date().getFullYear();
-$('#mailForm').addEventListener('submit', (e) => { // démo : rien n'est envoyé
-  e.preventDefault(); const f = e.currentTarget, v = $('#mail').value.trim(), msg = $('#mailMsg'); if (f.classList.contains('is-in')) return;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { f.classList.add('is-err'); msg.textContent = v ? 'Fast! Prüf bitte noch einmal deine E-Mail-Adresse.' : 'Trag deine E-Mail-Adresse ein, dann bist du dabei.'; return; }
-  f.classList.remove('is-err'); f.classList.add('is-in'); msg.textContent = 'Du bist dabei ✓'; $('#mail').value = ''; $('#mail').disabled = true; f.dispatchEvent(new CustomEvent('sn:joined'));
-});
-// bulle de chat : renvoie vers la page Kontakt officielle en attendant un service de chat SN Store
 
 /* ---------- Révélations ---------- */
 if (!reduce) {
@@ -114,7 +109,7 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
 
 /* Menu catégories plein écran : catégories en très grand, révélées ligne par ligne, image du produit qui suit la catégorie survolée */
 {
-  const cats = [['Neuheiten', '#feed', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#fil', shop.tops[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', '#about', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
+  const cats = [['Neuheiten', '#feed', shop.arrivals[0]], ['Sneakers', '#arc-sneakers', shop.pin[0]], ['Kleidung', '#fil', shop.tops[0]], ['Caps & Beanies', '#arc-caps', shop.caps[0]], ['Accessoires', '#arc-acc', shop.accessories[0]], ['Über uns', 'seite.html#/uber-uns', shop.feature && shop.feature.image ? shop.feature : shop.arrivals[1]]];
   $('.header__l').insertAdjacentHTML('afterbegin', '<button class="tiny-link menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>');
   document.body.insertAdjacentHTML('beforeend', `<div class="menu" id="menu" hidden><nav aria-label="Menü">${cats.map(([t, h, it], i) => `<a href="${h}" data-i="${i}"><span>${t}</span></a>`).join('')}</nav><div class="menu__img">${cats.map(([t, h, it]) => `<img src="${IMG(it.image)}" alt="" loading="lazy" />`).join('')}</div></div>`);
   const menu = $('#menu'), btn = $('.menu-btn'), imgs = [...menu.querySelectorAll('img')];
@@ -122,7 +117,7 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
     if (on) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('on')); } else { menu.classList.remove('on'); setTimeout(() => { if (!menu.classList.contains('on')) menu.hidden = true; }, 700); } };
   btn.addEventListener('click', () => toggle(!menu.classList.contains('on')));
   menu.addEventListener('pointerover', (e) => { const a = e.target.closest('a'); if (a) imgs.forEach((im, i) => im.classList.toggle('on', i === +a.dataset.i)); });
-  menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); toggle(false); const el = document.querySelector(a.getAttribute('href')); if (el) lenis ? lenis.scrollTo(el, { duration: 1.4, force: true }) : el.scrollIntoView(); });
+  menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href'); if (h[0] !== '#') return; e.preventDefault(); toggle(false); const el = document.querySelector(h); /* les liens vers les pages s'ouvrent normalement */ if (el) lenis ? lenis.scrollTo(el, { duration: 1.4, force: true }) : el.scrollIntoView(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('on')) toggle(false); });
 }
 initChrome({ lenis }); // après la création du menu

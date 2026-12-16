@@ -3,6 +3,7 @@ import { loadCatalogue } from './catalogue.js';
 import gsap from 'gsap';
 import { createElement, Heart, MessageCircle, Send, Bookmark, X, Minus, Plus, ShoppingBag, ChevronDown } from 'lucide';
 import vues from './vues.json';
+import { loadDetails } from './suche.js';
 const ic = (I) => { const s = createElement(I); s.setAttribute('aria-hidden', 'true'); return s.outerHTML; };
 // même famille de produit : bonnet → bonnets, casquette → casquettes, tapis → tapis…
 export const kind = (it) => { const t = it.title || ''; if (/rug|teppich/i.test(t)) return 'rug'; if (/beanie|mütze/i.test(t)) return 'beanie'; if (/\bcap\b|hat\b|trucker|snapback/i.test(t)) return 'cap'; if (/sock/i.test(t)) return 'socks'; if (/glove|handschuh/i.test(t)) return 'glove'; return it.category; };
@@ -18,15 +19,14 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   cartBtn.insertAdjacentHTML('beforeend', '<span class="cart__n" id="cartN" hidden>0</span>');
   document.body.insertAdjacentHTML('beforeend', `<section class="pdp" id="pdp" hidden role="dialog" aria-modal="true" aria-label="Produkt" data-lenis-prevent></section>
     <aside class="drawer" id="drawer" aria-label="Warenkorb" hidden><div class="drawer__panel" data-lenis-prevent><header><h2 class="drawer__h">Warenkorb (<span id="drawerN">0</span>)</h2><button type="button" class="drawer__x" aria-label="Schliessen">${ic(X)}</button></header>
-      <ul class="drawer__list"></ul><div class="drawer__more"></div><div class="drawer__foot"><p class="drawer__total"><span>Total</span><b id="drawerTotal">${money(0)}</b></p><a class="drawer__pay" href="https://snstore.ch" target="_blank" rel="noopener" data-ext>Zur Kasse</a><small>Bezahlung im Shop von snstore.ch</small></div></div></aside>`);
+      <ul class="drawer__list"></ul><div class="drawer__more"></div><div class="drawer__foot"><p class="drawer__total"><span>Total</span><b id="drawerTotal">${money(0)}</b></p><a class="drawer__pay" href="https://snstore.ch" target="_blank" rel="noopener" data-ext>Zur Kasse</a><small>Bezahlt wird sicher im Shop von SN: TWINT oder Kreditkarte, gratis Versand ab CHF 100.</small></div></div></aside>`);
   const pdp = document.getElementById('pdp'), drawer = document.getElementById('drawer'); let cur = null, opener = null; const cart = [];
   const count = (el, to, fmt, from = 0) => { const o = { v: from }; reduce ? (el.textContent = fmt(to)) : gsap.to(o, { v: to, duration: .9, ease: EASE, onUpdate: () => { el.textContent = fmt(o.v); } }); };
   const ask = (it, query) => { const d = { it, query, on: false }; dispatchEvent(new CustomEvent('sn:save', { detail: d })); return d.on; }; // liste « Gespeichert » du header
 
   function render(it) {
     const [l1, l2] = it.title.split(' – '), sizes = it.options['Grösse'] || it.options['Größe'] || it.sizes_available || [], sim0 = similar(it), sim = sim0.slice(0, sim0.length - (sim0.length % 3)), vs = (vues[it.handle] && vues[it.handle].length > 1) ? vues[it.handle] : [it.image];
-    const saved = ask(it, true), av = it.sizes_available.map((z) => String(z).replace(/^EU\s*/, '')).join(', ');
-    const row = (k, txt) => `<details class="pc"><summary><span class="ava ava--sm"><b>SN</b></span><span><b>${k}</b></span>${ic(ChevronDown)}</summary><p>${txt}</p></details>`;
+    const saved = ask(it, true);
     pdp.innerHTML = `<div class="pdp__bg" style="background-image:url('${IMG(it.image)}')"></div><button class="pdp__back" type="button" aria-label="Schliessen">${ic(X)}</button>
       <div class="pp"><div class="pp__media pdp__stage" id="pdpStage">
           <div class="ang" aria-roledescription="Ansichten">${vs.map((v, i) => `<img src="${IMG(v)}" alt="${esc(it.title)} – Ansicht ${i + 1}" draggable="false" class="${i ? '' : 'on'}" ${i ? 'loading="lazy"' : ''} />`).join('')}<span class="ang__loupe"></span><span class="ang__n"${vs.length > 1 ? '' : ' hidden'}>1 / ${vs.length}</span>
@@ -37,11 +37,26 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
             <p class="pdp__price" id="pdpPrice">${money(0)}</p>
             <div class="pdp__sizes" role="radiogroup" aria-label="Grösse">${sizes.map((z) => `<button type="button" role="radio" aria-checked="false" class="sz${it.sizes_available.includes(z) ? '' : ' is-out'}" ${it.sizes_available.includes(z) ? '' : 'disabled'}><span>${esc(String(z).replace(/^EU\s*/, ''))}</span></button>`).join('')}</div>
             <div class="pp__cta"><button class="pdp__add" id="pdpAdd" type="button"><span>In den Warenkorb</span></button><button class="pp__save" id="pdpSave" type="button" aria-pressed="${saved}">${ic(Bookmark)}<span>${saved ? 'Gespeichert' : 'Speichern'}</span></button></div>
-            <div class="pp__rows">${row('Material', `Die genauen Materialangaben stehen auf der Produktseite. <a class="underlined" href="${it.url}" target="_blank" rel="noopener" data-ext>Im Shop ansehen</a>`)}${row('Passform', av ? `Verfügbare Grössen: ${esc(av)}. Unsicher? Probier das Teil im Laden an der Münstergasse an.` : 'Probier das Teil im Laden an der Münstergasse an.')}${row('Versand', 'Versand und Rückgabe laufen über snstore.ch, zu den Bedingungen des Shops.')}</div></div>
+            <div class="pp__rows" id="ppRows"></div></div>
           <footer class="pp__bar"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><button class="pb pp__cmt" type="button" aria-label="Details anzeigen">${ic(MessageCircle)}</button><button class="pb pp__share" type="button" aria-label="Teilen">${ic(Send)}</button><button class="pb pp__bm" type="button" aria-label="Speichern" aria-pressed="${saved}">${ic(Bookmark)}</button><span class="pp__note" role="status"></span></footer></div></div>
       ${sim.length ? `<div class="pdp__sim"><h2 class="pp__h">Ähnliche Produkte</h2><div class="pdp__cards">${sim.map((x) => `<a class="pcard" href="${x.url}" data-kind="${kind(x)}"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" draggable="false" /><span class="pcard__o"><b>${esc(x.title.split(' – ')[0])}</b><span>${money(x.price)}</span></span></a>`).join('')}</div></div>` : ''}`;
-    angles(pdp.querySelector('#pdpStage'), vs, it);
+    angles(pdp.querySelector('#pdpStage'), vs, it); rows(it, details[it.handle] || {});
+    if (!ready) loadDetails(IMG).then((d) => { details = d; ready = true; if (cur === it) rows(it, d[it.handle] || {}); });
   }
+  // Passe 19 : les vraies informations du produit (details.json, tiré des fiches publiques de SN), jamais un renvoi vers un autre site
+  let details = {}, ready = false;
+  function rows(it, d) { const box = pdp.querySelector('#ppRows'); if (!box) return; const was = [...box.querySelectorAll('.pc')].map((x) => x.open);
+    const av = it.sizes_available.map((z) => String(z).replace(/^EU\s*/, '')), all = it.options['Grösse'] || it.options['Größe'] || it.sizes_available, out = all.filter((z) => !it.sizes_available.includes(z)).map((z) => String(z).replace(/^EU\s*/, ''));
+    const dl = (a) => `<dl class="pc__dl">${a.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, ul = (a) => (a && a.length ? `<ul class="pc__ul">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    const shoe = it.category === 'sneakers', one = all.length < 2, free = it.price >= 100;
+    const row = (k, sum, html) => `<details class="pc"><summary><b>${k}</b><span>${sum}</span>${ic(ChevronDown)}</summary><div class="pc__in">${html}</div></details>`;
+    box.innerHTML = [
+      row('Material', d.m ? esc(d.m) : 'keine Angabe', d.m ? `<p>${esc(d.m)}</p>${shoe ? ul(d.s) : ''}` : `<p>${ready ? 'Für dieses Modell gibt der Hersteller kein Material an.' : 'Wird geladen …'}</p>${shoe ? ul(d.s) : ''}`),
+      row('Passform', esc((d.f && d.f[0]) || (one ? 'One Size' : `${av.length} Grössen da`)), `${ul(d.f)}${dl([['Für', (d.x || []).join(', ')], ['Jetzt da', av.join(', ') || 'ausverkauft'], ['Ausverkauft', out.join(', ')], ['Grössentipp', d.g], ['Masse', d.h]])}<p>Im Store an der Münstergasse 24 kannst du anprobieren und Grössen vergleichen.</p>`),
+      row('Details', esc(d.c || it.vendor || ''), `${ul(d.b)}${dl([['Marke', it.vendor], ['Modell', d.mo], ['Farbe', d.c], ['Artikelnummer', d.a]])}`),
+      row('Versand', free ? 'gratis, 2–3 Werktage' : 'CHF 8.90, 2–3 Werktage', dl([['Schweiz und Liechtenstein', free ? 'gratis (ab CHF 100)' : 'CHF 8.90, gratis ab CHF 100'], ['Lieferzeit', '2 bis 3 Werktage. Bis 14 Uhr bestellt, geht es am selben Werktag raus.'], ['Abholen', 'gratis an der Münstergasse 24, innert 1 Stunde bereit'], ['Europa', 'CHF 19.50, gratis ab CHF 300, 4 bis 8 Werktage']])),
+      row('Rückgabe', '15 Tage', `<p>Online bestellt und in die Schweiz geliefert: 15 Tage ab Erhalt, ungetragen, mit Etiketten und im Originalkarton. Vorher kurz per E-Mail mit Bestellnummer melden.</p>${dl([['Rücksendung', 'zahlst du, keine Rücknahmegebühr'], ['Geld zurück', 'innert 14 Tagen nach Prüfung'], ['Umtausch', 'nein: zurückschicken und neue Grösse bestellen']])}`),
+    ].join(''); box.querySelectorAll('.pc').forEach((x, i) => { x.open = !!was[i]; }); }
   // Viewer multi-angles : glisser = changer d'angle (fondu, inertie), points, vignettes, loupe au survol.
   function angles(stage, vs, it) {
     const box = stage.querySelector('.ang'), imgs = [...box.querySelectorAll('img')], th = [...stage.querySelectorAll('.ang__thumbs button')], dots = [...box.querySelectorAll('.ang__dots i')], lp = box.querySelector('.ang__loupe'), n = vs.length;

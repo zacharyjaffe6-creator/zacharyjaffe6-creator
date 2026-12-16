@@ -148,3 +148,10 @@ Ensuite : passer `confirmed_by_owner` et `cutout_allowed` à `true` dans `data/i
 - AGB, Datenschutzerklärung, Rückerstattungsrichtlinie et articles du Journal : non recopiés, liens vers les originaux.
 - Photos : uniquement celles déjà listées plus haut (Lookbooks, tenues détourées, catalogue). Aucune nouvelle image.
 - Formulaire de contact : démonstration, rien n'est envoyé.
+
+## Passe 19 (16.12.2026)
+- `public/details.json` : matière, coupe, couleur, modèle et référence des 362 produits, tirés des fiches publiques de snstore.ch. Démo privée — droits à confirmer avec SN.
+- `src/journal.js` : faits des articles et des pages juridiques publiques de snstore.ch, réécrits en bref avec nos mots. Les textes juridiques sont des résumés ; l'original de la SNEAKERZH GmbH fait foi.
+- Carte : tuiles OpenFreeMap / OpenMapTiles, données © OpenStreetMap (ODbL), itinéraires à pied calculés sur OpenStreetMap (`src/wege.json`). Attribution affichée sur la carte.
+- `public/img/derive/wand.webp`, `licht.webp` : mur et lumière calculés par `scripts/derive-buehne.py`, sans photo ni générateur d'images.
+- `thug-armor-tribal.webp`, `blackweek-1.webp` : mêmes photos des Lookbooks SN, détourage refait (`scripts/derive-cheveux.py`). Aucun humain généré.
