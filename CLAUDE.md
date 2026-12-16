@@ -337,6 +337,14 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
   (comps Outil-Film-V3 / -V3-Brouillon), mix `work/glovo/sfx/mix_outil_voix.py` → `public/outil/mix_voix.wav` (−14,2 LUFS,
   −1,2 dBTP) + `voix/voix_mots.json`. Test 5 s : `work/glovo/test-v3/`. EN ATTENTE de validation avant le rendu complet.
 
+- **16.12.2026 (14)** — Zachary : « mets la même voix que les dernières vidéos ». Voix refaite comme Dev-Cherche / Impact /
+  Tech : Anna P sur **eleven_v3** (stability 0.5, similarity 0.8, indications [excited] [curious] [confident] [warm]),
+  texte entier d'un souffle (`voix/gen_anna_v3.py`, 2 prises ; prise 1 retenue), puis la même chaîne « pub » ffmpeg
+  (highpass 80, EQ −2 dB 200 Hz / +2,5 dB 3,5 kHz / +2 dB 11 kHz, compresseur 3:1, loudnorm) → `v3_prise_1_traitee.wav`,
+  SANS atempo (pas d'accélération). Phrase 5 regénérée seule ×2 (`gen_anna_v3_p5.py`, non retenue : plus longue).
+  Mix `sfx/mix_outil_voix2.py` → `public/outil/mix_voix2.wav` (−14,1 LUFS, −1,2 dBTP). Film3 recalé sur ces mots.
+  Test : `test-v3/ELZAK-outil-V3-test-5s-voix2.mp4`. EN ATTENTE de validation.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
