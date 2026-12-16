@@ -118,7 +118,8 @@ const Chrono: React.FC<{s: number}> = ({s}) => {
   return (
     <div
       style={{
-        position: 'absolute', left: 0, right: 0, top: 1330, textAlign: 'center', opacity: apparait * (1 - sort),
+        position: 'absolute', left: 540 - 230, width: 460, top: 1310, padding: '22px 0 26px', borderRadius: 36, textAlign: 'center', opacity: apparait * (1 - sort),
+        background: 'rgba(10,10,13,0.55)', backdropFilter: 'blur(18px)', border: '1.5px solid rgba(255,255,255,0.07)',
         transform: `translateY(${-sort * 40}px) scale(${1 + fige * 0.12})`, filter: sort > 0 ? `blur(${sort * 10}px)` : undefined,
       }}
     >
@@ -141,13 +142,13 @@ const Cote: React.FC<{s: number}> = ({s}) => {
   const k = pr(s, 5.4, 0.9);
   const ko = pr(s, R.existe - 0.1, 0.25, IN);
   if (k <= 0 || ko >= 1) return null;
-  const y1 = TIP.haut, y2 = TIP.bas, x = TIP.x + 70;
+  const y1 = TIP.haut, y2 = TIP.bas, x = TIP.x + 90;
   const ecart = (0.12 + 15.5 * Math.exp(-Math.min(s, FREEZE) * 0.72)).toFixed(2).replace('.', ',');
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: (1 - ko) * 0.95}}>
       <g stroke="rgba(244,244,246,0.75)" strokeWidth={2} fill="none">
-        <path d={`M${x - 26} ${y1} H${x + 14}`} strokeDasharray={60} strokeDashoffset={60 * (1 - k)} />
-        <path d={`M${x - 26} ${y2} H${x + 14}`} strokeDasharray={60} strokeDashoffset={60 * (1 - k)} />
+        <path d={`M${x - 70} ${y1} H${x + 14}`} strokeDasharray={90} strokeDashoffset={90 * (1 - k)} />
+        <path d={`M${x - 52} ${y2} H${x + 14}`} strokeDasharray={90} strokeDashoffset={90 * (1 - k)} />
         <path d={`M${x} ${y1} V${y2}`} />
       </g>
       <text x={x + 34} y={(y1 + y2) / 2 + 12} fill={C.blanc} style={{fontFamily: SANS, fontSize: 34, fontWeight: 500, fontVariantNumeric: 'tabular-nums'}} opacity={k}>
@@ -157,7 +158,7 @@ const Cote: React.FC<{s: number}> = ({s}) => {
   );
 };
 // position des pointes dans l'image finale du plan (mesurée sur le rendu)
-const TIP = {x: 540, haut: 930, bas: 978};
+const TIP = {x: 545, haut: 948, bas: 968};
 
 /** Balayage violet : le crayon réel devient un modèle 3D. */
 const Scan: React.FC<{s: number; t0: number}> = ({s, t0}) => {
