@@ -369,6 +369,14 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
 - **16.12.2026 (16)** — **« Choisis ton outil » ABANDONNÉ par Zachary** (« celle-là elle est nulle »). Fichiers conservés,
   ne plus y travailler. Nouvelle vidéo à venir : attendre son brief.
 
+- **16.12.2026 (17)** — « Crayon » : texte validé (« T'as attendu huit secondes… pour un crayon qui n'existe pas. On l'a créé
+  de zéro. Imagine ce qu'on peut créer pour ton entreprise. Un site… Un logiciel… Des tâches… Un assistant IA… Elzak. Sion.
+  Commente devis. ») ; durée ~29 s acceptée par Zachary. Plan macro 3D fait par nous : `blender/crayon/scene.py` (Blender 4.2
+  Cycles, 15 i/s interpolé à 60 ; mode fil de fer) → `public/crayon/beaute.mp4`, `fil.mp4`. Voix : `work/crayon/voix/` (recette
+  Dev-Cherche, prise 2, atempo 1.1, posée à 6,6 s). Mix `work/crayon/sfx/mix.py` → `public/crayon/mix.wav` (−14 LUFS, sans
+  musique). Film `studio/src/crayon/Film.tsx` (comps Crayon-Film / Crayon-Brouillon). Livré : `work/crayon/final/`. EN ATTENTE
+  du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
