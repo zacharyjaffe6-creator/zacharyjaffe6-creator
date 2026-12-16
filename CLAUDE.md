@@ -268,6 +268,19 @@ Monde : fond #07070A + grain léger, un seul accent violet #5B4BF0, typo Hanken 
 
 ---
 
+# Projet en cours : « Crayon » (16.12.2026) — idée de la pub « pencil / needle » (compte « nothing… » sur Instagram)
+Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel tiers, 592x1280, 18,5 s).
+- Déroulé réf. : main qui lâche un crayon au-dessus d'une seringue (titre « OBJECT ») ; macro très lente : pointe du
+  crayon qui descend vers la pointe de l'aiguille, « 1 frame to impact », jamais de contact (≈ 0,5–9 s) ; « You just
+  watched a pencil for 8 seconds… and you're still watching for 11.7 seconds » ; éclatement en éclats ; « Now imagine
+  that was your product » ; téléphone ; « We make motion design people can't scroll past ».
+- Voix réf. (anglaise) non reprise. Voix voulue = celle de Dev-Cherche (Anna P eleven_v3, stability 0.5, sim 0.8,
+  tags, chaîne pub, atempo 1.1 dans la copie d'écoute ; `elzak-voice-studio/productions/dev_cherche`).
+- Zachary : reprendre seulement l'IDÉE + le plan crayon/aiguille ; animations entièrement nouvelles, meilleures possibles.
+- Source du plan crayon/aiguille : introuvable (recherches web 16.12.2026) ; le plan macro paraît être un rendu 3D du
+  créateur → pas réutilisable sans son accord. Proposition : le recréer nous-mêmes en 3D réaliste (Blender).
+  EN ATTENTE des décisions de Zachary (texte, recréation du plan).
+
 # Journal de bord
 - **15.12.2026** — Connect V1 livrée (20 s, son de la référence). Zachary demande une V2 niveau studio.
   Installation : skills Remotion officielles, cinetic, motion-design (LottieFiles), GSAP, plugin remotion@remotion.
