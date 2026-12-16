@@ -1,0 +1,197 @@
+{
+ "p1_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Voici Elzak.",
+  "sha256": "d4bde3ea2f4a5aba8226b00102f77c0b1f36bc91587bf0612718903f7491b910",
+  "date": "2026-12-16"
+ },
+ "p1_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Voici Elzak.",
+  "sha256": "616c634659ff1dc1ba34a56fd1e5eea0d8c1790cf04c9780f6b08e5ffd199345",
+  "date": "2026-12-16"
+ },
+ "p2_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Un site, un CRM, un agent IA ?",
+  "sha256": "2efc78184ed587593b3728a682fd5cd06f27b3a0cf647f342046cc312af70ac2",
+  "date": "2026-12-16"
+ },
+ "p2_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Un site, un CRM, un agent IA ?",
+  "sha256": "47ce3d90f41b1a177547efe6c100a945b3d6aae51d0d67557ebec07d427adfb4",
+  "date": "2026-12-16"
+ },
+ "p3_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Choisis ton outil, on le construit sur mesure.",
+  "sha256": "658ca54ae8f383db26d090796283ffc83c7a12f688de60a018504c990a1947d3",
+  "date": "2026-12-16"
+ },
+ "p3_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Choisis ton outil, on le construit sur mesure.",
+  "sha256": "e3705c0650d255154ce562090b8ae94d8902b57b550000d57c6f454c6645157e",
+  "date": "2026-12-16"
+ },
+ "p4_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Un logiciel pensé pour toi.",
+  "sha256": "e1bc19f92399d9a2a9dfa137fa5eff4c73c6a61fd5bb9286e75df00890164551",
+  "date": "2026-12-16"
+ },
+ "p4_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Un logiciel pensé pour toi.",
+  "sha256": "83059553ace81a7dc790e8daaacdc66c315528f8730fc85bc2e2b45065dd197a",
+  "date": "2026-12-16"
+ },
+ "p4long_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Un seul logiciel, pensé pour ton entreprise.",
+  "sha256": "38c6066cb6d1db608c076f54f1b0a9430230ca5c14d96e0a332c3042429eb18e",
+  "date": "2026-12-16"
+ },
+ "p5_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Conçu à Sion, pour les PME du Valais et de Suisse romande.",
+  "sha256": "dc084b83bcb69c188f171d5d5e2b1c2facaffb6dc89b0e1e0b88ba6bf6d6c083",
+  "date": "2026-12-16"
+ },
+ "p5_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Conçu à Sion, pour les PME du Valais et de Suisse romande.",
+  "sha256": "202d18177a9551984e5358614e021300887459637534af4b47b8e96528d3fab6",
+  "date": "2026-12-16"
+ },
+ "p6_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Commente devis.",
+  "sha256": "03cc28a1bd98a7ce65136a40dbbc904f33fa46f04678b5b3007b13ae60affd0b",
+  "date": "2026-12-16"
+ },
+ "p6_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Commente devis.",
+  "sha256": "2ff988de046048b010a0b29e1436f877e0c3c7a56b16c5ed2c0add08c086a6ea",
+  "date": "2026-12-16"
+ },
+ "p3c_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Choisis ton outil, on le construit.",
+  "sha256": "8d6e50a07963e6db56fc29bdfd3b3925483113b608f5812f133899e0b7d11d16",
+  "date": "2026-12-16"
+ },
+ "p3c_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true
+  },
+  "texte": "Choisis ton outil, on le construit.",
+  "sha256": "52f1beddaef6c70108a5ca110b3cc49d9aaefcbdb41c24ccb4a557f3936832b1",
+  "date": "2026-12-16"
+ }
+}

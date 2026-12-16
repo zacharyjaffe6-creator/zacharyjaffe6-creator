@@ -5,6 +5,7 @@ import {O3Logo, O3Barre, O3Liste, O3Devis, O3Fin} from './Styleframes3';
 import {O3Carte} from './CarteOSM';
 import {OutilFilm, DUREE_FILM} from './Film';
 import {OutilFilm2, DUREE_FILM2} from './Film2';
+import {OutilFilm3, DUREE_FILM3} from './Film3';
 import {O4Carte} from './CarteOSM2';
 import {O2Logo, O2Barre, O2Liste, O2Devis, O2Carte, O2Fin} from './Styleframes2';
 import {OSF1Logo, OSF2Barre, OSF3Liste, OSF4Devis, OSF5Carte, OSF6Fin} from './Styleframes';
@@ -37,6 +38,8 @@ export const OutilCompositions: React.FC = () => (
     <Composition id="Outil-Film-Brouillon" component={OutilFilm} durationInFrames={DUREE_FILM} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />
     <Composition id="Outil-Film-V2" component={OutilFilm2} durationInFrames={DUREE_FILM2} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
     <Composition id="Outil-Film-V2-Brouillon" component={OutilFilm2} durationInFrames={DUREE_FILM2} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />
+    <Composition id="Outil-Film-V3" component={OutilFilm3} durationInFrames={DUREE_FILM3} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
+    <Composition id="Outil-Film-V3-Brouillon" component={OutilFilm3} durationInFrames={DUREE_FILM3} fps={60} width={1080} height={1920} defaultProps={{son: false, flou: false}} />
     <Still id="O4-SF5-Carte" component={O4Carte} width={1080} height={1920} />
     {/* test de mouvement : barre de recherche (réf. 2,00 → 5,00 s) */}
     <Composition id="O-Test-Barre" component={TestBarre} durationInFrames={DUREE_TEST} fps={60} width={1080} height={1920} defaultProps={{son: true, flou: true}} />
