@@ -10,7 +10,7 @@ const enc = new TextEncoder();
 function withHeaders(res, extra = {}) {
   const r = new Response(res.body, res);
   r.headers.set('X-Robots-Tag', NOINDEX);
-  r.headers.set('Referrer-Policy', 'no-referrer');
+  r.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // YouTube exige l'origine (erreur 153 sinon) ; jamais le chemin de la page
   r.headers.set('X-Content-Type-Options', 'nosniff');
   for (const [k, v] of Object.entries(extra)) r.headers.set(k, v);
   return r;

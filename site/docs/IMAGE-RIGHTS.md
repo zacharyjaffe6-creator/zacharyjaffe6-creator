@@ -169,3 +169,11 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/logo/` : logos des marques pris sur Wikipedia / Wikimedia (BAPE, Billionaire Boys Club, Fox Racing et Saucony y sont classés « fair use »). Marques déposées : à remplacer par les fichiers des distributeurs avant une mise en ligne publique.
 - `public/img/relief/` : photos produits existantes, relief calculé en local. `public/rundgang/haeuser.json` : maisons OpenStreetMap (ODbL).
 - VISTO : lecteur YouTube sans cookies, chargé seulement au clic.
+
+## Passe 21 (17.12.2026)
+
+Démo privée — droits à confirmer avec SN.
+
+- `public/schuh/` : trois paires en 3D (New Balance 1000, Timberland 6-Inch, Clarks Wallabee), volume calculé en local à partir des photos studio publiques de snstore.ch (extérieur, intérieur, dessus, talon, semelle).
+- `public/img/store/hoch-*` : façade et vues verticales tirées des photos 360° de SN.
+- Journal : lecteur YouTube sans cookies, chargé au clic ; l’origine du site est transmise (exigée par YouTube).

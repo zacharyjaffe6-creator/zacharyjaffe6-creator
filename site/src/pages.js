@@ -7,6 +7,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import './pages.css';
 import './passe19.css';
 import './passe20.css';
+import './passe21.css';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
 import { initSearch, chipHtml, satz } from './suche-ui.js';
@@ -17,7 +18,8 @@ import gsap from 'gsap';
 import mul from './multiply.json';
 import { ladenHtml, mountLaden } from './laden.js';
 import { lookHtml, mountLook } from './lookbuch.js';
-import { brandsHtml, mountBrands, journalHtml, mountJournal, player, bilder, BILDER, YT, eventsHtml, mountEvents } from './seiten20.js';
+import { brandsHtml, mountBrands, journalHtml, mountJournal } from './seiten21.js';
+import { eventsHtml, mountEvents } from './flug.js';
 import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
@@ -106,7 +108,7 @@ let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).th
 const R = {
   'uber-uns': async () => ({ title: 'Über uns', html: ueberUns({ IMG, esc, cat: await catalogue(), st }), after: (root) => mountUeber(root, { IMG, reduce }) }),
 
-  store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS, etk, mapHtml }), after: (root) => { mountMap(root, { IMG, reduce }); return mountStore(root, { IMG, reduce }); } }),
+  store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS }), after: (root) => mountStore(root, { IMG, reduce }) }),
 
   kontakt: () => ({ title: 'Kontakt', html: hero(['Schreib', 'uns.'], 'Fragen zu Grössen, Bestellungen oder Releases. Antwort in der Regel innert 1 Werktag.')
     + `<section class="pgrid2"><form class="pcard pform rv" id="kForm" novalidate><h2>Nachricht schreiben</h2><label>Name<input name="n" autocomplete="name" required></label><label>E-Mail-Adresse<input name="e" type="email" autocomplete="email" required></label><label>Bestellnummer (optional)<input name="o" inputmode="numeric"></label><label>Nachricht<textarea name="m" rows="5" required></textarea></label><button class="pbtn" type="submit">Senden</button><p class="pform__msg" role="status" aria-live="polite"></p></form>
@@ -116,17 +118,15 @@ const R = {
 
   faq: () => ({ title: 'FAQ', html: hero(['Gute', 'Frage.'], 'Die häufigsten Antworten zu Bestellung, Zahlung, Grössen und Store.') + acc(Q.faq) + `<p class="pend rv">${cta('Versand & Rückgabe', '#/versand')}${cta('Kontakt', '#/kontakt', ' pbtn--l')}</p>` }),
 
-  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { reduce }) }; },
+  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { IMG, reduce }) }; },
 
   lookbook: async () => { const c = await catalogue(), H = new Map(c.map((p) => [p.handle, p])), teile = (q) => { const l = new Map(); [...lookbook.posts.filter((p) => p.source.endsWith(q)).flatMap((p) => p.items.map((i) => i.handle)), ...tenues.filter((x) => x.source.endsWith(q)).flatMap((x) => x.products)].forEach((h) => { const p = H.get(h); if (p) l.set(h, { t: p.title.replace(p.vendor + ' ', '').replace(/ [–-] .*/, '').slice(0, 34), p: money(p.price) }); }); return [...l.values()]; };
     return { title: 'Lookbook', html: lookHtml({ IMG }), after: (root) => mountLook(root, { IMG, reduce, teile }) }; },
 
-  journal: async ([slugA]) => { const J = JOURNAL.find((x) => x[0] === slugA); if (!J) return { title: 'Journal', html: journalHtml({ J: JOURNAL, IMG }), after: (root) => mountJournal(root, { J: JOURNAL, IMG, reduce }) };
-    const [s, d, , h, t, P, v, quelle] = J, i = JOURNAL.indexOf(J), c = v ? (await catalogue()).filter((p) => p.vendor === v && p.sizes_available.length).slice(0, 4) : [], next = [1, 2, 3].map((n) => JOURNAL[(i + n) % JOURNAL.length]), B = BILDER[s][0], G = bilder(s, IMG, h);
-    return { title: h, html: `<article class="az"><header>${YT[s] ? player(s, h, IMG, ' vt__p--a') : `<img src="${IMG(`img/store/${B}.webp`)}" alt="${h}">`}<div><p><a href="#/journal">Journal</a><time>${d}</time></p><h1>${h}</h1><p class="az__l">${t}</p></div></header><div class="az__t">${P.map((x) => `<p>${x}</p>`).join('')}<p class="pmute">${quelle || 'Nach dem Journal von SN.'}</p></div>${G ? `<div class="az__g">${G}</div>` : ''}</article>`
-      + (c.length ? `<section class="artp"><h2 class="psec">${esc(v)} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></section>` : '') + `<section class="az__w"><h2 class="psec">Weiterlesen</h2><div>${next.map((x) => `<a href="#/journal/${x[0]}"><img src="${IMG(`img/store/${BILDER[x[0]][0]}.webp`)}" alt="" loading="lazy"><b>${x[3]}</b></a>`).join('')}</div></section>`, after: (root) => mountJournal(root, { J: JOURNAL, IMG, reduce }) }; },
+  journal: async ([s]) => { const J = JOURNAL.find((x) => x[0] === s), c = J && J[6] ? (await catalogue()).filter((p) => p.vendor === J[6] && p.sizes_available.length).slice(0, 4) : [];
+    return { title: J ? J[3] : 'Journal', html: journalHtml({ J: JOURNAL, IMG, s: J && s, extra: c.length ? `<div class="yt__q"><h2>${esc(J[6])} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></div>` : '' }), after: (root) => mountJournal(root, { reduce }) }; },
 
-  brands: async () => ({ title: 'Brands', html: brandsHtml({ c: await catalogue(), K: KM, IMG, esc }), after: (root) => mountBrands(root, { reduce }) }),
+  brands: async () => { const c = await catalogue(); return { title: 'Brands', html: brandsHtml({ c, IMG, esc }), after: (root) => mountBrands(root, { c, K: KM, IMG, esc, money, HOME, reduce }) }; },
 
   groessen: () => ({ title: 'Grössentabelle', html: hero(['Welche', 'Grösse?'], 'ASICS Grössentabelle (EU, US, UK, Fusslänge). Bei anderen Marken hilft die Tabelle des Herstellers oder das Team im Store.')
     + `<section class="pgrid2"><article class="pcard rv"><h2>So misst du</h2><ol class="psteps"><li>Fuss flach auf ein Blatt Papier stellen, Ferse an der Wand.</li><li>Ferse und längsten Zeh markieren, Abstand messen.</li><li>Mit dem anderen Fuss wiederholen und den grösseren Wert nehmen.</li></ol><p class="pmute">Am besten am Abend messen: Füsse werden im Lauf des Tages etwas grösser.</p></article>

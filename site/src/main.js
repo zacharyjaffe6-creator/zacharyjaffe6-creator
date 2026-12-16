@@ -3,6 +3,7 @@ import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes
 import './style.css';
 import './passe19.css';
 import './passe20.css';
+import './passe21.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';

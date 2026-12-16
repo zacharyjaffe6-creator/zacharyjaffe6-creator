@@ -9,7 +9,7 @@ export const PANOS = RAUM.panos;
 export const sicht = (v) => { const P = PANOS[v.p], yaw = v.yaw + P.yaw, a = yaw * D, f = v.f || 0, r = v.r || 0; return { p: v.p, x: P.x + Math.sin(a) * f + Math.cos(a) * r, z: P.z + Math.cos(a) * f - Math.sin(a) * r, y: RAUM.h + (v.u || 0), yaw, pitch: v.pitch || 0, fov: v.fov || 75 }; };
 const near = (a, b) => a + (((b - a + 180) % 360) + 360) % 360 - 180;
 export function misch(a, b, t) { const e = t; return { a: a.p, b: b.p, m: a.p === b.p ? 0 : ss(.36, .64, t), x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, yaw: a.yaw + (near(a.yaw, b.yaw) - a.yaw) * e, pitch: a.pitch + (b.pitch - a.pitch) * e, fov: a.fov + (b.fov - a.fov) * e }; }
-export async function rundgang(canvas, { IMG, onReady }) {
+export async function rundgang(canvas, { IMG, onReady, nur }) {
   const small = matchMedia('(max-width:760px)').matches, gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); let pr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), mw = 16, nf = 0, t0 = 0; gl.setPixelRatio(pr); gl.outputColorSpace = THREE.SRGBColorSpace; gl.setClearColor(0x2a211a); gl.autoClear = false;
   const cam = new THREE.PerspectiveCamera(75, 1, .05, 60); cam.rotation.order = 'YXZ'; const scenes = PANOS.map(() => new THREE.Scene()), mats = [], state = { ready: [] }; const gr = { value: new THREE.Vector2(1, 1) }; let cur = null, dead = false, dirty = true;
   const bild = async (u) => { const b = await (await fetch(u)).blob(); return createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none' }); };
@@ -26,7 +26,7 @@ export async function rundgang(canvas, { IMG, onReady }) {
     m.userData.hd = async () => { m.userData.hd = null; if (small || dead) return; const b = await bild(IMG(`rundgang/p${i + 1}.webp`)), N = 20, st = Math.ceil(b.height / N), t = new THREE.DataTexture(null, b.width, b.height); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.source.dataReady = false; t.needsUpdate = true; gl.initTexture(t); const g = gl.getContext();
       for (let k = 0; k < N && !dead; k++) { const y = k * st, h = Math.min(st, b.height - y); if (h <= 0) break; const s = await createImageBitmap(b, 0, y, b.width, h); await new Promise((r) => requestAnimationFrame(r)); if (dead) break; gl.state.bindTexture(g.TEXTURE_2D, gl.properties.get(t).__webglTexture); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); g.texSubImage2D(g.TEXTURE_2D, 0, 0, y, g.RGBA, g.UNSIGNED_BYTE, s); s.close(); }
       b.close(); if (dead) return t.dispose(); const o = m.map; m.map = t; o.dispose(); dirty = true; }; };
-  const size = () => { const r = canvas.parentNode.getBoundingClientRect(); if (!r.width) return; gl.setSize(r.width, r.height, false); gl.getDrawingBufferSize(gr.value); cam.aspect = r.width / r.height; dirty = true; }; size(); const ro = new ResizeObserver(size); ro.observe(canvas.parentNode);
+  const size = () => { const r = { width: canvas.parentNode.offsetWidth, height: canvas.parentNode.offsetHeight }; if (!r.width) return; gl.setSize(r.width, r.height, false); gl.getDrawingBufferSize(gr.value); cam.aspect = r.width / r.height; dirty = true; }; size(); const ro = new ResizeObserver(size); ro.observe(canvas.parentNode);
   const api = { state, get dirty() { return dirty; }, set(v) { cur = v; dirty = true; },
     draw() { if (!cur || !dirty || dead) return; dirty = false;
       // machine lente : on baisse la résolution par paliers, jamais le mouvement
@@ -39,5 +39,5 @@ export async function rundgang(canvas, { IMG, onReady }) {
     // point de la pièce vu depuis une photo : cap, hauteur d'angle, distance
     ort(p, lon, lat, d) { const P = PANOS[p], a = (lon + P.yaw) * D; return [P.x + Math.sin(a) * d, RAUM.h + Math.tan(lat * D) * d, P.z + Math.cos(a) * d]; },
     dispose() { dead = true; ro.disconnect(); scenes.forEach((s) => s.traverse((o) => o.geometry && o.geometry.dispose())); mats.forEach((m) => { m && m.map && m.map.dispose(); m && m.dispose(); }); gl.dispose(); } };
-  await lade(0); onReady && onReady(); (async () => { for (const i of [2, 1, 3]) if (!dead) await lade(i); dirty = true; for (const i of [0, 2, 1, 3]) { await new Promise((r) => setTimeout(r, 300)); if (!dead && mats[i] && mats[i].userData.hd) await mats[i].userData.hd(); } })().catch((e) => console.warn('rundgang', e));
+  await lade(0); onReady && onReady(); (async () => { for (const i of nur === undefined ? [2, 1, 3] : []) if (!dead) await lade(i); dirty = true; for (const i of nur === undefined ? [0, 2, 1, 3] : [nur]) { await new Promise((r) => setTimeout(r, 300)); if (!dead && mats[i] && mats[i].userData.hd) await mats[i].userData.hd(); } })().catch((e) => console.warn('rundgang', e));
   return api; }
