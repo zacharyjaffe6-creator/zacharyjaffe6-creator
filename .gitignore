@@ -58,3 +58,5 @@ work/glovo/elzak-site/
 work/glovo/comparaison-v3/
 work/glovo/osm/*.geojson
 work/glovo/qa/
+work/glovo/dem/
+work/glovo/osm/*.pkl
