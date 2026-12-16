@@ -11,6 +11,7 @@ import {ConnectCompositions} from './connect/register';
 import {Connect2Compositions} from './connect2/register';
 import {OutilCompositions} from './outil/register';
 import {CrayonCompositions} from './crayon/register';
+import {ConnaisCompositions} from './connais/register';
 
 // Chaque film enregistre ses formats dans son propre register.tsx.
 // (L'exemple du skill motion-video reste dans src/motion/ comme référence ; il n'est pas enregistré ici.)
@@ -28,5 +29,6 @@ export const Root: React.FC = () => (
       <Connect2Compositions />
       <OutilCompositions />
       <CrayonCompositions />
+      <ConnaisCompositions />
   </>
 );
