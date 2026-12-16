@@ -386,6 +386,12 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
   (+ aperçu `mix2_musique.wav` hors git). Livrables `work/bk/final/` (MP4 CRF 17, couverture, APERCU avec musique).
   EN ATTENTE du retour.
 
+- **16.12.2026 (19)** — Connais V2 : « c'est bien » mais (1) site à montrer sur ORDINATEUR, (2) temps de lire les messages.
+  V3 = `connais/Film3.tsx` (comps Connais3-Film / -Brouillon), 24,8 s : bulles tenues 3,2 / 2,2 / 1,3 s, ordinateur portable
+  avec vrai enregistrement 1440x900 d'elzak.ch (`work/bk/site/enregistre_bureau.cjs` → `public/connais/site_bureau.mp4`, 3 s).
+  Son `work/bk/sfx/mix3.py` → `public/connais/mix3.wav`. Livré `work/bk/final/` (V3 + couverture + APERCU musique hors git).
+  EN ATTENTE du retour.
+
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
