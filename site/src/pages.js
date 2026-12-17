@@ -9,6 +9,7 @@ import './passe19.css';
 import './passe20.css';
 import './passe21.css';
 import './passe22.css';
+import './passe23.css';
 import { spinne } from './spinne.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
@@ -19,7 +20,6 @@ import { ueberUns, mountUeber } from './ueber.js';
 import gsap from 'gsap';
 import mul from './multiply.json';
 import { ladenHtml, mountLaden } from './laden.js';
-import { lookHtml, mountLook } from './lookbuch.js';
 import { journalHtml, mountJournal } from './seiten21.js';
 import { brandsHtml, mountBrands } from './marken.js';
 import { eventsHtml, mountEvents } from './flug.js';
@@ -27,7 +27,6 @@ import { chatHtml, mountChat, versandHtml, mountVersand, groessenHtml, mountGroe
 import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
-import lookbook from './lookbook.json';
 import tenues from './tenues.json';
 
 const IMG = (p) => import.meta.env.BASE_URL + p;
@@ -96,7 +95,7 @@ const Q = {
 const ASICS = { Herren: [[36, 4, 3, 22.5], [37, 4.5, 3.5, 23], [37.5, 5, 4, 23.5], [38, 5.5, 4.5, 24], [39, 6, 5, 24.5], [39.5, 6.5, 5.5, 25], [40, 7, 6, 25.25], [40.5, 7.5, 6.5, 25.5], [41.5, 8, 7, 26], [42, 8.5, 7.5, 26], [42.5, 9, 8, 27], [43.5, 9.5, 8.5, 27.5], [44, 10, 9, 28], [44.5, 10.5, 9.5, 28.25], [45, 11, 10, 28.5], [46, 11.5, 10.5, 29], [46.5, 12, 11, 29.5]],
   Damen: [[34.5, 4, 2, 21.5], [35, 4.5, 2.5, 22], [35.5, 5, 3, 22.5], [36, 5.5, 3.5, 22.75], [37, 6, 4, 23], [37.5, 6.5, 4.5, 23.5], [38, 7, 5, 24], [39, 7.5, 5.5, 24.5], [39.5, 8, 6, 25], [40, 8.5, 6.5, 25.5], [40.5, 9, 7, 25.75], [41.5, 9.5, 7.5, 26], [42, 10, 8, 26.5], [42.5, 10.5, 8.5, 27], [43.5, 11, 9, 27.5], [44, 11.5, 9.5, 28], [44.5, 12, 10, 28.5], [45, 12.5, 10.5, 28.75]] };
 const CATS = [['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps & Beanies'], ['accessoires', 'Accessoires']];
-const NAV = [['Shop', '#/shop'], ['Brands', '#/brands'], ['Lookbook', '#/lookbook'], ['Events', '#/events'], ['Journal', '#/journal'], ['Store', '#/store'], ['Über uns', '#/uber-uns'], ['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Kontakt', '#/kontakt'], ['Grössentabelle', '#/groessen'], ['Rechtliches', '#/rechtliches']];
+const NAV = [['Shop', '#/shop'], ['Brands', '#/brands'], ['Events', '#/events'], ['Journal', '#/journal'], ['Store', '#/store'], ['Über uns', '#/uber-uns'], ['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Kontakt', '#/kontakt'], ['Grössentabelle', '#/groessen'], ['Rechtliches', '#/rechtliches']];
 
 // ---------- briques
 const hero = (lines, sub, tags = []) => `<header class="ph"><h1 class="ph__t">${lines.map((l, i) => `<span class="ph__l${i % 2 ? ' ph__l--b' : ''}${l.length >= 12 ? ' ph__l--long' : ''}"><span>${l}</span></span>`).join('')}</h1>${sub ? `<p class="ph__s">${sub}</p>` : ''}${tags.length ? `<p class="ph__tags">${tags.map((t, i) => `<span class="ptag2" style="--r:${[-4, 3, -2, 5][i % 4]}deg">${t}</span>`).join('')}</p>` : ''}</header>`;
@@ -110,7 +109,7 @@ const card2 = (p) => `<a class="pp2" href="${HOME}#/p/${p.handle}"><span class="
 // ---------- pages
 let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).then((r) => r.json()).catch(() => []));
 const R = {
-  'uber-uns': async () => ({ title: 'Über uns', html: ueberUns({ IMG, esc, cat: await catalogue(), st }), after: (root) => mountUeber(root, { IMG, reduce }) }),
+  'uber-uns': async () => { const c = await catalogue(); return { title: 'Über uns', html: ueberUns({ IMG, esc, cat: c, st }), after: (root) => mountUeber(root, { IMG, reduce, cat: c, KM }) }; },
 
   store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS }), after: (root) => mountStore(root, { IMG, reduce }) }),
 
@@ -120,17 +119,14 @@ const R = {
 
   faq: () => ({ title: 'FAQ', html: chatHtml(Q.faq, { h1: 'Gute Frage' }), after: (root) => mountChat(root, Q.faq, { reduce }) }),
 
-  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { IMG, reduce }) }; },
-
-  lookbook: async () => { const c = await catalogue(), H = new Map(c.map((p) => [p.handle, p])), teile = (q) => { const l = new Map(); [...lookbook.posts.filter((p) => p.source.endsWith(q)).flatMap((p) => p.items.map((i) => i.handle)), ...tenues.filter((x) => x.source.endsWith(q)).flatMap((x) => x.products)].forEach((h) => { const p = H.get(h); if (p) l.set(h, { h, t: p.title.replace(p.vendor + ' ', '').replace(/ [–-] .*/, '').slice(0, 34), p: money(p.price) }); }); return [...l.values()]; };
-    return { title: 'Lookbook', html: lookHtml({ IMG }), after: (root) => mountLook(root, { IMG, reduce, teile, K: KM }) }; },
+  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { IMG, reduce, EVENTS }) }; },
 
   journal: async ([s]) => { const J = JOURNAL.find((x) => x[0] === s), c = J && J[6] ? (await catalogue()).filter((p) => p.vendor === J[6] && p.sizes_available.length).slice(0, 4) : [];
-    return { title: J ? J[3] : 'Journal', html: journalHtml({ J: JOURNAL, IMG, s: J && s, extra: c.length ? `<div class="yt__q"><h2>${esc(J[6])} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></div>` : '' }), after: (root) => mountJournal(root, { reduce }) }; },
+    return { title: J ? J[3] : 'Journal', html: journalHtml({ J: JOURNAL, IMG, s: J && s, extra: c.length ? `<div class="yt__q"><h2>${esc(J[6])} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></div>` : '' }), after: (root) => mountJournal(root, { reduce, IMG, J: JOURNAL }) }; },
 
   brands: async () => { const c = await catalogue(); return { title: 'Brands', html: brandsHtml({ c, IMG, esc }), after: (root) => mountBrands(root, { c, K: KM, IMG, esc, money, HOME, reduce }) }; },
 
-  groessen: () => ({ title: 'Grössentabelle', html: groessenHtml(ASICS), after: (root) => mountGroessen(root, ASICS, { IMG, reduce }) }),
+  groessen: () => ({ title: 'Grössentabelle', html: groessenHtml(ASICS, IMG), after: (root) => mountGroessen(root, ASICS, { IMG, reduce }) }),
 
   rechtliches: ([k0]) => { const k = RECHT[k0] ? k0 : 'impressum'; return { title: RECHT[k][0], html: rechtHtml(RECHT, k), after: (root) => mountRecht(root, { reduce }) }; },
 
@@ -143,11 +139,11 @@ const R = {
 document.body.classList.add('pg');
 document.body.innerHTML = `<a class="pskip" href="#view">Zum Inhalt</a>
   <header class="header phd"><div class="header__l"><button class="menu-btn tiny-link" type="button" aria-expanded="false" aria-controls="pmenu">Menü</button><a class="wordmark" href="${HOME}" aria-label="SN Zürich, Startseite">SN ZÜRICH</a></div>
-    <nav class="phd__n" aria-label="Seiten">${NAV.slice(0, 7).map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
+    <nav class="phd__n" aria-label="Seiten">${NAV.slice(0, 6).map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
     <div class="header__r"><button class="icon" type="button" id="pgS" aria-label="Suchen">${ic(Search)}</button><a class="icon" href="${HOME}" aria-label="Warenkorb auf der Startseite">${ic(ShoppingBag)}</a></div></header>
   <aside class="pmenu" id="pmenu" hidden><button class="pmenu__x" type="button" aria-label="Menü schliessen">${ic(X)}</button><nav aria-label="Alle Seiten"><a href="${HOME}">Start</a>${NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav></aside>
   <main id="view" tabindex="-1"></main>
-  <footer class="footer"><form id="mailForm"></form><div class="footer__bottom">${footHtml({ st, IMG, cols: [['Shop', [['Alle Produkte', '#/shop'], ['Neuheiten', '#/shop/neu'], ...CATS.map(([k, l]) => [l, '#/shop/k/' + k]), ['Sale', '#/shop/sale']]], ['Entdecken', [['Looks', HOME + '#tenues'], ['Brands', '#/brands'], ['Lookbook', '#/lookbook'], ['Events', '#/events'], ['Journal', '#/journal']]], ['SN', [['Über uns', '#/uber-uns'], ['Store', '#/store'], ['Kontakt', '#/kontakt'], ['Rechtliches', '#/rechtliches']]], ['Hilfe', [['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Grössentabelle', '#/groessen']]]] })}</div></footer>`;
+  <footer class="footer"><form id="mailForm"></form><div class="footer__bottom">${footHtml({ st, IMG, cols: [['Shop', [['Alle Produkte', '#/shop'], ['Neuheiten', '#/shop/neu'], ...CATS.map(([k, l]) => [l, '#/shop/k/' + k]), ['Sale', '#/shop/sale']]], ['Entdecken', [['Looks', HOME + '#tenues'], ['Brands', '#/brands'], ['Events', '#/events'], ['Journal', '#/journal']]], ['SN', [['Über uns', '#/uber-uns'], ['Store', '#/store'], ['Kontakt', '#/kontakt'], ['Rechtliches', '#/rechtliches']]], ['Hilfe', [['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Grössentabelle', '#/groessen']]]] })}</div></footer>`;
 mountPass(document.querySelector('#mailForm'), { IMG, reduce }); mountFoot(document.querySelector('.footer__bottom'), { IMG, reduce });
 { let api = null; const go = async () => { api ||= initSearch({ items: await catalogue(), details: await loadDetails(IMG), IMG, money, esc, href: (it) => `${HOME}#/p/${it.handle}` }); api.open(); }; document.querySelector('#pgS').addEventListener('click', go); addEventListener('hashchange', () => api && api.close()); }
 

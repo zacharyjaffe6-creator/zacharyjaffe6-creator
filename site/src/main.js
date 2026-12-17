@@ -5,6 +5,7 @@ import './passe19.css';
 import './passe20.css';
 import './passe21.css';
 import './passe22.css';
+import './passe23.css';
 import { spinne } from './spinne.js';
 import gsap from 'gsap';
 import Lenis from 'lenis';

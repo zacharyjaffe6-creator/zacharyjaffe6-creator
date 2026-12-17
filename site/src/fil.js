@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
 import { initStories } from './stories.js';
+import { haengen } from './buegel.js';
 import { loadCatalogue } from './catalogue.js';
 gsap.registerPlugin(Flip);
 
@@ -21,7 +22,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
 
   const kcut = (it) => (IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
-  list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><img class="hng" src="${IMG('img/chrom/buegel.webp')}" alt="" draggable="false"><span class="tag">${money(it.price)}</span><span class="g"><img src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" /></span></div></li>`).join('');
+  list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" />`, IMG)}<span class="tag">${money(it.price)}</span></div></li>`).join('');
   list.querySelectorAll('img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); // toutes les images de la corde sont décodées avant d'entrer dans l'écran
   const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
   let K = 1, vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [], T = 0, lastT = -1, geo = null;
@@ -35,13 +36,13 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     T = reduce ? 0 : innerHeight * 0.9; // course du fil qui se détend puis dessine l'arc
     sec.style.height = `${innerHeight + (mobile ? 0 : travel / K) + T}px`;
     const w = sticky.clientWidth, h = sticky.clientHeight;
-    geo = { w, h, y0: stage.offsetTop + 10, ...arcGeom(w, h) }; morphEl.setAttribute('viewBox', `0 0 ${w} ${h}`); lastT = -1;
+    geo = { w, h, y0: stage.offsetTop + 12, ...arcGeom(w, h) }; morphEl.setAttribute('viewBox', `0 0 ${w} ${h}`); lastT = -1;
     off = lis.map((li) => li.offsetLeft + li.offsetWidth / 2);
     wire.setAttribute('viewBox', `0 0 ${vw} 60`);
     wire.querySelector('path').setAttribute('d', `M${m} 10 Q${vw / 2} ${10 + SAG * 2} ${vw - m} 10`);
   }
   lis.forEach((li) => {
-    const im = li.querySelector('.g img');
+    const im = li.querySelector('.kl');
     const fit = () => { li.classList.toggle('tall', im.naturalHeight / im.naturalWidth > 1.25); measure(); };
     im.complete && im.naturalWidth ? fit() : im.addEventListener('load', fit, { once: true });
   });
@@ -95,8 +96,8 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   if (lenis && !reduce) { let tS = 0; const idle = () => { clearTimeout(tS); tS = setTimeout(() => { if (mobile || open || lis.length < 20 || lenis.isStopped) return; const top = -sec.getBoundingClientRect().top; if (top < 40 || top > travel / K - 40) return; const c = top * K + vw / 2; let b = 0, bd = 1e9; for (let i = 0; i < off.length; i++) { const d = Math.abs(off[i] - c); if (d < bd) { bd = d; b = i; } } const y = sec.offsetTop + (off[b] - vw / 2) / K, d = Math.abs(y - scrollY); if (d > 1.5 && d < 200) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 220); }; lenis.on('scroll', idle); addEventListener('scroll', idle, { passive: true }); }
   // tous les vêtements du catalogue rejoignent la corde (sans doublon)
   loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => x.category === 'vetements' && !have.has(x.handle)); if (!more.length) return; const n0 = items.length;
-    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h"><img class="hng" src="${IMG('img/chrom/buegel.webp')}" alt="" draggable="false"><span class="tag">${money(it.price)}</span><span class="g"><img data-src="${IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" /></span></div></li>`).join(''));
-    items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('.g img'); lis.push(li); sw.push({ a: 0, v: 0 }); });
+    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" data-src="${IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`, IMG)}<span class="tag">${money(it.price)}</span></div></li>`).join(''));
+    items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('.kl'); lis.push(li); sw.push({ a: 0, v: 0 }); });
     measure(); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
 
   const hot = (li) => {
@@ -111,7 +112,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
 
   function show(li) {
     if (open || !li) return;
-    const i = +li.dataset.i, it = items[i], im = li.querySelector('.g img');
+    const i = +li.dataset.i, it = items[i], im = li.querySelector('.kl');
     const sizes = (it.options && Object.values(it.options)[0]) || [], av = new Set(it.sizes_available || []), first = sizes.find((s) => av.has(s));
     info.innerHTML = `<p class="fil__n">${String(i + 1).padStart(2, '0')} / ${items.length}</p><p class="fil__cat">${esc(it.type)}</p><h2 class="fil__name">${esc(it.title)}</h2><p class="fil__price">${money(it.price)}</p>`
       + `<p class="fil__desc">Von ${esc(it.vendor)}. Verfügbare Grössen sind unten wählbar.</p>`
@@ -129,7 +130,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   function hide(instant) {
     if (!open) return;
     const { li, im } = open, st = reduce || mobile || instant ? null : Flip.getState(im);
-    li.querySelector('.g').append(im); sec.classList.remove('is-open'); focus.hidden = true; open = null;
+    li.querySelector('.g').prepend(im); sec.classList.remove('is-open'); focus.hidden = true; open = null;
     lenis && lenis.start();
     const end = () => li.classList.remove('is-sel');
     if (st) Flip.from(st, { duration: 0.8, ease: 'power3.inOut', absolute: true, onComplete: () => { end(); sw[+li.dataset.i].v += 1.1; } }); else end();

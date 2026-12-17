@@ -53,7 +53,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
     <div class="post__bar"><button class="pb like" type="button" aria-label="Gefällt mir" aria-pressed="false">${ic(Heart)}</button><button class="pb cmt" type="button" aria-label="Produkt ansehen">${ic(MessageCircle)}</button><button class="pb share" type="button" aria-label="Teilen">${ic(Send)}</button><button class="pb save" type="button" aria-label="Speichern" aria-pressed="false">${ic(Bookmark)}</button></div>
     <p class="post__likes">Gefällt dir das? Doppelklick aufs Bild.</p>
     <p class="post__cap"><b>${esc(who)}</b> ${caption(p.cap)}</p><button class="post__mehr" type="button">… mehr</button>
-    <p class="post__date"><a href="seite.html#/lookbook">Ganzes Lookbook ansehen</a></p>
+    <p class="post__date"><a href="#tenues">Alle Looks ansehen</a></p>
   </article>`;
 
   host.innerHTML = `<section class="feed" id="feed" aria-label="Beiträge"><h2 class="soc__h">Beiträge</h2><div class="feed__grid">${feedPosts.map(postHtml).join('')}</div></section>
@@ -66,7 +66,7 @@ export function initSocial({ shop, IMG, money, esc, reduce, lenis, fil, content 
         <p class="prof__nums"><span><b>${shopItems.length}</b> Produkte</span><span><b>${reels.length}</b> Videos</span></p></div></header>
       <div class="prof__acts"><a class="pa pa--main" href="${content.store.instagram.url}" target="_blank" rel="noopener" data-ext>Folgen</a><a class="pa" href="${content.store.directionsUrl}" target="_blank" rel="noopener" data-ext>${ic(MapPin)}Route</a><a class="pa" href="mailto:${content.store.email}" data-ext>${ic(Mail)}E-Mail</a><button class="pa pa--share" type="button">${ic(Send)}Teilen</button></div>
       <div class="prof__hl">${[['Store', 'Über uns', by('accessoires')[0]], ['Releases', 'Neuheiten', by('sneakers')[1]], ['Sneakers', 'Sneakers', by('sneakers')[0]], ['Caps', 'Caps & Beanies', by('casquettes')[0]]].map(([l, st, it]) => `<button class="hl" type="button" data-s="${st}"><span class="hl__ring"><img src="${IMG(it.image)}" alt="" loading="lazy" /></span>${l}</button>`).join('')}</div>
-      <div class="prof__grid prof__six" aria-label="Aus den Lookbooks">${lookbook.profil.map((x) => `<a class="cell pg sk" href="seite.html#/lookbook" aria-label="${esc(x.title)} ansehen"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" decoding="async" /></a>`).join('')}</div>
+      <div class="prof__grid prof__six" aria-label="Aus den Lookbooks">${lookbook.profil.map((x) => `<a class="cell pg sk" href="#tenues" aria-label="${esc(x.title)} ansehen"><img src="${IMG(x.image)}" alt="${esc(x.title)}" loading="lazy" decoding="async" /></a>`).join('')}</div>
     </section>`;
   const modal = document.createElement('div'); modal.className = 'pmodal'; modal.hidden = true; modal.innerHTML = `<button class="pmodal__x" type="button" aria-label="Schliessen">${ic(X)}</button><div class="pmodal__in"></div>`; document.body.append(modal);
   const skWatch = (root) => root.querySelectorAll('.sk').forEach((cell) => { const im = cell.querySelector('img'); if (!im || cell.dataset.w) return; cell.dataset.w = 1; const ok = () => cell.classList.remove('sk'); if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });

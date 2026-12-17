@@ -186,3 +186,12 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/chrom/` : cintre, tringle et embout chromés, modélisés en code (`scripts/chrom.html`), éclairés par `studio_small_09` de Poly Haven (CC0).
 - `public/strasse/` : textures de crépi, pavés, tuiles et bois de Poly Haven (CC0) ; `sn.webp` est la vraie façade du magasin, tirée d'une photo publique de snstore.ch. Maisons et trajet : OpenStreetMap (ODbL). Fenêtres, volets, vitrines et enseignes des autres maisons sont inventés en code, sans nom de commerce réel.
 - Araignée, sceau rond et ruban SN : dessinés en code.
+
+## Passe 23 (17.12.2026)
+
+Démo privée — droits à confirmer avec SN.
+
+- `src/kite/` : moteur d'animation (tissu, ruban, sphère, logo en verre) repris du modèle « kitefold » d'uberdesigner, fourni par le client. Aucune image ni vidéo du modèle n'est utilisée. Vérifier que la licence uberdesigner couvre ce site avant une mise en ligne publique.
+- `public/img/spinne/` : araignée modélisée en code et rendue dans Blender (`scripts/spinne-blender.py`), lumière Poly Haven `studio_small_09` (CC0).
+- `public/img/chrom/` : crochet, pince et tringle modélisés en code (`scripts/chrom.html`), même lumière.
+- Retirés : `public/schuh/` (paires 3D) et la page Lookbook.
