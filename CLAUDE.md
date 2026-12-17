@@ -418,3 +418,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   d'audience », voix IA masculine, Instagram + LinkedIn, rap US ajouté par lui dans Instagram (réf. ≈ 136 BPM).
   Analyse + storyboard + texte : `ELZAK-MOTION-STUDIO/projects/dev-zachary/`. EN ATTENTE : validation du texte, choix de
   la voix (Hugo / Gabriel / Guillaume) et accord pour la génération payante.
+- **17.12.2026 (23)** — Voix dev-zachary : clonage (ChatterBox) abandonné par Zachary. Voix choisie : **Corentin** (bibliothèque
+  ElevenLabs, id IHngRooVccHyPqB4uQkG, jeune, réseaux sociaux), eleven_v3, stability 0.5, similarity 0.8, texte entier d'un bloc
+  avec indications de ton. 2 prises : `ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/corentin/` (27,6 s et 32,1 s, texte complet
+  vérifié). EN ATTENTE du choix de prise.
