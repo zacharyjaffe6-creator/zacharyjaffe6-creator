@@ -412,3 +412,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
 - Rendus finaux en attente : Dev-Cherche (sans musique), Tech V6, « Je ne code pas » V4, Régies.
 - Description Instagram demandée (Connect ou Impact ?) : question posée, sans réponse.
+
+- **17.12.2026 (22)** — Nouveau projet « dev-zachary » (adaptation du reel « motion designer qui se lance un défi »).
+  Réponses de Zachary : défi = un logiciel qui abat le travail mensuel d'un employé (≈ 180 h, calcul 42 h/sem.), « pas
+  d'audience », voix IA masculine, Instagram + LinkedIn, rap US ajouté par lui dans Instagram (réf. ≈ 136 BPM).
+  Analyse + storyboard + texte : `ELZAK-MOTION-STUDIO/projects/dev-zachary/`. EN ATTENTE : validation du texte, choix de
+  la voix (Hugo / Gabriel / Guillaume) et accord pour la génération payante.
