@@ -465,3 +465,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   + compensation des aigus du téléphone + excitateur harmonique ; plus de reconstruction IA ni de débruitage IA). Comp DZ-Film7,
   `mix_film7.wav`. Livré `renders/dev-zachary/ELZAK-dev-zachary-carre-V7.mp4` + APERCU V7 musique (hors git) + `COMPARAISON_V6_netB_netC.wav`.
   EN ATTENTE : choix B ou C (C = plus brillante).
+- **17.12.2026 (33)** — Zachary préfère la voix de la V7 (fichier sans musique) à celle de l'aperçu : l'aperçu repassait un réglage
+  de volume automatique (loudnorm) sur voix + musique. Aperçu V7b (`son/apercu_musique7b.py`, hors git) : voix STRICTEMENT identique
+  à la V7, musique ajoutée dessous (mêmes variations), gain fixe global 0 dB. Musique toujours non intégrée au fichier à publier.
+  EN ATTENTE du retour.
