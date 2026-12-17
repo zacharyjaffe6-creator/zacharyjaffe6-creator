@@ -437,3 +437,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V2.mp4`. Musique : rap US ajouté par Zachary dans Instagram (jamais intégré) ;
   propositions faites. EN ATTENTE de son choix.
 
+- **17.12.2026 (27)** — dev-zachary V3 « entraînante » : phrase de la barre de saisie jamais prononcée → scène retirée ; voix
+  resserrée (pauses ~0,4 s, `son/placer_voix3.py`), images V2 déformées dans le temps (`warp3.ts`) pour suivre la voix sans temps
+  mort. `Film3.tsx` (comp DZ-Film3), 27,7 s, `mix_film3.wav`. QA : 0 image vide, 100 % des mots. Livré :
+  `renders/dev-zachary/ELZAK-dev-zachary-carre-V3.mp4`. Musique demandée : « On Your Own » (Lil Tecca), ajoutée par Zachary dans
+  Instagram (jamais intégrée). EN ATTENTE du retour (+ fichier audio du passage pour un aperçu calé sur le rythme).

@@ -79,3 +79,17 @@ ENTIÈRES, coupes uniquement au point le plus calme de chaque pause ; contrôle 
 transcription du rendu final comparée à l'enregistrement : 100 % des mots présents, dans l'ordre. `Film2.tsx` (comp DZ-Film2) : textes
 recalés sur cette voix (« Je crée » 23,15, « je poste » 23,67, mots seuls dès 24,6). Son `son/mix_film2.py` → `mix_film2.wav`.
 Rendu : `renders/dev-zachary/ELZAK-dev-zachary-carre-V2.mp4` (0 image vide, −14,4 LUFS).
+
+## 8. V3 « entraînante » (17.12.2026) — `Film3.tsx`, comp DZ-Film3, 27,7 s
+Retour de Zachary sur la V2 : (1) la barre de saisie affichait « Ce que j'aime le plus : créer des outils pour les entreprises »
+alors que rien n'était dit (cette phrase n'existe pas dans son enregistrement) ; (2) « trop séquencé, pas d'entrain ».
+- Voix (`son/placer_voix3.py` → `voix_placee3.wav`) : les 8 phrases entières bout à bout, pauses resserrées à ~0,4 s
+  (0,08 s avant le 1er mot, 0,15 s après le dernier, 0,20 s d'écart). Aucun mot retiré, aucune accélération de la voix.
+- Images : celles de la V2, « déformées dans le temps » (`warp3.ts`, généré par le même script) : vitesse normale pendant
+  que Zachary parle, accéléré (×4 à ×7, flou de vitesse) entre deux phrases → plus aucun temps mort.
+- La scène de la barre de saisie (texte non prononcé) est retirée ; « Aujourd'hui… » enchaîne directement sur les pilules,
+  calées sur ses mots (« juste moi » = 3e pilule).
+- Mix `son/mix_film3.py` → `mix_film3.wav` (bruitages V2 reportés sur la nouvelle durée, sans musique).
+- QA : 831 images, 0 image vide, seule tenue fixe = logo final ; −14,6 LUFS, −2,2 dBTP ; transcription : 100 % des mots.
+- Musique : « On Your Own » (Lil Tecca) demandée → jamais intégrée ; Zachary l'ajoute dans Instagram. Aperçu calé possible
+  hors git si le fichier audio du passage est fourni.
