@@ -195,3 +195,9 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/spinne/` : araignée modélisée en code et rendue dans Blender (`scripts/spinne-blender.py`), lumière Poly Haven `studio_small_09` (CC0).
 - `public/img/chrom/` : crochet, pince et tringle modélisés en code (`scripts/chrom.html`), même lumière.
 - Retirés : `public/schuh/` (paires 3D) et la page Lookbook.
+
+## Passe 24 (17.12.2026)
+- Journal : le magazine 3D n'utilise que des photos et textes déjà présents sur le site (Journal de SN). Le gobelet rouge, le crayon et la carte sont dessinés en code ; les polaroids montrent trois photos d'événements SN. Vidéos au survol : r04 (Out of Shadow) et r05 (Thug Club).
+- Store : photos 360° et photos du magasin déjà en place. Events : photo de groupe `ev-os2-01`. Über uns : `fassade`.
+- Mécaniques d'animation adaptées de quatre modèles uberdesigner fournis par le client (lamplit, molt, forgeyard, crystal-agency) : aucune de leurs images, vidéos ou textes n'est repris. Les archives n'indiquent pas de licence pour leur code : à vérifier avant une mise en ligne publique.
+- Démo privée — droits à confirmer avec SN.
