@@ -456,3 +456,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   La musique gênait le plus → aperçu V5 : musique −23 dB sous la voix + creux 1–5 kHz (11 % d'erreurs avec musique, = voix seule).
   Comp DZ-Film5, `mix_film5.wav`. Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V5.mp4` + APERCU V5 musique (hors git) +
   `AVANT_APRES_V4_V5_11s.wav`. Conseil Instagram : volume musique ≈ 15 %. EN ATTENTE du retour.
+- **17.12.2026 (31)** — dev-zachary V6 : voix clarté + chaleur (`VOIX_zachary_finale_i.wav` ; finition plus poussée testée et refusée
+  car moins compréhensible), comp DZ-Film6, `mix_film6.wav`. Aperçu musique dynamique (hors git) : plus forte, baisse étouffée sur
+  « Je ne sais pas combien de temps… », retour fort sur « excitant », plus forte sur le logo. Les variations de volume d'un morceau
+  ajouté dans Instagram ne sont pas reproductibles à l'identique (volume unique). Livré `renders/dev-zachary/ELZAK-dev-zachary-carre-V6.mp4`
+  + APERCU V6. EN ATTENTE du retour.

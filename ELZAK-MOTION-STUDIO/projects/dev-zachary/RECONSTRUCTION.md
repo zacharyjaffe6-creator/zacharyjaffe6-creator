@@ -116,3 +116,11 @@ Demande : mieux comprendre malgré le zozotement et l'articulation, et une voix 
   4,5–9 kHz, seulement sur les sons sifflants), présence 2,5 kHz, retrait du son caverneux 320 Hz, pas de dé-esseur. Base
   retenue (variante d) : enregistrement sans DeepFilterNet + aigus restaurés (hybride). → `VOIX_zachary_clarte_d.wav`.
 - Aperçu musique V5 : musique −14 dB, −23 dB sous la voix, creux 1–5 kHz → 11,3 % d'erreurs avec musique (aperçu V4 : 14,3 %).
+
+## 11. V6 (17.12.2026) — `Film6.tsx`, comp DZ-Film6 (images identiques)
+- Voix : finition testée (`voix/zachary/finition.py` : chaleur + excitateur + compression parallèle ± petite pièce) → plus ronde
+  mais MOINS compréhensible (15–17 % d'erreurs contre 11 %) → non retenue. Retenue : chaleur seule (+2 dB 150 Hz, −1,5 dB 450 Hz)
+  sur la voix clarté → `VOIX_zachary_finale_i.wav` (11,7 % = aussi clair que la V5, plus rond).
+- Aperçu musique `son/apercu_musique6.py` (hors git) : musique plus forte (−9 dB) ; baisse à −21 dB et étouffée (passe-bas 500 Hz)
+  sur « Je ne sais pas combien de temps ça va me prendre » ; revient fort sur « Et c'est ça qui est excitant » ; −3 dB sur le logo
+  final ; baisse + creux 1–5 kHz sous la voix gardés. Compréhension avec musique : 15,7 % d'erreurs.
