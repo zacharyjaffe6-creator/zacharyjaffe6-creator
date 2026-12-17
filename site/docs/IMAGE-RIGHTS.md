@@ -210,3 +210,8 @@ Démo privée — droits à confirmer avec SN.
 
 ## Passe 26
 - Store et FAQ : mécaniques de deux sources fournies par le client, aucune de leurs images reprises. Photos : `public/img/store/*` et catalogue SN (déjà listés). Appareil photo, ciel, icônes en pixels : dessinés en code. Démo privée — droits à confirmer avec SN.
+
+## Passe 27
+- `public/img/himmel/*` : ciel « Rosendal Plains 2 », Poly Haven, CC0 (dérivés déjà préparés pour le projet Maison Nocturne du même client, copiés sans modifier ce projet).
+- Polices : Instrument Sans et Bodoni Moda, SIL OFL 1.1 (paquets @fontsource-variable), à la place d’Archivo.
+- Über uns et Store : photos du Store déjà listées. Démo privée — droits à confirmer avec SN.

@@ -3,7 +3,7 @@
 // Faits repris des pages publiques de snstore.ch (relevé du 13.12.2026) et reformulés ; les textes juridiques
 // complets ne sont pas recopiés : la page « Rechtliches » renvoie vers les originaux.
 import './style.css';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/instrument-sans/index.css'; import '@fontsource-variable/bodoni-moda/wght.css'; import '@fontsource-variable/bodoni-moda/wght-italic.css';
 import './pages.css';
 import './passe19.css';
 import './passe20.css';
@@ -11,7 +11,7 @@ import './passe21.css';
 import './passe22.css';
 import './passe23.css';
 import './passe24.css';
-import './passe25.css'; import './passe26.css';
+import './passe25.css'; import './passe26.css'; import './passe27.css'; import './passe28.css';
 import { spinne } from './spinne.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
@@ -95,6 +95,8 @@ const NAV = [['Brands', '#/brands'], ['Arcade', '#/arcade'], ['Store', '#/store'
 // ---------- pages
 let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).then((r) => r.json()).catch(() => []));
 const mapsUrl = st.directionsUrl; let wissen = null; const hilfe = async () => { if (!wissen) { const c = await catalogue(), d = await loadDetails(IMG).catch(() => ({})); wissen = makeWissen({ Q, RECHT, JOURNAL, FEST: HOLIDAYS, ASICS, c, engine: makeSearch(c, d || {}), money }); } return { wissen, KM, IMG, esc, money, HOME, reduce }; };
+// la barre s'efface en descendant, revient dès qu'on remonte
+{ let alt = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - alt) < 6) return; document.body.classList.toggle('phd-zu', y > alt && y > 160 && !document.querySelector('.pmenu:not([hidden])')); alt = y; }, { passive: true }); }
 const R = {
   'uber-uns': async () => { const c = await catalogue(); return { title: 'Über uns', html: ueberUns({ IMG, esc, cat: c, st }), after: (root) => mountUeber(root, { IMG, reduce, cat: c, KM }) }; },
 
@@ -141,7 +143,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 let seq = 0, live = null;
 async function route() { const id = ++seq, parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), name = R[parts[0]] ? parts[0] : 'uber-uns'; if (WEG[parts[0]]) { location.replace(HOME + (parts[1] === 'm' ? `?m=${parts[2]}` : parts[2] === 'sneakers' ? '?k=sneakers' : parts[0] === 'events' ? '#gaeste' : '')); return; }
   const page = await R[name](parts.slice(1)); if (id !== seq) return; document.title = `${page.title} · SN Zürich`;
-  live && live.kill && live.kill(); live = null;
+  typeof live === 'function' ? live() : live && live.kill && live.kill(); live = null; document.body.classList.remove('phd-neg', 'phd-klar', 'phd-zu');
   ScrollTrigger.getAll().forEach((t) => t.kill()); view.innerHTML = page.html; view.dataset.page = name; scrollTo(0, 0);
   document.querySelectorAll('.phd__n a,.pmenu a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#/' + name));
   live = (page.after && page.after(view)) || null; window.__sn = live;

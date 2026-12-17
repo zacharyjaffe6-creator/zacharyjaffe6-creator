@@ -1,5 +1,5 @@
 import { initChrome } from './chrome.js';
-import '@fontsource-variable/archivo/wdth.css'; // Archivo — SIL OFL 1.1 (axes wdth + wght)
+import '@fontsource-variable/instrument-sans/index.css'; import '@fontsource-variable/bodoni-moda/wght.css'; import '@fontsource-variable/bodoni-moda/wght-italic.css'; // SIL OFL 1.1
 import './style.css';
 import './passe19.css';
 import './passe20.css';
