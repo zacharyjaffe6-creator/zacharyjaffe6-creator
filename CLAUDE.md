@@ -447,3 +447,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   publié) : morceau dès 0:00 (+0,14 s, coupes sur les temps à 79 ms près), −13 dB, −18 dB + creux 1,5–4 kHz sous la voix, remonte
   sur la fin, fondu 1,6 s ; transcription : tous les mots compréhensibles. Instagram : V3 sans musique + morceau ajouté au début
   (0:00). EN ATTENTE du retour.
+- **17.12.2026 (29)** — dev-zachary V4 = V3 + **voix HD** : hybride (mots = vrai enregistrement débruité < 4 kHz, aigus = restauration IA
+  gratuite Resemble Enhance > 4 kHz ; l'IA seule déformait 2 passages) + chaîne voix → `voix/zachary/VOIX_zachary_HD.wav`. Comp DZ-Film4,
+  `mix_film4.wav`. Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V4.mp4` + APERCU musique V4 (hors git) + `AVANT_APRES_HD_11s.wav`.
+  Outil installé hors dépôt : `/home/user/voixfix/.venv` (torch CPU, resemble-enhance avec bouchon deepspeed). EN ATTENTE du retour.

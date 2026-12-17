@@ -93,3 +93,15 @@ alors que rien n'était dit (cette phrase n'existe pas dans son enregistrement) 
 - QA : 831 images, 0 image vide, seule tenue fixe = logo final ; −14,6 LUFS, −2,2 dBTP ; transcription : 100 % des mots.
 - Musique : « On Your Own » (Lil Tecca) demandée → jamais intégrée ; Zachary l'ajoute dans Instagram. Aperçu calé possible
   hors git si le fichier audio du passage est fourni.
+
+## 9. V4 — voix HD (17.12.2026) — `Film4.tsx`, comp DZ-Film4 (images identiques à la V3)
+Zachary : « ce qui gâche tout, c'est la qualité du son de ma voix ». Mesure : l'enregistrement téléphone n'a quasiment rien
+au-dessus de 8 kHz (0,004 % de l'énergie) → son « téléphone », étouffé.
+- `voix/zachary/restaurer.py` : restauration IA gratuite et locale (Resemble Enhance, modèle public, CPU) sur
+  `enregistrement_declic.wav` → `VOIX_zachary_restauree_*.wav`. Brillance reconstruite (×15 au-dessus de 8 kHz) MAIS déformation
+  de 2 passages (« sur Instagram et LinkedIn », « jusqu'à ce qu'un ») → non utilisée seule.
+- `voix/zachary/hybride.py` : sous 4 kHz (les mots) = enregistrement réel débruité (DeepFilterNet), au-dessus = aigus restaurés
+  par l'IA, coupure à phase linéaire, alignement fin → `VOIX_zachary_hybride_4000.wav`. Transcription : tous les mots intacts.
+- Chaîne : passe-haut 80 Hz, −2,5 dB à 250 Hz, +1,5 dB à 3,2 kHz, dé-esseur, +2 dB au-dessus de 9 kHz, compresseur 3:1,
+  loudnorm → `VOIX_zachary_HD.wav`. Écoute comparative : `AVANT_APRES_HD_11s.wav` (ancienne | silence | HD).
+- `son/placer_voix4.py`, `son/mix_film4.py` (mêmes timings que la V3), aperçu musique `son/apercu_musique4.py` (hors git).
