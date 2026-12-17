@@ -77,3 +77,7 @@ work/bk/site/img_bureau/
 studio/public/connais/mix3_musique.wav
 studio/public/connais/mix3b_musique.wav
 studio/public/connais/mix4_musique.wav
+
+# enregistrements perso de Zachary (données personnelles) : hors git
+ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/clone/enregistrement_*
+ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/clone/ref_*
