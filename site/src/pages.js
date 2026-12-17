@@ -21,11 +21,12 @@ import { etk, mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.
 import { ueberUns, mountUeber } from './ueber.js';
 import gsap from 'gsap';
 import mul from './multiply.json';
-import { ladenHtml, mountLaden } from './laden.js';
-import { journalHtml, mountJournal } from './seiten21.js';
 import { brandsHtml, mountBrands } from './marken.js';
-import { eventsHtml, mountEvents } from './flug.js';
-import { chatHtml, mountChat, versandHtml, mountVersand, groessenHtml, mountGroessen, kontaktHtml, mountKontakt, rechtHtml, mountRecht } from './dienst.js';
+import { groessenHtml, mountGroessen } from './dienst.js';
+import { faqHtml, mountFaq, kontaktHtml, mountKontakt } from './hilfe.js';
+import { versandHtml, mountVersand } from './paket.js';
+import { rechtHtml, mountRecht } from './akte.js';
+import { makeWissen } from './wissen.js';
 import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
@@ -43,14 +44,6 @@ const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').rep
 
 // ---------- données (faits de snstore.ch)
 const HOLIDAYS = [['So 20.12.', '11 bis 19 Uhr'], ['Do 24.12.', 'bis 16 Uhr'], ['25. und 26.12.', 'geschlossen'], ['28. bis 30.12.', '11 bis 19 Uhr'], ['31.12. bis 2.1.', 'geschlossen']];
-const EVENTS = [
-  ['2026-10-24', '14:00', '18:00', 'Tea Time with Clarks', 'Clarks lädt zum Tee: Brand Activation mit London Tea als Partner, dazu Clarks Originals zum Anschauen.', 'Store', 'tea-time'],
-  ['2026-09-26', '14:00', '18:00', 'Timberland «The Right Time»', 'Der 6-Inch Boot im Mittelpunkt, Custom Airbrush von @llarrosch, Food und Drinks.', 'Store', 'timberland'],
-  ['2026-08-29', '16:00', '20:00', 'Out of Shadow (OS2)', 'Das lokale Label, das es nur im Store gibt, zeigt weisse Kapuzenjacken und rote Caps.', 'Store', 'out-of-shadow'],
-  ['2026-06-13', '14:00', '18:00', '1 Year Anniversary SN-Store', 'Ein Jahr an der Münstergasse 24: Jubiläums-Shirt, Bagels, Drinks und Musik, danach Afterparty in der Longstreet Bar.', 'Store', 'danke-fuer-2026'],
-  ['2026-04-25', '13:00', '18:00', 'Clarks Wallabee Day', 'Launch von Clarks bei SN: ein Nachmittag rund um den Wallabee, mit Flash-Tattoos, Drinks und drei DJs.', 'Store', 'wallabee-day'],
-  ['2025-11-01', '15:00', '18:00', 'Umbro x Slam Jam «Cult Unity»', 'Launch der Herbst/Winter-Kollektion 2025: englische Sportkleidung trifft italienische Schneiderei.', 'Release', ''],
-];
 const Q = {
   versand: [
     ['Versand', [
@@ -83,48 +76,36 @@ const Q = {
     ['Produkte und Grössen', [
       ['Ist alles original?', 'Ja. Die Ware kommt direkt von den Brands und ihren offiziellen Vertriebspartnern.'],
       ['Welche Marken führt ihr?', 'Unter anderem New Balance, Asics, Mizuno, Timberland, Clarks, BAPE und Thug Club. Alle Marken stehen unter Brands.'],
-      ['Welche Grösse soll ich bestellen?', 'Bei den meisten Marken hilft die Grössentabelle des Herstellers. Unsicher? Modell und übliche Grösse per E-Mail oder auf Instagram schicken.'],
+      ['Welche Grösse soll ich bestellen?', 'Bei den meisten Marken hilft die Grössentabelle des Herstellers. Unsicher? Modell und übliche Grösse per E-Mail oder auf dem Profil @snstore.ch schicken.'],
       ['Meine Grösse ist ausverkauft?', 'Bei limitierten Releases kommt sie meist nicht wieder. Auf der Produktseite kannst du dich benachrichtigen lassen.'],
       ['Gibt es alles auch im Store?', 'Ja. Im Store gibt es zusätzlich Brands, die nur dort verkauft werden.'],
     ]],
     ['Store und Events', [
       ['Wo und wann?', 'Münstergasse 24, 8001 Zürich. Montag bis Freitag 11 bis 19 Uhr, Samstag 11 bis 18 Uhr, Sonntag geschlossen.'],
-      ['Wie erfahre ich von Releases?', 'Am schnellsten im Newsletter und auf Instagram @snstore.ch.'],
+      ['Wie erfahre ich von Releases?', 'Am schnellsten im Newsletter und auf dem Profil @snstore.ch.'],
       ['Gibt es Events?', 'Ja, immer wieder. Alle Termine und Rückblicke stehen auf der Events-Seite.'],
     ]],
   ],
 };
 const ASICS = { Herren: [[36, 4, 3, 22.5], [37, 4.5, 3.5, 23], [37.5, 5, 4, 23.5], [38, 5.5, 4.5, 24], [39, 6, 5, 24.5], [39.5, 6.5, 5.5, 25], [40, 7, 6, 25.25], [40.5, 7.5, 6.5, 25.5], [41.5, 8, 7, 26], [42, 8.5, 7.5, 26], [42.5, 9, 8, 27], [43.5, 9.5, 8.5, 27.5], [44, 10, 9, 28], [44.5, 10.5, 9.5, 28.25], [45, 11, 10, 28.5], [46, 11.5, 10.5, 29], [46.5, 12, 11, 29.5]],
   Damen: [[34.5, 4, 2, 21.5], [35, 4.5, 2.5, 22], [35.5, 5, 3, 22.5], [36, 5.5, 3.5, 22.75], [37, 6, 4, 23], [37.5, 6.5, 4.5, 23.5], [38, 7, 5, 24], [39, 7.5, 5.5, 24.5], [39.5, 8, 6, 25], [40, 8.5, 6.5, 25.5], [40.5, 9, 7, 25.75], [41.5, 9.5, 7.5, 26], [42, 10, 8, 26.5], [42.5, 10.5, 8.5, 27], [43.5, 11, 9, 27.5], [44, 11.5, 9.5, 28], [44.5, 12, 10, 28.5], [45, 12.5, 10.5, 28.75]] };
-const CATS = [['sneakers', 'Sneakers'], ['vetements', 'Kleidung'], ['casquettes', 'Caps & Beanies'], ['accessoires', 'Accessoires']];
-const NAV = [['Shop', '#/shop'], ['Brands', '#/brands'], ['Events', '#/events'], ['Journal', '#/journal'], ['Store', '#/store'], ['Über uns', '#/uber-uns'], ['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Kontakt', '#/kontakt'], ['Grössentabelle', '#/groessen'], ['Rechtliches', '#/rechtliches']];
-
-// ---------- briques
-const hero = (lines, sub, tags = []) => `<header class="ph"><h1 class="ph__t">${lines.map((l, i) => `<span class="ph__l${i % 2 ? ' ph__l--b' : ''}${l.length >= 12 ? ' ph__l--long' : ''}"><span>${l}</span></span>`).join('')}</h1>${sub ? `<p class="ph__s">${sub}</p>` : ''}${tags.length ? `<p class="ph__tags">${tags.map((t, i) => `<span class="ptag2" style="--r:${[-4, 3, -2, 5][i % 4]}deg">${t}</span>`).join('')}</p>` : ''}</header>`;
-const tape = (words) => `<div class="tape tape--pg" aria-hidden="true"><div class="tape__b tape__b--a"><div class="tape__t">${Array.from({ length: 6 }, () => `<span>${words.map((w) => `<b>${w}</b><i>✦</i>`).join('')}</span>`).join('')}</div></div></div>`;
-const acc = (groups) => groups.map(([h, qs]) => `<section class="qa rv"><h2>${h}</h2>${qs.map(([q, a]) => `<details class="qa__i"><summary>${q}${ic(ChevronDown)}</summary><p>${a}</p></details>`).join('')}</section>`).join('');
-const facts = (arr) => `<ul class="pfacts rv">${arr.map(([I, a, b]) => `<li>${ic(I)}<b>${a}</b><span>${b}</span></li>`).join('')}</ul>`;
-const cta = (label, href, o = '') => `<a class="pbtn${o}" href="${href}"${/^https?:/.test(href) ? ext : ''}>${label}</a>`;
-const mapsUrl = st.directionsUrl;
-const card2 = (p) => `<a class="pp2" href="${HOME}#/p/${p.handle}"><span class="pp2__im"><img src="${IMG(p.thumb || p.image)}" alt="" loading="lazy" decoding="async">${p.is_new ? '<i class="pp2__b">Neu</i>' : ''}${p.on_sale ? '<i class="pp2__b pp2__b--s">Sale</i>' : ''}</span><span class="pp2__v">${esc(p.vendor)}</span><b>${esc(p.title.replace(p.vendor + ' ', ''))}</b><span class="pp2__p">${p.on_sale && p.compare_at ? `<s>${money(p.compare_at)}</s> ` : ''}${money(p.price)}</span></a>`;
+const NAV = [['Brands', '#/brands'], ['Arcade', '#/arcade'], ['Store', '#/store'], ['Über uns', '#/uber-uns'], ['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Kontakt', '#/kontakt'], ['Grössentabelle', '#/groessen'], ['Rechtliches', '#/rechtliches']], WEG = { shop: 1, journal: 1, events: 1 }; // passe 25 : le catalogue vit sur l'accueil
 
 // ---------- pages
 let cat = null; const catalogue = () => (cat ||= fetch(IMG('catalogue.json')).then((r) => r.json()).catch(() => []));
+const mapsUrl = st.directionsUrl; let wissen = null; const hilfe = async () => { if (!wissen) { const c = await catalogue(), d = await loadDetails(IMG).catch(() => ({})); wissen = makeWissen({ Q, RECHT, JOURNAL, FEST: HOLIDAYS, ASICS, c, engine: makeSearch(c, d || {}), money }); } return { wissen, KM, IMG, esc, money, HOME, reduce }; };
 const R = {
   'uber-uns': async () => { const c = await catalogue(); return { title: 'Über uns', html: ueberUns({ IMG, esc, cat: c, st }), after: (root) => mountUeber(root, { IMG, reduce, cat: c, KM }) }; },
 
   store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS }), after: (root) => mountStore(root, { IMG, reduce }) }),
 
-  kontakt: () => ({ title: 'Kontakt', html: kontaktHtml(st, mapsUrl, IMG), after: (root) => mountKontakt(root, st, { reduce }) }),
+  kontakt: async () => { const o = await hilfe(); return { title: 'Kontakt', html: kontaktHtml(st, mapsUrl, IMG), after: (root) => mountKontakt(root, st, o) }; },
 
-  versand: () => ({ title: 'Versand & Rückgabe', html: versandHtml(Q.versand, IMG), after: (root) => mountVersand(root, Q.versand, { reduce }) }),
+  versand: async () => { const o = await hilfe(); return { title: 'Versand & Rückgabe', html: versandHtml(Q.versand, IMG), after: (root) => mountVersand(root, Q.versand, o) }; },
 
-  faq: () => ({ title: 'FAQ', html: chatHtml(Q.faq, { h1: 'Gute Frage' }), after: (root) => mountChat(root, Q.faq, { reduce }) }),
+  faq: async () => { const o = await hilfe(); return { title: 'FAQ', html: faqHtml(Q.faq), after: (root) => mountFaq(root, o) }; },
 
-  events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { IMG, reduce, EVENTS }) }; },
-
-  journal: async ([s]) => { const J = JOURNAL.find((x) => x[0] === s), c = J && J[6] ? (await catalogue()).filter((p) => p.vendor === J[6] && p.sizes_available.length).slice(0, 4) : [];
-    return { title: J ? J[3] : 'Journal', html: journalHtml({ J: JOURNAL, IMG, s: J && s, extra: c.length ? `<div class="yt__q"><h2>${esc(J[6])} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></div>` : '' }), after: (root) => mountJournal(root, { reduce, IMG, J: JOURNAL }) }; },
+  arcade: async () => { const c = await catalogue(), { arcadeHtml, mountArcade } = await import('./arcade/arcade.js'); return { title: 'Arcade', html: arcadeHtml(), after: (root) => mountArcade(root, { c, KM, IMG, esc, money, HOME, reduce }) }; },
 
   brands: async () => { const c = await catalogue(); return { title: 'Brands', html: brandsHtml({ c, IMG, esc }), after: (root) => mountBrands(root, { c, K: KM, IMG, esc, money, HOME, reduce }) }; },
 
@@ -132,20 +113,17 @@ const R = {
 
   rechtliches: ([k0]) => { const k = RECHT[k0] ? k0 : 'impressum'; return { title: RECHT[k][0], html: rechtHtml(RECHT, k), after: (root) => mountRecht(root, { reduce }) }; },
 
-  shop: async (args) => { const c = await catalogue(), brand = args[0] === 'm' && c.find((p) => slug(p.vendor) === args[1])?.vendor;
-    return { title: brand || (args[0] === 'k' && CATS.find((x) => x[0] === args[1])?.[1]) || (args[0] === 'neu' ? 'Neuheiten' : args[0] === 'sale' ? 'Sale' : 'Shop'), html: ladenHtml(esc, IDEEN),
-      after: (root) => mountLaden(root, { IMG, HOME, K: KM, money, esc, reduce, c, slug, chipHtml, satz, args, loadEngine: async () => makeSearch(c, await loadDetails(IMG)) }) }; },
 };
 
 // ---------- gabarit : en-tête, menu, footer
 document.body.classList.add('pg');
 document.body.innerHTML = `<a class="pskip" href="#view">Zum Inhalt</a>
   <header class="header phd"><div class="header__l"><button class="menu-btn tiny-link" type="button" aria-expanded="false" aria-controls="pmenu">Menü</button><a class="wordmark" href="${HOME}" aria-label="SN Zürich, Startseite">SN ZÜRICH</a></div>
-    <nav class="phd__n" aria-label="Seiten">${NAV.slice(0, 6).map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
+    <nav class="phd__n" aria-label="Seiten">${NAV.slice(0, 4).map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
     <div class="header__r"><button class="icon" type="button" id="pgS" aria-label="Suchen">${ic(Search)}</button><a class="icon" href="${HOME}" aria-label="Warenkorb auf der Startseite">${ic(ShoppingBag)}</a></div></header>
   <aside class="pmenu" id="pmenu" hidden><button class="pmenu__x" type="button" aria-label="Menü schliessen">${ic(X)}</button><nav aria-label="Alle Seiten"><a href="${HOME}">Start</a>${NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav></aside>
   <main id="view" tabindex="-1"></main>
-  <footer class="footer"><form id="mailForm"></form><div class="footer__bottom">${footHtml({ st, IMG, cols: [['Shop', [['Alle Produkte', '#/shop'], ['Neuheiten', '#/shop/neu'], ...CATS.map(([k, l]) => [l, '#/shop/k/' + k]), ['Sale', '#/shop/sale']]], ['Entdecken', [['Looks', HOME + '#tenues'], ['Brands', '#/brands'], ['Events', '#/events'], ['Journal', '#/journal']]], ['SN', [['Über uns', '#/uber-uns'], ['Store', '#/store'], ['Kontakt', '#/kontakt'], ['Rechtliches', '#/rechtliches']]], ['Hilfe', [['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Grössentabelle', '#/groessen']]]] })}</div></footer>`;
+  <footer class="footer"><form id="mailForm"></form><div class="footer__bottom">${footHtml({ st, IMG, cols: [['Shop', [['Kleidung', HOME + '?k=kleidung'], ['Sneakers', HOME + '?k=sneakers'], ['Caps & Accessoires', HOME + '?k=extras']]], ['Entdecken', [['Looks', HOME + '#tenues'], ['Brands', '#/brands'], ['Arcade', '#/arcade'], ['Events', HOME + '#gaeste']]], ['SN', [['Über uns', '#/uber-uns'], ['Store', '#/store'], ['Kontakt', '#/kontakt'], ['Rechtliches', '#/rechtliches']]], ['Hilfe', [['Versand & Rückgabe', '#/versand'], ['FAQ', '#/faq'], ['Grössentabelle', '#/groessen']]]] })}</div></footer>`;
 mountPass(document.querySelector('#mailForm'), { IMG, reduce }); mountFoot(document.querySelector('.footer__bottom'), { IMG, reduce });
 { let api = null; const go = async () => { api ||= initSearch({ items: await catalogue(), details: await loadDetails(IMG), IMG, money, esc, href: (it) => `${HOME}#/p/${it.handle}` }); api.open(); }; document.querySelector('#pgS').addEventListener('click', go); addEventListener('hashchange', () => api && api.close()); }
 
@@ -160,9 +138,9 @@ let tapeRaf = 0; const runTape = () => { cancelAnimationFrame(tapeRaf); const t 
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 
 let seq = 0, live = null;
-async function route() { const id = ++seq, parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), name = R[parts[0]] ? parts[0] : 'shop';
+async function route() { const id = ++seq, parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), name = R[parts[0]] ? parts[0] : 'uber-uns'; if (WEG[parts[0]]) { location.replace(HOME + (parts[1] === 'm' ? `?m=${parts[2]}` : parts[2] === 'sneakers' ? '?k=sneakers' : parts[0] === 'events' ? '#gaeste' : '')); return; }
   const page = await R[name](parts.slice(1)); if (id !== seq) return; document.title = `${page.title} · SN Zürich`;
-  if (name === 'shop' && view.dataset.page === 'shop' && live) { live.set(parts.slice(1)); return; } live && live.kill && live.kill(); live = null;
+  live && live.kill && live.kill(); live = null;
   ScrollTrigger.getAll().forEach((t) => t.kill()); view.innerHTML = page.html; view.dataset.page = name; scrollTo(0, 0);
   document.querySelectorAll('.phd__n a,.pmenu a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#/' + name));
   live = (page.after && page.after(view)) || null; window.__sn = live;

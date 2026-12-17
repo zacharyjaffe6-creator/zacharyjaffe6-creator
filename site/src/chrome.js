@@ -18,7 +18,7 @@ export function initChrome({ lenis }) {
   if (menu && btn) { menu.classList.add('side');
     const items = [['Start', House, '@top'], ['Suchen', Search, '@search'], ['Looks', Compass, '#tenues'], ['Videos', Clapperboard, '#reels'], ['Neuheiten', Sparkles, '#feed'], ['Sneakers', Footprints, '#arc-sneakers'], ['Kleidung', Shirt, '@fil'], ['Accessoires', Gem, '#arc-acc'], ['Warenkorb', ShoppingBag, '@cart'], ['Profil', User, '#profil'], ['Über uns', Info, 'seite.html#/uber-uns']].filter(([, , h]) => h[0] !== '#' || $(h));
     menu.querySelector('nav').innerHTML = `<p class="side__logo">${word.textContent}</p>` + items.map(([l, I, h]) => (h[0] === '@' ? `<button type="button" class="side__i" data-act="${h}">${ic(I)}<span>${l}</span></button>` : `<a class="side__i" href="${h}">${ic(I)}<span>${l}</span></a>`)).join('')
-      + `<p class="side__more">${[['Alle Produkte', 'shop'], ['Brands', 'brands'], ['Events', 'events'], ['Journal', 'journal'], ['Store', 'store'], ['Versand & Rückgabe', 'versand'], ['FAQ', 'faq'], ['Kontakt', 'kontakt']].map(([l, h]) => `<a href="seite.html#/${h}">${l}</a>`).join('')}</p>`; // passe 18 : pages de contenu
+      + `<p class="side__more">${[['Brands', 'brands'], ['Arcade', 'arcade'], ['Store', 'store'], ['Versand & Rückgabe', 'versand'], ['FAQ', 'faq'], ['Kontakt', 'kontakt']].map(([l, h]) => `<a href="seite.html#/${h}">${l}</a>`).join('')}</p>`; // passe 18 : pages de contenu
     // l'élément actif suit la section qui occupe le milieu de l'écran (Start en haut de page, Kleidung dans le fil des vêtements)
     const fil = $('#fil'), filAt = () => (fil ? fil.getBoundingClientRect().top + scrollY + innerHeight * .8 : 0), all = [...menu.querySelectorAll('.side__i')];
     const mark = () => { const mid = innerHeight / 2, inMid = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }; let best = null;
@@ -29,7 +29,7 @@ export function initChrome({ lenis }) {
     menu.addEventListener('click', (e) => { const b = e.target.closest('button.side__i'); if (!b) return; btn.click(); const act = b.dataset.act;
       if (act === '@top' || act === '@fil') { const y = act === '@top' ? 0 : filAt(); return lenis ? lenis.scrollTo(y, { duration: 1.2, force: true }) : scrollTo(0, y); }
       (act === '@cart' ? cartBtn : searchBtn)?.click(); });
-    document.addEventListener('pointerdown', (e) => { if (menu.classList.contains('on') && !e.target.closest('#menu, .menu-btn')) btn.click(); }); }
+    document.addEventListener('pointerdown', (e) => { if (!menu.classList.contains('on') || e.target.closest('#menu, .menu-btn')) return; btn.click(); const halt = (q) => { q.preventDefault(); q.stopPropagation(); }; addEventListener('click', halt, { capture: true, once: true }); setTimeout(() => removeEventListener('click', halt, true), 600); }); }
   // ---------- animations CSS en pause hors écran
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '200px' }); document.querySelectorAll('.buehne, .prof, .vx, .stories, .lk, .lw').forEach((el) => io.observe(el)); }
 }

@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { wegHtml, mountWeg } from './weg.js';
 import { etk, mountPass, mapHtml, mountMap, footHtml, mountFoot } from './marke.js';
 
+import { gaesteHtml, mountGaeste } from './gaeste.js';
+
 export function initFin({ content, reduce, shop, IMG }) {
   const visit = document.querySelector('.footer__visit'), form = document.querySelector('#mailForm'); if (!visit || !form) return;
   const st = content.store, top = visit.parentNode;
@@ -10,8 +12,8 @@ export function initFin({ content, reduce, shop, IMG }) {
   // passe 20 : la carte est un trajet à pied ; sans animation demandée, la carte simple
   if (reduce) { visit.className = 'footer__visit mp'; visit.innerHTML = mapHtml(st, etk('Store ansehen', 'seite.html#/store')); mountMap(visit, { IMG, reduce }); } else { visit.className = 'footer__visit wg'; visit.innerHTML = wegHtml(st); mountWeg(visit, { IMG }); }
   const bottom = document.querySelector('.footer__bottom'), cur = document.querySelector('.header .cur'), P = (a) => a.map(([l, h]) => [l, h[0] === '#' ? h : `seite.html#/${h}`]);
-  bottom.className = 'footer__bottom'; bottom.innerHTML = footHtml({ st, IMG, cols: [['Shop', P([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Alle Produkte', 'shop']])],
-    ['Entdecken', P([['Looks', '#tenues'], ['Brands', 'brands'], ['Events', 'events'], ['Journal', 'journal']])], ['SN', P([['Über uns', 'uber-uns'], ['Store', 'store'], ['Kontakt', 'kontakt'], ['Rechtliches', 'rechtliches']])], ['Hilfe', P([['Versand & Rückgabe', 'versand'], ['FAQ', 'faq'], ['Grössentabelle', 'groessen']])]] });
+  bottom.className = 'footer__bottom'; bottom.innerHTML = footHtml({ st, IMG, cols: [['Shop', P([['Kleidung', '#fil'], ['Sneakers', '#arc-sneakers'], ['Caps & Beanies', '#arc-caps'], ['Rugs', '#arc-rugs'], ['Accessoires', '#arc-acc'], ['Alle Brands', 'brands']])],
+    ['Entdecken', P([['Looks', '#tenues'], ['Brands', 'brands'], ['Arcade', 'arcade'], ['Events', '#gaeste']])], ['SN', P([['Über uns', 'uber-uns'], ['Store', 'store'], ['Kontakt', 'kontakt'], ['Rechtliches', 'rechtliches']])], ['Hilfe', P([['Versand & Rückgabe', 'versand'], ['FAQ', 'faq'], ['Grössentabelle', 'groessen']])]] });
   if (cur) bottom.querySelector('.fs__cur').append(cur); mountFoot(bottom, { IMG, reduce });
   // ---------- Passe 17 : histoire SN = éventail de cartes (reproduction de la référence « Collections », analysis/animations.md)
   // une carte monte, devient une pile, la pile s'ouvre en éventail pendant que le titre sort de son masque. Faits : snstore.ch (Über uns, Journal).
@@ -23,8 +25,8 @@ export function initFin({ content, reduce, shop, IMG }) {
       <div class="dk__stage"><span class="dk__tag dk__tag--l">Release Days</span><span class="dk__tag dk__tag--r">VISTO im Store</span>
         ${cards.map(([n, h, im, c], i) => `<a class="dk__c${i === 5 ? ' dk__c--p' : ''}" href="${h}" aria-label="${n}"><span class="dk__ci" style="--c:${c}"><img src="${im}" alt="" decoding="async"><b class="dk__pill">${n}</b></span></a>`).join('')}</div>
       <p class="dk__txt">Münstergasse 24, im Niederdorf. Lieber wenige richtige Brands als alles, dazu Release Days, Events wie VISTO und ehrliche Beratung, online wie im Store.</p>
-      <p class="dk__more"><a class="dk__cta" href="seite.html#/uber-uns">Über uns</a><a class="dk__lnk" href="seite.html#/journal/visto">VISTO im Journal</a></p>`;
-    document.querySelector('.footer').before(sec);
+      <p class="dk__more"><a class="dk__cta" href="seite.html#/uber-uns">Über uns</a><a class="dk__lnk" href="seite.html#/store">Store ansehen</a></p>`;
+    document.querySelector('.footer').before(sec); { const g = document.createElement('div'); g.innerHTML = gaesteHtml({ st, IMG }); const inv = g.firstElementChild; inv.classList.add('inv--s'); sec.after(inv); mountGaeste(inv.parentNode, { IMG, reduce }); }
     const stage = sec.querySelector('.dk__stage'), cs = [...sec.querySelectorAll('.dk__c')], lines = sec.querySelectorAll('.dk__l > span'), tags = sec.querySelectorAll('.dk__tag'), rest = sec.querySelectorAll('.dk__txt,.dk__more');
     const Y = [14, -26, -6, -30, 10, -16], R = [-7, 5, -1, -3, 6, 3]; let tl = null, seen = false;
     const build = () => { const done = tl ? tl.progress() === 1 : false; if (tl) tl.kill(); gsap.set([...cs, ...lines, ...tags, ...rest], { clearProps: 'all' });

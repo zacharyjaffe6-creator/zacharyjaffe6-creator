@@ -201,3 +201,9 @@ Démo privée — droits à confirmer avec SN.
 - Store : photos 360° et photos du magasin déjà en place. Events : photo de groupe `ev-os2-01`. Über uns : `fassade`.
 - Mécaniques d'animation adaptées de quatre modèles uberdesigner fournis par le client (lamplit, molt, forgeyard, crystal-agency) : aucune de leurs images, vidéos ou textes n'est repris. Les archives n'indiquent pas de licence pour leur code : à vérifier avant une mise en ligne publique.
 - Démo privée — droits à confirmer avec SN.
+
+## Passe 25
+- `public/img/vues/*` : toutes les photos publiques des produits (1 360), téléchargées depuis cdn.shopify.com (catalogue public de snstore.ch), avec l'accord du client. Démo privée — droits à confirmer avec SN.
+- `public/img/spinne/*` : dérivés de « (MHNT) Citharacanthus spinicrus - dorsal view », Didier Descouens, Muséum de Toulouse, Wikimedia Commons, CC BY-SA 4.0 (détourée, découpée, animée). Crédit visible dans l'Impressum ; la version modifiée garde la même licence.
+- `public/arcade/*` : modèle 3D et code « arcade-portfolio » (uberdesigner) fournis par le client — licence à vérifier avant toute mise en ligne publique. Sons CC0, voir `public/arcade/CREDITS.md`.
+- Colis, dossier, tampon, étiquette : dessinés en code, aucune image tierce hors photos du catalogue SN et araignée ci-dessus.

@@ -20,10 +20,8 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const q = (s) => sec.querySelector(s);
   const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire');
 
-  const kcut = (it) => (IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
-  list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" />`, IMG)}<span class="tag">${money(it.price)}</span></div></li>`).join('');
-  list.querySelectorAll('img').forEach((im) => { im.decode && im.decode().catch(() => {}); }); // toutes les images de la corde sont décodées avant d'entrer dans l'écran
-  const lis = [...list.children], sw = lis.map(() => ({ a: 0, v: 0 }));
+  const kcut = cut, weich = (it) => it.category === 'vetements', li1 = (it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" ${i < 8 ? 'src' : 'data-src'}="${kcut(it)}" alt="${esc(it.title)}" decoding="async" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" />`, IMG, !weich(it))}<span class="tag">${money(it.price)}</span></div></li>`;
+  const lis = [], sw = [];
   let K = 1, vw = 0, m = 0, travel = 0, mobile = false, lastX = 0, open = null, off = [], T = 0, lastT = -1, geo = null;
   const sticky = q('.fil__sticky'), morphEl = q('#filMorph'), morphPath = morphEl.querySelector('path'), first = q('#filFirst'), firstStr = first.querySelector('i'), firstIt = all.find((it) => it.category === 'sneakers');
   first.querySelector('img').src = cut(firstIt);
@@ -40,11 +38,8 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     wire.setAttribute('viewBox', `0 0 ${vw} 60`);
     wire.querySelector('path').setAttribute('d', `M${m} 10 Q${vw / 2} ${10 + SAG * 2} ${vw - m} 10`);
   }
-  lis.forEach((li) => {
-    const im = li.querySelector('.kl');
-    const fit = () => { li.classList.toggle('tall', im.naturalHeight / im.naturalWidth > 1.25); measure(); };
-    im.complete && im.naturalWidth ? fit() : im.addEventListener('load', fit, { once: true });
-  });
+  const setze = (L) => { items.length = 0; items.push(...L); list.innerHTML = items.map(li1).join(''); lis.length = sw.length = 0; [...list.children].forEach((li, i) => { li._im = li.querySelector('.kl'); li._lazy = i >= 8; lis.push(li); sw.push({ a: 0, v: 0 }); if (i < 8) li._im.decode && li._im.decode().catch(() => {}); }); };
+  setze(items.slice());
   addEventListener('resize', () => { lis.forEach((l) => { l._m = null; }); measure(); }); measure();
 
   // ---------- l'entrée : la tringle file de gauche à droite, chargée ; les vêtements traînent derrière, puis le vent retombe
@@ -54,17 +49,17 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     if (!vw) return;
     const now = performance.now(), dt = Math.min(.04, (now - (tl || now)) / 1000); tl = now; zeit += dt;
     if (ein < 1) { const bereit = lis.slice(0, 7).every((l) => { const k = l.querySelector('.kl'); return k.complete && k.naturalWidth; }); if (!t0 && (bereit || zeit > 2.5)) { t0 = now; sec.classList.add('is-ein'); dispatchEvent(new CustomEvent('sn:stange', { detail: { el: stage, x: () => vw + einX, y: () => stage.getBoundingClientRect().top + 12, fertig: () => ein >= 1 } })); } ein = t0 ? Math.min(1, (now - t0) / EIN) : 0; const e = 1 - (1 - ein) ** 3.4; einX = -(1 - e) * (vw * 1.18); wire0.style.transform = `translate3d(${einX.toFixed(1)}px,0,0)`; }
-    let x, sx;
+    const R0 = sec.getBoundingClientRect(); let x, sx; // une seule mesure par image
     if (mobile) { x = -stage.scrollLeft; sx = einX; list.style.transform = einX ? `translate3d(${einX.toFixed(1)}px,0,0)` : ''; }
     else {
-      const p = travel ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (travel / K))) : 0;
+      const p = travel ? Math.min(1, Math.max(0, -R0.top / (travel / K))) : 0;
       x = -p * travel; sx = einX; list.style.transform = `translate3d(${(x + einX).toFixed(1)}px,0,0)`;
     }
-    const t = T ? Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top - (mobile ? 0 : travel / K)) / T)) : 0;
+    const t = T ? Math.min(1, Math.max(0, (-R0.top - (mobile ? 0 : travel / K)) / T)) : 0;
     if (t !== lastT) { lastT = t; morph(t); }
     bar.style.transform = `scaleX(${(0.12 + 0.88 * (travel ? -x / travel : 0)).toFixed(3)})`;
     sec.classList.toggle('is-far', -x > 60);
-    const X = x + sx, vel = X - lastX; lastX = X; if (sec.getBoundingClientRect().bottom < -50) return;
+    const X = x + sx, vel = X - lastX; lastX = X; if (R0.bottom < -50) return;
     const target = reduce || open ? 0 : Math.max(-20, Math.min(20, vel * (ein < 1 ? .62 : .45)));
     // rafales : une vague de vent traverse la tringle de gauche à droite, une pièce après l'autre
     if (ein >= 1 || ein > .75) { boeX += dt * vw * .95; if (boeX > vw * 2.2) { boeX = -vw * .35; staerke = .55 + Math.random() * .75; } } void boe;
@@ -78,7 +73,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
       s.v += (target + bo * 5.5 * Math.sin(zeit * 2.2 + ph) + bo * 3 - s.a) * (0.05 + (i % 3) * 0.008) - s.v * 0.105; s.a += s.v;
       s.l = (s.l || 0) + (s.a - (s.l || 0)) * .09; s.h = (s.h || 0) + ((hov === i ? 1 : 0) - (s.h || 0)) * .14; s.w = (s.w || 0) + (Math.min(1.5, .16 + bo * .95 + Math.abs(vel) * .035 + (hov === i ? .28 : 0)) - (s.w || 0)) * .08;
       li.firstChild.style.transform = `rotate(${reduce ? 0 : (s.a * .42).toFixed(2)}deg)`;
-      if (wind) L.push({ li, h: items[i].handle, x: px - li.offsetWidth / 2, a: s.a * .42 * Math.PI / 180, lag: -(s.a * .62 + (s.l - s.a) * .9) * Math.PI / 180, w: s.w, ph, hov: s.h });
+      if (wind) L.push({ li, starr: !weich(items[i]), h: items[i].handle, x: px - (li._b && li._bv === vw ? li._b : (li._bv = vw, li._b = li.offsetWidth)) / 2, a: s.a * .42 * Math.PI / 180, lag: -(s.a * .62 + (s.l - s.a) * .9) * Math.PI / 180, w: s.w, ph, hov: s.h });
     }
     wind && wind.male(L, zeit, open && open.li);
   }
@@ -102,11 +97,14 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
 
   // arrêt doux : quand le scroll s'arrête, la pièce la plus proche du centre s'y pose
   if (lenis && !reduce) { let tS = 0; const idle = () => { clearTimeout(tS); tS = setTimeout(() => { if (mobile || open || lis.length < 20 || lenis.isStopped) return; const top = -sec.getBoundingClientRect().top; if (top < 40 || top > travel / K - 40) return; const c = top * K + vw / 2; let b = 0, bd = 1e9; for (let i = 0; i < off.length; i++) { const d = Math.abs(off[i] - c); if (d < bd) { bd = d; b = i; } } const y = sec.offsetTop + (off[b] - vw / 2) / K, d = Math.abs(y - scrollY); if (d > 1.5 && d < 200) lenis.scrollTo(y, { duration: 0.45, easing: (t) => 1 - Math.pow(1 - t, 3) }); }, 220); }; lenis.on('scroll', idle); addEventListener('scroll', idle, { passive: true }); }
-  // tous les vêtements du catalogue rejoignent la corde (sans doublon)
-  loadCatalogue(IMG).then((cat) => { const have = new Set(items.map((x) => x.handle)), more = cat.filter((x) => x.category === 'vetements' && !have.has(x.handle)); if (!more.length) return; const n0 = items.length;
-    list.insertAdjacentHTML('beforeend', more.map((it, k) => `<li class="cat" tabindex="0" role="button" data-i="${n0 + k}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" data-src="${IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)}" alt="${esc(it.title)}" decoding="async" draggable="false" />`, IMG)}<span class="tag">${money(it.price)}</span></div></li>`).join(''));
-    items.push(...more); [...list.children].slice(n0).forEach((li) => { li._lazy = true; li._im = li.querySelector('.kl'); lis.push(li); sw.push({ a: 0, v: 0 }); });
-    measure(); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
+  // Passe 25 : tout le catalogue passe par la tringle. Trois rayons, un choix de marque ; l'adresse ?m=bape ou ?k=sneakers ouvre directement le bon rayon
+  const RAYON = { kleidung: ['Kleidung', (x) => x.category === 'vetements'], sneakers: ['Sneakers', (x) => x.category === 'sneakers'], extras: ['Caps & Accessoires', (x) => x.category === 'casquettes' || x.category === 'accessoires'] }, wahl = q('#filWahl'); let alles = [], rayon = 'kleidung', marke = '';
+  const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const filter = (neu, sprung) => { const L = alles.filter((x) => (marke ? slug(x.vendor) === marke : RAYON[rayon][1](x))); if (neu) { setze(L); measure(); lenis && lenis.resize && lenis.resize(); lastX = 0; if (sprung) { const y = sec.offsetTop; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); stage.scrollLeft = 0; } t0 = 0; zeit = 0; ein = reduce ? 1 : 0; dispatchEvent(new Event('resize')); }
+    const V = [...alles.reduce((m, x) => m.set(x.vendor, (m.get(x.vendor) || 0) + 1), new Map())].filter(([v]) => v !== 'Chair').sort((a, b) => a[0].localeCompare(b[0])); wahl.innerHTML = Object.entries(RAYON).map(([k, [l, f]]) => `<button type="button" data-k="${k}" aria-pressed="${!marke && k === rayon}">${l} <sup>${alles.filter(f).length}</sup></button>`).join('') + `<select aria-label="Marke">${`<option value="">Alle Marken</option>`}${V.map(([v, n]) => `<option value="${slug(v)}"${slug(v) === marke ? ' selected' : ''}>${esc(v)} (${n})</option>`).join('')}</select>`; };
+  wahl.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; rayon = b.dataset.k; marke = ''; filter(true, true); }); wahl.addEventListener('change', (e) => { marke = e.target.value; filter(true, true); });
+  loadCatalogue(IMG).then((cat) => { if (!cat.length) return; const vorn = items.slice(), have = new Set(vorn.map((x) => x.handle)); alles = [...vorn, ...cat.filter((x) => !have.has(x.handle))]; const u = new URLSearchParams(location.search), m0 = u.get('m'), k0 = u.get('k'); if (m0 && alles.some((x) => slug(x.vendor) === m0)) marke = m0; else if (RAYON[k0]) rayon = k0;
+    if (marke || rayon !== 'kleidung') return filter(true, false); const n0 = items.length, more = alles.filter((x) => weich(x) && !have.has(x.handle)); list.insertAdjacentHTML('beforeend', more.map((it, k) => li1(it, n0 + k)).join('')); items.push(...more); [...list.children].slice(n0).forEach((li) => { li._im = li.querySelector('.kl'); li._lazy = true; lis.push(li); sw.push({ a: 0, v: 0 }); }); measure(); filter(false); lenis && lenis.resize && lenis.resize(); dispatchEvent(new Event('resize')); });
 
   const hot = (li) => {
     if (!li || open) return cap.classList.remove('on');
