@@ -422,3 +422,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   ElevenLabs, id IHngRooVccHyPqB4uQkG, jeune, réseaux sociaux), eleven_v3, stability 0.5, similarity 0.8, texte entier d'un bloc
   avec indications de ton. 2 prises : `ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/corentin/` (27,6 s et 32,1 s, texte complet
   vérifié). EN ATTENTE du choix de prise.
+- **17.12.2026 (24)** — dev-zachary : Zachary parle lui-même (voix IA abandonnée). Enregistrement téléphone (hors git) nettoyé :
+  clics de salive atténués (`voix/zachary/nettoyer.py`), débruitage IA DeepFilterNet3 (gratuit, modèle tiré du dépôt public
+  Rikorose/DeepFilterNet), chaîne voix → `voix/zachary/VOIX_zachary_studio_fort.wav` GARDÉ par Zachary (« on peut garder comme ça »).
+  Zozotement : non corrigeable par traitement (Voice Changer proposé, non retenu). Phrase « Ce que j'aime le plus » absente.
+  Storyboard recalé sur sa voix : `projects/dev-zachary/storyboard_v2.md`. EN ATTENTE : validation + choix de l'appel à l'action.
