@@ -461,3 +461,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   « Je ne sais pas combien de temps… », retour fort sur « excitant », plus forte sur le logo. Les variations de volume d'un morceau
   ajouté dans Instagram ne sont pas reproductibles à l'identique (volume unique). Livré `renders/dev-zachary/ELZAK-dev-zachary-carre-V6.mp4`
   + APERCU V6. EN ATTENTE du retour.
+- **17.12.2026 (32)** — dev-zachary V7 : voix « sous l'eau / buée » → refaite SANS IA (`voix/zachary/net.py`, variante B : EQ anti-buée
+  + compensation des aigus du téléphone + excitateur harmonique ; plus de reconstruction IA ni de débruitage IA). Comp DZ-Film7,
+  `mix_film7.wav`. Livré `renders/dev-zachary/ELZAK-dev-zachary-carre-V7.mp4` + APERCU V7 musique (hors git) + `COMPARAISON_V6_netB_netC.wav`.
+  EN ATTENTE : choix B ou C (C = plus brillante).

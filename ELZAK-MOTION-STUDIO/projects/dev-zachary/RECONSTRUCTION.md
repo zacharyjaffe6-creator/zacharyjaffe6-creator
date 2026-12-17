@@ -124,3 +124,11 @@ Demande : mieux comprendre malgré le zozotement et l'articulation, et une voix 
 - Aperçu musique `son/apercu_musique6.py` (hors git) : musique plus forte (−9 dB) ; baisse à −21 dB et étouffée (passe-bas 500 Hz)
   sur « Je ne sais pas combien de temps ça va me prendre » ; revient fort sur « Et c'est ça qui est excitant » ; −3 dB sur le logo
   final ; baisse + creux 1–5 kHz sous la voix gardés. Compréhension avec musique : 15,7 % d'erreurs.
+
+## 12. V7 — voix « nette » SANS IA (17.12.2026) — `Film7.tsx`, comp DZ-Film7 (images identiques)
+Zachary : la voix sonne « sous l'eau », « poussiéreuse », « buée ». Cause : l'enregistrement perd ses aigus au-dessus de 6 kHz
+(−30 à −40 dB) = buée ; et les aigus reconstruits par l'IA (Resemble Enhance), le débruitage IA et le renfort des consonnes
+trame par trame ajoutent des artefacts « gargouillants » = sous l'eau. V7 repart de `enregistrement_declic.wav` SANS aucune IA
+(`voix/zachary/net.py`) : retrait du son « boîte » (−2/−3/−1 dB à 220/380/700 Hz), compensation des aigus du téléphone (+2/+4 dB à
+3/4,8 kHz, +7 dB au-dessus de 6 kHz), excitateur harmonique (brillance tirée de la voix elle-même), porte douce, compression légère.
+Variante B retenue (13,3 % d'erreurs) ; C plus brillante proposée. Écoute : `COMPARAISON_V6_netB_netC.wav`.
