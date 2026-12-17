@@ -215,3 +215,10 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/himmel/*` : ciel « Rosendal Plains 2 », Poly Haven, CC0 (dérivés déjà préparés pour le projet Maison Nocturne du même client, copiés sans modifier ce projet).
 - Polices : Instrument Sans et Bodoni Moda, SIL OFL 1.1 (paquets @fontsource-variable), à la place d’Archivo.
 - Über uns et Store : photos du Store déjà listées. Démo privée — droits à confirmer avec SN.
+
+## Passe 28 — nouvelle direction (ciel)
+- Code et direction repris du projet Maison Nocturne du même client (archive `maison-nocturne-source.zip`, lue sans modifier ce projet), adaptés à SN : catalogue SN complet (362 pièces), textes SN en allemand.
+- `public/img/ciel/*` : ciel « Rosendal Plains 2 », Poly Haven, CC0.
+- Polices : Imbue et Instrument Sans, SIL OFL 1.1.
+- Produits : détourages `public/img/c/{k,m}` et photos `public/img/vues` (snstore.ch / cdn.shopify.com). Store : `public/img/store`. Démo privée — droits à confirmer avec SN.
+- Aucune image de parfum, de flacon ou de note de Maison Nocturne n’est reprise.
