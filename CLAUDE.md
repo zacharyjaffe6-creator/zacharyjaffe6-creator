@@ -281,6 +281,12 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
   créateur → pas réutilisable sans son accord. Proposition : le recréer nous-mêmes en 3D réaliste (Blender).
   EN ATTENTE des décisions de Zachary (texte, recréation du plan).
 
+---
+
+# ELZAK MOTION STUDIO (installé le 17.12.2026) — environnement de production pour toutes les futures vidéos
+Dossier `ELZAK-MOTION-STUDIO/` : lire `ELZAK-MOTION-STUDIO/CLAUDE.md` avant toute nouvelle production (architecture, commandes,
+flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/ELZAK-MOTION-STUDIO-USER-GUIDE.md`.
+
 # Journal de bord
 - **15.12.2026** — Connect V1 livrée (20 s, son de la référence). Zachary demande une V2 niveau studio.
   Installation : skills Remotion officielles, cinetic, motion-design (LottieFiles), GSAP, plugin remotion@remotion.
@@ -398,6 +404,9 @@ Référence : `work/crayon/ana/ref.mp4` (hors git, capture d'écran d'un reel ti
   flou gaussien directionnel SVG proportionnel à la vitesse), transitions continues carrousel → devis → pilule → ordinateur →
   slogan, verre liquide simulé (dégradés + bord + reflet mobile ; backdrop-filter retiré car il raye sous le flou).
   Son `work/bk/sfx/mix4.py` → `public/connais/mix4.wav`. Livré `work/bk/final/` (V4 + couverture + APERCU). EN ATTENTE du retour.
+
+- **17.12.2026 (21)** — Installation d'ELZAK Motion Studio (≈ 7 min, 6/6 tests) : voir `ELZAK-MOTION-STUDIO/documentation/RAPPORT-INSTALLATION.md`.
+  Aucune vidéo produite. EN ATTENTE de la référence Instagram de Zachary.
 
 # Autres projets en attente (rappel)
 - Impact V6 (`studio/src/impact/Film6.tsx`) : verdict de Zachary + choix musique A/B en attente.
