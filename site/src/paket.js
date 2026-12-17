@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { LOGO_PATH } from './kite/logo.ts';
 import { kleinHtml, mountKlein } from './hilfe.js';
 const ZONEN = [['Schweiz und Liechtenstein', 8.9, 100, '2 bis 3 Werktage'], ['Europa', 19.5, 300, '4 bis 8 Werktage'], ['Übrige Länder', 29.5, 400, '5 bis 15 Werktage']], K = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = (t) => { t = K(t); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-const WEG = 'M500 300 C 980 380 870 560 500 640 S 40 900 260 1120 S 960 1270 770 1490 S 320 1700 500 1895';
+const WEG = 'M500 300 C 980 380 870 560 500 640 S 40 900 260 1120 S 960 1270 770 1490 S 270 1700 370 1895';
 export const versandHtml = (Q, IMG) => `<section class="vp"><svg class="vp__p" viewBox="0 0 1000 2200" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${WEG}"/><path class="b" d="${WEG}"/></svg><div class="vp__c" aria-hidden="true"><div><canvas></canvas></div></div>
     <header><h1>Versand &amp; Rückgabe</h1><p>Scroll mit deinem Paket von der Münstergasse bis zu dir.</p></header>
     <article class="l"><h2>Bestellt bis 14 Uhr</h2><p>Dann geht das Paket an Werktagen noch am selben Tag raus. Gepackt wird im Store, verschickt mit der Schweizerischen Post.</p></article>
