@@ -442,3 +442,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   mort. `Film3.tsx` (comp DZ-Film3), 27,7 s, `mix_film3.wav`. QA : 0 image vide, 100 % des mots. Livré :
   `renders/dev-zachary/ELZAK-dev-zachary-carre-V3.mp4`. Musique demandée : « On Your Own » (Lil Tecca), ajoutée par Zachary dans
   Instagram (jamais intégrée). EN ATTENTE du retour (+ fichier audio du passage pour un aperçu calé sur le rythme).
+- **17.12.2026 (28)** — dev-zachary : capture d'écran de « On Your Own » (Lil Tecca, ~129 BPM) fournie → `references/dev-zachary/musique/`
+  (HORS git). APERÇU de contrôle `son/apercu_musique3.py` → `renders/dev-zachary/APERCU-dev-zachary-V3-musique.mp4` (hors git, jamais
+  publié) : morceau dès 0:00 (+0,14 s, coupes sur les temps à 79 ms près), −13 dB, −18 dB + creux 1,5–4 kHz sous la voix, remonte
+  sur la fin, fondu 1,6 s ; transcription : tous les mots compréhensibles. Instagram : V3 sans musique + morceau ajouté au début
+  (0:00). EN ATTENTE du retour.
