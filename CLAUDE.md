@@ -427,3 +427,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   Rikorose/DeepFilterNet), chaîne voix → `voix/zachary/VOIX_zachary_studio_fort.wav` GARDÉ par Zachary (« on peut garder comme ça »).
   Zozotement : non corrigeable par traitement (Voice Changer proposé, non retenu). Phrase « Ce que j'aime le plus » absente.
   Storyboard recalé sur sa voix : `projects/dev-zachary/storyboard_v2.md`. EN ATTENTE : validation + choix de l'appel à l'action.
+- **17.12.2026 (25)** — dev-zachary : « CORRECTION CRITIQUE » de Zachary (résultat trop libre). Reconstruction fidèle de la référence : format
+  de la réf. gardé (**carré 1080x1080, 30 i/s, 37,7 s**), 15 scènes aux mêmes places / tailles / fonds / mouvements, coupes relevées à l'image
+  près. `ELZAK-MOTION-STUDIO/projects/dev-zachary/Film.tsx` (comp DZ-Film), son `son/mix_film.py` (voix de Zachary placée par
+  `son/placer_voix.py`, sans musique), comparaison `qa/compare.py`. 6 rendus comparés côte à côte. Rapport : `projects/dev-zachary/RECONSTRUCTION.md`.
+  Livrables hors git : `ELZAK-MOTION-STUDIO/renders/dev-zachary/` (MP4 final, COMPARAISON réf | ELZAK, couverture). EN ATTENTE du retour.
