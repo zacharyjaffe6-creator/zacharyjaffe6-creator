@@ -1,0 +1,74 @@
+[
+ {
+  "phrase": 1,
+  "graine": 21,
+  "fichier": "p1_g21.wav",
+  "duree": 3.04,
+  "texte": " Salut. Je suis développeur et je m'appelle Zachary.",
+  "txt": 1.0,
+  "f0": 94.7,
+  "etendue_dt": 15.5,
+  "fin_dt": -8.67,
+  "ok": true
+ },
+ {
+  "phrase": 1,
+  "graine": 7,
+  "fichier": "p1_g7.wav",
+  "duree": 2.88,
+  "texte": " Salut, je suis développeur et je m'appelle Zachary",
+  "txt": 1.0,
+  "f0": 62.1,
+  "etendue_dt": 7.8,
+  "fin_dt": -1.6,
+  "ok": true
+ },
+ {
+  "phrase": 1,
+  "graine": 3,
+  "fichier": "p1_g3.wav",
+  "duree": 3.36,
+  "texte": " Salut, je suis développeur et je m'appelle Zachary.",
+  "txt": 1.0,
+  "f0": 93.9,
+  "etendue_dt": 15.4,
+  "fin_dt": -13.04,
+  "ok": true
+ },
+ {
+  "phrase": 1,
+  "graine": 11,
+  "fichier": "p1_g11.wav",
+  "duree": 3.2,
+  "texte": " Salut, je suis développeur et je m'appelle Zachary",
+  "txt": 1.0,
+  "f0": 61.8,
+  "etendue_dt": 7.6,
+  "fin_dt": -7.78,
+  "ok": true
+ },
+ {
+  "phrase": 1,
+  "graine": 42,
+  "fichier": "p1_g42.wav",
+  "duree": 2.88,
+  "texte": " Salut, je suis développeur et je m'appelle Zachary.",
+  "txt": 1.0,
+  "f0": 74.3,
+  "etendue_dt": 10.9,
+  "fin_dt": -4.89,
+  "ok": true
+ },
+ {
+  "phrase": 1,
+  "graine": 99,
+  "fichier": "p1_g99.wav",
+  "duree": 2.56,
+  "texte": " Salut, je suis développeur et je m'appelle Zachary",
+  "txt": 1.0,
+  "f0": 108.8,
+  "etendue_dt": 14.4,
+  "fin_dt": -3.2,
+  "ok": true
+ }
+]
