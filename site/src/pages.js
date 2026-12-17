@@ -8,6 +8,8 @@ import './pages.css';
 import './passe19.css';
 import './passe20.css';
 import './passe21.css';
+import './passe22.css';
+import { spinne } from './spinne.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
 import { initSearch, chipHtml, satz } from './suche-ui.js';
@@ -18,8 +20,10 @@ import gsap from 'gsap';
 import mul from './multiply.json';
 import { ladenHtml, mountLaden } from './laden.js';
 import { lookHtml, mountLook } from './lookbuch.js';
-import { brandsHtml, mountBrands, journalHtml, mountJournal } from './seiten21.js';
+import { journalHtml, mountJournal } from './seiten21.js';
+import { brandsHtml, mountBrands } from './marken.js';
 import { eventsHtml, mountEvents } from './flug.js';
+import { chatHtml, mountChat, versandHtml, mountVersand, groessenHtml, mountGroessen, kontaktHtml, mountKontakt, rechtHtml, mountRecht } from './dienst.js';
 import { storeHtml, mountStore } from './storetour.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
@@ -110,34 +114,29 @@ const R = {
 
   store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS }), after: (root) => mountStore(root, { IMG, reduce }) }),
 
-  kontakt: () => ({ title: 'Kontakt', html: hero(['Schreib', 'uns.'], 'Fragen zu Grössen, Bestellungen oder Releases. Antwort in der Regel innert 1 Werktag.')
-    + `<section class="pgrid2"><form class="pcard pform rv" id="kForm" novalidate><h2>Nachricht schreiben</h2><label>Name<input name="n" autocomplete="name" required></label><label>E-Mail-Adresse<input name="e" type="email" autocomplete="email" required></label><label>Bestellnummer (optional)<input name="o" inputmode="numeric"></label><label>Nachricht<textarea name="m" rows="5" required></textarea></label><button class="pbtn" type="submit">Senden</button><p class="pform__msg" role="status" aria-live="polite"></p></form>
-      <article class="pcard pcard--ink rv"><h2>Direkt</h2><ul class="plist">${[[MapPin, 'Store', st.address.join(', '), mapsUrl], [Mail, 'E-Mail', st.email, 'mailto:' + st.email], [AtSign, 'Instagram', st.instagram.label, st.instagram.url], [Clock, 'Öffnungszeiten', 'Mo–Fr 11–19 · Sa 11–18', '#/store']].map(([I, a, b, h]) => `<li>${ic(I)}<span><small>${a}</small><a href="${h}"${/^http/.test(h) ? ext : ''}>${b}</a></span></li>`).join('')}</ul></article></section>` }),
+  kontakt: () => ({ title: 'Kontakt', html: kontaktHtml(st, mapsUrl, IMG), after: (root) => mountKontakt(root, st, { reduce }) }),
 
-  versand: () => ({ title: 'Versand & Rückgabe', html: hero(['Versand &', 'Rückgabe.'], 'Versand ab Store mit der Schweizerischen Post.') + facts([[Truck, 'Gratisversand', 'ab CHF 100 (CH und LI)'], [Clock, 'Lieferung', '2 bis 3 Werktage'], [StoreIc, 'Abholung', 'gratis im Store'], [RotateCcw, 'Rückgabe', '15 Tage (Schweiz)']]) + acc(Q.versand) + `<p class="pend rv">${cta('Frage nicht dabei? Kontakt', '#/kontakt')}${cta('AGB lesen', '#/rechtliches/agb', ' pbtn--l')}</p>` }),
+  versand: () => ({ title: 'Versand & Rückgabe', html: versandHtml(Q.versand, IMG), after: (root) => mountVersand(root, Q.versand, { reduce }) }),
 
-  faq: () => ({ title: 'FAQ', html: hero(['Gute', 'Frage.'], 'Die häufigsten Antworten zu Bestellung, Zahlung, Grössen und Store.') + acc(Q.faq) + `<p class="pend rv">${cta('Versand & Rückgabe', '#/versand')}${cta('Kontakt', '#/kontakt', ' pbtn--l')}</p>` }),
+  faq: () => ({ title: 'FAQ', html: chatHtml(Q.faq, { h1: 'Gute Frage' }), after: (root) => mountChat(root, Q.faq, { reduce }) }),
 
   events: () => { const now = new Date().toISOString().slice(0, 10); return { title: 'Events', html: eventsHtml({ EVENTS, st, IMG, up: EVENTS.filter((e) => e[0] >= now).reverse() }), after: (root) => mountEvents(root, { IMG, reduce }) }; },
 
-  lookbook: async () => { const c = await catalogue(), H = new Map(c.map((p) => [p.handle, p])), teile = (q) => { const l = new Map(); [...lookbook.posts.filter((p) => p.source.endsWith(q)).flatMap((p) => p.items.map((i) => i.handle)), ...tenues.filter((x) => x.source.endsWith(q)).flatMap((x) => x.products)].forEach((h) => { const p = H.get(h); if (p) l.set(h, { t: p.title.replace(p.vendor + ' ', '').replace(/ [–-] .*/, '').slice(0, 34), p: money(p.price) }); }); return [...l.values()]; };
-    return { title: 'Lookbook', html: lookHtml({ IMG }), after: (root) => mountLook(root, { IMG, reduce, teile }) }; },
+  lookbook: async () => { const c = await catalogue(), H = new Map(c.map((p) => [p.handle, p])), teile = (q) => { const l = new Map(); [...lookbook.posts.filter((p) => p.source.endsWith(q)).flatMap((p) => p.items.map((i) => i.handle)), ...tenues.filter((x) => x.source.endsWith(q)).flatMap((x) => x.products)].forEach((h) => { const p = H.get(h); if (p) l.set(h, { h, t: p.title.replace(p.vendor + ' ', '').replace(/ [–-] .*/, '').slice(0, 34), p: money(p.price) }); }); return [...l.values()]; };
+    return { title: 'Lookbook', html: lookHtml({ IMG }), after: (root) => mountLook(root, { IMG, reduce, teile, K: KM }) }; },
 
   journal: async ([s]) => { const J = JOURNAL.find((x) => x[0] === s), c = J && J[6] ? (await catalogue()).filter((p) => p.vendor === J[6] && p.sizes_available.length).slice(0, 4) : [];
     return { title: J ? J[3] : 'Journal', html: journalHtml({ J: JOURNAL, IMG, s: J && s, extra: c.length ? `<div class="yt__q"><h2>${esc(J[6])} im Shop</h2><div class="pgrid">${c.map(card2).join('')}</div></div>` : '' }), after: (root) => mountJournal(root, { reduce }) }; },
 
   brands: async () => { const c = await catalogue(); return { title: 'Brands', html: brandsHtml({ c, IMG, esc }), after: (root) => mountBrands(root, { c, K: KM, IMG, esc, money, HOME, reduce }) }; },
 
-  groessen: () => ({ title: 'Grössentabelle', html: hero(['Welche', 'Grösse?'], 'ASICS Grössentabelle (EU, US, UK, Fusslänge). Bei anderen Marken hilft die Tabelle des Herstellers oder das Team im Store.')
-    + `<section class="pgrid2"><article class="pcard rv"><h2>So misst du</h2><ol class="psteps"><li>Fuss flach auf ein Blatt Papier stellen, Ferse an der Wand.</li><li>Ferse und längsten Zeh markieren, Abstand messen.</li><li>Mit dem anderen Fuss wiederholen und den grösseren Wert nehmen.</li></ol><p class="pmute">Am besten am Abend messen: Füsse werden im Lauf des Tages etwas grösser.</p></article>
-      ${Object.entries(ASICS).map(([g, rows]) => `<article class="pcard rv"><h2>ASICS ${g}</h2><table class="psz"><thead><tr><th>EU</th><th>US</th><th>UK</th><th>cm</th></tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></article>`).join('')}</section>` }),
+  groessen: () => ({ title: 'Grössentabelle', html: groessenHtml(ASICS), after: (root) => mountGroessen(root, ASICS, { IMG, reduce }) }),
 
-  rechtliches: ([k0]) => { const k = RECHT[k0] ? k0 : 'impressum', [h, sub, L] = RECHT[k]; return { title: h, html: hero(['Rechtliches:', h + '.'], sub)
-    + `<nav class="pchips" aria-label="Dokumente">${Object.entries(RECHT).map(([s, [l]]) => `<a href="#/rechtliches/${s}" class="pchip${s === k ? ' on' : ''}"${s === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><dl class="recht">${L.map(([a, b]) => `<div class="rv"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="pnote rv">Das ist eine verständliche Kurzfassung. Rechtlich verbindlich ist der Originaltext der SNEAKERZH GmbH.</p>` }; },
+  rechtliches: ([k0]) => { const k = RECHT[k0] ? k0 : 'impressum'; return { title: RECHT[k][0], html: rechtHtml(RECHT, k), after: (root) => mountRecht(root, { reduce }) }; },
 
   shop: async (args) => { const c = await catalogue(), brand = args[0] === 'm' && c.find((p) => slug(p.vendor) === args[1])?.vendor;
     return { title: brand || (args[0] === 'k' && CATS.find((x) => x[0] === args[1])?.[1]) || (args[0] === 'neu' ? 'Neuheiten' : args[0] === 'sale' ? 'Sale' : 'Shop'), html: ladenHtml(esc, IDEEN),
-      after: (root) => mountLaden(root, { IMG, HOME, K: KM, money, esc, reduce, c, slug, card: card2, chipHtml, satz, args, loadEngine: async () => makeSearch(c, await loadDetails(IMG)) }) }; },
+      after: (root) => mountLaden(root, { IMG, HOME, K: KM, money, esc, reduce, c, slug, chipHtml, satz, args, loadEngine: async () => makeSearch(c, await loadDetails(IMG)) }) }; },
 };
 
 // ---------- gabarit : en-tête, menu, footer
@@ -174,9 +173,5 @@ async function route() { const id = ++seq, parts = location.hash.replace(/^#\/?/
   runTape(); ScrollTrigger.refresh(); }
 addEventListener('hashchange', route); route();
 
-// formulaire de contact (démo : rien n'est envoyé) et export calendrier
-document.addEventListener('submit', (e) => { const f = e.target.closest('#kForm'); if (!f) return; e.preventDefault(); const msg = f.querySelector('.pform__msg'), bad = [...f.querySelectorAll('[required]')].find((i) => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
-  if (bad) { msg.textContent = 'Bitte Name, gültige E-Mail-Adresse und Nachricht ausfüllen.'; bad.focus(); return; } msg.textContent = 'Demo: Es wird nichts gesendet. Im echten Shop geht die Nachricht an ' + st.email + '.'; });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-ics]'); if (!b) return; const [d, a, z, h] = b.dataset.ics.split('|'), f = (t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SN Zurich//Events//DE', 'BEGIN:VEVENT', `UID:${d}-${slug(h)}@snstore.ch`, `DTSTART;TZID=Europe/Zurich:${f(a)}`, `DTEND;TZID=Europe/Zurich:${f(z)}`, `SUMMARY:${h}`, 'LOCATION:SN Store\\, Münstergasse 24\\, 8001 Zürich', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), l = Object.assign(document.createElement('a'), { href: u, download: slug(h) + '.ics' }); l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); });
+
+window.__sp = spinne();

@@ -177,3 +177,12 @@ Démo privée — droits à confirmer avec SN.
 - `public/schuh/` : trois paires en 3D (New Balance 1000, Timberland 6-Inch, Clarks Wallabee), volume calculé en local à partir des photos studio publiques de snstore.ch (extérieur, intérieur, dessus, talon, semelle).
 - `public/img/store/hoch-*` : façade et vues verticales tirées des photos 360° de SN.
 - Journal : lecteur YouTube sans cookies, chargé au clic ; l’origine du site est transmise (exigée par YouTube).
+
+## Passe 22 (17.12.2026)
+
+Démo privée — droits à confirmer avec SN.
+
+- `public/schuh/` : volumes recalculés en local avec TripoSG (VAST-AI, licence MIT) à partir de la photo de côté, recalés sur les photos studio publiques de snstore.ch ; ces photos sont projetées dessus. Les zones qu'aucune photo ne montre (intérieur de la tige) prennent la couleur voisine.
+- `public/img/chrom/` : cintre, tringle et embout chromés, modélisés en code (`scripts/chrom.html`), éclairés par `studio_small_09` de Poly Haven (CC0).
+- `public/strasse/` : textures de crépi, pavés, tuiles et bois de Poly Haven (CC0) ; `sn.webp` est la vraie façade du magasin, tirée d'une photo publique de snstore.ch. Maisons et trajet : OpenStreetMap (ODbL). Fenêtres, volets, vitrines et enseignes des autres maisons sont inventés en code, sans nom de commerce réel.
+- Araignée, sceau rond et ruban SN : dessinés en code.

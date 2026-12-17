@@ -153,5 +153,7 @@ export function initFiche({ shop, IMG, money, esc, reduce, lenis }) {
   drawer.addEventListener('pointerup', swEnd); drawer.addEventListener('pointercancel', swEnd);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
   const m0 = location.hash.match(/^#\/p\/(.+)$/); if (m0 && all.get(m0[1])) open(all.get(m0[1]), null, false);
+  // passe 22 : pièce choisie dans le Shop (seite.html), avec sa taille : elle entre dans le panier à l'arrivée
+  try { const r = JSON.parse(sessionStorage.getItem('sn-rein') || 'null'); if (r) { sessionStorage.removeItem('sn-rein'); const t0 = Date.now(), w = () => { const it = all.get(r.h); if (it && cur === it) setTimeout(() => addToCart(it, r.s === 'One Size' ? '' : r.s), 700); else if (Date.now() - t0 < 8000) setTimeout(w, 150); }; w(); } } catch { /* rien à ajouter */ }
   return { addToCart, kind };
 }

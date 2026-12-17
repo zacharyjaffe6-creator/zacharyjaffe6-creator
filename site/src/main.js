@@ -4,6 +4,8 @@ import './style.css';
 import './passe19.css';
 import './passe20.css';
 import './passe21.css';
+import './passe22.css';
+import { spinne } from './spinne.js';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { content } from './content.js';
@@ -123,3 +125,5 @@ new IntersectionObserver(([en], io) => { if (en.isIntersecting) { $('.footer').c
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('on')) toggle(false); });
 }
 initChrome({ lenis }); // après la création du menu
+
+window.__sp = spinne();
