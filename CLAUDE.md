@@ -405,7 +405,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   slogan, verre liquide simulé (dégradés + bord + reflet mobile ; backdrop-filter retiré car il raye sous le flou).
   Son `work/bk/sfx/mix4.py` → `public/connais/mix4.wav`. Livré `work/bk/final/` (V4 + couverture + APERCU). EN ATTENTE du retour.
 
-- **17.12.2026 (21)** — Installation d'ELZAK Motion Studio (≈ 7 min, 6/6 tests) : voir `ELZAK-MOTION-STUDIO/documentation/RAPPORT-INSTALLATION.md`.
+- **17.12.2026 (21)** — Installation d'ELZAK Motion Studio (≈ 8 min, 6/6 tests) : voir `ELZAK-MOTION-STUDIO/documentation/RAPPORT-INSTALLATION.md`.
   Aucune vidéo produite. EN ATTENTE de la référence Instagram de Zachary.
 
 # Autres projets en attente (rappel)

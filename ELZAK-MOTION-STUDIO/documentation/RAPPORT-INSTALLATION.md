@@ -1,5 +1,5 @@
 # Rapport d'installation — ELZAK Motion Studio (17.12.2026)
-**Durée : 14:58:32 → ~15:06 ≈ 7 minutes** (limite 15 min respectée).
+**Durée : 14:58:32 → 15:06:46 ≈ 8 minutes** (limite 15 min respectée).
 
 ## 1. Audit
 Linux 6.18 (conteneur cloud), 4 cœurs CPU, 15 Go RAM, **aucun GPU**, ~31 Go disque libre. Python 3.13.18, Node 22.23.5,
