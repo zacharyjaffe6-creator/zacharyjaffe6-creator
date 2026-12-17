@@ -105,3 +105,14 @@ au-dessus de 8 kHz (0,004 % de l'énergie) → son « téléphone », étouffé.
 - Chaîne : passe-haut 80 Hz, −2,5 dB à 250 Hz, +1,5 dB à 3,2 kHz, dé-esseur, +2 dB au-dessus de 9 kHz, compresseur 3:1,
   loudnorm → `VOIX_zachary_HD.wav`. Écoute comparative : `AVANT_APRES_HD_11s.wav` (ancienne | silence | HD).
 - `son/placer_voix4.py`, `son/mix_film4.py` (mêmes timings que la V3), aperçu musique `son/apercu_musique4.py` (hors git).
+
+## 10. V5 — voix « clarté » (17.12.2026) — `Film5.tsx`, comp DZ-Film5 (images identiques)
+Demande : mieux comprendre malgré le zozotement et l'articulation, et une voix plus belle.
+- Mesure objective `voix/zachary/evaluer.py` : taux d'erreur de mots de 3 transcriptions automatiques (Whisper base / small /
+  medium) contre le vrai texte. Constat : les traitements V2–V4 n'amélioraient pas la compréhension (brut 11,3 %, HD 13,7 %) ;
+  le dé-esseur affaiblissait les « s » déjà faibles ; DeepFilterNet lissait les consonnes. **La musique est le vrai problème** :
+  voix + rap à −14 dB = 28–33 % d'erreurs.
+- `voix/zachary/clarte.py` : renfort des consonnes (+5 dB sur les sons faibles et aigus, attaques), renfort des « s » (+4 dB,
+  4,5–9 kHz, seulement sur les sons sifflants), présence 2,5 kHz, retrait du son caverneux 320 Hz, pas de dé-esseur. Base
+  retenue (variante d) : enregistrement sans DeepFilterNet + aigus restaurés (hybride). → `VOIX_zachary_clarte_d.wav`.
+- Aperçu musique V5 : musique −14 dB, −23 dB sous la voix, creux 1–5 kHz → 11,3 % d'erreurs avec musique (aperçu V4 : 14,3 %).

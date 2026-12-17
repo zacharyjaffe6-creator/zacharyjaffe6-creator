@@ -451,3 +451,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   gratuite Resemble Enhance > 4 kHz ; l'IA seule déformait 2 passages) + chaîne voix → `voix/zachary/VOIX_zachary_HD.wav`. Comp DZ-Film4,
   `mix_film4.wav`. Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V4.mp4` + APERCU musique V4 (hors git) + `AVANT_APRES_HD_11s.wav`.
   Outil installé hors dépôt : `/home/user/voixfix/.venv` (torch CPU, resemble-enhance avec bouchon deepspeed). EN ATTENTE du retour.
+- **17.12.2026 (30)** — dev-zachary V5 = voix « clarté » (`voix/zachary/clarte.py` variante d : vrai enregistrement sans débruitage IA +
+  aigus restaurés + consonnes +5 dB + « s » +4 dB, sans dé-esseur), mesurée par `evaluer.py` (erreurs de transcription vs vrai texte).
+  La musique gênait le plus → aperçu V5 : musique −23 dB sous la voix + creux 1–5 kHz (11 % d'erreurs avec musique, = voix seule).
+  Comp DZ-Film5, `mix_film5.wav`. Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V5.mp4` + APERCU V5 musique (hors git) +
+  `AVANT_APRES_V4_V5_11s.wav`. Conseil Instagram : volume musique ≈ 15 %. EN ATTENTE du retour.
