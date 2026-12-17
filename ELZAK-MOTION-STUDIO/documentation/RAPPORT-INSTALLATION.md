@@ -35,12 +35,13 @@ HyperFrames CLI (+ analyse audio testée). Images : `tests/out/` (hors git).
 ## 6. Non installé / bloqué
 - DaVinci Resolve/Fusion : installeur ~3 Go + inscription + interface graphique → à installer sur l'ordinateur de Zachary.
 - Motion Canvas : redondant avec Remotion + GSAP (installable en 1 min si besoin).
-- Assets 3D / HDRI : Poly Haven, Sketchfab, BlenderKit **bloqués par le réseau du conteneur** (proxy 403) ; Sketchfab et
-  BlenderKit exigent en plus un compte. Structure + sources + règles de licence prêtes (`documentation/sources-assets.md`).
+- Assets 3D / HDRI : Poly Haven, Sketchfab, BlenderKit d'abord bloqués (proxy 403) → **autorisés par Zachary** pendant
+  l'installation ; 1 HDRI CC0 de Poly Haven téléchargé et rangé (`assets/hdri/studio_small_09_1k.hdr`). Sketchfab et BlenderKit
+  exigent en plus un compte pour télécharger. Script d'installation enregistré dans l'environnement (npm install lab + hyperframes). Structure + sources + règles de licence prêtes (`documentation/sources-assets.md`).
 - WebGL matériel : pas de GPU → `--gl=swangle` (logiciel), plus lent mais exact.
 
 ## 7. Actions manuelles restantes
-1. Autoriser api.polyhaven.com, dl.polyhaven.org (et sketchfab.com, www.blenderkit.com) dans l'environnement, OU déposer
-   toi-même des modèles 3D réels (téléphone, ordinateur) + HDRI dans `assets/`.
+1. Fournir des modèles 3D réels (téléphone, ordinateur) : Sketchfab demande un compte → les télécharger toi-même (licence CC0 /
+   CC-BY) et les déposer dans `assets/models/`, ou me donner le lien du modèle choisi.
 2. (Optionnel) DaVinci Resolve sur ton ordinateur.
 3. Conteneur neuf : `cd ELZAK-MOTION-STUDIO/lab && npm install && cd ../tools/hyperframes && npm install`.

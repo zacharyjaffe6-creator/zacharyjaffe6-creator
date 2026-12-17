@@ -47,5 +47,5 @@ cd tools/hyperframes && npx hyperframes audio <ref.mp4>             # impacts, L
 - Matières complexes (verre, chrome, métal) : shader réel (Three.js) ou PBR Blender, pas un simple dégradé.
 
 ## Limites connues de ce conteneur
-4 cœurs CPU, 15 Go RAM, pas de GPU (Cycles CPU, WebGL logiciel `swangle`). Réseau filtré : Poly Haven / Sketchfab non joignables →
-assets 3D à fournir par Zachary ou hôtes à autoriser. DaVinci Resolve non installable ici.
+4 cœurs CPU, 15 Go RAM, pas de GPU (Cycles CPU, WebGL logiciel `swangle`). Poly Haven, Sketchfab, BlenderKit autorisés (17.12) ;
+Sketchfab/BlenderKit demandent un compte → modèles 3D fournis par Zachary. HDRI studio CC0 : `assets/hdri/`. DaVinci Resolve non installable ici.

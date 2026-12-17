@@ -1,7 +1,7 @@
 # Sources d'assets (vérifier la licence AVANT tout usage commercial ; noter source + licence dans un LICENCE.txt à côté du fichier)
 | Source | Contenu | Licence | Usage commercial | Accès depuis ce conteneur |
 |---|---|---|---|---|
-| Poly Haven (polyhaven.com) | HDRI, textures PBR, modèles | CC0 | oui, sans attribution | api.polyhaven.com / dl.polyhaven.org NON autorisés par le réseau actuel → à ajouter à l'environnement, ou télécharger sur ton ordinateur puis déposer dans `assets/` |
+| Poly Haven (polyhaven.com) | HDRI, textures PBR, modèles | CC0 | oui, sans attribution | autorisé (API api.polyhaven.com + dl.polyhaven.org) |
 | Sketchfab | téléphones, ordinateurs (modèles réels) | variable : CC-BY (attribution), CC0, ou « Standard » payant | seulement CC0 / CC-BY (créditer) | compte requis pour télécharger → manuel |
 | BlenderKit | matériaux, modèles | gratuit (Royalty Free) + payant | oui pour les gratuits RF | extension Blender + compte → manuel |
 | GitHub | modèles glTF, shaders | selon le dépôt | lire LICENSE | github.com autorisé |
