@@ -11,6 +11,7 @@ import './passe21.css';
 import './passe22.css';
 import './passe23.css';
 import './passe24.css';
+import './passe25.css';
 import { spinne } from './spinne.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';

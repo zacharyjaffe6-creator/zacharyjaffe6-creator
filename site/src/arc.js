@@ -104,7 +104,7 @@ export function initArcs({ shop, IMG, money, esc, reduce, lenis, cart }) {
     addEventListener('pointerup', () => { st.drag = false; });
     range.addEventListener('input', () => go(+range.value));
     sec.addEventListener('click', (e) => {
-      const li = e.target.closest('.arc__items li'); if (li && !li.classList.contains('is-cur')) return go(+li.dataset.i);
+      const li = e.target.closest('.arc__items li'); if (li) { const it = items[+li.dataset.i]; if (it && cart && cart.open) return cart.open(it, li.firstChild); return; }
       const b = e.target.closest('.asz');
       if (b && !b.disabled) { const it = items[st.cur], sz = b.textContent; b.classList.add('is-on'); cart && cart.addToCart(it, sz === 'One Size' ? '' : sz, lis[st.cur % POOL]); notify(it, sz); return; }
       if (e.target.closest('.arc__all')) {

@@ -1,12 +1,11 @@
 // Refonte A, passe 22 : les vêtements sont sur de vrais cintres, à une tringle chromée, défilement horizontal épinglé, mise en avant sur place (Flip)
 import mul from './multiply.json'; // passe 16A : photo d'origine en multiply quand le détourage échoue au contrôle
 import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { arcGeom, ARC } from './arc.js';
 import { initStories } from './stories.js';
 import { haengen } from './buegel.js';
 import { loadCatalogue } from './catalogue.js';
-gsap.registerPlugin(Flip);
+import { initWind } from './wind.js';
 
 const SAG = 0; // passe 22 : une tringle chromée, bien droite
 
@@ -19,7 +18,7 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const items = [...seen.values()];
   const cut = (it) => IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`); // passe 16B : toutes les pièces, premières comprises, viennent du lot BiRefNet contrôlé (scripts/integre-birefnet.py)
   const q = (s) => sec.querySelector(s);
-  const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire'), focus = q('#filFocus'), spot = q('#filSpot'), info = q('#filInfo');
+  const list = q('#filItems'), stage = q('#filStage'), cap = q('#filCaption'), bar = q('#filBar'), wire = q('#filWire');
 
   const kcut = (it) => (IMG(`img/c/${mul.includes(it.handle) ? 'm' : 'k'}/${it.handle}.webp`)); // mêmes détourages et même taille que le reste de la corde
   list.innerHTML = items.map((it, i) => `<li class="cat" tabindex="0" role="button" data-i="${i}" aria-label="${esc(it.title)}, ${money(it.price)}"><div class="h">${haengen(it.handle, `<img class="kl" src="${kcut(it)}" alt="${esc(it.title)}" loading="eager" decoding="sync" fetchpriority="${i < 8 ? 'high' : 'auto'}" draggable="false" />`, IMG)}<span class="tag">${money(it.price)}</span></div></li>`).join('');
@@ -46,33 +45,42 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
     const fit = () => { li.classList.toggle('tall', im.naturalHeight / im.naturalWidth > 1.25); measure(); };
     im.complete && im.naturalWidth ? fit() : im.addEventListener('load', fit, { once: true });
   });
-  addEventListener('resize', measure); measure();
+  addEventListener('resize', () => { lis.forEach((l) => { l._m = null; }); measure(); }); measure();
 
+  // ---------- l'entrée : la tringle file de gauche à droite, chargée ; les vêtements traînent derrière, puis le vent retombe
+  const EIN = 2900; let t0 = 0, ein = reduce ? 1 : 0, einX = 0, zeit = 0, tl = 0, boe = 2.4, boeX = -400, staerke = 1, hov = -1; const wire0 = wire; const wind = reduce ? null : initWind({ stage, IMG });
+  list.addEventListener('pointerover', (e) => { const l = e.target.closest('li'); hov = l && e.pointerType === 'mouse' ? +l.dataset.i : -1; }); list.addEventListener('pointerleave', () => { hov = -1; });
   function update() {
     if (!vw) return;
-    let x;
-    if (mobile) x = -stage.scrollLeft;
+    const now = performance.now(), dt = Math.min(.04, (now - (tl || now)) / 1000); tl = now; zeit += dt;
+    if (ein < 1) { const bereit = lis.slice(0, 7).every((l) => { const k = l.querySelector('.kl'); return k.complete && k.naturalWidth; }); if (!t0 && (bereit || zeit > 2.5)) { t0 = now; sec.classList.add('is-ein'); dispatchEvent(new CustomEvent('sn:stange', { detail: { el: stage, x: () => vw + einX, y: () => stage.getBoundingClientRect().top + 12, fertig: () => ein >= 1 } })); } ein = t0 ? Math.min(1, (now - t0) / EIN) : 0; const e = 1 - (1 - ein) ** 3.4; einX = -(1 - e) * (vw * 1.18); wire0.style.transform = `translate3d(${einX.toFixed(1)}px,0,0)`; }
+    let x, sx;
+    if (mobile) { x = -stage.scrollLeft; sx = einX; list.style.transform = einX ? `translate3d(${einX.toFixed(1)}px,0,0)` : ''; }
     else {
       const p = travel ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (travel / K))) : 0;
-      x = -p * travel; list.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      x = -p * travel; sx = einX; list.style.transform = `translate3d(${(x + einX).toFixed(1)}px,0,0)`;
     }
     const t = T ? Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top - (mobile ? 0 : travel / K)) / T)) : 0;
     if (t !== lastT) { lastT = t; morph(t); }
     bar.style.transform = `scaleX(${(0.12 + 0.88 * (travel ? -x / travel : 0)).toFixed(3)})`;
-    sec.classList.toggle('is-far', -x > 60); // le mur d'images s'efface dès que la corde avance
-    const vel = x - lastX; lastX = x;
-    const target = reduce || open ? 0 : Math.max(-13, Math.min(13, vel * 0.45)); // le fil entraîne les pièces, elles retombent en oscillant
-    const span = vw - 2 * m;
+    sec.classList.toggle('is-far', -x > 60);
+    const X = x + sx, vel = X - lastX; lastX = X; if (sec.getBoundingClientRect().bottom < -50) return;
+    const target = reduce || open ? 0 : Math.max(-20, Math.min(20, vel * (ein < 1 ? .62 : .45)));
+    // rafales : une vague de vent traverse la tringle de gauche à droite, une pièce après l'autre
+    if (ein >= 1 || ein > .75) { boeX += dt * vw * .95; if (boeX > vw * 2.2) { boeX = -vw * .35; staerke = .55 + Math.random() * .75; } } void boe;
+    const L = [];
     for (let i = 0; i < lis.length; i++) {
-      const px = off[i] + x, li = lis[i];
-      if (li._lazy) { const im = li._im; // corde virtualisée : seules les pièces proches de l'écran ont leur image (chargée et décodée une largeur d'écran à l'avance)
-        if (px > -vw * 1.2 && px < vw * 2.4) { if (!im.src) { im.src = im.dataset.src; im.decode && im.decode().catch(() => {}); } } else if (im.src && (px < -vw * 4 || px > vw * 5) && !(open && open.li === li)) im.removeAttribute('src'); }
+      const li = lis[i], px = off[i] + X; if (li.hidden) continue;
+      if (li._lazy) { const im = li._im;
+        if (px > -vw * 1.2 && px < vw * 2.4) { if (!im.src) { im.src = im.dataset.src; im.decode && im.decode().catch(() => {}); } } else if (im.src && (px < -vw * 4 || px > vw * 5) && !(open && open.li === li)) { im.removeAttribute('src'); wind && wind.los(li, items[i].handle); } }
       if (px < -500 || px > vw + 500) continue;
-      const s = sw[i];
-      s.v += (target - s.a) * (0.05 + (i % 3) * 0.008) - s.v * 0.11; s.a += s.v;
-      const t = Math.min(1, Math.max(0, (off[i] + x - m) / span));
-      lis[i].firstChild.style.transform = `translateY(${(SAG * 4 * t * (1 - t)).toFixed(1)}px) rotate(${reduce ? 0 : s.a.toFixed(2)}deg)`;
+      const s = sw[i], d = (px - boeX) / (vw * .3), bo = staerke * Math.exp(-d * d), ph = i * 2.399;
+      s.v += (target + bo * 5.5 * Math.sin(zeit * 2.2 + ph) + bo * 3 - s.a) * (0.05 + (i % 3) * 0.008) - s.v * 0.105; s.a += s.v;
+      s.l = (s.l || 0) + (s.a - (s.l || 0)) * .09; s.h = (s.h || 0) + ((hov === i ? 1 : 0) - (s.h || 0)) * .14; s.w = (s.w || 0) + (Math.min(1.5, .16 + bo * .95 + Math.abs(vel) * .035 + (hov === i ? .28 : 0)) - (s.w || 0)) * .08;
+      li.firstChild.style.transform = `rotate(${reduce ? 0 : (s.a * .42).toFixed(2)}deg)`;
+      if (wind) L.push({ li, h: items[i].handle, x: px - li.offsetWidth / 2, a: s.a * .42 * Math.PI / 180, lag: -(s.a * .62 + (s.l - s.a) * .9) * Math.PI / 180, w: s.w, ph, hov: s.h });
     }
+    wind && wind.male(L, zeit, open && open.li);
   }
 
   function morph(t) { // le fil se détend, plonge, puis remonte en dessinant l'arc des sneakers ; la première paire s'y décroche
@@ -110,42 +118,10 @@ export function initFil({ shop, IMG, money, esc, reduce, lenis, cart }) {
   list.addEventListener('focusin', (e) => hot(e.target.closest('li')));
   list.addEventListener('focusout', () => hot(null));
 
-  function show(li) {
-    if (open || !li) return;
-    const i = +li.dataset.i, it = items[i], im = li.querySelector('.kl');
-    const sizes = (it.options && Object.values(it.options)[0]) || [], av = new Set(it.sizes_available || []), first = sizes.find((s) => av.has(s));
-    info.innerHTML = `<p class="fil__n">${String(i + 1).padStart(2, '0')} / ${items.length}</p><p class="fil__cat">${esc(it.type)}</p><h2 class="fil__name">${esc(it.title)}</h2><p class="fil__price">${money(it.price)}</p>`
-      + `<p class="fil__desc">Von ${esc(it.vendor)}. Verfügbare Grössen sind unten wählbar.</p>`
-      + (it.image2 ? `<div class="fil__views" role="tablist"><button class="is-on" data-v="0">Front</button><button data-v="1">Back</button></div>` : '')
-      + (sizes.length ? `<div class="fil__sizes" role="radiogroup" aria-label="Grösse">${sizes.map((s) => `<button class="fsz${s === first ? ' is-on' : ''}" role="radio" aria-checked="${s === first}"${av.has(s) ? '' : ' disabled'}>${esc(s)}</button>`).join('')}</div>` : '')
-      + `<button class="fil__add" id="filAdd">In den Warenkorb</button><a class="fil__link" href="${it.url}">Produktseite ansehen</a>`;
-    open = { li, im, it };
-    const st = reduce || mobile ? null : Flip.getState(im);
-    cap.classList.remove('on'); sec.classList.add('is-open'); li.classList.add('is-sel'); focus.hidden = false; spot.append(im);
-    if (st) Flip.from(st, { duration: 0.9, ease: 'power3.inOut', absolute: true });
-    if (!reduce) gsap.fromTo([...info.children, q('#filX')], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, delay: 0.3, ease: 'power3.out' });
-    lenis && lenis.stop();
-    q('#filX').focus({ preventScroll: true });
-  }
-  function hide(instant) {
-    if (!open) return;
-    const { li, im } = open, st = reduce || mobile || instant ? null : Flip.getState(im);
-    li.querySelector('.g').prepend(im); sec.classList.remove('is-open'); focus.hidden = true; open = null;
-    lenis && lenis.start();
-    const end = () => li.classList.remove('is-sel');
-    if (st) Flip.from(st, { duration: 0.8, ease: 'power3.inOut', absolute: true, onComplete: () => { end(); sw[+li.dataset.i].v += 1.1; } }); else end();
-    li.focus({ preventScroll: true });
-  }
+  // clic : la pièce quitte la tringle et devient la fiche produit
+  function show(li) { if (!li) return; const it = items[+li.dataset.i]; cap.classList.remove('on'); open = { li }; li.classList.add('is-sel'); cart.open(it, li.querySelector('.kl'), { zu: () => { open = null; li.classList.remove('is-sel'); sw[+li.dataset.i].v += 2.4; li.focus({ preventScroll: true }); } }); }
   list.addEventListener('click', (e) => show(e.target.closest('li')));
   list.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(e.target.closest('li')); } });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) hide(); });
-  focus.addEventListener('click', (e) => {
-    if (e.target.closest('#filX')) return hide();
-    const sz = e.target.closest('.fsz');
-    if (sz) return info.querySelectorAll('.fsz').forEach((b) => { b.classList.toggle('is-on', b === sz); b.setAttribute('aria-checked', b === sz); });
-    if (e.target.closest('#filAdd') && open && cart) return cart.addToCart(open.it, info.querySelector('.fsz.is-on')?.textContent || '', spot);
-    if (e.target.closest('.fil__link')) hide(true); // la fiche existante prend le relais
-  });
 
   // Barre de stories : une pastille par rayon
   const bar2 = q('#stories');
