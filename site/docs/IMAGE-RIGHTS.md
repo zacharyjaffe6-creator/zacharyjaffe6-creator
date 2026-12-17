@@ -207,3 +207,6 @@ Démo privée — droits à confirmer avec SN.
 - `public/img/spinne/*` : dérivés de « (MHNT) Citharacanthus spinicrus - dorsal view », Didier Descouens, Muséum de Toulouse, Wikimedia Commons, CC BY-SA 4.0 (détourée, découpée, animée). Crédit visible dans l'Impressum ; la version modifiée garde la même licence.
 - `public/arcade/*` : modèle 3D et code « arcade-portfolio » (uberdesigner) fournis par le client — licence à vérifier avant toute mise en ligne publique. Sons CC0, voir `public/arcade/CREDITS.md`.
 - Colis, dossier, tampon, étiquette : dessinés en code, aucune image tierce hors photos du catalogue SN et araignée ci-dessus.
+
+## Passe 26
+- Store et FAQ : mécaniques de deux sources fournies par le client, aucune de leurs images reprises. Photos : `public/img/store/*` et catalogue SN (déjà listés). Appareil photo, ciel, icônes en pixels : dessinés en code. Démo privée — droits à confirmer avec SN.

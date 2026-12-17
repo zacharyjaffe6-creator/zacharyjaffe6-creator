@@ -11,7 +11,7 @@ import './passe21.css';
 import './passe22.css';
 import './passe23.css';
 import './passe24.css';
-import './passe25.css';
+import './passe25.css'; import './passe26.css';
 import { spinne } from './spinne.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { loadDetails, makeSearch, IDEEN } from './suche.js';
@@ -23,11 +23,12 @@ import gsap from 'gsap';
 import mul from './multiply.json';
 import { brandsHtml, mountBrands } from './marken.js';
 import { groessenHtml, mountGroessen } from './dienst.js';
-import { faqHtml, mountFaq, kontaktHtml, mountKontakt } from './hilfe.js';
+import { faqHtml, mountFaq } from './faq.js';
+import { kontaktHtml, mountKontakt } from './hilfe.js';
 import { versandHtml, mountVersand } from './paket.js';
 import { rechtHtml, mountRecht } from './akte.js';
 import { makeWissen } from './wissen.js';
-import { storeHtml, mountStore } from './storetour.js';
+import { storeHtml, mountStore } from './store/seite.js';
 import { createElement, Menu, X, Search, ShoppingBag, MapPin, Mail, AtSign, Clock, CalendarPlus, ChevronDown, Shirt, Truck, RotateCcw, Store as StoreIc, Ruler, Sparkles } from 'lucide';
 import { content } from './content.js';
 import tenues from './tenues.json';
@@ -83,7 +84,7 @@ const Q = {
     ['Store und Events', [
       ['Wo und wann?', 'Münstergasse 24, 8001 Zürich. Montag bis Freitag 11 bis 19 Uhr, Samstag 11 bis 18 Uhr, Sonntag geschlossen.'],
       ['Wie erfahre ich von Releases?', 'Am schnellsten im Newsletter und auf dem Profil @snstore.ch.'],
-      ['Gibt es Events?', 'Ja, immer wieder. Alle Termine und Rückblicke stehen auf der Events-Seite.'],
+      ['Gibt es Events?', 'Ja, immer wieder. Anmelden kannst du dich auf der Startseite, dann kommt die Einladung per E-Mail.'],
     ]],
   ],
 };
@@ -97,13 +98,13 @@ const mapsUrl = st.directionsUrl; let wissen = null; const hilfe = async () => {
 const R = {
   'uber-uns': async () => { const c = await catalogue(); return { title: 'Über uns', html: ueberUns({ IMG, esc, cat: c, st }), after: (root) => mountUeber(root, { IMG, reduce, cat: c, KM }) }; },
 
-  store: () => ({ title: 'Store', html: storeHtml({ IMG, st, FEST: HOLIDAYS }), after: (root) => mountStore(root, { IMG, reduce }) }),
+  store: () => ({ title: 'Store', html: storeHtml({ IMG, KM, st }), after: (root) => mountStore(root, { IMG, reduce }) }),
 
   kontakt: async () => { const o = await hilfe(); return { title: 'Kontakt', html: kontaktHtml(st, mapsUrl, IMG), after: (root) => mountKontakt(root, st, o) }; },
 
   versand: async () => { const o = await hilfe(); return { title: 'Versand & Rückgabe', html: versandHtml(Q.versand, IMG), after: (root) => mountVersand(root, Q.versand, o) }; },
 
-  faq: async () => { const o = await hilfe(); return { title: 'FAQ', html: faqHtml(Q.faq), after: (root) => mountFaq(root, o) }; },
+  faq: async () => { const o = await hilfe(); return { title: 'FAQ', html: faqHtml(Q.faq, o), after: (root) => mountFaq(root, o) }; },
 
   arcade: async () => { const c = await catalogue(), { arcadeHtml, mountArcade } = await import('./arcade/arcade.js'); return { title: 'Arcade', html: arcadeHtml(), after: (root) => mountArcade(root, { c, KM, IMG, esc, money, HOME, reduce }) }; },
 
