@@ -432,3 +432,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   près. `ELZAK-MOTION-STUDIO/projects/dev-zachary/Film.tsx` (comp DZ-Film), son `son/mix_film.py` (voix de Zachary placée par
   `son/placer_voix.py`, sans musique), comparaison `qa/compare.py`. 6 rendus comparés côte à côte. Rapport : `projects/dev-zachary/RECONSTRUCTION.md`.
   Livrables hors git : `ELZAK-MOTION-STUDIO/renders/dev-zachary/` (MP4 final, COMPARAISON réf | ELZAK, couverture). EN ATTENTE du retour.
+- **17.12.2026 (26)** — dev-zachary V2 : Zachary signale des mots manquants → voix replacée phrase entière (coupes dans les silences
+  seulement, `son/placer_voix2.py`), vérifiée par transcription (100 % des mots). `Film2.tsx` (comp DZ-Film2), `mix_film2.wav`.
+  Livré : `renders/dev-zachary/ELZAK-dev-zachary-carre-V2.mp4`. Musique : rap US ajouté par Zachary dans Instagram (jamais intégré) ;
+  propositions faites. EN ATTENTE de son choix.
+

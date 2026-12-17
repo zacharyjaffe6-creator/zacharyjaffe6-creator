@@ -71,3 +71,11 @@
 5. Mots seuls : début 25,2 s au lieu de 25,63 s pour rester calés sur la voix (« fasse le mois d'un employé »).
 6. Menu déroulant « Aujourd'hui / je pars / de zéro » : reformulation de « pas d'audience, pas d'agence » (aucune affirmation sur ELZAK).
 7. Police condensée du pseudo : Inter gras resserré (pas de police condensée libre installée).
+
+## 7. V2 (17.12.2026) — voix entière
+Retour de Zachary : des mots manquaient. Cause : la V1 découpait la voix en 12 morceaux, certaines coupes tombaient dans un mot
+(« employé », « moi », « crée », « poste ») et des bouts entre deux morceaux étaient perdus. V2 : `son/placer_voix2.py` place 8 phrases
+ENTIÈRES, coupes uniquement au point le plus calme de chaque pause ; contrôle automatique (tous les mots placés, aucun chevauchement) puis
+transcription du rendu final comparée à l'enregistrement : 100 % des mots présents, dans l'ordre. `Film2.tsx` (comp DZ-Film2) : textes
+recalés sur cette voix (« Je crée » 23,15, « je poste » 23,67, mots seuls dès 24,6). Son `son/mix_film2.py` → `mix_film2.wav`.
+Rendu : `renders/dev-zachary/ELZAK-dev-zachary-carre-V2.mp4` (0 image vide, −14,4 LUFS).
