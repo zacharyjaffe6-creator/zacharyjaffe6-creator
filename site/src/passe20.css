@@ -12,23 +12,23 @@
 .mp.mp--s{min-height:0;height:clamp(300px,44vh,420px);padding:0;display:block;border-radius:4px}.mp--s .mp__card{position:absolute;left:14px;bottom:14px;width:auto;padding:0;background:none}.mp--s .mp__card>:not(.mp__a){display:none}.mp--s .mp__a{margin:0!important}
 @media (max-width:760px){.mp.mp--s .mp__map{position:absolute;height:auto}}
 /* ---------- accueil : trajet à pied */
-.footer__visit.wg{position:relative;display:block;height:760svh;margin:0;padding:0;min-height:0}.wg.is-off{height:auto}.wg__s{position:sticky;top:0;height:100svh;overflow:hidden;background:#F1E7D6;color:#141210}.wg__map{position:absolute!important;inset:0;opacity:0;transition:opacity .9s}.is-live .wg__map{opacity:1}
-.wg__a,.wg__z{position:absolute;z-index:3;left:var(--pad);right:var(--pad);opacity:0;visibility:hidden;translate:0 30px;transition:opacity .35s,translate .6s cubic-bezier(.16,1,.3,1),visibility 0s .35s}.wg__a.on,.wg__z.on{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
-.wg__a{top:clamp(84px,14vh,150px)}.wg h2{margin:0;font-size:clamp(34px,4.8vw,86px);font-weight:900;letter-spacing:-.055em;line-height:.88;text-wrap:balance}.wg__a p,.wg__z p{margin:16px 0 0;font-size:clamp(17px,1.5vw,23px);font-weight:600}
-.wg__z{bottom:clamp(30px,7vh,76px)}.wg__b{display:flex;flex-wrap:wrap;gap:12px}.wg__z h2{font-size:clamp(32px,4vw,70px)}.wg__s::after{content:"";position:absolute;inset:50% 0 0;z-index:2;pointer-events:none;background:linear-gradient(0deg,#F1E7D6 12%,rgba(241,231,214,0));opacity:0;transition:opacity .5s}.wg__s:has(.wg__z.on)::after{opacity:1}
+
+
+
+
 /* plaque de rue zurichoise : émail bleu, lettres blanches */
-.wg__sign{position:absolute;z-index:3;left:var(--pad);bottom:clamp(30px,7vh,70px);margin:0;display:grid;background:#1b4f9c;color:#fff;border:3px solid #fff;outline:3px solid #1b4f9c;border-radius:5px;padding:10px 24px 12px;font-size:clamp(22px,2.3vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.1;box-shadow:0 18px 34px rgba(40,25,10,.35),inset 0 0 24px rgba(0,10,50,.35);transform-origin:50% 0;opacity:0;translate:0 40px;transition:opacity .3s,translate .6s cubic-bezier(.16,1,.3,1);perspective:500px}.wg__sign.on{opacity:1;translate:0 0}
-.wg__sign span{grid-area:1/1;animation:schild .42s cubic-bezier(.2,1.2,.4,1) both;transform-origin:50% 100%}.wg__sign .weg{animation:schildweg .3s both;transform-origin:50% 0}@keyframes schild{from{transform:rotateX(-90deg);opacity:0}}@keyframes schildweg{to{transform:rotateX(90deg);opacity:0}}
-.wg__m{position:absolute;z-index:3;right:var(--pad);bottom:clamp(30px,7vh,70px);margin:0;font-size:clamp(20px,2vw,34px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 18px rgba(60,35,10,.75);opacity:0;transition:opacity .3s}.wg__m.on{opacity:1}
-.wg__sn{display:grid;justify-items:center;pointer-events:none;z-index:3}.wg__sn b{padding:9px 16px 11px;background:#8E1F1C;color:#fff;font-size:21px;font-weight:900;letter-spacing:-.04em;white-space:nowrap}.wg__sn img{width:190px;margin-bottom:-3px;z-index:1;filter:drop-shadow(0 12px 9px rgba(40,20,0,.4));animation:mwipp 2.8s ease-in-out infinite}.wg__sn::after{content:"";width:4px;height:30px;background:#8E1F1C}.wg__sn i{position:absolute;bottom:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#8E1F1C;box-shadow:0 0 0 0 rgba(142,31,28,.5);animation:wgp 1.9s ease-out infinite}@keyframes wgp{to{box-shadow:0 0 0 26px rgba(142,31,28,0)}}
-.wg__c{padding:7px 13px 9px;background:#141210;color:#fff;font-size:16px;font-weight:800}
-@media (max-width:760px){.wg__sn img{width:130px}.wg__b .etk{flex:1 1 100%}.wg__m{bottom:auto;top:84px}}
+
+@keyframes schild{from{transform:rotateX(-90deg);opacity:0}}@keyframes schildweg{to{transform:rotateX(90deg);opacity:0}}
+
+@keyframes wgp{to{box-shadow:0 0 0 26px rgba(142,31,28,0)}}
+
+@media (max-width:760px){}
 /* bloc adresse de la petite carte : pas de boîte noire, l'adresse écrite sur la carte */
 .mp__card{background:none!important;color:#141210!important;padding:0!important;width:auto!important}.mp__card address{font-size:clamp(34px,4vw,66px)!important;line-height:.94!important}.mp__card .mp__h{font-weight:600}
 .vx__bar{flex-wrap:wrap}.vx__at{flex:1 0 100%}.vx__shop{flex:1 1 auto}
-.wg__sn,.wg__c{transition:opacity .4s}.wg:not(.is-nah) .wg__sn{opacity:0!important}.wg .maplibregl-ctrl-bottom-right{right:84px}
-.wg__s::before{content:"";position:absolute;inset:0 0 45%;z-index:2;pointer-events:none;background:linear-gradient(#F1E7D6 30%,rgba(241,231,214,0));opacity:0;transition:opacity .5s}.is-oben .wg__s::before{opacity:1}
-@media (max-width:760px){.wg__sign{bottom:calc(84px + env(safe-area-inset-bottom))}.wg__z{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+
+@media (max-width:760px){}
 /* ---------- Über uns (marques, photos, carte) ; le reste : passe21.css */
 .u5{padding:clamp(40px,8vh,84px) 0;overflow:hidden}.u5__r{display:flex;width:max-content;animation:u5 70s linear infinite}.u5__r>div{display:flex;align-items:center;gap:clamp(44px,5.4vw,92px);padding-right:clamp(44px,5.4vw,92px)}.u5:hover .u5__r,.u5:focus-within .u5__r{animation-play-state:paused}@keyframes u5{to{transform:translateX(-50%)}}.u5 a{display:grid;place-items:center;height:56px;opacity:.82;transition:opacity .25s}.u5 a:hover{opacity:1}.u5 a:focus-visible{outline:3px solid #8E1F1C;outline-offset:8px}
 .lg{display:block;width:auto;height:34px;max-width:150px;object-fit:contain}.lg--bape,.lg--fox-racing,.lg--adidas,.lg--billionaire-boys-club{height:54px}.lg--new-balance,.lg--mizuno{height:48px}.lg--havaianas{height:30px}.lg--timberland{height:27px;max-width:170px}.lg--t{height:auto;max-width:none;font-size:23px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.u5 img.lg{filter:grayscale(1) contrast(9)}.u5 img.lg--bape{filter:grayscale(1) contrast(3)}
@@ -42,5 +42,5 @@
 .mzn__m{display:none}.mzn.is-m{height:auto;background:none;margin-top:0!important}.mzn.is-m .mzn__s{background:none;position:static;height:auto;color:#141210;padding:26px var(--pad) 18px}.mzn.is-m .mzn__s>:not(.mzn__h){display:none}.mzn.is-m .mzn__h{position:static;font-size:16vw}.mzn.is-m .mzn__m{display:block}.mzn__m article{background:var(--c);padding:0 0 46px}.mzn__m h2{position:sticky;top:64px;z-index:2;margin:0;padding:18px var(--pad) 12px;background:var(--c);color:#fff;font-size:13vw;font-weight:900;letter-spacing:-.055em;line-height:.9}.mzn__m article>button{display:block;width:100%;position:sticky;top:calc(64px + 13vw + 30px)}.mzn__m img{display:block;width:100%}.mzn__m p{position:relative;z-index:3;margin:0;padding:24px var(--pad) 0;background:var(--c)}
 @media (min-width:761px){.mzn__m article{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 var(--pad) 50px}.mzn__m h2,.mzn__m p{grid-column:1/-1;position:static;font-size:80px}.mzn__m article>button{position:static}}
 .mzn__d{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:rgba(18,12,8,.94);cursor:zoom-out}.mzn__d img{width:100%;height:100%;object-fit:contain}.mzn__d button{position:fixed;right:16px;top:16px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#f6f3ee;color:#141210}
-.pg .header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(246,243,238,.97)!important}body:has(.wg.is-live) .header.is-small{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(246,243,238,.97)!important}
+.pg .header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(246,243,238,.97)!important}
 .mp.footer__visit::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#F1E7D6 12%,rgba(241,231,214,0) 46%)}@media (max-width:760px){.mp.footer__visit{background:#F1E7D6!important}.mp.footer__visit::after{display:none}.mp.footer__visit .mp__card{padding:22px var(--pad) 30px!important}}

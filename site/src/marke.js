@@ -36,12 +36,14 @@ export function mountPass(form, { IMG, reduce }) { if (!form) return; form.class
 export const LNGLAT = [8.5439954, 47.3715081]; // Münstergasse 24 (géocodage OpenStreetMap, 09.12.2026)
 export const mapHtml = (st, more = '') => `<div class="mp__map" id="placeMap" role="img" aria-label="Karte: ${st.address.join(', ')}, zu Fuss von Central und Bellevue"></div>
   <div class="mp__card"><address>${st.address.join('<br />')}</address><p class="mp__h">${openNow().slice(0, 2).filter(Boolean).join(', ')}.<br />Montag bis Freitag 11 bis 19 Uhr, Samstag 11 bis 18 Uhr.</p><p class="mp__a">${etk('Route planen', st.directionsUrl)}${more}</p></div>`;
-export function mountMap(root, { IMG, reduce }) { const box = root.querySelector('.mp__map'); if (!box) return;
+/** accueil : petite carte fixe, seulement l'adresse SN */
+export const kleinMapHtml = (st) => `<div class="km__t"><h2>${st.address[0]}</h2><p>${st.address[1]}<br />${openNow().slice(0, 2).filter(Boolean).join(', ')}.</p>${etk('Route planen', st.directionsUrl)}</div><div class="km__k"><div class="mp__map" role="img" aria-label="Karte: SN Sneakers, ${st.address.join(', ')}"></div></div>`;
+export function mountMap(root, { IMG, reduce, klein = false }) { const box = root.querySelector('.mp__map'); if (!box) return;
   const start = async () => { try { const [mod] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]), ml = mod.Map ? mod : mod.default; if (!box.isConnected) return;
       ml.setWorkerUrl && ml.setWorkerUrl((await import('maplibre-gl/dist/maplibre-gl-worker.mjs?url')).default);
       const src = 'omt', line = (id, cls, color, w, extra = {}) => ({ id, type: 'line', source: src, 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', cls]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, w * .25, 18, w * 2.4], ...extra } });
       const small = matchMedia('(max-width:760px)').matches;
-      const map = new ml.Map({ container: box, center: LNGLAT, zoom: small ? 15.2 : 15.7, pitch: reduce ? 0 : 35, bearing: -12, maxPitch: 62, cooperativeGestures: true, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true },
+      const map = new ml.Map({ container: box, center: LNGLAT, zoom: klein ? 16.1 : small ? 15.2 : 15.7, pitch: klein ? 38 : reduce ? 0 : 35, bearing: -12, maxPitch: 62, cooperativeGestures: true, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true },
         locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Strg gedrückt halten und scrollen, um zu zoomen', 'CooperativeGesturesHandler.MacHelpText': '⌘ gedrückt halten und scrollen, um zu zoomen', 'CooperativeGesturesHandler.MobileHelpText': 'Karte mit zwei Fingern bewegen' },
         style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { [src]: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, light: { anchor: 'viewport', color: '#fff6e8', intensity: .38, position: [1.3, 215, 38] }, layers: [
           { id: 'bg', type: 'background', paint: { 'background-color': '#F1E7D6' } },
@@ -53,25 +55,24 @@ export function mountMap(root, { IMG, reduce }) { const box = root.querySelector
         ] } });
       const mk = (cls, html, at, anchor = 'bottom') => { const el = document.createElement('span'); el.className = cls; el.innerHTML = html; return new ml.Marker({ element: el, anchor }).setLngLat(at).addTo(map); };
       mk('mp__sn', `<span class="mp__box"><img src="${K(IMG, PAARE[0])}" alt="" /><b>SN Sneakers</b></span>`, LNGLAT);
-      mk('mp__tag', '<b>Central</b>', WEGE.central[0]); mk('mp__tag mp__tag--b', '<b>Bellevue</b>', WEGE.bellevue[0]);
-      const boat = mk('mp__boat', `<img src="${K(IMG, PAARE[1])}" alt="" />`, [8.5427, 47.3722], 'center'); // une Wallabee qui descend la Limmat
-      map.on('load', () => { box.classList.add('is-live'); map.setPadding(small ? { top: 60, bottom: 10, left: 0, right: 0 } : { left: Math.min(460, box.clientWidth * .34), top: 70, right: 0, bottom: 0 });
+      const boat = klein ? null : mk('mp__boat', `<img src="${K(IMG, PAARE[1])}" alt="" />`, [8.5427, 47.3722], 'center'); if (!klein) { mk('mp__tag', '<b>Central</b>', WEGE.central[0]); mk('mp__tag mp__tag--b', '<b>Bellevue</b>', WEGE.bellevue[0]); }
+      map.on('load', () => { box.classList.add('is-live'); if (klein) map.setPadding({ top: 56, bottom: 0, left: 0, right: 0 }); else map.setPadding(small ? { top: 60, bottom: 10, left: 0, right: 0 } : { left: Math.min(460, box.clientWidth * .34), top: 70, right: 0, bottom: 0 });
         // traces de semelles sur les deux chemins réels (itinéraires piétons OpenStreetMap)
         const R = Math.PI / 180, kx = 111320 * Math.cos(LNGLAT[1] * R), feats = [];
-        Object.values(WEGE).forEach((path, w) => { let i = 0, left = 0; for (let k = 1; k < path.length; k++) { const [ax, ay] = path[k - 1], [bx, by] = path[k], dx = (bx - ax) * kx, dy = (by - ay) * 110570, L = Math.hypot(dx, dy); if (!L) continue; const br = Math.atan2(dx, dy) / R; let d = left;
+        if (!klein) Object.values(WEGE).forEach((path, w) => { let i = 0, left = 0; for (let k = 1; k < path.length; k++) { const [ax, ay] = path[k - 1], [bx, by] = path[k], dx = (bx - ax) * kx, dy = (by - ay) * 110570, L = Math.hypot(dx, dy); if (!L) continue; const br = Math.atan2(dx, dy) / R; let d = left;
             for (; d < L; d += 9) { const side = i % 2 ? 1 : -1, ox = dy / L * side * 1.9, oy = -dx / L * side * 1.9; feats.push({ type: 'Feature', properties: { i, w, r: br, s: side > 0 ? 'r' : 'l' }, geometry: { type: 'Point', coordinates: [ax + (dx * d / L + ox) / kx, ay + (dy * d / L + oy) / 110570] } }); i++; } left = d - L; } });
         for (const s of ['l', 'r']) { const c = document.createElement('canvas'); c.width = 36; c.height = 64; const x = c.getContext('2d'); if (s === 'l') { x.translate(36, 0); x.scale(-1, 1); } x.fillStyle = '#141210'; // semelle : avant-pied, talon, rainures
           x.beginPath(); x.moveTo(8, 30); x.bezierCurveTo(2, 14, 8, 2, 19, 2); x.bezierCurveTo(32, 2, 34, 18, 28, 34); x.bezierCurveTo(26, 40, 10, 40, 8, 30); x.fill(); x.beginPath(); x.ellipse(18, 52, 9, 10, 0, 0, 7); x.fill(); x.globalCompositeOperation = 'destination-out'; x.fillRect(0, 12, 36, 2.6); x.fillRect(0, 20, 36, 2.6); x.fillRect(0, 28, 36, 2.6); x.fillRect(0, 51, 36, 2.6); map.addImage('fuss-' + s, x.getImageData(0, 0, 36, 64), { pixelRatio: 2 }); }
         map.addSource('fuss', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
         map.addLayer({ id: 'fuss', type: 'symbol', source: 'fuss', layout: { 'icon-image': ['concat', 'fuss-', ['get', 's']], 'icon-rotate': ['get', 'r'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 14, .22, 17, .62] }, paint: { 'icon-opacity': 1 } }, 'namen');
-        const n = Math.max(...feats.map((f) => f.properties.i)) + 1;
+        const n = klein ? 0 : Math.max(...feats.map((f) => f.properties.i)) + 1;
         // la maison du store en jaune SN : le bâtiment sous le repère
         const mark = () => { const p = map.project(LNGLAT); let h = map.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: ['haus'] })[0]; if (!h) return setTimeout(mark, 500); if (map.getSource('snhaus')) return; const H = (h.properties.render_height || 14) + .8;
           // les maisons mitoyennes arrivent en un seul objet : ne garder que le contour qui contient l'adresse, sinon le plus proche
           const polys = h.geometry.type === 'MultiPolygon' ? h.geometry.coordinates : [h.geometry.coordinates], far = (r) => Math.min(...r.map(([a, b]) => Math.hypot((a - LNGLAT[0]) * kx, (b - LNGLAT[1]) * 110570))), inside = (r) => r.reduce((v, [x1, y1], i) => { const [x2, y2] = r[(i + 1) % r.length]; return (y1 > LNGLAT[1]) !== (y2 > LNGLAT[1]) && LNGLAT[0] < ((x2 - x1) * (LNGLAT[1] - y1)) / (y2 - y1) + x1 ? !v : v; }, false);
           const own = polys.find((c) => inside(c[0])) || polys.sort((a, b) => far(a[0]) - far(b[0]))[0];
           map.addSource('snhaus', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: own } } }); map.addLayer({ id: 'snhaus', type: 'fill-extrusion', source: 'snhaus', paint: { 'fill-extrusion-color': '#F4B321', 'fill-extrusion-height': H, 'fill-extrusion-opacity': 1 } }); box.dataset.haus = 1; };
-        map.once('idle', mark); if (reduce) return;
+        map.once('idle', mark); if (reduce || klein) return;
         map.easeTo({ zoom: small ? 15.9 : 16.6, pitch: 54, bearing: -24, duration: 3200, easing: (t) => 1 - Math.pow(1 - t, 4) });
         let vis = false, touched = false, head = 0, last = 0, t0 = performance.now() + 3300; new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(loop); }).observe(box); map.on('mousedown', () => { touched = true; }); map.on('touchstart', () => { touched = true; });
         function loop(t) { if (!vis || !box.isConnected) return; if (t - last > 110) { last = t; head = (head + 1) % (n + 26); map.setPaintProperty('fuss', 'icon-opacity', ['let', 'd', ['-', head, ['get', 'i']], ['case', ['<', ['var', 'd'], 0], .12, ['max', .12, ['-', 1, ['/', ['var', 'd'], 26]]]]]); const u = (t / 60000) % 1; boat.setLngLat([8.54285 - u * .0007, 47.3752 - u * .0062]); }
