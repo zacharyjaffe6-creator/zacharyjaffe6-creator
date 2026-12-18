@@ -529,3 +529,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   lavande en haut à droite + lueur violette en bas), comme les fonds jaune/soie et noir/ruban doré de la réf. `Film2.tsx` (comps AE-Film2 /
   AE-Muet2) = Film.tsx avec ces fonds joués au temps absolu (image continue d'une scène à l'autre). Même son. Livré
   `renders/arpit-elzak/ELZAK-arpit-V2.mp4` + AVANT_APRES (V1 | V2). EN ATTENTE du retour.
+- **18.12.2026 (46)** — arpit-elzak V2b : Zachary : « enlève les bruitages moches, trop agressifs » + musique Let Him Cook. Nouveau mix
+  `projects/arpit-elzak/son/mix2.py` → `lab/public/arpit-elzak/mix2.wav` (mix.wav intact) : impacts graves et riser RETIRÉS, souffles filtrés
+  (180 Hz–5 kHz) et plus bas seulement sur les grands gestes, pops doux, petit pop sur DEVIS. Livré `renders/arpit-elzak/ELZAK-arpit-V2b.mp4`
+  (à publier, sans musique) + APERCU avec Let Him Cook (`son/apercu_musique.py`, hors git ; départ 9,27 s de l'extrait musique_ref.wav,
+  accents sur les coupes). Musique jamais intégrée. EN ATTENTE du retour.
