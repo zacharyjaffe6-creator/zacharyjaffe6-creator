@@ -47,7 +47,7 @@ export function galerie(host, { reduce = false, cls = 'rl__gl' } = {}) {
     for (const q of L) { const r = q.im.getBoundingClientRect(), on = r.width > 0 && r.bottom > R.top - 60 && r.top < R.bottom + 60 && r.right > R.left - 60 && r.left < R.right + 60; q.m.visible = q.o.visible = on; if (!on) continue; if (!q.n) q.im.classList.add('is-3d'); q.n++;
       const px = Math.min(r.height, (r.width * 4) / 3), x = r.left + r.width / 2 - R.left, y = r.top + r.height / 2 - R.top, dx = (P.x - r.left - r.width / 2) / r.width, dy = (P.y - r.top - r.height / 2) / r.height, hov = Math.abs(dx) < (q.drag ? 1.1 : .62) && Math.abs(dy) < .7;
       if (tir !== q) { q.off += q.v; q.v *= .94; q.off *= .985; if (Math.abs(q.off) > .62) q.v = 0; }
-      const ty = Math.max(-1, Math.min(1, (hov ? dx * .5 : Math.sin(t * .6 + q.i * 1.7) * .16) + q.off)); q.ry += (ty - q.ry) * .055; q.rx += ((hov ? dy * .2 : 0) - q.rx) * .06; q.a += (1 - q.a) * .07;
+      const ty = Math.max(-1, Math.min(1, (hov ? dx * .5 : Math.sin(t * .6 + q.i * 1.7) * .16) + q.off)); void ty; q.ry = 0; q.rx = 0; q.a += (1 - q.a) * .07;
       const op = q.a * (+getComputedStyle(q.im.parentNode).opacity); g.place(q.m, x, y + Math.sin(t * .9 + q.i) * px * .006, px); q.m.rotation.set(q.rx, q.ry, 0); q.m.material.uniforms.uA.value = op;
       g.place(q.o, x + px * .02, y + px * (q.f.bot - .5) + px * .012, 1); q.o.position.z = -60; q.o.scale.set(q.f.W * px * 2.6, px * .12, 1); q.o.material.opacity = op * .8; }
     g.draw(); } raf = requestAnimationFrame(loop); }

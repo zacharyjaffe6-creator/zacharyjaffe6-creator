@@ -1,10 +1,10 @@
-"""Passe 20 — pièces dont le détourage a échoué au contrôle : silhouette pleine tirée de la photo d'origine (fond blanc),
-trous rebouchés, bord adouci. Nécessaire sur le portant du Shop, où le fond est sombre. Sortie : public/img/c/v/."""
-import sys, numpy as np
+# Détourages pleins de tout le catalogue pour le ciel : derive-nuit/<handle>.webp (BiRefNet, passe 16) rogné à la pièce. Sortie : public/img/c/o/<handle>.webp.
+# Remplace img/c/k et img/c/m : « m » était fait pour un fond clair (le blanc y est transparent). Usage : python scripts/derive-voll.py
+import glob, os, numpy as np
 from PIL import Image
-from scipy import ndimage as N
-for h in sys.argv[1:]:
-    a = np.asarray(Image.open(f'public/img/c/m/{h}.webp').convert('RGBA')).astype(float) / 255; al = a[..., 3]
-    rgb = a[..., :3] * al[..., None] + (1 - al[..., None]); m = al > .07; m = N.binary_closing(np.pad(m, 20), iterations=9)[20:-20, 20:-20]; m = N.binary_fill_holes(m); l, n = N.label(m); s = N.sum(m, l, range(1, n + 1)); m = l == 1 + np.argmax(s)
-    m = N.binary_erosion(N.binary_opening(m, iterations=3), iterations=2); s = np.clip(N.gaussian_filter(m.astype(float), 1.1) * 1.6 - .5, 0, 1)
-    Image.fromarray((np.dstack([rgb, s]) * 255).astype('uint8')).save(f'public/img/c/v/{h}.webp', quality=90, method=6)
+os.makedirs('public/img/c/o', exist_ok=True); n = 0
+for f in sorted(glob.glob('derive-nuit/*.webp')):
+    im = Image.open(f).convert('RGBA'); a = np.asarray(im)[..., 3]; ys, xs = np.where(a > 12)
+    if not len(ys): print('vide', f); continue
+    im = im.crop((max(0, xs.min() - 6), max(0, ys.min() - 6), min(im.width, xs.max() + 7), min(im.height, ys.max() + 7))); im.save(f'public/img/c/o/{os.path.basename(f)}', quality=88, method=5); n += 1
+print(n)

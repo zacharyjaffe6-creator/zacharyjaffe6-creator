@@ -222,3 +222,9 @@ Démo privée — droits à confirmer avec SN.
 - Polices : Imbue et Instrument Sans, SIL OFL 1.1.
 - Produits : détourages `public/img/c/{k,m}` et photos `public/img/vues` (snstore.ch / cdn.shopify.com). Store : `public/img/store`. Démo privée — droits à confirmer avec SN.
 - Aucune image de parfum, de flacon ou de note de Maison Nocturne n’est reprise.
+
+## Passe 29
+- Détourages : `public/img/c/o/*` (BiRefNet, passe 16, rognés) pour toutes les pièces ; `k`, `m`, `v` retirés.
+- Ciel : même photo Poly Haven (CC0), étalonnée en coucher de soleil dans le code ; copies rosées `public/img/ciel/s-*.webp` et `soir-m.webp`.
+- Police de l’avion : Caveat, SIL OFL 1.1.
+- Arcade : modèle et sons repris de la passe 25 (`public/arcade/CREDITS.md`, licence du modèle à vérifier avant mise en ligne publique).
