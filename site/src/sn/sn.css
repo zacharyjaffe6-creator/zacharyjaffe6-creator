@@ -239,3 +239,22 @@ html:is(.inf-on,.bt-on,.pdp-on) #faq{opacity:0!important;pointer-events:none!imp
 .ar2__c{transition:none}.vy__b.dev{display:none!important}
 .vy__tc img:first-child{z-index:0}.vy__tc img+img{z-index:1}
 .vy__b{z-index:-2!important}
+/* ---- tous les écrans : téléphone, tablette, ordinateur ---- */
+.footer__recht{grid-column:1/-1;margin:14px 0 0;font-size:13px;line-height:2.1;opacity:.9}.footer__recht button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:2px 0}.footer__recht button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.inf__in[data-k="ueber-uns"]>h1,.inf__in[data-k="ueber-uns"]>.inf__l{z-index:400;text-shadow:0 2px 22px rgba(70,18,60,.75),0 0 3px rgba(70,18,60,.45)}
+@media (max-width:1000px){
+  .inf .inf__x{left:auto!important;right:14px!important;bottom:auto!important;top:66px!important;z-index:30}
+  .pdp__sizes{flex-wrap:nowrap!important;overflow-x:auto;max-width:calc(100vw - 32px)!important;scrollbar-width:none}.pdp__sizes .sz{flex:none}
+  .ar__t{left:28px!important;right:28px!important;top:auto!important;bottom:54px!important;padding:0!important;display:grid!important;justify-items:start}.ar__t p{margin:12px 0 14px!important;font-size:17px!important;max-width:34ch!important}.ar__k{left:28px!important;right:28px!important;width:auto!important;top:auto!important;bottom:40px!important;translate:0!important}
+  .bt__quizbtn{flex:0 0 auto!important;width:auto!important}
+}
+@media (max-width:760px){
+  .ar2__z{top:132px!important;right:16px!important}.ar2__z b{font-size:44px!important}.ar2__z span{display:none!important}
+  .vy__t{top:60px!important}.vy__t span{display:none!important}.vy__t span.cur{display:block!important;left:0!important;translate:0 0!important;margin-left:26px!important;opacity:1!important}
+  .inf__in[data-k="versand"] .inf__t{font-size:14px}.inf__in[data-k="versand"] .inf__t :is(th,td){padding-right:8px}
+  .rc{height:min(88svh,820px)}.rc__t{padding:20px 18px 24px}.rc header,.rc nav{padding-left:18px;padding-right:18px}
+  .ct__gt{grid-template-columns:1fr}
+}
+@media (min-width:761px) and (max-width:1100px){.ob__c{width:clamp(96px,13vw,150px)}.inf__in{padding-left:28px!important;padding-right:28px!important}}
+.pn{height:min(60vh,calc(46vw + 110px),600px)!important}
+@media (min-width:901px) and (max-width:1320px){.df__f button{padding:0 9px!important;font-size:13.5px!important}.df__v .df__g{padding:0 14px!important;margin-left:4px!important;font-size:13.5px!important}.df__v .df__g i{display:none}.df__v>span{min-width:56px!important}.df__b{gap:10px!important}}
