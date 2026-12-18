@@ -16,7 +16,7 @@ export function initCiel({ IMG, reduce }) {
     void main(){ float k = tan(radians(uV) * .5); vec3 d = normalize(vec3(vS.x * k * uAs, vS.y * k, 1.)); float p = radians(uP + uPx.y), cp = cos(p), sp = sin(p); d = vec3(d.x, d.y * cp + d.z * sp, d.z * cp - d.y * sp); float yaw = uY + uPx.x + degrees(atan(d.x, d.z)), el = degrees(asin(d.y)); vec2 u = vec2((yaw - 55.) / 180., (el - 11.) / 52.);
       vec2 q = vec2(u.x * 3.46, u.y) * 7., w = vec2(fb(q + uT * .020) - .5, fb(q + 19. - uT * .016) - .5) * vec2(.30, 1.) * .016; float a = fract(uT / 14.), b = fract(a + .5); // deux phases croisées : le nuage bourgeonne sans jamais sauter
       vec3 c = mix(ciel(u + w * (a - .5) * 2.), ciel(u + w * (b - .5) * 2.), abs(a * 2. - 1.)); c *= 1. - uOm * .30; c = mix(c, c * vec3(.80, .66, .82), smoothstep(.62, 1.08, vS.y) * .5); // le haut de l'écran reste assez profond pour l'en-tête
-      float g = h(gl_FragCoord.xy + fract(uT)) - .5; c += g * .010;
+      float g = h(gl_FragCoord.xy) - .5; c += g * .0035;
       if (uVo > 0.) { float f = fb(vS * vec2(uAs, 1.) * 1.3 + vec2(uT * .05, uVo)), m = smoothstep(f - .22, f + .22, uVo * 1.5 - .24 - length(vS) * .12); c = mix(c, vec3(1., .92, .93) - (1. - f) * .07, m); } gl_FragColor = vec4(c, 1.); }` })); fond.frustumCulled = false; fond.renderOrder = -100; s.add(fond);
   let pret = false; tl.load(IMG(`img/ciel/${petit ? 'ciel-m' : 'ciel'}.webp`), (t) => { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; R.initTexture(t); U.tC.value = t; pret = true; document.documentElement.classList.add('ciel-pret'); });
   // nuages du premier plan : x en largeurs d'écran, y en hauteurs d'écran, page en haut, l = largeur, v = vitesse de défilement, o = opacité

@@ -237,3 +237,7 @@ Démo privée — droits à confirmer avec SN.
 ## Passe 31
 - Ciel : nouvelle photo, Poly Haven « Pink Sunrise » (CC0), https://polyhaven.com/a/pink_sunrise, téléchargée le 18.12.2026 (JPG 8k), recadrée en `public/img/ciel/ciel.webp` et `ciel-m.webp`. Remplace « Rosendal Plains 2 » pour le fond ; les nuages détourés du premier plan viennent toujours de l’ancienne photo, reteintés.
 - Avion en papier, avion de ligne, oiseaux, décors des pages de texte (mètre, feuilles) : dessinés en code, aucune image nouvelle. Polaroïds : photos du Store déjà listées.
+
+## Passe 32
+- Ciel : même photo « Pink Sunrise » (CC0), lissée (flou léger) pour retirer le grain.
+- Über uns (orbite de photos) et Store (rangée à mise au point) : animations écrites d’après les deux sources fournies par le client (« Folio Room », « Record Wall ») ; aucune image de ces sources n’est reprise, seulement les photos du Store déjà listées.
