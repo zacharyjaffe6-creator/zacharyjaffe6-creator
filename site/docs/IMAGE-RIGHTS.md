@@ -244,3 +244,7 @@ Démo privée — droits à confirmer avec SN.
 
 ## Passe 34
 - Kontakt : feuille lignée et plume dessinées en code (CSS et SVG), aucune image. Pages de texte : nuages = copies `s-*.webp` déjà listées ; vitrine = `img/store/hoch-fassade.webp` déjà listée.
+
+## Passe 35
+- Animations « arche » (Versand, Über uns) et « anneau puis mur panoramique » (Store) : écrites d’après la vidéo de référence fournie par le client (deux animations d’ouverture sur un ciel de nuages) ; aucune image, aucun texte ni nom de cette vidéo n’est repris.
+- Pages Grössentabelle et Rechtliches retirées à la demande du client : les textes légaux (AGB, Datenschutz, Impressum) et le Bildnachweis ne sont plus affichés sur le site. À remettre avant toute mise en ligne publique.

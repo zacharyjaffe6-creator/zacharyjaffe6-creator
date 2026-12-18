@@ -189,3 +189,34 @@ html,body{background:#e98fb0}
 /* une page ouverte par-dessus l'accueil : la caméra, sa grande phrase et l'automate ne doivent jamais passer devant */
 html:is(.inf-on,.bt-on,.pdp-on) :is(#laden,#arcade){opacity:0!important;pointer-events:none!important}html:is(.inf-on,.bt-on,.pdp-on) :is(#laden,#arcade) *{pointer-events:none!important}
 .inf__in[data-k="ueber-uns"] .inf__n{position:relative;z-index:6}
+/* nuages du parcours : dans un cadre qui ne rallonge jamais la page */
+.vy__b{position:absolute;z-index:-1;left:50%;top:0;bottom:0;width:100vw;translate:-50% 0;overflow:hidden;pointer-events:none}.vy__b.dev{z-index:5}.vy__b .vy__n{z-index:auto}.vy__b.dev .vy__n{opacity:.34;filter:blur(2px)}
+.inf__in{padding-bottom:90px!important}
+/* arche (Versand, Über uns) */
+.ar2{position:absolute;z-index:-1;left:50%;top:0;width:100vw;height:100svh;min-height:600px;translate:-50% 0;overflow:hidden;pointer-events:none}
+.ar2__c{position:absolute;left:0;top:0;width:clamp(84px,9.4vw,150px);aspect-ratio:.72;margin:0;border-radius:14px;background:linear-gradient(165deg,#fff,#ffe3ee);box-shadow:0 22px 36px -18px rgba(60,14,52,.6);display:grid;place-items:center;opacity:0;will-change:transform}.ar2__c img{width:86%;height:86%;object-fit:contain}
+.ar2__z{position:absolute;right:clamp(20px,4vw,64px);top:clamp(96px,14vh,140px);margin:0;text-align:right}.ar2__z b{display:block;font:300 clamp(54px,7vw,120px)/.9 var(--display);font-variant-numeric:tabular-nums}.ar2__z span{display:block;max-width:15em;margin:6px 0 0 auto;font-size:14.5px;line-height:1.3}
+.inf__in[data-k="versand"]>h1,.inf__in[data-k="versand"]>.inf__l{text-align:center;margin-left:auto;margin-right:auto}.inf__in[data-k="versand"]>h1{margin-top:min(40vh,400px);font-size:clamp(54px,8.4vw,150px)}.inf__in[data-k="versand"]>.inf__l{max-width:27em}
+.ar2--b{position:relative;z-index:0;left:auto;translate:none;width:auto;margin:0 calc(50% - 50vw) 20px;height:min(78vh,720px);min-height:480px}.ar2--b .ar2__z{left:0;right:0;top:auto;bottom:6%;text-align:center}.ar2--b .ar2__z span{margin:6px auto 0}
+@media (max-width:760px){.ar2__z{top:86px}.inf__in[data-k="versand"]>h1{margin-top:42svh}}
+/* anneau puis mur panoramique (Store) */
+.inf__in[data-k="store"]{display:flex;flex-direction:column}.inf__in[data-k="store"]>.inf__n{order:-3}.inf__in[data-k="store"]>.pn{order:-2}
+.pn{position:relative;margin:-10px calc(50% - 50vw) clamp(20px,4vh,44px);height:min(54vh,520px);min-height:340px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.pn.tire{cursor:grabbing}
+.pn__r{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}.pn__r figure{position:absolute;left:0;top:0;margin:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 50px -24px rgba(50,8,44,.7);opacity:0}.pn__r img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pn__h{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13.5px;opacity:0;transition:opacity .6s}.pn.dans .pn__h{opacity:.8}
+.inf__in[data-k="store"]>h1{font-size:clamp(54px,8.4vw,150px)}
+/* Kontakt : écrire dans le ciel */
+.inf .pf__a.bl.sky{width:min(980px,100%)!important;cursor:text}.sky .bl__p{background:none!important;box-shadow:none!important;rotate:-3deg;min-height:230px}
+.sky .bl__m,.sky.bl .pf__t{padding:20px 12px 20px 12px!important;font:700 clamp(34px,5.4vw,76px)/1.12 "Instrument Sans Variable",sans-serif!important;letter-spacing:-.01em}
+.sky .bl__m{color:#fff;filter:url(#nuage) blur(.7px);text-shadow:0 0 22px rgba(255,255,255,.85),0 0 4px #fff}.sky .bl__m span.n{animation:sky-p .7s cubic-bezier(.16,1,.3,1) both}@keyframes sky-p{from{opacity:0;filter:blur(14px)}}
+.sky.bl .pf__t{height:230px;min-height:230px;caret-color:#fff}.sky.bl .pf__t::placeholder{color:rgba(255,255,255,.62)}
+.sky .bl__q{width:92px;margin:-41px 0 0 -72px;transform-origin:72px 41px;filter:drop-shadow(0 12px 10px rgba(50,8,44,.35))}
+.sky.plie .bl__p{animation:none!important}.sky.plie .bl__m{animation:sky-v 1.9s cubic-bezier(.4,0,.8,.5) forwards}@keyframes sky-v{to{transform:translateX(70vw) skewX(-24deg);letter-spacing:.5em;opacity:0;filter:url(#nuage) blur(18px)}}.sky.plie .bl__q{opacity:1!important;transition:translate 1.6s cubic-bezier(.5,0,.8,.4);translate:120vw -30vh}
+/* FAQ sur l'accueil */
+.inf.inf--home{position:relative!important;inset:auto!important;z-index:auto!important;overflow:visible!important;color:#fff}.inf--home .inf__in{padding-top:clamp(70px,12vh,130px)!important}
+.inf--home h2.hh{margin:0 0 .16em;font:300 clamp(60px,10vw,170px)/.86 var(--display);letter-spacing:-.03em;text-shadow:0 3px 40px rgba(91,29,73,.25)}
+.inf--home .inf__in>.inf__g details{position:relative;margin:0 0 10px;padding:0 22px;border:0!important;border-radius:20px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}.inf--home .inf__in>.inf__g details[open]{background:rgba(255,255,255,.26)}
+html:is(.inf-on,.bt-on,.pdp-on) #faq{opacity:0!important;pointer-events:none!important}
+/* fiche : tableau des tailles */
+.ct__gr{margin-top:22px;border-top:1px solid rgba(255,255,255,.3)}.ct__gr summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;cursor:pointer;list-style:none;font-size:19px;font-weight:500}.ct__gr summary::-webkit-details-marker{display:none}.ct__gr summary::after{content:"+";font-size:24px;font-weight:300}.ct__gr[open] summary::after{content:"–"}
+.ct__gr p{margin:0 0 16px;max-width:38em;font-size:15.5px;line-height:1.45}.ct__gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;padding-bottom:20px}.ct__gt table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.ct__gt caption{text-align:left;font:300 30px/1 var(--display);margin-bottom:10px}.ct__gt :is(th,td){text-align:left;padding:7px 6px 7px 0;border-bottom:1px solid rgba(255,255,255,.2);font-weight:400}.ct__gt tbody th{font-weight:600}

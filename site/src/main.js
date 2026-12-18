@@ -85,7 +85,7 @@ if (!reduce) {
 /* ---------- Boucle ---------- */
 
 // Le ciel suit la visite : chaque lieu du site regarde une autre partie de la même photo (yaw, pitch en degrés, v = champ vertical)
-const VUES = [['defile', 130, 35, 40], ['ruban', 146, 38, 42], ['maisons', 158, 42, 40], ['accord', 140, 40, 42], ['arcade', 152, 41, 40], ['laden', 134, 37, 42], ['lieu', 146, 39, 40]], APART = { '.inf-on': [168, 44, 40, .26], '.pdp-on': [146, 36, 40, .06], '.bt-on': [160, 41, 40, .20], '.menu-on': [140, 42, 40, .3] };
+const VUES = [['defile', 130, 35, 40], ['ruban', 146, 38, 42], ['maisons', 158, 42, 40], ['accord', 140, 40, 42], ['arcade', 152, 41, 40], ['laden', 134, 37, 42], ['faq', 150, 40, 40], ['lieu', 146, 39, 40]], APART = { '.inf-on': [168, 44, 40, .26], '.pdp-on': [146, 36, 40, .06], '.bt-on': [160, 41, 40, .20], '.menu-on': [140, 42, 40, .3] };
 function frame() {
   const H = document.documentElement; if (ciel) { const k = Object.keys(APART).find((c) => H.matches(c)), b = ciel.but; if (k) [b.yaw, b.pitch, b.v, b.om] = APART[k]; else { const m = innerHeight * .5; let v = VUES[0]; for (const x of VUES) { const r = document.getElementById(x[0]).getBoundingClientRect(); if (r.top <= m) v = x; } b.yaw = v[1]; b.pitch = v[2]; b.v = v[3]; b.om = v[0] === 'maisons' ? .22 : v[0] === 'accord' ? .12 : 0; if (v[0] === 'laden' && document.body.classList.contains('phd-in')) { b.yaw = 172; b.pitch = 45; } if (v[0] === 'defile' && travApi) { const e = travApi.etat(); b.yaw += e.p * 5 + Math.min(30, (e.x || 0) * 1.6); } } }
   { const y = scrollY, d = y - (frame.y ?? y), bas = document.getElementById('defile').offsetHeight; if (Math.abs(d) > 2) frame.c = d > 0 && y > bas; if (y < bas) frame.c = false; frame.y = y; $('.header').classList.toggle('is-fin', !!frame.c && !H.matches('.pdp-on,.bt-on,.menu-on,.inf-on')); } // l'en-tête s'efface en descendant, revient en remontant
@@ -117,7 +117,7 @@ ciel = ctx.ciel = initCiel({ IMG, reduce }); travApi = initDefile(ctx); initMais
 initBoutique({ shop, IMG, money, esc, reduce, lenis, cart: ficheApi });
 addEventListener('va', (e) => (lenis ? lenis.scrollTo(e.detail, { duration: 1.3 }) : scrollTo(0, e.detail)));
 SC = [initRuban(ctx), initAccord(ctx)];
-const info = initInfo({ IMG, esc, money, reduce, lenis, content }); document.querySelector('.header__r .icon[aria-label="Hilfe"]')?.addEventListener('click', () => info.zeig('faq', true));
+const info = initInfo({ IMG, esc, money, reduce, lenis, content }); document.querySelector('.header__r .icon[aria-label="Hilfe"]')?.addEventListener('click', () => info.zeig('faq', true)); // défile jusqu'aux questions de l'accueil
 // l'automate et la caméra de l'ancien site : chargés seulement quand on s'en approche
 { const KM = (h) => IMG(`img/c/o/${h}.webp`), nah = (id, f) => { const el = document.getElementById(id); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); f(el).catch((x) => console.warn(id, x)); } }, { rootMargin: '150% 0px' }).observe(el); };
   nah('arcade', async (el) => { const m = await import('./sn/arcade/arcade.js'); el.innerHTML = m.arcadeHtml(); m.mountArcade(el, { c: shop.all, KM, IMG, esc, money, HOME: '', reduce }); });
@@ -128,7 +128,7 @@ const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', s
 
 /* Menu catégories plein écran : catégories en très grand, révélées ligne par ligne, image du produit qui suit la catégorie survolée */
 {
-  const ph = (f) => shop.all.find((x) => x.famille === f && x.photo) || shop.all[0]; const cats = [['Die Pieces', '#defile-liste', ph('hoodies')], ['Alle Pieces', '#/boutique', ph('jacken')], ['Brands', '#ruban', ph('tees')], ['Finde dein Piece', '#accord', ph('hosen')], ['Arcade', '#arcade', ph('schuhe')], ['Store', '#/info/store', ph('extras')], ['Hilfe', '#/info/faq', shop.all.find((x) => x.id === 'sp5der-acai-hoodie') || ph('hoodies')]];
+  const ph = (f) => shop.all.find((x) => x.famille === f && x.photo) || shop.all[0]; const cats = [['Die Pieces', '#defile-liste', ph('hoodies')], ['Alle Pieces', '#/boutique', ph('jacken')], ['Brands', '#ruban', ph('tees')], ['Finde dein Piece', '#accord', ph('hosen')], ['Arcade', '#arcade', ph('schuhe')], ['Store', '#/info/store', ph('extras')], ['Fragen', '#faq', shop.all.find((x) => x.id === 'sp5der-acai-hoodie') || ph('hoodies')]];
   $('.header__l').insertAdjacentHTML('afterbegin', '<button class="tiny-link menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>');
   const DIT = ['Zum Durchziehen', `${shop.all.length} Pieces`, `${new Set(shop.all.map((x) => x.maison)).size} Namen`, 'Farbe und Regal mischen', 'Zieh am Hebel', 'Münstergasse 24, Zürich', 'Versand, Grössen, Kontakt'];
   document.body.insertAdjacentHTML('beforeend', `<div class="menu" id="menu" hidden><nav aria-label="Menu">${cats.map(([t, h, it], i) => `<a class="a" style="--i:${i}" href="${h}" data-i="${i}"><span><i>${t}</i></span><small>${DIT[i]}</small></a>`).join('')}</nav><div class="menu__n">${cats.map(([t, h, it], i) => `<img src="${IMG(it.image)}" alt="" loading="lazy"${i ? '' : ' class="on"'} />`).join('')}</div><p class="menu__p">SN Sneakers, Münstergasse 24, 8001 Zürich</p></div>`);
