@@ -28,6 +28,7 @@ import { initAccord } from './accord.js';
 import { initCiel } from './ciel.js';
 import { initDefile } from './defile.js';
 import { initBoutons } from './boutons.js';
+import { initRecht } from './sn/recht.js';
 const IMG = (p) => import.meta.env.BASE_URL + p;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (v) => content.currency.prefix + (Number.isInteger(+v) ? String(+v) : Number(v).toFixed(2));
@@ -55,7 +56,7 @@ if (!reduce) gsap.from('.header > *', { opacity: 0, y: -10, duration: 1, stagger
 let travApi = null, ciel = null, SC = [];
 
 /* ---------- Contenu de marque (src/content.js) ---------- */
-document.title = content.brand.name;
+const TITRE = document.title; // titre de l'accueil, écrit pour la recherche (index.html)
 $('.wordmark').textContent = content.brand.wordmark;
 $('.wordmark').setAttribute('aria-label', `${content.brand.name} — accueil`);
 
@@ -122,6 +123,9 @@ const info = initInfo({ IMG, esc, money, reduce, lenis, content }); document.que
 { const KM = (h) => IMG(`img/c/o/${h}.webp`), nah = (id, f) => { const el = document.getElementById(id); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); f(el).catch((x) => console.warn(id, x)); } }, { rootMargin: '150% 0px' }).observe(el); };
   nah('arcade', async (el) => { const m = await import('./sn/arcade/arcade.js'); el.innerHTML = m.arcadeHtml(); m.mountArcade(el, { c: shop.all, KM, IMG, esc, money, HOME: '', reduce }); });
   nah('laden', async (el) => { const m = await import('./sn/laden/seite.js'); el.innerHTML = m.storeHtml({ IMG, KM, st: content.store }); m.mountStore(el, { IMG, reduce }); }); }
+initRecht({ esc, reduce });
+// données structurées : le magasin, avec ses vraies coordonnées et heures (content/config.js)
+{ const s = content.store, j = document.createElement('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ShoeStore', name: content.brand.name, description: document.querySelector('meta[name=description]').content, email: s.email, address: { '@type': 'PostalAddress', streetAddress: s.address[0], postalCode: '8001', addressLocality: 'Zürich', addressCountry: 'CH' }, openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '11:00', closes: '19:00' }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '11:00', closes: '18:00' }], sameAs: [s.social.url], currenciesAccepted: 'CHF', hasMap: s.directionsUrl }); document.head.append(j); void TITRE; }
 initBoutons({ reduce });
 const hdr = $('.header'); const onHdr = () => hdr.classList.toggle('is-small', scrollY > 80); addEventListener('scroll', onHdr, { passive: true }); onHdr();
 

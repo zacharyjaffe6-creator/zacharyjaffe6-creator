@@ -3,3 +3,5 @@ dist
 .wrangler
 .dev.vars
 derive-nuit/
+analysis/comparison.mp4
+analysis/reference-clean.mp4

@@ -248,3 +248,8 @@ Démo privée — droits à confirmer avec SN.
 ## Passe 35
 - Animations « arche » (Versand, Über uns) et « anneau puis mur panoramique » (Store) : écrites d’après la vidéo de référence fournie par le client (deux animations d’ouverture sur un ciel de nuages) ; aucune image, aucun texte ni nom de cette vidéo n’est repris.
 - Pages Grössentabelle et Rechtliches retirées à la demande du client : les textes légaux (AGB, Datenschutz, Impressum) et le Bildnachweis ne sont plus affichés sur le site. À remettre avant toute mise en ligne publique.
+
+## Passe 36
+- Tableaux de pointures par marque : `content/tailles.json`, relevés le 18.12.2026 sur les pages publiques des marques (source par marque dans le fichier). adidas, Asics et Timberland viennent du revendeur Bergfreunde CH (sites des marques inaccessibles) ; Clarks du site australien, Havaianas du site philippin. À faire valider par SN.
+- Textes légaux : de retour dans une fenêtre (`src/sn/recht.js`), avec le Bildnachweis.
+- Vidéo de référence du client : mesures dans `analysis/animations.md` ; `analysis/comparison.mp4` et `analysis/reference-clean.mp4` ne sont pas versionnées (images du Reel).

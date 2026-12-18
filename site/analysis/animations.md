@@ -1,48 +1,37 @@
-# Référence `references/ref-tenues.mp4` (passe 15B)
+# Vidéo de référence : deux animations d'ouverture sur un ciel de nuages
 
-Vidéo 720×1280, 30 i/s, 19,4 s : enregistrement d'écran d'un site (carte 16:10 d'environ 620×360 px au centre du cadre), habillé pour un reel (logo et pseudo incrustés, non reproduits). Mesures faites sur des extraits à 10 i/s : précision ± 0,1 s.
+Source : Reel fourni par le client (720×1280, 30 i/s). Encart propre recadré en 670×330 (`analysis/clean.sh`).
+Mesures en images à 30 i/s, converties en secondes. Rien n'est repris de la vidéo : ni images, ni textes, ni nom.
 
-| élément | propriété | de → à | durée | easing | délai | déclencheur |
-|---|---|---|---|---|---|---|
-| titre « Aesthetic & Simplicity » | translation X | hors champ → place | ≈ 0,8 s | sortie douce | 0 | chargement |
-| deux personnes | translation X + opacité | hors champ droite → place | ≈ 0,5 s | sortie douce | 0 | flèche droite / swipe |
-| deux personnes (anciennes) | translation X + opacité | place → hors champ gauche | ≈ 0,4 s | entrée douce | 0 | flèche droite / swipe |
-| panneau blanc produit | translation X | 100 % → 0 (≈ 55 % de la carte) | ≈ 0,9 s | entrée-sortie douce | 0 | clic sur une personne |
-| personne choisie | position + taille | droite, coupée → gauche, en pied | ≈ 0,9 s | entrée-sortie douce | 0 | clic |
-| autre personne | opacité | 1 → 0 | ≈ 0,5 s | linéaire | 0 | clic |
-| titre | opacité | 1 → ≈ 0,12 | ≈ 0,7 s | douce | 0 | clic |
-| 3 miniatures | translation Y + opacité | au-dessus → place | ≈ 0,6 s | sortie douce | 0,25 s puis 0,08 s d'écart | clic |
-
-Structure : titre sur 2 lignes (ligne 2 décalée à droite), « & » petit entre les deux ; petite personne en pied à gauche, grande personne coupée aux genoux à droite, toutes deux devant le titre ; paragraphe court au centre ; flèches rondes noires à mi-hauteur sur les bords ; 3 points en bas à droite ; traits dessinés discrets (étoile) derrière.
-
-Reprise dans `src/tenues.js` et le bloc « Passe 15B » de `src/style.css`. Écarts voulus : police Archivo (SN) au lieu de la grotesque de la référence, fond beige SN, texte allemand SN, en-tête façon story (@snstore.ch).
-
-## Référence « Collections » (passe 17) : éventail de cartes
-
-Source : Reel 720×1280, 30 i/s. Seule l'animation du début est reproduite (0,9 s → 4,7 s), nettoyée par `analysis/clean-collections.sh`.
-Reproduite dans `src/fin.js` (section `#story`), jouée à l'entrée dans l'écran, rejouée à chaque retour.
+## 1. L'arche (images 0 à 205) → page Versand, et plus bas sur Über uns
 
 | élément | propriété | de → à | durée | easing | délai | déclencheur |
 |---|---|---|---|---|---|---|
-| 1 carte (inclinée −6°) | y | bas de l'écran → centre | 18 images (0,6 s) | power3.out | 0 | section visible à 45 % |
-| pause | | | 45 images (1,5 s) | | | |
-| pile de 6 cartes | x, rotation | 0 → décalage de 6 px et 2,2° par carte | 9 images (0,3 s) | back.out(2) | 2,1 s | fin de la pause |
-| 6 cartes | x, y, rotation | pile → rangée (chevauchement 16 %, inclinaisons −7° à +6°) | 24 images (0,8 s) | expo.out | 2,7 s, 0,02 s entre cartes | |
-| 2 étiquettes | opacité, échelle | 0 → 1, 0,5 → 1 | 14 images | back.out(2) | 2,5 s | |
-| titre ligne 1, ligne 2 | y dans un masque | 135 % → 0 | 16 images chacune | power3.out | 2,8 s puis 3,0 s | |
-| texte + bouton | opacité, y | 0 → 1, 40 px → 0 | 18 images | power3.out | 2,85 s | |
+| pile de cartes | position y | sous l'écran → 62 % de la hauteur | 20 i (0,67 s) | sortie douce | 0 | ouverture |
+| cartes | angle autour du pivot | 0° → éventail de 200° | 40 i (1,33 s) | entrée-sortie | 0,5 s | fin de montée |
+| pivot | position y | 62 % → 98 % | 40 i | entrée-sortie | 0,5 s | avec l'éventail |
+| compteur | valeur | 0 → 100 | 40 i (1,33 s) | linéaire | 0 | ouverture |
+| arche | pause | demi-anneau, rayon ≈ 0,27 × largeur | ≈ 30 i (1 s) | | 2,0 s | |
+| fond | blanc → ciel | fondu | 15 i (0,5 s) | linéaire | 2,45 s | (sans objet chez nous : le ciel est déjà là) |
+| arche | rayon | 0,27 × largeur → 0,51 × largeur | 35 i (1,15 s) | entrée-sortie | 3,0 s | |
+| arche | pas entre cartes | 200°/n → 11,8° | 35 i | entrée-sortie | 3,0 s | |
+| cartes | échelle | 0,8 → 1 (largeur 9,3 % de l'écran, proportion 0,58) | 35 i | entrée-sortie | 3,0 s | |
+| arche | rotation | ≈ 6°/s, sans fin | | linéaire | 3,6 s | |
+| titre et texte | opacité | 0 → 1 | 15 i | | 4,0 s | (chez nous le titre est là dès le début) |
 
-Écarts voulus : cartes = vraies pièces SN détourées sur fond de couleur (pas les photos de la référence), textes SN,
-police Archivo (référence : grotesque géométrique non identifiée), fond beige du site.
-Comparaison : `comparison-collections.mp4` (référence à gauche, reproduction à droite, 10 i/s).
+Géométrie finale mesurée : haut de l'arche à 22 % de la hauteur, centre du cercle à 1,42 × hauteur, environ 11 cartes visibles sur 115°.
 
-## Reels en coverflow continu (passe 17)
+## 2. L'anneau puis le mur (images 208 à 425) → page Store
 
-| élément | propriété | de → à | durée | easing | déclencheur |
-|---|---|---|---|---|---|
-| chaque reel | rotateY, translateZ, translateX, rotateZ, opacité | selon sa distance au centre (−38° et −260 px par reel d'écart) | continu | lié au défilement | scroll, flèche, glisser |
-| trajet de la flèche | scrollLeft | reel n → n+1 | 0,72 s | quart.out | clic |
+| élément | propriété | de → à | durée | easing | délai | déclencheur |
+|---|---|---|---|---|---|---|
+| cartes (≈ 20) | opacité | 0 → 1, une par une | 63 i (2,1 s) au total | | 0 | ouverture |
+| anneau | orientation | penché de 27°, roulis de 12°, vu de dehors | | | | |
+| anneau | rotation | ≈ 34°/s | | linéaire | 0 | |
+| fond | blanc → ciel | fondu | 9 i (0,3 s) | | 2,2 s | (sans objet chez nous) |
+| caméra | plongée dans l'anneau | dehors → dedans, près du bord | 18 i (0,6 s) | entrée-sortie | 2,5 s | |
+| anneau | orientation | 27° → 0°, roulis 12° → 0° | 18 i | entrée-sortie | 2,5 s | |
+| mur | rotation | ≈ 9°/s, sans fin | | linéaire | 3,1 s | |
+| titre et texte | opacité | 0 → 1 | 15 i | | 3,7 s | (chez nous sous le mur) |
 
-## Rubans croisés (passe 17)
-
-Deux bandes inclinées (−3,2° et +2,6°) qui défilent en sens opposés ; vitesse 0,7 px/image + 0,22 × vitesse du scroll, sens = sens du scroll.
+Vue finale : perspective très ouverte, les cartes d'en face sont petites (≈ 4 % de la largeur), celles des côtés trois fois plus grandes ; les cartes derrière la caméra ne sont pas dessinées. Cartes en portrait (proportion ≈ 0,66), visibles des deux côtés.
