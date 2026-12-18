@@ -29,3 +29,8 @@ export const DERIVE_APRES_COUPE: number[] = cumul.map((x) => x / cumul[cumul.len
  * (PANO_ARPIT) démarrait à 30 % de la vitesse du pic → à-coup visible sur la courbe de contrôle. */
 export const PANO_ARPIT_PROPRE: number[] = [0.0, 0.00441, 0.01379, 0.02901, 0.05052, 0.07975, 0.12035, 0.17661, 0.25073, 0.33225, 0.40726, 0.47091, 0.52375, 0.56865, 0.60703, 0.64013, 0.66925, 0.69495, 0.71882, 0.74146, 0.76247, 0.78226, 0.80102, 0.81918, 0.83611, 0.85161, 0.86569, 0.87976, 0.89221, 0.90424, 0.91587, 0.92647, 0.93606, 0.94565, 0.95483, 0.9634, 0.97042, 0.97618, 0.98091, 0.98478, 0.98796, 0.99056, 0.9927, 0.99445, 0.99588, 0.99706, 0.99803, 0.99882, 0.99947, 1.0, 1.0];
 export const PANO_ARPIT_PROPRE_DUREE = 1.6667;
+
+/** Ligne de mots « drillup » (réf. 18.12.2026) : position du bord gauche de la ligne, en FRACTION DE LA LARGEUR de l'image,
+ * pas 1/30 s, depuis l'apparition du 1er mot. Entrée du 1er mot (+4,7 % en 0,13 s), quasi-pose, dérive qui accélère
+ * (×1,2 par image en fin), sortie à droite. */
+export const LIGNE_DRILLUP_X: number[] = [0.0, 0.025, 0.03889, 0.04583, 0.04722, 0.04722, 0.04722, 0.05, 0.05278, 0.05694, 0.06111, 0.06528, 0.06944, 0.07222, 0.07639, 0.08056, 0.08472, 0.09028, 0.09722, 0.10417, 0.11389, 0.12361, 0.13611, 0.14861, 0.16528, 0.18333, 0.20417, 0.22778, 0.25694, 0.29167, 0.33333];

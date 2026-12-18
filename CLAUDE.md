@@ -500,3 +500,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   COMPARAISON réf | ELZAK, courbes). EN ATTENTE du verdict sur le mouvement.
 - **18.12.2026 (40)** — **Verdict test pilules : « déjà beaucoup, beaucoup mieux ».** Méthode adoptée comme règle : mesurer chaque geste des
   références (tools/courbes) avant d'animer, contrôle chiffré des courbes avant envoi. Prochaine étape : mesurer les autres gestes des 5 réf.
+- **18.12.2026 (41)** — Geste n° 2 « mots qui entrent » mesuré sur drillup (ref_b) : mots tous les 0,066 s, en italique + accent → droits
+  + encre en ≈ 0,3 s, espacement qui se resserre, ligne qui dérive selon la courbe mesurée `LIGNE_DRILLUP_X`, traits courbes d'accent,
+  sortie en flou horizontal. Geste réutilisable `presets/gestes/MotsEntree.tsx` ; test `projects/test-mots/Test.tsx` (comp TM-Mots, 3 s, 60 i/s).
+  Contrôle : dérive de notre ligne mesurée sur le rendu = réf. à 5 px près (moyenne 2 px). Livré `renders/test-mots/` (test, COMPARAISON
+  réf | ELZAK, courbe_mots.png). EN ATTENTE du verdict.
