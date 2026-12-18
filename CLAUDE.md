@@ -481,3 +481,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   bizarre ») — plus d'écran vide ni de coupe sèche : « automatise. » s'efface (flou + zoom) pendant que le fond glisse au gris de la carte,
   carte « Commente DEVIS » qui apparaît en douceur et dérive, fondu au noir de 0,7 s. Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V3.mp4`
   + APERCU avec le son (hors git). EN ATTENTE du retour.
+- **18.12.2026 (37)** — « Pas que du code » V4 (`Film4.tsx`, comp PQC-Film4, 14,5 s) : les tics du son à 9,47 et 9,71 s n'avaient plus de mot
+  (« bizarre ») → un mot sur chaque tic jusqu'au silence : « au / auto. / automa / automati / automatis / automatise. / automatise. » ; fondu vers
+  la carte dans le silence (9,78–10,0 s), « Commente DEVIS » sur le gros impact (10,0 s). Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V4.mp4`
+  + APERCU avec le son (hors git). EN ATTENTE du retour.

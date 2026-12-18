@@ -36,3 +36,7 @@ blanc qui apparaît, se remplit d'un dégradé au moment du gros impact, redevie
 ## V3 (18.12.2026) — fin adoucie (Film3.tsx, comp PQC-Film3, 14,2 s)
 - Plus d écran vide ni de coupe sèche : « automatise. » s efface (flou + zoom 1,07) de 9,34 à 9,64 s pendant que le fond glisse du
   clair au gris de la carte (arrivé à 9,71 s) ; carte en fondu 0,4 s, « DEVIS » sur l impact (10,0 s), dérive lente ×1,03, fondu au noir 13,5–14,2 s.
+
+## V4 (18.12.2026) — un mot sur chaque tic (Film4.tsx, comp PQC-Film4, 14,5 s)
+- Tics 9,47 et 9,71 s sans mot en V3 → mot final construit plus lentement : au / auto. / automa / automati / automatis / automatise. /
+  automatise. ; fondu vers la carte dans le silence 9,78–10,0 s ; « Commente » au gros impact (10,0 s), « DEVIS » 0,1 s après ; fondu au noir 13,8–14,5 s.
