@@ -1,0 +1,50 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {TestGsap} from './tests/TestGsap';
+import {TestVerre} from './tests/TestVerre';
+import {FORMAT} from '../../presets/brand';
+import {StyleframesDevZachary} from '../../projects/dev-zachary/Styleframes';
+import {FilmDevZachary, FILM as FILM_DZ} from '../../projects/dev-zachary/Film';
+import {FilmDevZachary2, FILM2 as FILM_DZ2} from '../../projects/dev-zachary/Film2';
+import {FilmDevZachary3, FILM3 as FILM_DZ3} from '../../projects/dev-zachary/Film3';
+import {FilmDevZachary4, FILM4 as FILM_DZ4} from '../../projects/dev-zachary/Film4';
+import {FilmDevZachary5, FILM5 as FILM_DZ5} from '../../projects/dev-zachary/Film5';
+import {FilmDevZachary6, FILM6 as FILM_DZ6} from '../../projects/dev-zachary/Film6';
+import {FilmDevZachary7, FILM7 as FILM_DZ7} from '../../projects/dev-zachary/Film7';
+import {FilmPasQueDuCode, FILM as FILM_PQC} from '../../projects/pas-que-du-code/Film';
+import {FilmPasQueDuCode2, FILM2 as FILM_PQC2} from '../../projects/pas-que-du-code/Film2';
+import {FilmPasQueDuCode3, FILM3 as FILM_PQC3} from '../../projects/pas-que-du-code/Film3';
+import {FilmPasQueDuCode4, FILM4 as FILM_PQC4} from '../../projects/pas-que-du-code/Film4';
+import {TestPilules, TEST_PILULES} from '../../projects/test-pilules/Test';
+import {TestMots, TEST_MOTS} from '../../projects/test-mots/Test';
+import {FilmArpitElzak, FilmArpitElzakMuet, FILM as FILM_AE} from '../../projects/arpit-elzak/Film';
+import {FilmArpitElzak2, FilmArpitElzakMuet2} from '../../projects/arpit-elzak/Film2';
+import {FilmPubGestes, FilmPubGestesMuet, FILM as FILM_PG} from '../../projects/pub-gestes/Film';
+
+// Compositions de TEST uniquement (pas de pub ici). Les productions vont dans ../projects/<nom>/.
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Test-Gsap" component={TestGsap} durationInFrames={90} fps={FORMAT.fps} width={FORMAT.w} height={FORMAT.h} />
+    <Composition id="Test-Verre" component={TestVerre} durationInFrames={60} fps={FORMAT.fps} width={FORMAT.w} height={FORMAT.h} />
+    <StyleframesDevZachary />
+    <Composition id="DZ-Film" component={FilmDevZachary} durationInFrames={Math.round(FILM_DZ.duree * FILM_DZ.fps)} fps={FILM_DZ.fps} width={FILM_DZ.w} height={FILM_DZ.h} />
+    <Composition id="DZ-Film2" component={FilmDevZachary2} durationInFrames={Math.round(FILM_DZ2.duree * FILM_DZ2.fps)} fps={FILM_DZ2.fps} width={FILM_DZ2.w} height={FILM_DZ2.h} />
+    <Composition id="DZ-Film3" component={FilmDevZachary3} durationInFrames={Math.round(FILM_DZ3.duree * FILM_DZ3.fps)} fps={FILM_DZ3.fps} width={FILM_DZ3.w} height={FILM_DZ3.h} />
+    <Composition id="DZ-Film4" component={FilmDevZachary4} durationInFrames={Math.round(FILM_DZ4.duree * FILM_DZ4.fps)} fps={FILM_DZ4.fps} width={FILM_DZ4.w} height={FILM_DZ4.h} />
+    <Composition id="DZ-Film5" component={FilmDevZachary5} durationInFrames={Math.round(FILM_DZ5.duree * FILM_DZ5.fps)} fps={FILM_DZ5.fps} width={FILM_DZ5.w} height={FILM_DZ5.h} />
+    <Composition id="DZ-Film6" component={FilmDevZachary6} durationInFrames={Math.round(FILM_DZ6.duree * FILM_DZ6.fps)} fps={FILM_DZ6.fps} width={FILM_DZ6.w} height={FILM_DZ6.h} />
+    <Composition id="DZ-Film7" component={FilmDevZachary7} durationInFrames={Math.round(FILM_DZ7.duree * FILM_DZ7.fps)} fps={FILM_DZ7.fps} width={FILM_DZ7.w} height={FILM_DZ7.h} />
+    <Composition id="PQC-Film" component={FilmPasQueDuCode} durationInFrames={Math.round(FILM_PQC.duree * FILM_PQC.fps)} fps={FILM_PQC.fps} width={FILM_PQC.w} height={FILM_PQC.h} />
+    <Composition id="PQC-Film2" component={FilmPasQueDuCode2} durationInFrames={Math.round(FILM_PQC2.duree * FILM_PQC2.fps)} fps={FILM_PQC2.fps} width={FILM_PQC2.w} height={FILM_PQC2.h} />
+    <Composition id="PQC-Film3" component={FilmPasQueDuCode3} durationInFrames={Math.round(FILM_PQC3.duree * FILM_PQC3.fps)} fps={FILM_PQC3.fps} width={FILM_PQC3.w} height={FILM_PQC3.h} />
+    <Composition id="PQC-Film4" component={FilmPasQueDuCode4} durationInFrames={Math.round(FILM_PQC4.duree * FILM_PQC4.fps)} fps={FILM_PQC4.fps} width={FILM_PQC4.w} height={FILM_PQC4.h} />
+    <Composition id="TM-Pilules" component={TestPilules} durationInFrames={Math.round(TEST_PILULES.duree * TEST_PILULES.fps)} fps={TEST_PILULES.fps} width={TEST_PILULES.w} height={TEST_PILULES.h} />
+    <Composition id="AE-Film" component={FilmArpitElzak} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="AE-Muet" component={FilmArpitElzakMuet} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="AE-Film2" component={FilmArpitElzak2} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="AE-Muet2" component={FilmArpitElzakMuet2} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="PG-Film" component={FilmPubGestes} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
+    <Composition id="PG-Muet" component={FilmPubGestesMuet} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
+    <Composition id="TM-Mots" component={TestMots} durationInFrames={Math.round(TEST_MOTS.duree * TEST_MOTS.fps)} fps={TEST_MOTS.fps} width={TEST_MOTS.w} height={TEST_MOTS.h} />
+  </>
+);

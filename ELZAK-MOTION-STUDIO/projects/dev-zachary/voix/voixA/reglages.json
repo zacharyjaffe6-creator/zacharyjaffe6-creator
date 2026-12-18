@@ -1,0 +1,33 @@
+{
+ "texte": [
+  "Salut, je suis développeur, et je m'appelle Zachary.",
+  "Mon défi : créer un logiciel qui abat le travail d'un employé en un mois. Environ cent quatre-vingts heures.",
+  "Ce que j'aime le plus, c'est créer des outils pour les entreprises.",
+  "Aujourd'hui, pas d'audience, pas d'agence. Juste moi.",
+  "Et une obsession : laisser l'IA faire les tâches les plus ennuyeuses des entreprises.",
+  "Dès aujourd'hui, je poste sur Instagram et LinkedIn.",
+  "Je crée, je poste, jusqu'à ce qu'un logiciel fasse le mois d'un employé.",
+  "Je ne sais pas combien de temps ça va prendre. Et c'est ça qui est excitant."
+ ],
+ "methode": "voix A V2.1 : Founder M1, RP, cfg 2.0, 10 étapes",
+ "prises": [
+  {
+   "fichier": "voixA_seed21.wav",
+   "graine": 21,
+   "duree_s": 25.92,
+   "calcul_s": 90
+  },
+  {
+   "fichier": "voixA_seed7.wav",
+   "graine": 7,
+   "duree_s": 26.72,
+   "calcul_s": 96
+  },
+  {
+   "fichier": "voixA_seed42.wav",
+   "graine": 42,
+   "duree_s": 25.6,
+   "calcul_s": 89
+  }
+ ]
+}

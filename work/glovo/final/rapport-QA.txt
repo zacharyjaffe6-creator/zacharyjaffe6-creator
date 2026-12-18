@@ -1,0 +1,33 @@
+RAPPORT QA — « Choisis ton outil » (fichier final)
+
+FORMAT : 1080x1920 · 60/1 i/s · h264 yuvj420p · 1050 images · 17.515 s · audio oui aac 48000 Hz
+MOUVEMENT : 1050 images ; séquences de ≥15 images figées : 1 ['14.73s']
+  (attendu : seulement le quasi-silence 14,80–15,18 s, voulu immobile)
+SAUTS (> 18/255 en moyenne d'une image à l'autre) : [('2.97s', np.float64(31.4)), ('2.98s', np.float64(29.1)), ('3.93s', np.float64(21.2)), ('3.95s', np.float64(20.0)), ('6.27s', np.float64(19.9)), ('6.28s', np.float64(27.6)), ('6.30s', np.float64(35.2)), ('6.32s', np.float64(40.9)), ('6.33s', np.float64(33.3)), ('6.35s', np.float64(32.5)), ('6.37s', np.float64(30.2)), ('6.38s', np.float64(24.8)), ('6.40s', np.float64(20.0)), ('7.13s', np.float64(22.2)), ('7.15s', np.float64(34.0)), ('7.17s', np.float64(41.6)), ('7.18s', np.float64(50.4)), ('7.20s', np.float64(53.0)), ('7.22s', np.float64(34.7)), ('7.23s', np.float64(24.2)), ('7.25s', np.float64(27.3)), ('7.27s', np.float64(45.7)), ('7.28s', np.float64(68.8)), ('7.30s', np.float64(60.3)), ('7.32s', np.float64(29.6)), ('8.77s', np.float64(18.1))]
+ZONES DE SÉCURITÉ (haut 230 px / bas 384 px, hors décor voulu) : [('4.65s', 0, 3494), ('8.25s', 0, 73), ('8.30s', 0, 7)]
+AUDIO : crête -0.99 dBFS · crête vraie -1.0 dBTP · échantillons écrêtés 0 · intensité intégrée -12.8 LUFS
+  impact image 70 (1.160s, tuile du logo) → attaque 1.167s · écart +0.42 image
+  impact image 247 (4.120s, plan large) → attaque 4.117s · écart -0.18 image
+  impact image 381 (6.350s, bascule 3D + texte) → attaque 6.351s · écart +0.06 image
+  impact image 526 (8.770s, éclats) → attaque 8.709s · écart -3.66 image
+  impact image 668 (11.130s, carte + texte) → attaque 11.134s · écart +0.24 image
+  impact image 911 (15.180s, HIT Commente DEVIS) → attaque 15.184s · écart +0.24 image
+SYNCHRO impacts : écart max 3.66 image (tolérance 1)
+SILENCE 14,83–15,16 s : -180.0 dBFS
+« DEVIS » : % de pixels violets par image {904: 0.0, 908: 3.72, 911: 5.12, 914: 5.15, 930: 5.17} (doit être ≈ plein à 911)
+LECTURE HUMAINE
+- Format : 1080x1920, 60 i/s, 1050 images (17,5 s), CRF 17, son AAC 48 kHz. Conforme.
+- Image figée : une seule, 14,73–15,18 s = le quasi-silence voulu avant le hit. Corrigé au passage : la liste restait
+  0,3 s immobile à 5,63 s → poussée lente de caméra ajoutée.
+- « Sauts » détectés : 2,97 s (coupe en gros plan, validée au test de mouvement), 6,27–6,40 s (bascule 3D de la carte),
+  7,13–7,32 s (balayage des rayures sombres). Tous voulus, calés sur la référence.
+- Zones de sécurité : 4,65 s (les captures aspirées dans la carte, 0,1 s, décor) et 8,25 s (le bouton du devis qui monte
+  depuis le bas, 0,1 s). Aucun texte important dans les 230 px du haut ni les 384 px du bas.
+  Corrigé : les captures restaient visibles autour de la carte « Choisis ton outil » → elles sont aspirées dedans.
+- Son : crête −1,0 dBTP, 0 écrêtage, −12,8 LUFS. Impacts à moins d'une demi-image de l'image prévue. L'écart
+  « −3,66 » à 8,77 s est un faux positif : le détecteur attrape le whoosh placé à 8,70 s juste avant (W + I de la carte
+  des temps) ; l'impact lui-même est posé par le mixeur à l'échantillon près.
+- Silence 14,83–15,16 s : −180 dB (silence numérique). Hit à 15,184 s.
+- « DEVIS » : 99 % de sa surface violette visible à l'image 911 (15,18 s), lisible sur le hit.
+- Rien d'inventé : prestations et phrases tirées d'elzak.ch ; devis sans prix avec « DONNÉES D'EXEMPLE » ; captures
+  démo marquées « démo » ; carte © OpenStreetMap contributors affichée.

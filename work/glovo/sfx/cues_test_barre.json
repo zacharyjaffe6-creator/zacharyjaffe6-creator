@@ -1,0 +1,79 @@
+[
+ {
+  "son": "pop",
+  "t_ref": 2.08,
+  "image_ref": 125,
+  "image_test": 5,
+  "gain": 0.14
+ },
+ {
+  "son": "whoosh",
+  "t_ref": 2.55,
+  "image_ref": 153,
+  "image_test": 33,
+  "gain": 0.42
+ },
+ {
+  "son": "pop",
+  "t_ref": 2.66,
+  "image_ref": 160,
+  "image_test": 40,
+  "gain": 0.18
+ },
+ {
+  "son": "pop",
+  "t_ref": 2.8,
+  "image_ref": 168,
+  "image_test": 48,
+  "gain": 0.18
+ },
+ {
+  "son": "whoosh",
+  "t_ref": 2.97,
+  "image_ref": 178,
+  "image_test": 58,
+  "gain": 0.36
+ },
+ {
+  "son": "pop",
+  "t_ref": 3.15,
+  "image_ref": 189,
+  "image_test": 69,
+  "gain": 0.11
+ },
+ {
+  "son": "pop",
+  "t_ref": 3.42,
+  "image_ref": 205,
+  "image_test": 85,
+  "gain": 0.11
+ },
+ {
+  "son": "pop",
+  "t_ref": 3.57,
+  "image_ref": 214,
+  "image_test": 94,
+  "gain": 0.11
+ },
+ {
+  "son": "pop",
+  "t_ref": 3.72,
+  "image_ref": 223,
+  "image_test": 103,
+  "gain": 0.42
+ },
+ {
+  "son": "impact",
+  "t_ref": 4.12,
+  "image_ref": 247,
+  "image_test": 127,
+  "gain": 0.6
+ },
+ {
+  "son": "whoosh",
+  "t_ref": 4.63,
+  "image_ref": 278,
+  "image_test": 158,
+  "gain": 0.62
+ }
+]

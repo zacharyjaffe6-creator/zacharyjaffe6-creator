@@ -1,0 +1,374 @@
+[
+ {
+  "son": "pop",
+  "t": 0.11,
+  "image": 7,
+  "gain": 0.15,
+  "note": "lettres Voici"
+ },
+ {
+  "son": "pop",
+  "t": 0.27,
+  "image": 16,
+  "gain": 0.15,
+  "note": "lettres Voici"
+ },
+ {
+  "son": "pop",
+  "t": 0.43,
+  "image": 26,
+  "gain": 0.15,
+  "note": "lettres Voici"
+ },
+ {
+  "son": "pop",
+  "t": 0.56,
+  "image": 34,
+  "gain": 0.15,
+  "note": "lettres Voici"
+ },
+ {
+  "son": "whoosh",
+  "t": 0.95,
+  "image": 57,
+  "gain": 0.45,
+  "note": "Voici sort"
+ },
+ {
+  "son": "impact",
+  "t": 1.16,
+  "image": 70,
+  "gain": 0.75,
+  "note": "tuile du logo"
+ },
+ {
+  "son": "pop",
+  "t": 1.39,
+  "image": 83,
+  "gain": 0.12,
+  "note": "onde"
+ },
+ {
+  "son": "pop",
+  "t": 1.6,
+  "image": 96,
+  "gain": 0.36,
+  "note": "antenne"
+ },
+ {
+  "son": "whoosh",
+  "t": 1.85,
+  "image": 111,
+  "gain": 0.3,
+  "note": "nom glisse"
+ },
+ {
+  "son": "pop",
+  "t": 2.08,
+  "image": 125,
+  "gain": 0.14,
+  "note": "logo posé"
+ },
+ {
+  "son": "whoosh",
+  "t": 2.55,
+  "image": 153,
+  "gain": 0.42,
+  "note": "logo → barre"
+ },
+ {
+  "son": "pop",
+  "t": 2.66,
+  "image": 160,
+  "gain": 0.18,
+  "note": "captures"
+ },
+ {
+  "son": "pop",
+  "t": 2.8,
+  "image": 168,
+  "gain": 0.18,
+  "note": "captures"
+ },
+ {
+  "son": "whoosh",
+  "t": 2.97,
+  "image": 178,
+  "gain": 0.36,
+  "note": "gros plan"
+ },
+ {
+  "son": "pop",
+  "t": 3.15,
+  "image": 189,
+  "gain": 0.11,
+  "note": "frappe"
+ },
+ {
+  "son": "pop",
+  "t": 3.42,
+  "image": 205,
+  "gain": 0.11,
+  "note": "frappe"
+ },
+ {
+  "son": "pop",
+  "t": 3.57,
+  "image": 214,
+  "gain": 0.11,
+  "note": "frappe"
+ },
+ {
+  "son": "pop",
+  "t": 3.72,
+  "image": 223,
+  "gain": 0.42,
+  "note": "clic"
+ },
+ {
+  "son": "impact",
+  "t": 4.12,
+  "image": 247,
+  "gain": 0.6,
+  "note": "plan large"
+ },
+ {
+  "son": "whoosh",
+  "t": 4.63,
+  "image": 278,
+  "gain": 0.62,
+  "note": "barre → carte"
+ },
+ {
+  "son": "pop",
+  "t": 5.0,
+  "image": 300,
+  "gain": 0.15,
+  "note": "lignes"
+ },
+ {
+  "son": "pop",
+  "t": 5.13,
+  "image": 308,
+  "gain": 0.15,
+  "note": "lignes"
+ },
+ {
+  "son": "pop",
+  "t": 5.23,
+  "image": 314,
+  "gain": 0.15,
+  "note": "lignes"
+ },
+ {
+  "son": "pop",
+  "t": 5.39,
+  "image": 323,
+  "gain": 0.15,
+  "note": "lignes"
+ },
+ {
+  "son": "pop",
+  "t": 5.9,
+  "image": 354,
+  "gain": 0.3,
+  "note": "sélection"
+ },
+ {
+  "son": "pop",
+  "t": 6.07,
+  "image": 364,
+  "gain": 0.3,
+  "note": "sélection"
+ },
+ {
+  "son": "pop",
+  "t": 6.17,
+  "image": 370,
+  "gain": 0.3,
+  "note": "sélection"
+ },
+ {
+  "son": "impact",
+  "t": 6.35,
+  "image": 381,
+  "gain": 0.55,
+  "note": "bascule 3D + texte"
+ },
+ {
+  "son": "pop",
+  "t": 6.6,
+  "image": 396,
+  "gain": 0.15,
+  "note": "mots"
+ },
+ {
+  "son": "pop",
+  "t": 7.0,
+  "image": 420,
+  "gain": 0.15,
+  "note": "mots"
+ },
+ {
+  "son": "whoosh",
+  "t": 7.3,
+  "image": 438,
+  "gain": 0.78,
+  "note": "rayures"
+ },
+ {
+  "son": "pop",
+  "t": 7.6,
+  "image": 456,
+  "gain": 0.3,
+  "note": "devis apparaît / net"
+ },
+ {
+  "son": "pop",
+  "t": 7.95,
+  "image": 477,
+  "gain": 0.3,
+  "note": "devis apparaît / net"
+ },
+ {
+  "son": "pop",
+  "t": 8.55,
+  "image": 513,
+  "gain": 0.42,
+  "note": "clic devis"
+ },
+ {
+  "son": "whoosh",
+  "t": 8.7,
+  "image": 522,
+  "gain": 0.5,
+  "note": "éclats"
+ },
+ {
+  "son": "impact",
+  "t": 8.77,
+  "image": 526,
+  "gain": 0.5,
+  "note": "éclats"
+ },
+ {
+  "son": "whoosh",
+  "t": 8.95,
+  "image": 537,
+  "gain": 0.45,
+  "note": "repli"
+ },
+ {
+  "son": "pop",
+  "t": 9.15,
+  "image": 549,
+  "gain": 0.3,
+  "note": "épingles"
+ },
+ {
+  "son": "pop",
+  "t": 9.22,
+  "image": 553,
+  "gain": 0.3,
+  "note": "épingles"
+ },
+ {
+  "son": "pop",
+  "t": 9.31,
+  "image": 559,
+  "gain": 0.3,
+  "note": "épingles"
+ },
+ {
+  "son": "pop",
+  "t": 9.67,
+  "image": 580,
+  "gain": 0.12,
+  "note": "frappe adresse"
+ },
+ {
+  "son": "pop",
+  "t": 9.92,
+  "image": 595,
+  "gain": 0.12,
+  "note": "frappe adresse"
+ },
+ {
+  "son": "pop",
+  "t": 10.17,
+  "image": 610,
+  "gain": 0.12,
+  "note": "frappe adresse"
+ },
+ {
+  "son": "pop",
+  "t": 10.34,
+  "image": 620,
+  "gain": 0.12,
+  "note": "frappe adresse"
+ },
+ {
+  "son": "pop",
+  "t": 10.25,
+  "image": 615,
+  "gain": 0.3,
+  "note": "épingles changent de couleur"
+ },
+ {
+  "son": "pop",
+  "t": 10.52,
+  "image": 631,
+  "gain": 0.3,
+  "note": "épingles changent de couleur"
+ },
+ {
+  "son": "whoosh",
+  "t": 10.85,
+  "image": 651,
+  "gain": 0.45,
+  "note": "disparition"
+ },
+ {
+  "son": "impact",
+  "t": 11.13,
+  "image": 668,
+  "gain": 0.6,
+  "note": "carte + texte"
+ },
+ {
+  "son": "pop",
+  "t": 11.99,
+  "image": 719,
+  "gain": 0.3,
+  "note": "texte posé"
+ },
+ {
+  "son": "whoosh",
+  "t": 12.4,
+  "image": 744,
+  "gain": 0.45,
+  "note": "vers logo final"
+ },
+ {
+  "son": "pop",
+  "t": 12.66,
+  "image": 760,
+  "gain": 0.4,
+  "note": "picto claque"
+ },
+ {
+  "son": "riser",
+  "t": 13.95,
+  "fin": 14.8,
+  "image": 837,
+  "gain": 0.55,
+  "note": "montée"
+ },
+ {
+  "son": "impact",
+  "t": 15.18,
+  "image": 911,
+  "gain": 1.0,
+  "note": "HIT Commente DEVIS"
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "prise_1": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[curious] T'as attendu huit secondes... pour un crayon qui n'existe pas. [confident] On l'a créé de zéro. Imagine ce qu'on peut créer pour ton entreprise. Un site qui fait passer tes visiteurs à l'action. Un logiciel taillé pour ton métier. Des tâches répétitives qui se font toutes seules. Un assistant IA qui prépare tes réponses. [warm] Elzak. Sion. Commente devis.",
+  "sha256": "ac953786cb0e30f03c55ca04898304a656cce2a520d46795b1c59d6b8c6fd8e9",
+  "date": "2026-12-16"
+ },
+ "prise_2": {
+  "voice_id": "cuo3D4C6LVenyV7b2Kpd",
+  "model": "eleven_v3",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8
+  },
+  "texte": "[curious] T'as attendu huit secondes... pour un crayon qui n'existe pas. [confident] On l'a créé de zéro. Imagine ce qu'on peut créer pour ton entreprise. Un site qui fait passer tes visiteurs à l'action. Un logiciel taillé pour ton métier. Des tâches répétitives qui se font toutes seules. Un assistant IA qui prépare tes réponses. [warm] Elzak. Sion. Commente devis.",
+  "sha256": "5520e089cf2a56352a5f820264e19809b71b4e94977fbba39ce3829717f163ac",
+  "date": "2026-12-16"
+ }
+}
