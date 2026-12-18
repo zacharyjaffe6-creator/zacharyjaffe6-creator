@@ -505,3 +505,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   sortie en flou horizontal. Geste réutilisable `presets/gestes/MotsEntree.tsx` ; test `projects/test-mots/Test.tsx` (comp TM-Mots, 3 s, 60 i/s).
   Contrôle : dérive de notre ligne mesurée sur le rendu = réf. à 5 px près (moyenne 2 px). Livré `renders/test-mots/` (test, COMPARAISON
   réf | ELZAK, courbe_mots.png). EN ATTENTE du verdict.
+- **18.12.2026 (42)** — **Geste « mots qui entrent » VALIDÉ** (« c'est bien »). Téléphones 3D réels : modèles Sketchfab jugés de mauvaise
+  qualité, jeton Sketchfab refusé, « truc de la dernière fois » introuvable dans ce dépôt → **3D mise de côté pour l'instant** (décision de
+  Zachary). Prochain geste prévu : cartes lancées avec flou de vitesse.
