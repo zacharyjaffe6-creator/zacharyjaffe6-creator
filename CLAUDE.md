@@ -477,3 +477,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   carte de fin ELZAK « Commente DEVIS » au lieu de la copie de la carte Instagram, petits motifs de fond (cercles, pointillés, taches), mots
   en vraie phrase (« Pas que du code. On crée des logiciels sur mesure, des sites, des CRM, des agents IA pour ton entreprise. Et on automatise. »).
   Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V2.mp4` + APERCU avec le son (hors git). EN ATTENTE du retour.
+- **18.12.2026 (36)** — « Pas que du code » V3 (`Film3.tsx`, comp PQC-Film3, 14,2 s) : fin adoucie à la demande de Zachary (« ça coupe, c'est
+  bizarre ») — plus d'écran vide ni de coupe sèche : « automatise. » s'efface (flou + zoom) pendant que le fond glisse au gris de la carte,
+  carte « Commente DEVIS » qui apparaît en douceur et dérive, fondu au noir de 0,7 s. Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V3.mp4`
+  + APERCU avec le son (hors git). EN ATTENTE du retour.

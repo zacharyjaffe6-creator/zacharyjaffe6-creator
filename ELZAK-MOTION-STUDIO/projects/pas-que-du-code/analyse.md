@@ -32,3 +32,7 @@ blanc qui apparaît, se remplit d'un dégradé au moment du gros impact, redevie
 - Les mots forment une phrase : « Pas que du code. On crée des logiciels sur mesure, des sites, des CRM, des agents IA pour ton
   entreprise. Et on automatise. »
 - Coupes toujours sur les attaques du son (écart max 0,017 s).
+
+## V3 (18.12.2026) — fin adoucie (Film3.tsx, comp PQC-Film3, 14,2 s)
+- Plus d écran vide ni de coupe sèche : « automatise. » s efface (flou + zoom 1,07) de 9,34 à 9,64 s pendant que le fond glisse du
+  clair au gris de la carte (arrivé à 9,71 s) ; carte en fondu 0,4 s, « DEVIS » sur l impact (10,0 s), dérive lente ×1,03, fondu au noir 13,5–14,2 s.
