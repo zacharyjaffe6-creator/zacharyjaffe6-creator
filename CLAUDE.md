@@ -515,3 +515,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   Variante du geste `presets/gestes/MotsEntree2.tsx` (tenue de lecture, sans sortie, sans traits). Son `projects/pub-gestes/son/mix.py` (4 sons
   ElevenLabs déjà payés ; whoosh calés sur les pics de vitesse ; riser → impact sur DEVIS 9,86 s) → `lab/public/pub-gestes/mix.wav`
   (−13 LUFS, −1 dBFS). Pas de musique ni de voix. Livré `renders/pub-gestes/` (MP4 CRF 16 + couverture). EN ATTENTE du retour.
+- **18.12.2026 (44)** — Pub « gestes mesurés » jugée « motion enfantin / maquette » (pas le niveau des réf.). Diagnostic : le mouvement est bon,
+  mais il manque le vrai contenu, la lumière/contraste, des plans variés et rapides, une typo qui joue (droit/italique, géant/petit), des couches.
+  Méthode décidée (« fais-le ») : **reconstruire une référence entière plan par plan** puis remplacer le contenu par ELZAK. Réf. choisie : arpit
+  (ref_d). `ELZAK-MOTION-STUDIO/projects/arpit-elzak/` : `analyse.md` (≈ 20 plans relevés image par image, correspondance ELZAK), `Film.tsx`
+  (comps AE-Film / AE-Muet, 26,4 s, 1080x1920, 60 i/s), `compare.sh` (planche réf. | ELZAK aux mêmes instants ; 4 tours de corrections :
+  cadrages, carte paysage avant coupe-zoom, panoramiques ×1,5, collage, plan large, plongée dans le tableau…), son `son/mix.py` (72 bruitages
+  calés, 4 sons déjà payés, riser → impact sur DEVIS 24,66 s ; −14,7 LUFS). Contenu : vraies captures d'elzak.ch + défilement réel du site,
+  réalisations marquées exemple/démo, données « exemple ». Livré `renders/arpit-elzak/` (MP4 CRF 16, COMPARAISON réf | ELZAK, couverture). EN ATTENTE.
