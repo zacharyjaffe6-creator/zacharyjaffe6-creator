@@ -4,7 +4,7 @@ export function initMaisons({ shop, IMG, esc, reduce }) {
   const sec = document.getElementById('maisons'); if (!sec) return; const M = new Map(); shop.all.forEach((x) => M.set(x.maison, [...(M.get(x.maison) || []), x]));
   const L = [...M].sort((a, b) => a[0].localeCompare(b[0], 'de', { numeric: true }));
   sec.innerHTML = `<div class="ms__g"><div class="ms__h"><h2 id="planM">${L.length} Brands</h2></div><ul class="ms__l">${L.map(([m, l], i) => `<li><button type="button" data-i="${i}">${esc(m)}<sup>${l.length}</sup></button></li>`).join('')}</ul></div>
-    <div class="ms__s"><p class="ms__n" aria-live="polite"></p><div class="ms__f"></div><i class="ms__b ms__b--a" aria-hidden="true"></i><i class="ms__b ms__b--b" aria-hidden="true"></i></div>`;
+    <div class="ms__s"><p class="ms__n" aria-live="polite"></p><div class="ms__f"></div><i class="ms__c" aria-hidden="true"></i><i class="ms__b ms__b--a" aria-hidden="true"></i><i class="ms__b ms__b--b" aria-hidden="true"></i></div>`;
   const ul = sec.querySelector('.ms__l'), F = sec.querySelector('.ms__f'), N = sec.querySelector('.ms__n'); let cur = -1, att = 0;
   // toutes les pièces à la même taille, rangées en grille : rien ne se chevauche, rien ne sort du cadre
   const montre = (i) => { if (i === cur) return; cur = i; ul.querySelector('.on')?.classList.remove('on'); ul.children[i].classList.add('on'); sec.classList.add('actif'); clearTimeout(att); F.replaceChildren();

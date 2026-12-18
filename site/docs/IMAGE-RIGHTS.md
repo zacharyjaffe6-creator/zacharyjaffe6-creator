@@ -233,3 +233,7 @@ Démo privée — droits à confirmer avec SN.
 - Ciel : même photo Poly Haven (CC0), nouvel étalonnage de coucher de soleil dans le code (`src/sn/soir.glsl.js`) ; copies `public/img/ciel/s-*.webp` refaites avec le même étalonnage.
 - Oiseaux et avion : dessinés en code (`src/ciel.js`), aucune image.
 - Caméra : plus de second ciel, on voit le ciel du site à travers.
+
+## Passe 31
+- Ciel : nouvelle photo, Poly Haven « Pink Sunrise » (CC0), https://polyhaven.com/a/pink_sunrise, téléchargée le 18.12.2026 (JPG 8k), recadrée en `public/img/ciel/ciel.webp` et `ciel-m.webp`. Remplace « Rosendal Plains 2 » pour le fond ; les nuages détourés du premier plan viennent toujours de l’ancienne photo, reteintés.
+- Avion en papier, avion de ligne, oiseaux, décors des pages de texte (mètre, feuilles) : dessinés en code, aucune image nouvelle. Polaroïds : photos du Store déjà listées.
