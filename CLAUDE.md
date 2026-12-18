@@ -534,3 +534,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (180 Hz–5 kHz) et plus bas seulement sur les grands gestes, pops doux, petit pop sur DEVIS. Livré `renders/arpit-elzak/ELZAK-arpit-V2b.mp4`
   (à publier, sans musique) + APERCU avec Let Him Cook (`son/apercu_musique.py`, hors git ; départ 9,27 s de l'extrait musique_ref.wav,
   accents sur les coupes). Musique jamais intégrée. EN ATTENTE du retour.
+- **18.12.2026 (47)** — « ça charge mal » : V2b et APERCU (remontés par ffmpeg) avaient l'index (moov) À LA FIN → lecture impossible avant
+  téléchargement complet (27 Mo). Copies `-mobile.mp4` (faststart, CRF 20, yuv420p, 13 Mo). RÈGLE : tout MP4 livré passe par
+  `-movflags +faststart` (les rendus Remotion l'ont déjà ; les remontages ffmpeg non).
