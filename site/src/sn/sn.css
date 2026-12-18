@@ -234,3 +234,8 @@ html:is(.inf-on,.bt-on,.pdp-on) #faq{opacity:0!important;pointer-events:none!imp
 .footer__copy button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.footer__cols button{all:unset;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.rc[open]{animation:none}}
 .rc{position:fixed;inset:0;margin:auto!important}
+/* rien n'est coupé : l'anneau et l'arche débordent librement vers le haut et le bas, seuls les côtés de l'écran les arrêtent */
+.pn,.ar2,.ar2--b{overflow:visible!important;clip-path:inset(-200vh 0 -200vh 0)}.inf{overflow-x:hidden}
+.ar2__c{transition:none}.vy__b.dev{display:none!important}
+.vy__tc img:first-child{z-index:0}.vy__tc img+img{z-index:1}
+.vy__b{z-index:-2!important}
