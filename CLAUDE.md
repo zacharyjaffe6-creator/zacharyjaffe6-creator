@@ -485,3 +485,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (« bizarre ») → un mot sur chaque tic jusqu'au silence : « au / auto. / automa / automati / automatis / automatise. / automatise. » ; fondu vers
   la carte dans le silence (9,78–10,0 s), « Commente DEVIS » sur le gros impact (10,0 s). Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V4.mp4`
   + APERCU avec le son (hors git). EN ATTENTE du retour.
+- **18.12.2026 (38)** — Zachary demande d'installer MiniMax H3 (github.com/MiniMax-AI/MiniMax-H3, vidéo + son par IA). Dépôt cloné hors git
+  (`/home/user/minimax-ai/minimax-h3`). Le modèle NE PEUT PAS tourner ici : 33 milliards de paramètres + encodeur Qwen3-VL-32B, la doc prévoit
+  4 GPU (sglang --num-gpus 4) ; conteneur = 0 GPU, 15 Go RAM. Poids gratuits mais matériel ≈ serveur cloud à 4 grosses cartes. Installé : la skill
+  `h3-prompt-writing` (`ELZAK-MOTION-STUDIO/skills/h3-prompt-writing/`, source + licence dans SOURCE.md) pour écrire des prompts H3 à coller dans
+  l'app en ligne (hailuoai.video / hub.minimax.io). Fichier suspect dans le dépôt (`astra_gist_final_v2_2.py (2).html`) : non ouvert, non exécuté.
