@@ -490,3 +490,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   4 GPU (sglang --num-gpus 4) ; conteneur = 0 GPU, 15 Go RAM. Poids gratuits mais matériel ≈ serveur cloud à 4 grosses cartes. Installé : la skill
   `h3-prompt-writing` (`ELZAK-MOTION-STUDIO/skills/h3-prompt-writing/`, source + licence dans SOURCE.md) pour écrire des prompts H3 à coller dans
   l'app en ligne (hailuoai.video / hub.minimax.io). Fichier suspect dans le dépôt (`astra_gist_final_v2_2.py (2).html`) : non ouvert, non exécuté.
+- **18.12.2026 (39)** — Nouvelle méthode « niveau motion designer » (Zachary : qualité pro avec le seul abonnement Claude). 5 références reçues
+  (`ELZAK-MOTION-STUDIO/references/motion-pro/`, hors git : drillup, arpit, mosycreate, 2 kreatively). Outil `tools/courbes/mesure_mouvement.py`
+  (OpenCV : décalage par corrélation de phase, échelle par points ORB, netteté = flou de vitesse) → courbes réelles d'un pro dans
+  `presets/courbes-mesurees.ts` (PANO_ARPIT_PROPRE, DERIVE_APRES_COUPE). Constat : la caméra du pro ne s'arrête jamais (montée 0,2 s, longue
+  décélération, mouvements qui se chevauchent ; la réf. est en 30 i/s). Test 3,5 s `projects/test-pilules/Test.tsx` (comp TM-Pilules, 60 i/s) :
+  pilules en verre Site web · CRM · recherche « Automatisation » · Agent IA, lueur violette, flou de vitesse proportionnel. Contrôle chiffré :
+  essai 1 = démarrage sec (vu sur la courbe) → essai 2 corrigé, courbe superposée à celle du pro. Livré `renders/test-pilules/` (test v2,
+  COMPARAISON réf | ELZAK, courbes). EN ATTENTE du verdict sur le mouvement.
