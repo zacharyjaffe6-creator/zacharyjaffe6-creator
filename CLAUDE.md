@@ -523,3 +523,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   cadrages, carte paysage avant coupe-zoom, panoramiques ×1,5, collage, plan large, plongée dans le tableau…), son `son/mix.py` (72 bruitages
   calés, 4 sons déjà payés, riser → impact sur DEVIS 24,66 s ; −14,7 LUFS). Contenu : vraies captures d'elzak.ch + défilement réel du site,
   réalisations marquées exemple/démo, données « exemple ». Livré `renders/arpit-elzak/` (MP4 CRF 16, COMPARAISON réf | ELZAK, couverture). EN ATTENTE.
+- **18.12.2026 (45)** — arpit-elzak V2 : Zachary : « la meilleure chose à améliorer, c'est les fonds ». Seuls les fonds changent : vrais fonds
+  calculés image par image (`projects/arpit-elzak/fonds/soie.py`, numpy, aucun asset externe) → `lab/public/arpit-elzak/fond_clair.mp4` (soie
+  lavande/blanc, grande lumière douce, 2 plis larges à reflet fin, qui ondulent lentement) et `fond_noir.mp4` (rubans satinés avec liseré
+  lavande en haut à droite + lueur violette en bas), comme les fonds jaune/soie et noir/ruban doré de la réf. `Film2.tsx` (comps AE-Film2 /
+  AE-Muet2) = Film.tsx avec ces fonds joués au temps absolu (image continue d'une scène à l'autre). Même son. Livré
+  `renders/arpit-elzak/ELZAK-arpit-V2.mp4` + AVANT_APRES (V1 | V2). EN ATTENTE du retour.

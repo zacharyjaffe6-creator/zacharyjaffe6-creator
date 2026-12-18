@@ -18,6 +18,7 @@ import {FilmPasQueDuCode4, FILM4 as FILM_PQC4} from '../../projects/pas-que-du-c
 import {TestPilules, TEST_PILULES} from '../../projects/test-pilules/Test';
 import {TestMots, TEST_MOTS} from '../../projects/test-mots/Test';
 import {FilmArpitElzak, FilmArpitElzakMuet, FILM as FILM_AE} from '../../projects/arpit-elzak/Film';
+import {FilmArpitElzak2, FilmArpitElzakMuet2} from '../../projects/arpit-elzak/Film2';
 import {FilmPubGestes, FilmPubGestesMuet, FILM as FILM_PG} from '../../projects/pub-gestes/Film';
 
 // Compositions de TEST uniquement (pas de pub ici). Les productions vont dans ../projects/<nom>/.
@@ -40,6 +41,8 @@ export const Root: React.FC = () => (
     <Composition id="TM-Pilules" component={TestPilules} durationInFrames={Math.round(TEST_PILULES.duree * TEST_PILULES.fps)} fps={TEST_PILULES.fps} width={TEST_PILULES.w} height={TEST_PILULES.h} />
     <Composition id="AE-Film" component={FilmArpitElzak} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
     <Composition id="AE-Muet" component={FilmArpitElzakMuet} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="AE-Film2" component={FilmArpitElzak2} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
+    <Composition id="AE-Muet2" component={FilmArpitElzakMuet2} durationInFrames={Math.round(FILM_AE.duree * FILM_AE.fps)} fps={FILM_AE.fps} width={FILM_AE.w} height={FILM_AE.h} />
     <Composition id="PG-Film" component={FilmPubGestes} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="PG-Muet" component={FilmPubGestesMuet} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="TM-Mots" component={TestMots} durationInFrames={Math.round(TEST_MOTS.duree * TEST_MOTS.fps)} fps={TEST_MOTS.fps} width={TEST_MOTS.w} height={TEST_MOTS.h} />
