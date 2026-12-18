@@ -498,3 +498,5 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   pilules en verre Site web · CRM · recherche « Automatisation » · Agent IA, lueur violette, flou de vitesse proportionnel. Contrôle chiffré :
   essai 1 = démarrage sec (vu sur la courbe) → essai 2 corrigé, courbe superposée à celle du pro. Livré `renders/test-pilules/` (test v2,
   COMPARAISON réf | ELZAK, courbes). EN ATTENTE du verdict sur le mouvement.
+- **18.12.2026 (40)** — **Verdict test pilules : « déjà beaucoup, beaucoup mieux ».** Méthode adoptée comme règle : mesurer chaque geste des
+  références (tools/courbes) avant d'animer, contrôle chiffré des courbes avant envoi. Prochaine étape : mesurer les autres gestes des 5 réf.

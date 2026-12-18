@@ -49,3 +49,12 @@ cd tools/hyperframes && npx hyperframes audio <ref.mp4>             # impacts, L
 ## Limites connues de ce conteneur
 4 cœurs CPU, 15 Go RAM, pas de GPU (Cycles CPU, WebGL logiciel `swangle`). Poly Haven, Sketchfab, BlenderKit autorisés (17.12) ;
 Sketchfab/BlenderKit demandent un compte → modèles 3D fournis par Zachary. HDRI studio CC0 : `assets/hdri/`. DaVinci Resolve non installable ici.
+
+## Méthode « mouvement mesuré » (validée par Zachary le 18.12.2026 — règle)
+1. Chaque geste vient d'une référence de motion designer : on le MESURE (`tools/courbes/mesure_mouvement.py` : décalage, échelle, netteté
+   image par image ; attention aux captures 60 i/s d'une vidéo 30 i/s = une image sur deux en double).
+2. La courbe mesurée va dans `presets/courbes-mesurees.ts` (déplacement normalisé, pas 1/30 s) ; on anime avec `lireCourbe`, jamais une
+   courbe inventée. On copie la façon de bouger, jamais le contenu.
+3. Contrôle avant envoi : on mesure NOTRE rendu avec le même outil et on superpose les courbes (graphique) + vidéo côte à côte réf | ELZAK.
+4. Repères relevés (arpit) : caméra jamais immobile, pic de vitesse en ≈ 0,2 s, longue décélération, gestes qui se chevauchent, flou
+   proportionnel à la vitesse, plans qui commencent déjà en mouvement après une coupe.
