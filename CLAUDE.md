@@ -537,3 +537,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **18.12.2026 (47)** — « ça charge mal » : V2b et APERCU (remontés par ffmpeg) avaient l'index (moov) À LA FIN → lecture impossible avant
   téléchargement complet (27 Mo). Copies `-mobile.mp4` (faststart, CRF 20, yuv420p, 13 Mo). RÈGLE : tout MP4 livré passe par
   `-movflags +faststart` (les rendus Remotion l'ont déjà ; les remontages ffmpeg non).
+- **18.12.2026 (48)** — Zachary envoie une capture Instagram de « Body » (Don Toliver) : « je veux cette musique au final ». Passage retrouvé
+  dans `work/bk/ana/c48.wav` (corrélation 0,96). Version AVEC musique faite à sa demande explicite, HORS git :
+  `renders/arpit-elzak/ELZAK-arpit-V2b-musique-Body.mp4` (script `son/final_musique_body.py`, départ 0,905 s, bruitages doux −8 dB, faststart).
+  Prévenu : un MP4 avec musique sous droits peut être rendu muet / limité par Instagram ; option sûre = V2b-mobile + Body ajouté dans l'app.
