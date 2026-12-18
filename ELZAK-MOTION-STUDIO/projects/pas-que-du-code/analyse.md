@@ -1,0 +1,25 @@
+# « Pas que du code » — analyse et adaptation (18.12.2026)
+
+## Sources (hors git : `ELZAK-MOTION-STUDIO/references/elzak-ref2/`)
+- Référence : reel @YP.MOTIONSTUDIO, 720x1280, 30 i/s, 13,4 s (`ref.mp4`).
+- Son voulu par Zachary : capture de la page « Original audio – rendyr.video » (`musique_capture.mp4` → `musique.wav`, 10,09 s,
+  coupée juste au début du gros impact final). Morceau différent de celui de la référence (corrélation 0,28), même principe :
+  tics qui accélèrent, silence, gros impact.
+
+## Référence, image par image
+Un mot par coupe, fond clair (#F4F4F4) / noir en alternance, mots centrés à ~47 % de la hauteur, sans-serif géométrique gras
+au crêne serré, mots presque immobiles. Entrées de 2–4 images : flou → net, glissé flou horizontal, mot tordu.
+« we » → « we / don't » (petit mot au-dessus d'un mot géant) → « just » → « just / edit » → « we » géant → « create » → 12 mots
+de plus en plus rapides → « re / repe. / repea / repeat. / repeat. » → écran vide → carte gris foncé (#3C3C3C) : pictogramme
+blanc qui apparaît, se remplit d'un dégradé au moment du gros impact, redevient blanc ; pseudo dessous. Filigrane (icône + pseudo)
+à droite au-dessus du texte. Coupes : 0,73 → 0,30 s.
+
+## Adaptation ELZAK (Film.tsx, comp PQC-Film, 1080x1920, 30 i/s, 13,5 s)
+- Texte : « pas / que » · « du / code » · « on » · « crée » · logiciels · sites · CRM · outils · agents IA · sur mesure · précision ·
+  énergie · design · rythme · idées · impact · solutions · détails · « au / auto. / automa / automatise. » (point violet = seul accent).
+  Mots de service tirés d'elzak.ch ; les autres sont des mots d'ambiance (aucune affirmation chiffrée).
+- Coupes = attaques du son rendyr.video (librosa), écart mesuré ≤ 0,017 s sur les 25 coupes.
+- Logo Instagram remplacé par le robot ELZAK (règle : aucune marque tierce) ; dégradé du robot au gros impact (10,0 s).
+- Carte : @ZACHARY.CMJ + elzak.ch · Sion, Valais.
+- Son : aucun dans le fichier à publier ; Zachary ajoute le son rendyr.video dans Instagram (« Utiliser ce son »), départ 0:00.
+  Aperçu avec le son : `renders/pas-que-du-code/APERCU-*.mp4` (hors git, contrôle seulement ; s'arrête à 10,09 s faute de suite).

@@ -469,3 +469,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   de volume automatique (loudnorm) sur voix + musique. Aperçu V7b (`son/apercu_musique7b.py`, hors git) : voix STRICTEMENT identique
   à la V7, musique ajoutée dessous (mêmes variations), gain fixe global 0 dB. Musique toujours non intégrée au fichier à publier.
   EN ATTENTE du retour.
+- **18.12.2026 (34)** — Nouveau projet « Pas que du code » (adaptation du reel typo cinétique @YP.MOTIONSTUDIO ; son « Original audio –
+  rendyr.video » ajouté par Zachary dans Instagram, jamais intégré). `ELZAK-MOTION-STUDIO/projects/pas-que-du-code/` (analyse.md, Film.tsx,
+  comp PQC-Film, 1080x1920, 30 i/s, 13,5 s) : un mot par coupe clair/noir, coupes sur les attaques du son (≤ 0,017 s), robot ELZAK à la
+  place du logo Instagram. Livré : `renders/pas-que-du-code/ELZAK-pas-que-du-code-V1.mp4` + APERCU avec le son (hors git). EN ATTENTE du retour.
