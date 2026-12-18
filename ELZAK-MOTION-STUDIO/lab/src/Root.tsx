@@ -12,6 +12,7 @@ import {FilmDevZachary5, FILM5 as FILM_DZ5} from '../../projects/dev-zachary/Fil
 import {FilmDevZachary6, FILM6 as FILM_DZ6} from '../../projects/dev-zachary/Film6';
 import {FilmDevZachary7, FILM7 as FILM_DZ7} from '../../projects/dev-zachary/Film7';
 import {FilmPasQueDuCode, FILM as FILM_PQC} from '../../projects/pas-que-du-code/Film';
+import {FilmPasQueDuCode2, FILM2 as FILM_PQC2} from '../../projects/pas-que-du-code/Film2';
 
 // Compositions de TEST uniquement (pas de pub ici). Les productions vont dans ../projects/<nom>/.
 export const Root: React.FC = () => (
@@ -27,5 +28,6 @@ export const Root: React.FC = () => (
     <Composition id="DZ-Film6" component={FilmDevZachary6} durationInFrames={Math.round(FILM_DZ6.duree * FILM_DZ6.fps)} fps={FILM_DZ6.fps} width={FILM_DZ6.w} height={FILM_DZ6.h} />
     <Composition id="DZ-Film7" component={FilmDevZachary7} durationInFrames={Math.round(FILM_DZ7.duree * FILM_DZ7.fps)} fps={FILM_DZ7.fps} width={FILM_DZ7.w} height={FILM_DZ7.h} />
     <Composition id="PQC-Film" component={FilmPasQueDuCode} durationInFrames={Math.round(FILM_PQC.duree * FILM_PQC.fps)} fps={FILM_PQC.fps} width={FILM_PQC.w} height={FILM_PQC.h} />
+    <Composition id="PQC-Film2" component={FilmPasQueDuCode2} durationInFrames={Math.round(FILM_PQC2.duree * FILM_PQC2.fps)} fps={FILM_PQC2.fps} width={FILM_PQC2.w} height={FILM_PQC2.h} />
   </>
 );

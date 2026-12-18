@@ -473,3 +473,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   rendyr.video » ajouté par Zachary dans Instagram, jamais intégré). `ELZAK-MOTION-STUDIO/projects/pas-que-du-code/` (analyse.md, Film.tsx,
   comp PQC-Film, 1080x1920, 30 i/s, 13,5 s) : un mot par coupe clair/noir, coupes sur les attaques du son (≤ 0,017 s), robot ELZAK à la
   place du logo Instagram. Livré : `renders/pas-que-du-code/ELZAK-pas-que-du-code-V1.mp4` + APERCU avec le son (hors git). EN ATTENTE du retour.
+- **18.12.2026 (35)** — « Pas que du code » V2 (`Film2.tsx`, comp PQC-Film2) : filigrane robot + pseudo retiré (ne pas copier celui de la réf.),
+  carte de fin ELZAK « Commente DEVIS » au lieu de la copie de la carte Instagram, petits motifs de fond (cercles, pointillés, taches), mots
+  en vraie phrase (« Pas que du code. On crée des logiciels sur mesure, des sites, des CRM, des agents IA pour ton entreprise. Et on automatise. »).
+  Livré `renders/pas-que-du-code/ELZAK-pas-que-du-code-V2.mp4` + APERCU avec le son (hors git). EN ATTENTE du retour.

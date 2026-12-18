@@ -23,3 +23,12 @@ blanc qui apparaît, se remplit d'un dégradé au moment du gros impact, redevie
 - Carte : @ZACHARY.CMJ + elzak.ch · Sion, Valais.
 - Son : aucun dans le fichier à publier ; Zachary ajoute le son rendyr.video dans Instagram (« Utiliser ce son »), départ 0:00.
   Aperçu avec le son : `renders/pas-que-du-code/APERCU-*.mp4` (hors git, contrôle seulement ; s'arrête à 10,09 s faute de suite).
+
+## V2 (18.12.2026) — retours de Zachary (Film2.tsx, comp PQC-Film2)
+- Filigrane robot + pseudo retiré : celui de la référence protège son auteur, on ne le copie pas. La carte Instagram de fin
+  n'est plus copiée non plus → carte ELZAK : petit robot, « Commente » puis « DEVIS » violet au gros impact (10,0 s), elzak.ch · Sion, Valais.
+- Décor de fond : petits motifs discrets (cercles au trait, cercles pointillés, doubles cercles, points, taches organiques), différents
+  à chaque coupe, dérive lente, hors de la bande du texte.
+- Les mots forment une phrase : « Pas que du code. On crée des logiciels sur mesure, des sites, des CRM, des agents IA pour ton
+  entreprise. Et on automatise. »
+- Coupes toujours sur les attaques du son (écart max 0,017 s).
