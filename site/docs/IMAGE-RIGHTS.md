@@ -253,3 +253,6 @@ Démo privée — droits à confirmer avec SN.
 - Tableaux de pointures par marque : `content/tailles.json`, relevés le 18.12.2026 sur les pages publiques des marques (source par marque dans le fichier). adidas, Asics et Timberland viennent du revendeur Bergfreunde CH (sites des marques inaccessibles) ; Clarks du site australien, Havaianas du site philippin. À faire valider par SN.
 - Textes légaux : de retour dans une fenêtre (`src/sn/recht.js`), avec le Bildnachweis.
 - Vidéo de référence du client : mesures dans `analysis/animations.md` ; `analysis/comparison.mp4` et `analysis/reference-clean.mp4` ne sont pas versionnées (images du Reel).
+
+## Logo en verre
+- Le principe du verre (réfraction qui grandit vers le bord) est repris du dépôt public github.com/bilalgursen/liquid-glass (licence MIT), lu le 18.12.2026. Aucun fichier du dépôt n’est copié dans le site : le verre est un matériau three.js.
