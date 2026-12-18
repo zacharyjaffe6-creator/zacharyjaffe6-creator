@@ -508,3 +508,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **18.12.2026 (42)** — **Geste « mots qui entrent » VALIDÉ** (« c'est bien »). Téléphones 3D réels : modèles Sketchfab jugés de mauvaise
   qualité, jeton Sketchfab refusé, « truc de la dernière fois » introuvable dans ce dépôt → **3D mise de côté pour l'instant** (décision de
   Zachary). Prochain geste prévu : cartes lancées avec flou de vitesse.
+- **18.12.2026 (43)** — Première pub entière « gestes mesurés » (Zachary : « tu le fais ») : `ELZAK-MOTION-STUDIO/projects/pub-gestes/Film.tsx`
+  (comps PG-Film / PG-Muet, 12,5 s, 1080x1920, 60 i/s), UNIQUEMENT les 2 gestes validés : « Tu fais tout / à la main… » → pilules Relances ·
+  Commandes · Planning · E-mails (caméra mesurée) → « On / l'automatise. » → pilules Site web · CRM · Automatisation (tapé) · Agent IA (test
+  validé, version claire) → « Sur mesure, / à Sion. » → « Commente DEVIS » · elzak.ch · Sion, Valais. Textes vérifiés sur elzak.ch le jour même.
+  Variante du geste `presets/gestes/MotsEntree2.tsx` (tenue de lecture, sans sortie, sans traits). Son `projects/pub-gestes/son/mix.py` (4 sons
+  ElevenLabs déjà payés ; whoosh calés sur les pics de vitesse ; riser → impact sur DEVIS 9,86 s) → `lab/public/pub-gestes/mix.wav`
+  (−13 LUFS, −1 dBFS). Pas de musique ni de voix. Livré `renders/pub-gestes/` (MP4 CRF 16 + couverture). EN ATTENTE du retour.
