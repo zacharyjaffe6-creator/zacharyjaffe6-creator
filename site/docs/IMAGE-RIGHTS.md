@@ -241,3 +241,6 @@ Démo privée — droits à confirmer avec SN.
 ## Passe 32
 - Ciel : même photo « Pink Sunrise » (CC0), lissée (flou léger) pour retirer le grain.
 - Über uns (orbite de photos) et Store (rangée à mise au point) : animations écrites d’après les deux sources fournies par le client (« Folio Room », « Record Wall ») ; aucune image de ces sources n’est reprise, seulement les photos du Store déjà listées.
+
+## Passe 34
+- Kontakt : feuille lignée et plume dessinées en code (CSS et SVG), aucune image. Pages de texte : nuages = copies `s-*.webp` déjà listées ; vitrine = `img/store/hoch-fassade.webp` déjà listée.
