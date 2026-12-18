@@ -228,3 +228,8 @@ Démo privée — droits à confirmer avec SN.
 - Ciel : même photo Poly Haven (CC0), étalonnée en coucher de soleil dans le code ; copies rosées `public/img/ciel/s-*.webp` et `soir-m.webp`.
 - Police de l’avion : Caveat, SIL OFL 1.1.
 - Arcade : modèle et sons repris de la passe 25 (`public/arcade/CREDITS.md`, licence du modèle à vérifier avant mise en ligne publique).
+
+## Passe 30
+- Ciel : même photo Poly Haven (CC0), nouvel étalonnage de coucher de soleil dans le code (`src/sn/soir.glsl.js`) ; copies `public/img/ciel/s-*.webp` refaites avec le même étalonnage.
+- Oiseaux et avion : dessinés en code (`src/ciel.js`), aucune image.
+- Caméra : plus de second ciel, on voit le ciel du site à travers.
