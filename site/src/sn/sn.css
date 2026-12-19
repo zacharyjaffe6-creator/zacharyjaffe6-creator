@@ -263,3 +263,5 @@ html:is(.inf-on,.bt-on,.pdp-on) :is(main,.pied){opacity:0!important;pointer-even
 /* le menu du haut s'efface quand on descend dans une page de texte, et revient quand on remonte */
 .header{transition:opacity .35s,transform .35s}html.inf-on .header.inf-bas{opacity:0;transform:translateY(-12px);pointer-events:none}
 .pn{margin-bottom:clamp(44px,8vh,90px)!important}.pn__h{bottom:-30px!important}
+.inf__in[data-k="ueber-uns"] .inf__n{z-index:600!important}.inf__in[data-k="ueber-uns"]>h1{margin-top:min(27vh,250px)!important}.ob{min-height:680px}.ob__c{width:clamp(100px,10vw,172px)}
+@media (max-width:760px){.inf__in[data-k="ueber-uns"]>h1{margin-top:27svh!important}}
