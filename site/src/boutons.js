@@ -1,0 +1,22 @@
+// Boutons : une encre se répand depuis le point touché, le mot roule, la pression s'enfonce. Aucune couleur criarde : encre, ivoire, et le bleu nuit du papillon.
+// Les choix (contenances, retrait/livraison) partagent une seule pastille, qui glisse d'un choix à l'autre.
+const PLEIN = '.btn,.fil__add,.fil__x,.arc__all,.pdp__add,.pdp__back,.drawer__go,.drawer__x,.drawer .dq button,.chip,.bchip,.bt__quizbtn,.bt__x,.bt__reset,.bt__mx,#btCmpGo,.cmp__go,.bcard__cmp,.tr__o button,.tr__again,.mail-row button,.mu__o,.mu__v,.pan__x,.achat__add';
+const CHOIX = '.sz,.fsz,.asz,.drawer__mode button', GROUPE = '.pdp__sizes,.fil__sizes,.drawer__mode';
+const LIEN = '.fil__link,.arc__link,.rue__i,.li__t,.tr__r,.mu__r,.drawer__del,.drawer__empty a,.footer .underlined,.lnk,.header__l .tiny-link,.footer__cols a';
+const FLECHE = '.btn,.fil__link,.arc__link,.li__t,.rue__i,.mail-row button,.cmp__go,.footer .underlined';
+function habille(b, lien) {
+  b.classList.add(lien ? 'L' : 'B'); if (!lien && !b.querySelector(':scope > .b-e') && !b.matches(CHOIX)) { const e = document.createElement('i'); e.className = 'b-e'; e.setAttribute('aria-hidden', 'true'); b.prepend(e); }
+  let l = b.querySelector(':scope > .b-l'); if (!l) { const els = [...b.children].filter((x) => !x.matches('.b-e,.b-f')), txt = [...b.childNodes].filter((x) => x.nodeType === 3 && x.data.trim()); if (els.length === 1 && !txt.length && els[0].tagName === 'SPAN' && !els[0].children.length) l = els[0]; else if (!els.length && txt.length) { l = document.createElement('span'); txt[0].before(l); txt.forEach((x) => l.append(x)); } if (l) l.classList.add('b-l'); }
+  if (l && l.dataset.t !== l.textContent) l.dataset.t = l.textContent; if (b.matches(FLECHE) && !b.querySelector('.b-f')) b.insertAdjacentHTML('beforeend', '<svg class="b-f" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg>'); }
+const actif = (g) => g.querySelector('.is-on,[aria-checked="true"]');
+function pastille(g) { let p = g.querySelector(':scope > .b-p'); if (!p) { p = document.createElement('i'); p.className = 'b-p'; p.setAttribute('aria-hidden', 'true'); g.prepend(p); } const a = actif(g); if (!a || !a.offsetWidth) return; const neuf = !p.style.width; if (neuf) p.style.transition = 'none'; p.style.width = `${a.offsetWidth}px`; p.style.height = `${a.offsetHeight}px`; p.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; if (neuf) { p.offsetWidth; p.style.transition = ''; } }
+const ro = new ResizeObserver((L) => L.forEach((e) => pastille(e.target)));
+const tous = (r) => { if (r.nodeType !== 1) return; const f = (s, g) => { if (r.matches(s)) g(r); r.querySelectorAll(s).forEach(g); }; f(PLEIN, (b) => habille(b)); f(CHOIX, (b) => habille(b)); f(LIEN, (b) => habille(b, 1)); f(GROUPE, (g) => { pastille(g); ro.observe(g); }); };
+export function initBoutons({ reduce }) {
+  tous(document.body); new MutationObserver((L) => { for (const m of L) { if (m.type === 'attributes') { const g = m.target.closest(GROUPE); if (g) pastille(g); continue; } const b = m.target.nodeType === 1 && m.target.closest('.B,.L'); if (b) habille(b, b.classList.contains('L')); else m.addedNodes.forEach(tous); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-checked'] });
+  const pt = (b, e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', `${(((e.clientX ?? r.left + r.width / 2) - r.left) / r.width * 100).toFixed(1)}%`); b.style.setProperty('--y', `${(((e.clientY ?? r.top + r.height / 2) - r.top) / r.height * 100).toFixed(1)}%`); }, de = (e) => e.target.closest && e.target.closest('.B');
+  addEventListener('pointerover', (e) => { const b = de(e); if (b && e.pointerType !== 'touch' && !b.contains(e.relatedTarget)) { pt(b, e); b.classList.add('is-h'); } }); addEventListener('pointerout', (e) => { const b = de(e); if (b && !b.contains(e.relatedTarget)) { pt(b, e); b.classList.remove('is-h'); } });
+  addEventListener('pointerdown', (e) => { const b = de(e); if (!b || b.disabled || reduce) return; pt(b, e); const o = document.createElement('i'); o.className = 'b-o'; o.setAttribute('aria-hidden', 'true'); b.append(o); setTimeout(() => o.remove(), 900); });
+  // « Ajouter » répond : une coche se dessine, puis le bouton revient
+  addEventListener('ajoute', () => document.querySelectorAll('#pdpAdd,.achat__add,#cpAdd').forEach((b) => { if (!b.offsetWidth) return; b.classList.add('est-mis'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('est-mis'), 1900); }));
+}
