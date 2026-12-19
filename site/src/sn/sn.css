@@ -265,3 +265,5 @@ html:is(.inf-on,.bt-on,.pdp-on) :is(main,.pied){opacity:0!important;pointer-even
 .pn{margin-bottom:clamp(44px,8vh,90px)!important}.pn__h{bottom:-30px!important}
 .inf__in[data-k="ueber-uns"] .inf__n{z-index:600!important}.inf__in[data-k="ueber-uns"]>h1{margin-top:min(27vh,250px)!important}.ob{min-height:680px}.ob__c{width:clamp(100px,10vw,172px)}
 @media (max-width:760px){.inf__in[data-k="ueber-uns"]>h1{margin-top:27svh!important}}
+.pn{height:min(64vh,calc(46vw + 130px),640px)!important}
+.pn{clip-path:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 84%,transparent 100%)}
