@@ -258,3 +258,8 @@ html:is(.inf-on,.bt-on,.pdp-on) #faq{opacity:0!important;pointer-events:none!imp
 @media (min-width:761px) and (max-width:1100px){.ob__c{width:clamp(96px,13vw,150px)}.inf__in{padding-left:28px!important;padding-right:28px!important}}
 .pn{height:min(60vh,calc(46vw + 110px),600px)!important}
 @media (min-width:901px) and (max-width:1320px){.df__f button{padding:0 9px!important;font-size:13.5px!important}.df__v .df__g{padding:0 14px!important;margin-left:4px!important;font-size:13.5px!important}.df__v .df__g i{display:none}.df__v>span{min-width:56px!important}.df__b{gap:10px!important}}
+/* une page ouverte (texte, catalogue, fiche) : tout l'accueil disparaît dessous, pas seulement certaines sections */
+html:is(.inf-on,.bt-on,.pdp-on) :is(main,.pied){opacity:0!important;pointer-events:none!important;visibility:hidden!important}html:is(.inf-on,.bt-on,.pdp-on) :is(main,.pied) *{visibility:hidden!important;pointer-events:none!important}
+/* le menu du haut s'efface quand on descend dans une page de texte, et revient quand on remonte */
+.header{transition:opacity .35s,transform .35s}html.inf-on .header.inf-bas{opacity:0;transform:translateY(-12px);pointer-events:none}
+.pn{margin-bottom:clamp(44px,8vh,90px)!important}.pn__h{bottom:-30px!important}
