@@ -259,3 +259,5 @@ Démo privée — droits à confirmer avec SN.
 
 ## Ciel (20.12.2026)
 - Retour à la photo Poly Haven « Rosendal Plains 2 » (CC0) pour le fond : de vrais cumulus bien dessinés. « Pink Sunrise » n’est plus utilisée. Étalonnage doux dans `src/sn/soir.glsl.js` (nuages blancs, ciel du bleu lavande au rose).
+
+- 20.12.2026 : images du ciel renommées (`ciel3*.webp`, `b-*.webp`, `fond-m.webp`) pour que les navigateurs ne resservent plus les anciennes versions gardées en mémoire.
