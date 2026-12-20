@@ -256,3 +256,6 @@ Démo privée — droits à confirmer avec SN.
 
 ## Logo en verre
 - Le principe du verre (réfraction qui grandit vers le bord) est repris du dépôt public github.com/bilalgursen/liquid-glass (licence MIT), lu le 18.12.2026. Aucun fichier du dépôt n’est copié dans le site : le verre est un matériau three.js.
+
+## Ciel (20.12.2026)
+- Retour à la photo Poly Haven « Rosendal Plains 2 » (CC0) pour le fond : de vrais cumulus bien dessinés. « Pink Sunrise » n’est plus utilisée. Étalonnage doux dans `src/sn/soir.glsl.js` (nuages blancs, ciel du bleu lavande au rose).
