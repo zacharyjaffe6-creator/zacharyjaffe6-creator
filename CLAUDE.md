@@ -550,3 +550,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **20.12.2026 (50)** — studio-elzak V2 (`Film2.tsx`, comps SE-Film2 / SE-Brouillon2) : filigrane robot + @zachary.cmj retiré pendant la vidéo
   (demande de Zachary) ; robot + pseudo gardés seulement sous « le ELZAK STUDIO. ». Livré `renders/studio-elzak/ELZAK-studio-V2-sans-son.mp4`
   + V2-musique (HORS git, `son/final_musique2.sh`) + couverture. EN ATTENTE du retour.
+- **20.12.2026 (51)** — Nouveau projet « connect-elzak » : la même vidéo que la réf. kreatively.ke « Stop Using Different Applications! »
+  (les 2 fichiers annoncés ne sont pas arrivés → réf. = celle du 18.12, `motion-pro/ref_a.mp4`). Reconstruction mesurée au même format
+  (carré 1080x1080, 30 i/s, 22,2 s) : caméra mesurée sur les 666 images (`projects/connect-elzak/mesures/`, `camera.ts`), boîtes relevées,
+  phrase tapée calée sur le curseur relevé image par image, 6 tours de planches réf. | ELZAK (`compare.sh`). `Film.tsx` (comps CE-Film /
+  CE-Brouillon), `analyse.md`. Livré `renders/connect-elzak/` : V1 sans son (Instagram : « Utiliser l'audio »), V1 AVEC le son de la réf.
+  (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.

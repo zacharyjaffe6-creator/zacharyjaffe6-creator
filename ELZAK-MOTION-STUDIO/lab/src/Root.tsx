@@ -20,6 +20,7 @@ import {TestMots, TEST_MOTS} from '../../projects/test-mots/Test';
 import {FilmArpitElzak, FilmArpitElzakMuet, FILM as FILM_AE} from '../../projects/arpit-elzak/Film';
 import {FilmStudioElzak, FilmStudioElzakBrouillon, FILM_SE} from '../../projects/studio-elzak/Film';
 import {FilmStudioElzak2, FilmStudioElzakBrouillon2} from '../../projects/studio-elzak/Film2';
+import {FilmConnectElzak, FilmConnectElzakBrouillon, FILM_CE} from '../../projects/connect-elzak/Film';
 import {FilmArpitElzak2, FilmArpitElzakMuet2} from '../../projects/arpit-elzak/Film2';
 import {FilmPubGestes, FilmPubGestesMuet, FILM as FILM_PG} from '../../projects/pub-gestes/Film';
 
@@ -49,6 +50,8 @@ export const Root: React.FC = () => (
     <Composition id="SE-Brouillon" component={FilmStudioElzakBrouillon} durationInFrames={Math.round(FILM_SE.duree * FILM_SE.fps)} fps={FILM_SE.fps} width={FILM_SE.w} height={FILM_SE.h} />
     <Composition id="SE-Brouillon2" component={FilmStudioElzakBrouillon2} durationInFrames={Math.round(FILM_SE.duree * FILM_SE.fps)} fps={FILM_SE.fps} width={FILM_SE.w} height={FILM_SE.h} />
     <Composition id="SE-Film2" component={FilmStudioElzak2} durationInFrames={Math.round(FILM_SE.duree * FILM_SE.fps)} fps={FILM_SE.fps} width={FILM_SE.w} height={FILM_SE.h} />
+    <Composition id="CE-Film" component={FilmConnectElzak} durationInFrames={666} fps={FILM_CE.fps} width={FILM_CE.w} height={FILM_CE.h} />
+    <Composition id="CE-Brouillon" component={FilmConnectElzakBrouillon} durationInFrames={666} fps={FILM_CE.fps} width={FILM_CE.w} height={FILM_CE.h} />
     <Composition id="PG-Film" component={FilmPubGestes} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="PG-Muet" component={FilmPubGestesMuet} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="TM-Mots" component={TestMots} durationInFrames={Math.round(TEST_MOTS.duree * TEST_MOTS.fps)} fps={TEST_MOTS.fps} width={TEST_MOTS.w} height={TEST_MOTS.h} />
