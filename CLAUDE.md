@@ -556,3 +556,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   phrase tapée calée sur le curseur relevé image par image, 6 tours de planches réf. | ELZAK (`compare.sh`). `Film.tsx` (comps CE-Film /
   CE-Brouillon), `analyse.md`. Livré `renders/connect-elzak/` : V1 sans son (Instagram : « Utiliser l'audio »), V1 AVEC le son de la réf.
   (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **20.12.2026 (52)** — connect-elzak V2 : Zachary veut de VRAIES applications à la place des icônes génériques (« des vrais trucs tech »).
+  Exception à la règle « aucun logo tiers », décidée par lui pour ce projet. Logos officiels Google Sheets, WhatsApp, Gmail, Google Agenda,
+  Notion (tracés Simple Icons 16.41.0, CC0 ; Excel indisponible, Microsoft l'a fait retirer) → `projects/connect-elzak/logos.ts`. `Film2.tsx`
+  (comps CE-Film2 / CE-Brouillon2) = V1 + tuiles aux couleurs des vraies applis, liste « Google Sheets · WhatsApp · Gmail · Google Agenda ·
+  Notion », Gmail dans la pilule. Livré `renders/connect-elzak/ELZAK-connect-V2-sans-son.mp4` + V2-musique (HORS git, `son/final_musique2.sh`)
+  + COMPARAISON-V2 + couverture V2. EN ATTENTE du retour.
+
