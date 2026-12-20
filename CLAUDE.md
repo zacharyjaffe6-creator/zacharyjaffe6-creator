@@ -547,3 +547,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (comps SE-Film / SE-Brouillon, 1080x1920, 60 i/s, 910 images) : « le ELZAK STUDIO. », robot + @zachary.cmj, carte « Commente DEVIS ». Livré
   `renders/studio-elzak/` : V1 sans son (à publier avec « Utiliser l'audio »), V1 AVEC la musique de la réf. (HORS git, à sa demande,
   `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **20.12.2026 (50)** — studio-elzak V2 (`Film2.tsx`, comps SE-Film2 / SE-Brouillon2) : filigrane robot + @zachary.cmj retiré pendant la vidéo
+  (demande de Zachary) ; robot + pseudo gardés seulement sous « le ELZAK STUDIO. ». Livré `renders/studio-elzak/ELZAK-studio-V2-sans-son.mp4`
+  + V2-musique (HORS git, `son/final_musique2.sh`) + couverture. EN ATTENTE du retour.
