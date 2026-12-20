@@ -541,3 +541,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   dans `work/bk/ana/c48.wav` (corrélation 0,96). Version AVEC musique faite à sa demande explicite, HORS git :
   `renders/arpit-elzak/ELZAK-arpit-V2b-musique-Body.mp4` (script `son/final_musique_body.py`, départ 0,905 s, bruitages doux −8 dB, faststart).
   Prévenu : un MP4 avec musique sous droits peut être rendu muet / limité par Instagram ; option sûre = V2b-mobile + Body ajouté dans l'app.
+- **20.12.2026 (49)** — Nouveau projet « studio-elzak » : reconstruction mesurée de l'intro logo « the creators studio » (réf. 16:9, 30 i/s,
+  15,17 s ; son = « Original audio – thecreatorstudioo », même piste que la capture, corr. 0,991). Projecteur, faisceau, panneaux et défilements
+  mesurés image par image (`projects/studio-elzak/mesures/`, `courbes.ts`), carte des temps et remplacements dans `analyse.md`. `Film.tsx`
+  (comps SE-Film / SE-Brouillon, 1080x1920, 60 i/s, 910 images) : « le ELZAK STUDIO. », robot + @zachary.cmj, carte « Commente DEVIS ». Livré
+  `renders/studio-elzak/` : V1 sans son (à publier avec « Utiliser l'audio »), V1 AVEC la musique de la réf. (HORS git, à sa demande,
+  `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
