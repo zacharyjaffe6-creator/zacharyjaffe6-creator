@@ -618,3 +618,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (`voix/B2_Koraly_{1,2,3}.mp3`, texte `texte_B2.txt` : une seule indication [enthusiastic] au début, « ! » seulement sur l'accroche et la fin ;
   prises 1–2 stability 0.5 = 12,4 s, prise 3 stability 0.0 = 13,6 s). Transcription : prise 2 douteuse (« l'or » entendu « l'art »), prise 3 la
   plus nette. EN ATTENTE du choix de prise.
+- **21.12.2026 (61)** — rideflow-elzak : Koraly jugée pas assez « pub premium ». Test mixage studio gratuit (`voix/B2_Koraly_3_studio.wav`) aussi
+  insuffisant. Essai « pub haut de gamme » (`voix/premium/`) : voix posées sur **eleven_multilingual_v2** (stability 0.55, sim 0.85, style 0.15,
+  speaker boost), texte sans « ! », + mixage studio (`*_studio.wav`) : Paul K Ad & Trailer 17,0 s, Aurore 18,0 s, Victoria Warm and calm 14,9 s ;
+  texte complet vérifié. Création de voix sur mesure (Voice Design) IMPOSSIBLE : la clé API n'a pas la permission voice_generation (à activer
+  par Zachary dans ElevenLabs, ou faire dans l'app). Option la plus premium proposée : vrai comédien voix off français. EN ATTENTE du verdict.
+
