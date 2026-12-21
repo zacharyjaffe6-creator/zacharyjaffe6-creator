@@ -261,3 +261,5 @@ Démo privée — droits à confirmer avec SN.
 - Retour à la photo Poly Haven « Rosendal Plains 2 » (CC0) pour le fond : de vrais cumulus bien dessinés. « Pink Sunrise » n’est plus utilisée. Étalonnage doux dans `src/sn/soir.glsl.js` (nuages blancs, ciel du bleu lavande au rose).
 
 - 20.12.2026 : images du ciel renommées (`ciel3*.webp`, `b-*.webp`, `fond-m.webp`) pour que les navigateurs ne resservent plus les anciennes versions gardées en mémoire.
+
+- 21.12.2026 : le ruban des Brands affiche douze photos déjà listées de `public/img/store/` (lookbooks `lb-*`, shootings `br-*`, events `ev-*`, `clarks-supraw`, `sofa`). Personnes reconnaissables : droits à confirmer avec SN.
