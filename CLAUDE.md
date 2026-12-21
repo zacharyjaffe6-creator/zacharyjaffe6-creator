@@ -599,3 +599,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   des logiciels, / des assistants IA. » → « qui simplifient ton quotidien. » → « Tes outils travaillent ensemble. » → « Les tâches répétitives
   s'enchaînent seules. » → « Commente DEVIS · Devis gratuit et sans engagement ». Mêmes temps (son de la réf. toujours calé). Livré
   `renders/suis-elzak/` : V2 sans son, V2-musique (HORS git, `son/final_musique2.sh`), COMPARAISON-V2, couverture-V2. EN ATTENTE du retour.
+- **21.12.2026 (58)** — Stratégie : Zachary veut viser tout le monde francophone (pas seulement le Valais), en français uniquement, en visio
+  (pas d'anglais en visio ; l'anglais par messages reste possible). Signature des vidéos à revoir (A « Studio suisse · partout en visio » /
+  B « Basé à Sion · on travaille à distance » : choix en attente). Recherche d'une voix française premium : 12 extraits officiels gratuits
+  de la bibliothèque ElevenLabs (les plus utilisés, pub / réseaux sociaux, tous vérifiés en français) dans `renders/voix-fr/` (hors git) :
+  H1 Paul K Ad & Trailer (ecxPjiGTvAfpGEams6ec), H2 Hugo (DbbNuBL7lf62XwY7arQb), H3 Léo (AfbuxQ9DVtS4azaxN1W7), H4 Anthony
+  (1EmYoP3UnnnwhlJKovEy), H5 Anatole (Jrq4GqCKqYpigdQsZRkP), H6 Nicolas Narrator (aQROLel5sQbj1vuIVi6B), F1 Audrey (McVZB9hVxVSk3Equu8EH),
+  F2 Manon (m5U7XCsc8v988k2RJAqN), F3 Victoria (O31r762Gb3WFygrEOGh0), F4 Adina (FvmvwvObRqIHojkEGh5N), F5 Koraly Promo
+  (rbFGGoDXFHtVghjHuS3E), F6 Sarah (t8BrjWUT5Z23DLLBzbuY). Aucune génération payante. EN ATTENTE : ses 2–3 préférées.
