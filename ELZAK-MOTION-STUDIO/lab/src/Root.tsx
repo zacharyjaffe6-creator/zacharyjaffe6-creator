@@ -23,6 +23,7 @@ import {FilmStudioElzak2, FilmStudioElzakBrouillon2} from '../../projects/studio
 import {FilmConnectElzak, FilmConnectElzakBrouillon, FILM_CE} from '../../projects/connect-elzak/Film';
 import {FilmConnectElzak2, FilmConnectElzakBrouillon2, FILM_CE2} from '../../projects/connect-elzak/Film2';
 import {FilmConnectElzak3, FilmConnectElzakBrouillon3, FILM_CE3} from '../../projects/connect-elzak/Film3';
+import {FilmOrdiElzak, FilmOrdiElzakBrouillon, FILM_OE} from '../../projects/ordi-elzak/Film';
 import {FilmArpitElzak2, FilmArpitElzakMuet2} from '../../projects/arpit-elzak/Film2';
 import {FilmPubGestes, FilmPubGestesMuet, FILM as FILM_PG} from '../../projects/pub-gestes/Film';
 
@@ -58,6 +59,8 @@ export const Root: React.FC = () => (
     <Composition id="CE-Brouillon2" component={FilmConnectElzakBrouillon2} durationInFrames={666} fps={FILM_CE2.fps} width={FILM_CE2.w} height={FILM_CE2.h} />
     <Composition id="CE-Film3" component={FilmConnectElzak3} durationInFrames={666} fps={FILM_CE3.fps} width={FILM_CE3.w} height={FILM_CE3.h} />
     <Composition id="CE-Brouillon3" component={FilmConnectElzakBrouillon3} durationInFrames={666} fps={FILM_CE3.fps} width={FILM_CE3.w} height={FILM_CE3.h} />
+    <Composition id="OE-Film" component={FilmOrdiElzak} durationInFrames={FILM_OE.duree} fps={FILM_OE.fps} width={FILM_OE.w} height={FILM_OE.h} />
+    <Composition id="OE-Brouillon" component={FilmOrdiElzakBrouillon} durationInFrames={FILM_OE.duree} fps={FILM_OE.fps} width={FILM_OE.w} height={FILM_OE.h} />
     <Composition id="PG-Film" component={FilmPubGestes} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="PG-Muet" component={FilmPubGestesMuet} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="TM-Mots" component={TestMots} durationInFrames={Math.round(TEST_MOTS.duree * TEST_MOTS.fps)} fps={TEST_MOTS.fps} width={TEST_MOTS.w} height={TEST_MOTS.h} />

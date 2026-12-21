@@ -570,3 +570,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   `Film3.tsx` (comps CE-Film3 / CE-Brouillon3). Livré `renders/connect-elzak/ELZAK-connect-V3-sans-son.mp4` + V3-musique (HORS git,
   `son/final_musique3.sh`) + COMPARAISON-V3 + couverture V3. EN ATTENTE du retour.
 
+- **21.12.2026 (54)** — Nouveau projet « ordi-elzak » : reconstruction mesurée de l'animation qui tourne sur l'écran d'ordinateur filmé
+  dans la réf. (promo 3D d'un site, 720x1280, 30 i/s, 14,4 s), refaite PLEIN ÉCRAN 9:16 1080x1920, 30 i/s, 432 images. Mesures
+  (`projects/ordi-elzak/mesures/`) : coins de l'écran → redressement image par image, homographies SIFT, caméra rigide ajustée (erreur
+  médiane 2,7 px) → `camera.ts` ; positions, tailles et instants d'apparition de chaque bloc mesurés. Page ELZAK (textes d'elzak.ch,
+  Super Agent / réalisations marquées exemple / démo, aucun prix), carte de fin robot + @zachary.cmj + « Commente DEVIS ». `Film.tsx`
+  (comps OE-Film / OE-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/ordi-elzak/` : V1 sans son (Instagram : « Utiliser l'audio »),
+  V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.

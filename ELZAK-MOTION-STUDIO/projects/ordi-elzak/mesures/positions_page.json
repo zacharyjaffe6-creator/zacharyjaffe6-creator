@@ -1,0 +1,86 @@
+{
+ "hero_titre": [
+  -150,
+  132
+ ],
+ "hero_haut_dalle": [
+  -150,
+  -214
+ ],
+ "hero_bas_dalle": [
+  -150,
+  377
+ ],
+ "focus_titre": [
+  -269,
+  676
+ ],
+ "focus_cartes": [
+  -152,
+  825
+ ],
+ "focus_carte_droite": [
+  -50,
+  831
+ ],
+ "cat_titre": [
+  -151,
+  1184
+ ],
+ "cat_pilule": [
+  -150,
+  1275
+ ],
+ "feat_titre": [
+  -301,
+  1470
+ ],
+ "feat_cartes": [
+  -32,
+  1766
+ ],
+ "why_titre": [
+  -143,
+  2001
+ ],
+ "why_citation": [
+  -143,
+  2084
+ ],
+ "tools_titre": [
+  -121,
+  2802
+ ],
+ "faq_titre": [
+  -448,
+  3748
+ ],
+ "faq_questions": [
+  -191,
+  3762
+ ],
+ "prix_titre": [
+  -133,
+  4748
+ ],
+ "prix_carte": [
+  -142,
+  5383
+ ],
+ "prix_0": [
+  -756,
+  4873
+ ],
+ "prix_100": [
+  290,
+  4726
+ ],
+ "pret_titre": [
+  -159,
+  6775
+ ],
+ "plume": [
+  -160,
+  7590
+ ]
+}
