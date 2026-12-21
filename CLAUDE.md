@@ -577,3 +577,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   Super Agent / réalisations marquées exemple / démo, aucun prix), carte de fin robot + @zachary.cmj + « Commente DEVIS ». `Film.tsx`
   (comps OE-Film / OE-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/ordi-elzak/` : V1 sans son (Instagram : « Utiliser l'audio »),
   V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **21.12.2026 (55)** — Nouveau projet « widgets-elzak » : reconstruction mesurée d'une vidéo de lancement de widgets (réf. carrée 960x960, vraie
+  capture 60 i/s, 643 images = 10,72 s, musique ≈ 120 BPM), refaite en 9:16 1080x1920, **60 i/s, 643 images**. Mesures image par image
+  (`projects/widgets-elzak/mesures/` → `donnees.ts`) : nuage de 8 widgets (échelle + rotation ajustées, erreur < 1–6 px), logo, mot, pilule,
+  point + particules, 4 coins du widget principal (homographie), compteurs, taches de couleur, fondu, texte final. Contenu ELZAK : « Découvre »,
+  robot + « ELZAK », widgets « exemple » (vraie carte OSM de Sion), anneaux DEVIS/RELANCES/RDV, Super Agent, « Logiciels sur mesure. » +
+  « Commente DEVIS · elzak.ch », éclats → robot. `Film.tsx` (comps WE-Film / WE-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/widgets-elzak/` :
+  V1 sans son (Instagram : « Utiliser l'audio »), V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON
+  réf | ELZAK, couverture. EN ATTENTE du retour.
