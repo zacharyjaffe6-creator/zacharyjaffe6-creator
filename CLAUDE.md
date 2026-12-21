@@ -562,4 +562,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (comps CE-Film2 / CE-Brouillon2) = V1 + tuiles aux couleurs des vraies applis, liste « Google Sheets · WhatsApp · Gmail · Google Agenda ·
   Notion », Gmail dans la pilule. Livré `renders/connect-elzak/ELZAK-connect-V2-sans-son.mp4` + V2-musique (HORS git, `son/final_musique2.sh`)
   + COMPARAISON-V2 + couverture V2. EN ATTENTE du retour.
+- **21.12.2026 (53)** — connect-elzak V3 : « même style exactement, mais qu'on comprenne mieux ce que je fais ». Mêmes animations, seuls les
+  textes changent : bouton « Tout relier » ; titre « ELZAK relie tes applis. » (52 px) ; fenêtre « Ton logiciel · ELZAK (exemple) » =
+  3 lignes « quand ça arrive → ton logiciel s'en occupe » avec les vraies applis (Nouveau client → e-mail de bienvenue ; Devis sans réponse →
+  relance automatique ; Rendez-vous pris → rappel au client), bouton « Activer » → « Relances activées » ; champ « Action : Envoyer la relance
+  avec Gmail » ; « Connexion à Gmail… » ; planning « Relances envoyées toutes seules (exemple) » ; fin « Logiciels sur mesure · Sion, Valais ».
+  `Film3.tsx` (comps CE-Film3 / CE-Brouillon3). Livré `renders/connect-elzak/ELZAK-connect-V3-sans-son.mp4` + V3-musique (HORS git,
+  `son/final_musique3.sh`) + COMPARAISON-V3 + couverture V3. EN ATTENTE du retour.
 
