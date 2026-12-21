@@ -1,0 +1,562 @@
+[
+ {
+  "handle": "accessoires",
+  "title": "Accessoires",
+  "url": "https://snstore.ch/collections/accessoires",
+  "products_count": 40,
+  "image": null
+ },
+ {
+  "handle": "adidas",
+  "title": "Adidas",
+  "url": "https://snstore.ch/collections/adidas",
+  "products_count": 2,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/AdidasSuperstarSeanWotherspoonSuperearth-1.png?v=1764517095"
+ },
+ {
+  "handle": "adidas-yeezy-desert-boot",
+  "title": "Adidas Yeezy Desert Boot",
+  "url": "https://snstore.ch/collections/adidas-yeezy-desert-boot",
+  "products_count": 1,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/AdidasYeezyDesertBootOilRechts.jpg?v=1754914754"
+ },
+ {
+  "handle": "adidas-yeezy-qntm",
+  "title": "Adidas Yeezy QNTM",
+  "url": "https://snstore.ch/collections/adidas-yeezy-qntm",
+  "products_count": 1,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/AdidasYeezyQNTMFrozenBlueRechtsseite.jpg?v=1763917915"
+ },
+ {
+  "handle": "air-jordan",
+  "title": "Air Jordan",
+  "url": "https://snstore.ch/collections/air-jordan",
+  "products_count": 34,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Jordan4RetroXOff-WhiteSail_W_-1_7d95fa4d-0426-40c3-95dd-963542ccae20.png?v=1764517290"
+ },
+ {
+  "handle": "alle-produkte",
+  "title": "Alle Produkte",
+  "url": "https://snstore.ch/collections/alle-produkte",
+  "products_count": 1434,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Men_s_Masked_Check_Anorak_Beige_Black.png?v=1763494776"
+ },
+ {
+  "handle": "asics",
+  "title": "ASICS SportStyle",
+  "url": "https://snstore.ch/collections/asics",
+  "products_count": 13,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Gel_quantum_1.png?v=1764517144"
+ },
+ {
+  "handle": "bape",
+  "title": "BAPE",
+  "url": "https://snstore.ch/collections/bape",
+  "products_count": 50,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/BAPEABCCamoSharkFullZipHoodie_LightBlue.png?v=1783536729"
+ },
+ {
+  "handle": "bekleidung",
+  "title": "Bekleidung",
+  "url": "https://snstore.ch/collections/bekleidung",
+  "products_count": 295,
+  "image": null
+ },
+ {
+  "handle": "billionaire-boys-club",
+  "title": "Billionaire Boys Club",
+  "url": "https://snstore.ch/collections/billionaire-boys-club",
+  "products_count": 35,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/BBCamoArchHoodie-Chipmunk.png?v=1783536708"
+ },
+ {
+  "handle": "footwear-boots",
+  "title": "Boots",
+  "url": "https://snstore.ch/collections/footwear-boots",
+  "products_count": 16,
+  "image": null
+ },
+ {
+  "handle": "bekleidung-bottoms",
+  "title": "Bottoms",
+  "url": "https://snstore.ch/collections/bekleidung-bottoms",
+  "products_count": 74,
+  "image": null
+ },
+ {
+  "handle": "accessoires-caps-beanies",
+  "title": "Caps & Beanies",
+  "url": "https://snstore.ch/collections/accessoires-caps-beanies",
+  "products_count": 24,
+  "image": null
+ },
+ {
+  "handle": "chair-crew-sneaker",
+  "title": "Chair Crew Sneaker",
+  "url": "https://snstore.ch/collections/chair-crew-sneaker",
+  "products_count": 1,
+  "image": null
+ },
+ {
+  "handle": "clarks",
+  "title": "Clarks",
+  "url": "https://snstore.ch/collections/clarks",
+  "products_count": 66,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Clarks.png?v=1775683813"
+ },
+ {
+  "handle": "essentials",
+  "title": "Essentials",
+  "url": "https://snstore.ch/collections/essentials",
+  "products_count": 10,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/FearofGodEssentialsFleeceHoodie_DesertSand_2.png?v=1763939408"
+ },
+ {
+  "handle": "fear-of-god",
+  "title": "Fear of God",
+  "url": "https://snstore.ch/collections/fear-of-god",
+  "products_count": 10,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Essentials_Hoodie_Black.png?v=1766774901"
+ },
+ {
+  "handle": "footwear",
+  "title": "Footwear",
+  "url": "https://snstore.ch/collections/footwear",
+  "products_count": 272,
+  "image": null
+ },
+ {
+  "handle": "fox-racing",
+  "title": "Fox Racing",
+  "url": "https://snstore.ch/collections/fox-racing",
+  "products_count": 462,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/fox_logo.png?v=1773702092"
+ },
+ {
+  "handle": "gs",
+  "title": "GS",
+  "url": "https://snstore.ch/collections/gs",
+  "products_count": 57,
+  "image": null
+ },
+ {
+  "handle": "gs-kinder-kollektion",
+  "title": "GS 2",
+  "url": "https://snstore.ch/collections/gs-kinder-kollektion",
+  "products_count": 12,
+  "image": null
+ },
+ {
+  "handle": "accessoires-handschuhe",
+  "title": "Handschuhe",
+  "url": "https://snstore.ch/collections/accessoires-handschuhe",
+  "products_count": 4,
+  "image": null
+ },
+ {
+  "handle": "havaianas",
+  "title": "Havaianas",
+  "url": "https://snstore.ch/collections/havaianas",
+  "products_count": 2,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Havaianas.png?v=1783757479"
+ },
+ {
+  "handle": "hellstar",
+  "title": "Hellstar",
+  "url": "https://snstore.ch/collections/hellstar",
+  "products_count": 1,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/HellstarRhinestoneSnapbackHat_1.png?v=1764517253"
+ },
+ {
+  "handle": "accessoires-home",
+  "title": "Home",
+  "url": "https://snstore.ch/collections/accessoires-home",
+  "products_count": 6,
+  "image": null
+ },
+ {
+  "handle": "icecream",
+  "title": "Icecream",
+  "url": "https://snstore.ch/collections/icecream",
+  "products_count": 47,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/BillionaireBoysClubTheLegendLSKnit.png?v=1783757454"
+ },
+ {
+  "handle": "footwear-loafers-derbies",
+  "title": "Loafers & Derbies",
+  "url": "https://snstore.ch/collections/footwear-loafers-derbies",
+  "products_count": 35,
+  "image": null
+ },
+ {
+  "handle": "maison-mihara-yasuhiro",
+  "title": "Maison Mihara Yasuhiro",
+  "url": "https://snstore.ch/collections/maison-mihara-yasuhiro",
+  "products_count": 3,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Mihara_Logo_1x1_c27d942f-88cd-4619-a8d9-cc618752d169.png?v=1764517317"
+ },
+ {
+  "handle": "mens",
+  "title": "Mens",
+  "url": "https://snstore.ch/collections/mens",
+  "products_count": 491,
+  "image": null
+ },
+ {
+  "handle": "mens-accessoires",
+  "title": "Mens Accessoires",
+  "url": "https://snstore.ch/collections/mens-accessoires",
+  "products_count": 39,
+  "image": null
+ },
+ {
+  "handle": "mens-bekleidung",
+  "title": "Mens Bekleidung",
+  "url": "https://snstore.ch/collections/mens-bekleidung",
+  "products_count": 276,
+  "image": null
+ },
+ {
+  "handle": "mens-boots",
+  "title": "Mens Boots",
+  "url": "https://snstore.ch/collections/mens-boots",
+  "products_count": 10,
+  "image": null
+ },
+ {
+  "handle": "mens-bottoms",
+  "title": "Mens Bottoms",
+  "url": "https://snstore.ch/collections/mens-bottoms",
+  "products_count": 71,
+  "image": null
+ },
+ {
+  "handle": "mens-caps-beanies",
+  "title": "Mens Caps & Beanies",
+  "url": "https://snstore.ch/collections/mens-caps-beanies",
+  "products_count": 24,
+  "image": null
+ },
+ {
+  "handle": "mens-footwear",
+  "title": "Mens Footwear",
+  "url": "https://snstore.ch/collections/mens-footwear",
+  "products_count": 163,
+  "image": null
+ },
+ {
+  "handle": "mens-handschuhe",
+  "title": "Mens Handschuhe",
+  "url": "https://snstore.ch/collections/mens-handschuhe",
+  "products_count": 4,
+  "image": null
+ },
+ {
+  "handle": "mens-home",
+  "title": "Mens Home",
+  "url": "https://snstore.ch/collections/mens-home",
+  "products_count": 6,
+  "image": null
+ },
+ {
+  "handle": "mens-loafers-derbies",
+  "title": "Mens Loafers & Derbies",
+  "url": "https://snstore.ch/collections/mens-loafers-derbies",
+  "products_count": 20,
+  "image": null
+ },
+ {
+  "handle": "mens-outerwear",
+  "title": "Mens Outerwear",
+  "url": "https://snstore.ch/collections/mens-outerwear",
+  "products_count": 18,
+  "image": null
+ },
+ {
+  "handle": "mens-sandals-slides",
+  "title": "Mens Sandals & Slides",
+  "url": "https://snstore.ch/collections/mens-sandals-slides",
+  "products_count": 4,
+  "image": null
+ },
+ {
+  "handle": "mens-sneakers",
+  "title": "Mens Sneakers",
+  "url": "https://snstore.ch/collections/mens-sneakers",
+  "products_count": 129,
+  "image": null
+ },
+ {
+  "handle": "mens-socken",
+  "title": "Mens Socken",
+  "url": "https://snstore.ch/collections/mens-socken",
+  "products_count": 2,
+  "image": null
+ },
+ {
+  "handle": "mens-taschen",
+  "title": "Mens Taschen",
+  "url": "https://snstore.ch/collections/mens-taschen",
+  "products_count": 3,
+  "image": null
+ },
+ {
+  "handle": "mens-tops",
+  "title": "Mens Tops",
+  "url": "https://snstore.ch/collections/mens-tops",
+  "products_count": 187,
+  "image": null
+ },
+ {
+  "handle": "mizuno-sneaker-wave-prophecy-sportstyle",
+  "title": "Mizuno",
+  "url": "https://snstore.ch/collections/mizuno-sneaker-wave-prophecy-sportstyle",
+  "products_count": 8,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Frame_87.png?v=1786635670"
+ },
+ {
+  "handle": "neu",
+  "title": "Neuheiten",
+  "url": "https://snstore.ch/collections/neu",
+  "products_count": 148,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/AirJordan4RetroOGWhiteCement.png?v=1756904214"
+ },
+ {
+  "handle": "newbalance",
+  "title": "New Balance",
+  "url": "https://snstore.ch/collections/newbalance",
+  "products_count": 508,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/New_Balance_Logo_1x1_6d396bec-018c-4109-a2d0-b5b65a6716ed.png?v=1764517353"
+ },
+ {
+  "handle": "new-balance-1906",
+  "title": "New Balance 1906",
+  "url": "https://snstore.ch/collections/new-balance-1906",
+  "products_count": 23,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/New_Balance_-_U1906RCT_-_dark_silver_metallic_Main_1920x1920_27d0e00e-c43a-4320-b303-9a24fe9c8c79.jpg?v=1754914898"
+ },
+ {
+  "handle": "new-balance-kids",
+  "title": "New Balance Kids",
+  "url": "https://snstore.ch/collections/new-balance-kids",
+  "products_count": 45,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/NewBalance-P5304GR-530BungeeLace-pinksatinshadowredPair.jpg?v=1772921185"
+ },
+ {
+  "handle": "nike",
+  "title": "Nike",
+  "url": "https://snstore.ch/collections/nike",
+  "products_count": 26,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Nike_Logo_1x1_9a41253d-444e-444c-8f74-23eedd80f79f.png?v=1764517380"
+ },
+ {
+  "handle": "nocta",
+  "title": "Nocta",
+  "url": "https://snstore.ch/collections/nocta",
+  "products_count": 3,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Nocta_Logo_1x1_e1f0be4d-885c-4a5f-a682-fbc181bace81.png?v=1764517408"
+ },
+ {
+  "handle": "bekleidung-outerwear",
+  "title": "Outerwear",
+  "url": "https://snstore.ch/collections/bekleidung-outerwear",
+  "products_count": 21,
+  "image": null
+ },
+ {
+  "handle": "sale-1",
+  "title": "Sale",
+  "url": "https://snstore.ch/collections/sale-1",
+  "products_count": 24,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/CasablancaMonogramCrewKnitPullover.png?v=1763763384"
+ },
+ {
+  "handle": "footwear-sandals-slides",
+  "title": "Sandals & Slides",
+  "url": "https://snstore.ch/collections/footwear-sandals-slides",
+  "products_count": 8,
+  "image": null
+ },
+ {
+  "handle": "saucony",
+  "title": "Saucony",
+  "url": "https://snstore.ch/collections/saucony",
+  "products_count": 12,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/SauconyGuide7_1.png?v=1770749790"
+ },
+ {
+  "handle": "footwear-sneakers",
+  "title": "Sneakers",
+  "url": "https://snstore.ch/collections/footwear-sneakers",
+  "products_count": 213,
+  "image": null
+ },
+ {
+  "handle": "accessoires-socken",
+  "title": "Socken",
+  "url": "https://snstore.ch/collections/accessoires-socken",
+  "products_count": 3,
+  "image": null
+ },
+ {
+  "handle": "sp5der",
+  "title": "Sp5der",
+  "url": "https://snstore.ch/collections/sp5der",
+  "products_count": 22,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Sp5der_Hoodie.png?v=1770749671"
+ },
+ {
+  "handle": "supreme",
+  "title": "Supreme",
+  "url": "https://snstore.ch/collections/supreme",
+  "products_count": 7,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/ATV6PANEL.png?v=1764517461"
+ },
+ {
+  "handle": "accessoires-taschen",
+  "title": "Taschen",
+  "url": "https://snstore.ch/collections/accessoires-taschen",
+  "products_count": 3,
+  "image": null
+ },
+ {
+  "handle": "thug-club",
+  "title": "Thug Club",
+  "url": "https://snstore.ch/collections/thug-club",
+  "products_count": 17,
+  "image": null
+ },
+ {
+  "handle": "bekleidung-tops",
+  "title": "Tops",
+  "url": "https://snstore.ch/collections/bekleidung-tops",
+  "products_count": 200,
+  "image": null
+ },
+ {
+  "handle": "vandy-the-pink",
+  "title": "Vandy The Pink",
+  "url": "https://snstore.ch/collections/vandy-the-pink",
+  "products_count": 18,
+  "image": null
+ },
+ {
+  "handle": "womens",
+  "title": "Womens",
+  "url": "https://snstore.ch/collections/womens",
+  "products_count": 457,
+  "image": null
+ },
+ {
+  "handle": "womens-accessoires",
+  "title": "Womens Accessoires",
+  "url": "https://snstore.ch/collections/womens-accessoires",
+  "products_count": 36,
+  "image": null
+ },
+ {
+  "handle": "womens-bekleidung",
+  "title": "Womens Bekleidung",
+  "url": "https://snstore.ch/collections/womens-bekleidung",
+  "products_count": 251,
+  "image": null
+ },
+ {
+  "handle": "womens-boots",
+  "title": "Womens Boots",
+  "url": "https://snstore.ch/collections/womens-boots",
+  "products_count": 5,
+  "image": null
+ },
+ {
+  "handle": "womens-bottoms",
+  "title": "Womens Bottoms",
+  "url": "https://snstore.ch/collections/womens-bottoms",
+  "products_count": 67,
+  "image": null
+ },
+ {
+  "handle": "womens-caps-beanies",
+  "title": "Womens Caps & Beanies",
+  "url": "https://snstore.ch/collections/womens-caps-beanies",
+  "products_count": 21,
+  "image": null
+ },
+ {
+  "handle": "womens-footwear",
+  "title": "Womens Footwear",
+  "url": "https://snstore.ch/collections/womens-footwear",
+  "products_count": 148,
+  "image": null
+ },
+ {
+  "handle": "womens-handschuhe",
+  "title": "Womens Handschuhe",
+  "url": "https://snstore.ch/collections/womens-handschuhe",
+  "products_count": 4,
+  "image": null
+ },
+ {
+  "handle": "womens-home",
+  "title": "Womens Home",
+  "url": "https://snstore.ch/collections/womens-home",
+  "products_count": 6,
+  "image": null
+ },
+ {
+  "handle": "womens-loafers-derbies",
+  "title": "Womens Loafers & Derbies",
+  "url": "https://snstore.ch/collections/womens-loafers-derbies",
+  "products_count": 18,
+  "image": null
+ },
+ {
+  "handle": "womens-outerwear",
+  "title": "Womens Outerwear",
+  "url": "https://snstore.ch/collections/womens-outerwear",
+  "products_count": 19,
+  "image": null
+ },
+ {
+  "handle": "womens-sandals-slides",
+  "title": "Womens Sandals & Slides",
+  "url": "https://snstore.ch/collections/womens-sandals-slides",
+  "products_count": 6,
+  "image": null
+ },
+ {
+  "handle": "womens-sneakers",
+  "title": "Womens Sneakers",
+  "url": "https://snstore.ch/collections/womens-sneakers",
+  "products_count": 119,
+  "image": null
+ },
+ {
+  "handle": "womens-socken",
+  "title": "Womens Socken",
+  "url": "https://snstore.ch/collections/womens-socken",
+  "products_count": 2,
+  "image": null
+ },
+ {
+  "handle": "womens-taschen",
+  "title": "Womens Taschen",
+  "url": "https://snstore.ch/collections/womens-taschen",
+  "products_count": 3,
+  "image": null
+ },
+ {
+  "handle": "womens-tops",
+  "title": "Womens Tops",
+  "url": "https://snstore.ch/collections/womens-tops",
+  "products_count": 165,
+  "image": null
+ },
+ {
+  "handle": "yeezy",
+  "title": "Yeezy",
+  "url": "https://snstore.ch/collections/yeezy",
+  "products_count": 4,
+  "image": "https://cdn.shopify.com/s/files/1/0619/6278/0893/collections/Yeezy_Logo_1x1_4a297501-835d-40d5-9bca-7641b344a0ed.png?v=1764517516"
+ }
+]
