@@ -345,10 +345,27 @@ html.bas .pdp__back{opacity:0!important;pointer-events:none!important}
 html.des:is(.pdp-on,.bt-on,.inf-on) .header::before{content:"";position:absolute;z-index:-1;inset:0 0 -34px;background:linear-gradient(180deg,rgba(58,96,196,.92) 45%,rgba(58,96,196,0));pointer-events:none}
 #info .pdp__back.inf__x{background:#6a4a9e!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;min-height:36px!important;height:36px!important;padding:0 16px!important;font-size:13px!important}
 }
-@media (min-width:760px) and (max-width:1000px){.bt__acts{top:auto!important;bottom:22px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:max-content}}
+@media (min-width:760px) and (max-width:1320px){.bt__acts{top:auto!important;bottom:22px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:max-content}}
 @media (min-width:1001px) and (max-width:1320px){
 #info .pdp__back.inf__x{top:94px!important;left:var(--pad,28px)!important;right:auto!important;bottom:auto!important;background:#6a4a9e!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;min-height:30px!important;height:30px!important;padding:0 14px!important;font-size:12.5px!important}
 html.bas #info .pdp__back{opacity:0!important;pointer-events:none!important}
 }
 @media (min-width:1321px){#info .inf__in::after{content:"";display:block;height:84px}}
 @media (max-width:400px){.pan__h{gap:6px!important}.pan__h .bt__reset,.pan__h .pan__x{--cote:11px;padding-inline:11px!important;font-size:12px!important;white-space:nowrap}}
+/* téléphone : Finder lisible et sans vide, automate dégagé de son texte */
+@media (max-width:760px){
+.ac{min-height:0!important;padding-bottom:44px!important}
+.ac__r{min-height:0!important}
+.ac__j{min-height:392px!important}
+.ac__t,.ac__o{position:relative;isolation:isolate}
+.ac__t::before,.ac__o::before{content:"";position:absolute;z-index:-1;inset:-22px -20px;background:rgba(52,88,190,.6);filter:blur(22px);pointer-events:none}
+.ar{min-height:850px!important}
+}
+@media (max-width:760px){.df__t,.df__t a,.df__t .mo{font-size:clamp(38px,12.3vw,50px)!important;line-height:.98!important}}
+@media (max-width:760px){.pied .footer__hours::before{background:radial-gradient(closest-side,rgba(40,66,150,.5),rgba(40,66,150,.26) 60%,transparent)!important}.pied .footer__mail::before{display:none!important}}
+@media (max-width:820px){#info .inf__in{padding-top:max(15vh,120px)!important}}
+@media (min-width:821px) and (max-width:1320px){#info .inf__in{padding-top:max(15vh,140px)!important}}
+@media (max-width:1320px){.bt__acts::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-34px;bottom:-40px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:linear-gradient(0deg,rgba(150,160,235,.55),rgba(150,160,235,0));-webkit-mask:linear-gradient(0deg,#000 60%,transparent);mask:linear-gradient(0deg,#000 60%,transparent);pointer-events:none}}
+@media (max-width:1000px){html:not(.inf-on):not(.pdp-on):not(.bt-on) .header.is-small::before{content:"";position:absolute;z-index:-1;inset:0 0 -28px;background:linear-gradient(180deg,rgba(64,102,210,.9) 42%,rgba(64,102,210,0));pointer-events:none}}
+@media (max-width:760px){.ar__k{bottom:4px!important;padding-top:0!important}}
+.so2__c,.so2__c canvas{pointer-events:none!important}
