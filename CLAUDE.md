@@ -593,3 +593,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   « Commente › / DEVIS › / stp › » et le médaillon final + « ELZAK » / « @zachary.cmj » (validé), « Logiciels sur mesure pour toi. », tuiles
   « exemple » sans prix. `Film.tsx` (comps SU-Film / SU-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/suis-elzak/` : V1 sans son,
   V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **21.12.2026 (57)** — suis-elzak V2 : « plus d'animation avec du texte pour expliquer ce que je veux ». `Film2.tsx` (comps SU-Film2 /
+  SU-Brouillon2) = V1 intacte + textes animés (mots qui montent d'un masque, accent violet, sortie floue) dans les zones libres du 9:16,
+  phrases d'elzak.ch tutoyées : « Ton travail avance. Même quand les tâches s'accumulent. » → « Je crée pour ton entreprise des sites web, /
+  des logiciels, / des assistants IA. » → « qui simplifient ton quotidien. » → « Tes outils travaillent ensemble. » → « Les tâches répétitives
+  s'enchaînent seules. » → « Commente DEVIS · Devis gratuit et sans engagement ». Mêmes temps (son de la réf. toujours calé). Livré
+  `renders/suis-elzak/` : V2 sans son, V2-musique (HORS git, `son/final_musique2.sh`), COMPARAISON-V2, couverture-V2. EN ATTENTE du retour.

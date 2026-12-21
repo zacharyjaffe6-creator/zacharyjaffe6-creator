@@ -26,6 +26,7 @@ import {FilmConnectElzak3, FilmConnectElzakBrouillon3, FILM_CE3} from '../../pro
 import {FilmOrdiElzak, FilmOrdiElzakBrouillon, FILM_OE} from '../../projects/ordi-elzak/Film';
 import {FilmWidgetsElzak, FilmWidgetsElzakBrouillon, FILM_WE} from '../../projects/widgets-elzak/Film';
 import {FilmSuisElzak, FilmSuisElzakBrouillon, FILM_SU} from '../../projects/suis-elzak/Film';
+import {FilmSuisElzak2, FilmSuisElzak2Brouillon, FILM_SU2} from '../../projects/suis-elzak/Film2';
 import {FilmArpitElzak2, FilmArpitElzakMuet2} from '../../projects/arpit-elzak/Film2';
 import {FilmPubGestes, FilmPubGestesMuet, FILM as FILM_PG} from '../../projects/pub-gestes/Film';
 
@@ -67,6 +68,8 @@ export const Root: React.FC = () => (
     <Composition id="WE-Brouillon" component={FilmWidgetsElzakBrouillon} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
       <Composition id="SU-Film" component={FilmSuisElzak} durationInFrames={FILM_SU.duree} fps={FILM_SU.fps} width={FILM_SU.w} height={FILM_SU.h} />
       <Composition id="SU-Brouillon" component={FilmSuisElzakBrouillon} durationInFrames={FILM_SU.duree} fps={FILM_SU.fps} width={FILM_SU.w} height={FILM_SU.h} />
+      <Composition id="SU-Film2" component={FilmSuisElzak2} durationInFrames={FILM_SU2.duree} fps={FILM_SU2.fps} width={FILM_SU2.w} height={FILM_SU2.h} />
+      <Composition id="SU-Brouillon2" component={FilmSuisElzak2Brouillon} durationInFrames={FILM_SU2.duree} fps={FILM_SU2.fps} width={FILM_SU2.w} height={FILM_SU2.h} />
     <Composition id="PG-Film" component={FilmPubGestes} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="PG-Muet" component={FilmPubGestesMuet} durationInFrames={Math.round(FILM_PG.duree * FILM_PG.fps)} fps={FILM_PG.fps} width={FILM_PG.w} height={FILM_PG.h} />
     <Composition id="TM-Mots" component={TestMots} durationInFrames={Math.round(TEST_MOTS.duree * TEST_MOTS.fps)} fps={TEST_MOTS.fps} width={TEST_MOTS.w} height={TEST_MOTS.h} />
