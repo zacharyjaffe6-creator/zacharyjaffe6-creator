@@ -320,3 +320,6 @@ html:is(.inf-on,.bt-on,.pdp-on) :is(main,.pied){opacity:0!important;pointer-even
 .pdp .pdp__back{z-index:45}@media (max-width:1000px){.inf .inf__x{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:14px!important}.inf__in{padding-bottom:120px!important}}
 .ar__t .bx,.ar__k .bx,.ar__k button{pointer-events:auto!important;position:relative;z-index:3}.ar__s{pointer-events:auto!important;z-index:4!important}.ar.nah .ar__t .bx{pointer-events:none!important}.ar__t,.ar__k{z-index:3!important}
 @media (min-width:701px) and (max-width:1000px){.pdp .pdp__back{top:88px!important}}
+/* l'encre des boutons ne sort jamais du bouton ; sur les grands mots du panneau de filtres, pas d'encre du tout */
+.B{overflow:hidden}.pan .chip[data-k="famille"]{overflow:visible}.pan .chip[data-k="famille"]>:is(.b-e,.b-o){display:none!important}
+#btCount::after{content:""!important}

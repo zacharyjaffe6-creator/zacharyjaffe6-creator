@@ -63,7 +63,7 @@ export function initBoutique({ shop, IMG, money, esc, reduce, lenis, cart }) {
   const monte = new IntersectionObserver((es) => { let k = 0; es.forEach((e) => { if (!e.isIntersecting) return; monte.unobserve(e.target); setTimeout(() => e.target.classList.remove('avant'), reduce ? 0 : 90 * k++); }); }, { root, rootMargin: '0px 0px -8% 0px' }); new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && monte.observe(n)))).observe(grid, { childList: true });
   function draw() {
     res = all.filter(match).map((x) => x.it).sort(TRI[S.tri]); shown = 0; grid.innerHTML = ''; more(); if (trois) trois = null; montre();
-    q('#btCount').textContent = `${res.length} ${res.length === 1 ? 'Piece' : 'Pieces'}`; q('#btEmpty').hidden = res.length > 0;
+    q('#btCount').textContent = `${res.length} ${res.length === 1 ? 'Piece' : 'Pieces'}`; if (!trois) q('.bt__k').textContent = res.length === shop.all.length ? `${shop.all.length} Pieces, ${maisons.length} Brands` : `${res.length} von ${shop.all.length} Pieces`; q('#btEmpty').hidden = res.length > 0;
     const nf = S.famille.size + S.genre.size + S.conc.size + (S.maison ? 1 : 0) + (S.stock ? 1 : 0) + (S.niche ? 1 : 0) + (S.pmin > PMIN || S.pmax < PMAX ? 1 : 0); q('#btNf').textContent = nf ? ` · ${nf}` : '';
     q('#btPrix').textContent = `${money(S.pmin)} – ${money(S.pmax)}`; const d = q('#btDual'); d.style.setProperty('--a', `${((S.pmin - PMIN) / (PMAX - PMIN)) * 100}%`); d.style.setProperty('--b', `${((S.pmax - PMIN) / (PMAX - PMIN)) * 100}%`);
     root.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', S[c.dataset.k].has(c.dataset.v))); rang();
