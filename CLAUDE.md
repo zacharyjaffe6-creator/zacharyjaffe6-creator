@@ -614,3 +614,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   avance. » Voix générées (eleven_v3, stability 0.5, sim 0.8, [confident], 1 prise chacune, ≈ 640 caractères au total) :
   `projects/rideflow-elzak/voix/B_{Victoria 14,6 s, Koraly 13,1 s, Manon 18,4 s}.mp3`, texte complet vérifié par transcription.
   EN ATTENTE : choix de la voix. Ensuite : reconstruction mesurée image par image, ta photo + « Commente DEVIS » à la fin.
+- **21.12.2026 (60)** — rideflow-elzak : voix = **Koraly**, « avec plus d'entrain, bien joué, sans intonations inutiles ». 3 nouvelles prises
+  (`voix/B2_Koraly_{1,2,3}.mp3`, texte `texte_B2.txt` : une seule indication [enthusiastic] au début, « ! » seulement sur l'accroche et la fin ;
+  prises 1–2 stability 0.5 = 12,4 s, prise 3 stability 0.0 = 13,6 s). Transcription : prise 2 douteuse (« l'or » entendu « l'art »), prise 3 la
+  plus nette. EN ATTENTE du choix de prise.
