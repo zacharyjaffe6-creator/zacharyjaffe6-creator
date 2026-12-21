@@ -607,3 +607,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (1EmYoP3UnnnwhlJKovEy), H5 Anatole (Jrq4GqCKqYpigdQsZRkP), H6 Nicolas Narrator (aQROLel5sQbj1vuIVi6B), F1 Audrey (McVZB9hVxVSk3Equu8EH),
   F2 Manon (m5U7XCsc8v988k2RJAqN), F3 Victoria (O31r762Gb3WFygrEOGh0), F4 Adina (FvmvwvObRqIHojkEGh5N), F5 Koraly Promo
   (rbFGGoDXFHtVghjHuS3E), F6 Sarah (t8BrjWUT5Z23DLLBzbuY). Aucune génération payante. EN ATTENTE : ses 2–3 préférées.
+- **21.12.2026 (59)** — Nouveau projet « rideflow-elzak » : référence = pub d'appli vélo « RideFlow » (@sideeye.studioss), 720x1280, 30 i/s,
+  18,7 s, voix off anglaise en 5 phrases (0–2 / 2–6 / 6–10 / 10–13 / 13–15 s) ; copie `references/ref-rideflow/` (hors git). Texte ELZAK
+  choisi par Zachary = **B** (règles des meilleures pubs du secteur) : « Ton temps vaut de l'or. Arrête de le perdre en relances, en devis,
+  en copier-coller. On crée le logiciel qui fait le travail répétitif à ta place. Sur mesure, pensé pour ton métier. Elzak. Ton travail
+  avance. » Voix générées (eleven_v3, stability 0.5, sim 0.8, [confident], 1 prise chacune, ≈ 640 caractères au total) :
+  `projects/rideflow-elzak/voix/B_{Victoria 14,6 s, Koraly 13,1 s, Manon 18,4 s}.mp3`, texte complet vérifié par transcription.
+  EN ATTENTE : choix de la voix. Ensuite : reconstruction mesurée image par image, ta photo + « Commente DEVIS » à la fin.
