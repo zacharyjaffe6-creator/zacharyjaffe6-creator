@@ -6,7 +6,7 @@
 // 9:16 : même champ horizontal (K = 1080/960), repère de la réf. centré.
 // Contenu ELZAK : rien d'inventé (elzak.ch), données d'interface « exemple », aucune marque ni visage d'un tiers.
 import React, {useEffect, useMemo, useState} from 'react';
-import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, Img, staticFile, useCurrentFrame} from 'remotion';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import * as D from './donnees';
 
@@ -77,6 +77,8 @@ const Ic: React.FC<{n: IcN; t: number; c?: string; e?: number}> = ({n, t, c = EN
   };
   return <svg width={t} height={t} viewBox="0 0 24 24" style={{display: 'block'}}>{d[n]}</svg>;
 };
+// photo de profil Instagram de Zachary (fournie par lui le 21.12.2026), déjà ronde sur fond blanc
+const Photo: React.FC = () => <Img src={staticFile('suis-elzak/photo-profil.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />;
 const OMBRE = '0 10px 26px rgba(20,20,40,0.13), 0 2px 6px rgba(20,20,40,0.06)';
 
 // ---------- plan 1 : barre de navigation (0–56) + barre de chargement + point ----------
@@ -148,8 +150,8 @@ const Plan2: React.FC<{r: number}> = ({r}) => {
 // ---------- plans 3–5 : avatar ELZAK, pilules « Commente › », « DEVIS › », « stp › », trait violet (112–273) ----------
 const Avatar: React.FC<{cx: number; cy: number; ra: number; label: string; px: number; py: number; pw: number; ph: number; prot?: number}> = ({cx, cy, ra, label, px, py, pw, ph, prot = 0}) => (
   <>
-    <div style={{position: 'absolute', left: cx - ra, top: cy - ra, width: ra * 2, height: ra * 2, borderRadius: ra, background: 'linear-gradient(160deg,#9D93FF 0%,#6A5BFF 48%,#4335D6 100%)', boxShadow: '0 18px 40px rgba(40,30,120,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <Robot t={ra * 1.18} coul="#FFFFFF" ep={1.2} />
+    <div style={{position: 'absolute', left: cx - ra, top: cy - ra, width: ra * 2, height: ra * 2, borderRadius: ra, background: '#FFF', boxShadow: '0 18px 40px rgba(20,20,40,0.20)', overflow: 'hidden'}}>
+      <Photo />
     </div>
     <div style={{position: 'absolute', left: px - pw / 2, top: py - ph / 2, width: pw, height: ph, borderRadius: ph / 2, background: '#E6E6EA', boxShadow: '0 8px 20px rgba(20,20,40,0.16)', transform: `rotate(${prot}deg)`,
       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, fontFamily: I, fontSize: 44, fontWeight: 600, color: ENCRE, whiteSpace: 'nowrap'}}>
@@ -317,10 +319,10 @@ const Pointeur: React.FC<{r: number}> = ({r}) => {
 const quadCam = (c: number[]): P2[] => [[271, 275], [675, 275], [675, 679], [271, 679]].map(([x, y]) => appCam(c, x, y) as P2);
 const Plans78: React.FC<{r: number}> = ({r}) => {
   if (r < 374 || r > 531.5) return null;
-  const qa: P2[] = r < 400 ? quadCam(ligne(D.CAM_P7, D.CAM_P7_DEBUT, r, true)!) : (D.TUILE_A[Math.round(r) - D.TUILE_A_DEBUT] as P2[]);
+  const qa: P2[] = r < 400 ? quadCam(ligne(D.CAM_P7, D.CAM_P7_DEBUT, r, true)!) : (D.TUILE_A[Math.min(D.TUILE_A.length - 1, Math.round(r) - D.TUILE_A_DEBUT)] as P2[]);
   // avant 440 (première mesure de la tuile B) : la tuile mesurée à 440 glisse depuis la droite, à la vitesse mesurée 440→444
   let qb: P2[] | null = null;
-  if (r >= 440) qb = D.TUILE_B[Math.round(r) - D.TUILE_B_DEBUT] as P2[];
+  if (r >= 440) qb = D.TUILE_B[Math.min(D.TUILE_B.length - 1, Math.round(r) - D.TUILE_B_DEBUT)] as P2[];
   else if (r >= 422) {
     const a = D.TUILE_B[40] as P2[], b = D.TUILE_B[44] as P2[];
     const v = [0, 1].map((j) => (a.reduce((t, p) => t + p[j], 0) - b.reduce((t, p) => t + p[j], 0)) / 16);
@@ -353,7 +355,7 @@ const Plan9: React.FC<{r: number}> = ({r}) => {
       <Groupe c={c}>
         <div style={{position: 'absolute', left: 480 - 330, top: 405 - 300, width: 660, height: 600, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(91,75,240,0.30), rgba(140,128,255,0.12) 60%, rgba(140,128,255,0) 100%)', opacity: lueur, filter: 'blur(10px)'}} />
         <div style={{position: 'absolute', left: 480 - 214, top: 405 - 214, width: 428, height: 428, borderRadius: 214, background: '#FFF', boxShadow: '0 22px 50px rgba(20,20,40,0.14), 0 3px 10px rgba(20,20,40,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <Robot t={250} coul={ENCRE} ep={1.15} />
+          <div style={{position: 'absolute', inset: 0, borderRadius: 214, overflow: 'hidden'}}><Photo /></div>
         </div>
         <div style={{position: 'absolute', left: 0, width: 960, top: 640, display: 'flex', justifyContent: 'center', fontFamily: I, fontSize: 68, fontWeight: 800, color: ENCRE, letterSpacing: '0.01em'}}>
           {NOM.split('').map((ch, i) => {const k = eo((r - 592 - i * 2.2) / 7); return <span key={i} style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 34}px) rotate(${(1 - k) * 14}deg)`}}>{ch}</span>;})}

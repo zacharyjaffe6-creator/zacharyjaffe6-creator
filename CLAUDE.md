@@ -585,3 +585,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   « Commente DEVIS · elzak.ch », éclats → robot. `Film.tsx` (comps WE-Film / WE-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/widgets-elzak/` :
   V1 sans son (Instagram : « Utiliser l'audio »), V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON
   réf | ELZAK, couverture. EN ATTENTE du retour.
+- **21.12.2026 (56)** — Nouveau projet « suis-elzak » : reconstruction mesurée d'un reel de motion designer (« Follow › Me › Pls › Motion that
+  defines your brand. », réf. carrée 960x960, vraie capture 60 i/s, 663 images = 11,05 s), refaite en 9:16 1080x1920, 60 i/s, 663 images.
+  Mesures image par image (`projects/suis-elzak/mesures/` → `donnees.ts`) : caméra de chaque plan (SIFT composé depuis une image d'ancrage),
+  point, frappe (largeur du texte), avatar, trait (ligne médiane), mots, 4 coins des 2 tuiles 3D (homographies), points, nom. Contenu ELZAK :
+  « www.elzak.ch », **photo de profil Instagram de Zachary** (fournie par lui, `lab/public/suis-elzak/photo-profil.jpg`) dans les ronds
+  « Commente › / DEVIS › / stp › » et le médaillon final + « ELZAK » / « @zachary.cmj » (validé), « Logiciels sur mesure pour toi. », tuiles
+  « exemple » sans prix. `Film.tsx` (comps SU-Film / SU-Brouillon), `analyse.md`, `compare.sh`. Livré `renders/suis-elzak/` : V1 sans son,
+  V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`, faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
