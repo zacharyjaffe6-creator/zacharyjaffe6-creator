@@ -675,3 +675,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   la Gare), véhicule robot, notification « Message d'Elzak », « Elzak », « Commente DEVIS · elzak.ch ». `Film.tsx` (comps ME-Film / ME-Brouillon),
   `analyse.md`, `compare.sh`. Livré `renders/messages-elzak/` : V1 sans son + V1 AVEC le son exact de la réf. (HORS git, `son/final_musique.sh`,
   faststart), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **22.12.2026 (71)** — messages-elzak V2 : Zachary craint l'effet « adaptation d'une pub qui n'a rien à voir » mais veut garder la qualité.
+  Animations, temps et son IDENTIQUES ; seul le contenu raconte un vrai problème ELZAK : « J'ai 12 devis à relancer… » → « Passe par Elzak. »
+  → barre « Relancer mes devis · Tout seul » → … → étiquette « Ton entreprise » sur la carte → notification « Ton logiciel est arrivé ·
+  12 devis relancés tout seuls (exemple) ». `Film2.tsx` (comps ME2-Film / ME2-Brouillon). Livré `renders/messages-elzak/` : V2 sans son +
+  V2-musique (HORS git) + couverture-V2. Règle pour la suite : partir d'abord de l'histoire ELZAK, prendre seulement le mouvement des réf.
