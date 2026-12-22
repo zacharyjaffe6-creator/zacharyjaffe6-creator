@@ -26,6 +26,7 @@ import {FilmConnectElzak3, FilmConnectElzakBrouillon3, FILM_CE3} from '../../pro
 import {FilmOrdiElzak, FilmOrdiElzakBrouillon, FILM_OE} from '../../projects/ordi-elzak/Film';
 import {FilmMessagesElzak, FilmMessagesElzakBrouillon, FILM_ME} from '../../projects/messages-elzak/Film';
 import {FilmMessagesElzak2, FilmMessagesElzak2Brouillon} from '../../projects/messages-elzak/Film2';
+import {FilmMessagesElzak3, FilmMessagesElzak3Brouillon} from '../../projects/messages-elzak/Film3';
 import {FilmWidgetsElzak, FilmWidgetsElzakBrouillon, FILM_WE} from '../../projects/widgets-elzak/Film';
 import {FilmSuisElzak, FilmSuisElzakBrouillon, FILM_SU} from '../../projects/suis-elzak/Film';
 import {FilmRideflow, FilmRideflowBrouillon, FILM_RF} from '../../projects/rideflow-elzak/Film';
@@ -71,6 +72,8 @@ export const Root: React.FC = () => (
     <Composition id="ME-Brouillon" component={FilmMessagesElzakBrouillon} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
     <Composition id="ME2-Film" component={FilmMessagesElzak2} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
     <Composition id="ME2-Brouillon" component={FilmMessagesElzak2Brouillon} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
+    <Composition id="ME3-Film" component={FilmMessagesElzak3} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
+    <Composition id="ME3-Brouillon" component={FilmMessagesElzak3Brouillon} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
     <Composition id="WE-Film" component={FilmWidgetsElzak} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
     <Composition id="WE-Brouillon" component={FilmWidgetsElzakBrouillon} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
       <Composition id="SU-Film" component={FilmSuisElzak} durationInFrames={FILM_SU.duree} fps={FILM_SU.fps} width={FILM_SU.w} height={FILM_SU.h} />

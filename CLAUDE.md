@@ -680,3 +680,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   → barre « Relancer mes devis · Tout seul » → … → étiquette « Ton entreprise » sur la carte → notification « Ton logiciel est arrivé ·
   12 devis relancés tout seuls (exemple) ». `Film2.tsx` (comps ME2-Film / ME2-Brouillon). Livré `renders/messages-elzak/` : V2 sans son +
   V2-musique (HORS git) + couverture-V2. Règle pour la suite : partir d'abord de l'histoire ELZAK, prendre seulement le mouvement des réf.
+- **22.12.2026 (72)** — messages-elzak V3 : « mon vrai logo, mes vraies couleurs, pas Elzak comme le logo Uber ». La tuile noire (copie du
+  geste Uber) devient le vrai logo d'elzak.ch : robot en couleur (assets/logos/elzak-mark.svg) + « ELZAK » blanc sur le dégradé violet du site
+  (#6A48EE → #2A1784) ; robot en couleur aussi dans le véhicule et l'icône de notification ; fin = robot + « ELZAK » (#16279B) sur blanc, puis
+  « Commente DEVIS » sur le violet du site. Animations/temps/son identiques. `Film3.tsx` (comps ME3-Film / ME3-Brouillon). Livré V3 sans son +
+  V3-musique (HORS git) + couverture-V3. EN ATTENTE du retour.
