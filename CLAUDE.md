@@ -664,3 +664,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   départ 4,01 s de la capture (meilleur accord attaques / coupes, temps fort le plus marqué sur l'image noire 14,67 s à 15 ms près),
   musique −17 dB + creux 1–5 kHz sous la voix, remonte après, pleine sur la carte de fin, fondu ; voix identique à la V1 ; −13,3 LUFS,
   −1 dBFS ; transcription : texte complet. Livré `renders/rideflow-elzak/ELZAK-rideflow-V1-musique.mp4` (faststart). EN ATTENTE du retour.
+- **22.12.2026 (69)** — rideflow-elzak : musique « un peu plus forte, mais pas trop » → `son/apercu_musique2.py` (−13 dB sous la voix au lieu
+  de −17, −7 après la voix, −5 sur la fin ; même calage) → `renders/rideflow-elzak/ELZAK-rideflow-V1-musique2.mp4` (HORS git, faststart).
+  Musique +4 dB par rapport à la voix ; transcription : texte complet. EN ATTENTE du retour.
