@@ -685,3 +685,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (#6A48EE → #2A1784) ; robot en couleur aussi dans le véhicule et l'icône de notification ; fin = robot + « ELZAK » (#16279B) sur blanc, puis
   « Commente DEVIS » sur le violet du site. Animations/temps/son identiques. `Film3.tsx` (comps ME3-Film / ME3-Brouillon). Livré V3 sans son +
   V3-musique (HORS git) + couverture-V3. EN ATTENTE du retour.
+- **22.12.2026 (73)** — Nouveau projet « compil-sites » : compilation des 4 sites filmés par Zachary (Halvard, Nightreel, Make It Yours, Cluley ;
+  vidéos 720x1280 hors git `references/sites-zachary/`, copies 1080x1920 `lab/public/compil-sites/` hors git), sur la structure mesurée d'un reel de
+  web designer (réf. `references/ref-compil/ref.mp4`, 19,3 s, 30 i/s) : conversation « Tu es amoureux ? / Non. Je crée des sites. » → gros plan de la
+  bulle (2,3 s) → 9 plans calés sur les coupes mesurées (6,4 · 7,4 · 8,4 · 9,4 · 10,33 · 11,37 · 12,3 · 13,4 · 14,33) → fin 15,3 s : vrai logo +
+  @zachary.cmj + « Commente DEVIS · elzak.ch ». Les vidéos de Zachary remplacent les captures de sites (carte sur son propre fond flou).
+  `projects/compil-sites/Film.tsx` (comp CS-Film). Livré `renders/compil-sites/` : V1 sans son + V1 AVEC la musique de la réf. (HORS git,
+  `son/final_musique.sh`, faststart) + COMPARAISON + couverture. EN ATTENTE du retour.
