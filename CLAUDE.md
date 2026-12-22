@@ -624,3 +624,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   texte complet vérifié. Création de voix sur mesure (Voice Design) IMPOSSIBLE : la clé API n'a pas la permission voice_generation (à activer
   par Zachary dans ElevenLabs, ou faire dans l'app). Option la plus premium proposée : vrai comédien voix off français. EN ATTENTE du verdict.
 
+- **22.12.2026 (62)** — rideflow-elzak : Zachary veut « la voix des pubs tech françaises premium ». Ces pubs (Qonto, Alan, Doctolib…)
+  utilisent de vrais comédiens d'agence, absents d'ElevenLabs et non clonables (droits). Équivalent le plus proche : 8 voix de la
+  bibliothèque marquées « pub / marque / premium », extraits officiels gratuits vérifiés en français → `renders/voix-fr/style-tech/`
+  (hors git) : H1 Victor (1lNxvBaIR57JBl6dRELm), H2 Alexandre Commercial & Brand Ads (EGS8Z4YTFhSL6Mm6LpoK), H3 Tristan
+  (RifiCrMB5eCvdoo8hu3h), H4 Thomas (KWoCipSBiryxnDm4a5gB), H5 Jérémy (f37Tyb9RuhPPJKa60pUr), F1 Perle (xgJyhAugJB6JKenNlaNw),
+  F2 Céline (3fxbs2pB9bs8S6Z1N38A), F3 Clémence Advertising (LFo5X4P9PhYaOLBA9Hyh). Aucune génération payante. EN ATTENTE du choix.
