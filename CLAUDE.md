@@ -644,3 +644,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   2 = multilingual_v2 stab 0.35 (15,4 s, plus posée), 3 = eleven_v3 stab 0.5 (13,4 s ; « en relances » / « en copier-coller » mal dits
   à la transcription). Mixage « pub US » (`*_pubUS.wav` : graves +3 dB 100 Hz, −2,5 dB 320 Hz, présence +2,5 dB, air +3 dB, compresseur 4:1,
   limiteur, −14 LUFS). EN ATTENTE du choix de prise.
+- **22.12.2026 (65)** — Gabriel : les prises v2/v3 ne ressemblaient pas à son extrait. Cause : l'extrait est fait avec **eleven_v4** (nouveau
+  modèle, disponible sur la clé). 2 prises v4 (≈ 440 caractères) : `voix/gabriel/Gabriel_v4_1` (texte nu, 13,2 s) et `Gabriel_v4_2`
+  ([confident] … [warm] Elzak, 12,5 s) + `*_pubUS.wav` (mixage plus léger). Texte complet vérifié. RÈGLE : pour une voix de la bibliothèque,
+  utiliser le modèle de son extrait (champ verified_languages → model_id). EN ATTENTE du choix de prise.
