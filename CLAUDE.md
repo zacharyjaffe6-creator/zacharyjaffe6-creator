@@ -630,3 +630,12 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (hors git) : H1 Victor (1lNxvBaIR57JBl6dRELm), H2 Alexandre Commercial & Brand Ads (EGS8Z4YTFhSL6Mm6LpoK), H3 Tristan
   (RifiCrMB5eCvdoo8hu3h), H4 Thomas (KWoCipSBiryxnDm4a5gB), H5 Jérémy (f37Tyb9RuhPPJKa60pUr), F1 Perle (xgJyhAugJB6JKenNlaNw),
   F2 Céline (3fxbs2pB9bs8S6Z1N38A), F3 Clémence Advertising (LFo5X4P9PhYaOLBA9Hyh). Aucune génération payante. EN ATTENTE du choix.
+- **22.12.2026 (63)** — Recherche approfondie voix FR premium (Zachary : niveau des voix US des pubs motion). Bibliothèque ElevenLabs entière
+  en français parcourue (2 600 voix, 873 natives) → 428 candidates pub/marque/grave/premium ; extraits gratuits mesurés
+  (`ELZAK-MOTION-STUDIO/tools/mesure_voix.py` : rapport signal/bruit, bande passante, corps, présence, air, hauteur) + style + usage.
+  15 finalistes (même volume) + écoute comparée `renders/voix-fr/finalistes/00_ECOUTE_COMPAREE_15_voix.mp3` (hors git) :
+  H01 Sid (V8kvppYJoYqSL61Tr8Dn), H02 Alexandre intime (tXDU4wD3AOfNX2o6h4Oc), H03 Paul K pub/trailer (ecxPjiGTvAfpGEams6ec),
+  H04 Charles Pestel (592QbnMQfByEAOJe8maw), H05 Gabriel pub (1CRtnGIBWpqgmk46JFQu), H06 Justin Doré (3BZLNrQEzQVYs6kPOW4S),
+  H07 Mr Laurent (necQJzI1X0vLpdnJteap), H08 Mundo (NpZ2930GPW8LmlmVmDe7), H09 JT Pro (MckrPTWwhRk9MdBsg8c4), H10 Victor punchy
+  (qbcUCuBjo1M1zPB7flaB), F01 Atma luxe (vq479zipNPD44hpCdbIh), F02 Stephyra (QMNPncWXVcTVhJ9rDEQO), F03 Chloé impact
+  (uyCFY7D8n0oaM5Smchqu), F04 Clémence (LFo5X4P9PhYaOLBA9Hyh), F05 LyLy (SoGCZRE4fXVje08PKSfa). Aucune génération payante. EN ATTENTE du choix.
