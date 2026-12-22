@@ -86,3 +86,7 @@ ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/zachary/enregistrement_*
 # images extraites de la référence RideFlow (vidéo d'un tiers)
 ELZAK-MOTION-STUDIO/projects/rideflow-elzak/mesures/img/
 ELZAK-MOTION-STUDIO/projects/rideflow-elzak/mesures/planches/
+ELZAK-MOTION-STUDIO/projects/messages-elzak/mesures/planches/
+ELZAK-MOTION-STUDIO/projects/messages-elzak/mesures/tpl_*.png
+ELZAK-MOTION-STUDIO/projects/messages-elzak/mesures/log_*.txt
+ELZAK-MOTION-STUDIO/projects/messages-elzak/carte/log.txt
