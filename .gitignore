@@ -82,3 +82,7 @@ studio/public/connais/mix4_musique.wav
 ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/clone/enregistrement_*
 ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/clone/ref_*
 ELZAK-MOTION-STUDIO/projects/dev-zachary/voix/zachary/enregistrement_*
+
+# images extraites de la référence RideFlow (vidéo d'un tiers)
+ELZAK-MOTION-STUDIO/projects/rideflow-elzak/mesures/img/
+ELZAK-MOTION-STUDIO/projects/rideflow-elzak/mesures/planches/
