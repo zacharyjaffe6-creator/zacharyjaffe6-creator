@@ -692,3 +692,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   @zachary.cmj + « Commente DEVIS · elzak.ch ». Les vidéos de Zachary remplacent les captures de sites (carte sur son propre fond flou).
   `projects/compil-sites/Film.tsx` (comp CS-Film). Livré `renders/compil-sites/` : V1 sans son + V1 AVEC la musique de la réf. (HORS git,
   `son/final_musique.sh`, faststart) + COMPARAISON + couverture. EN ATTENTE du retour.
+- **22.12.2026 (74)** — compil-sites V2 : Zachary : la fin (logo, pseudo, icône) = carte ajoutée par Instagram au téléchargement → à enlever, au début
+  aussi ; plans = les vrais moments où le site défile, pas au hasard. Mouvement mesuré dans l'écran de chaque vidéo + vérification image par image →
+  9 moments (Halvard 0,7 / 27,65 ; Nightreel 8,3 / 17,0 ; Make It Yours 8,2 / 23,55 / 39,95 ; Cluley 5,55 / 15,15). Arrêt à 15,3 s comme la réf.
+  `projects/compil-sites/Film2.tsx` (comp CS-Film2, 459 images). Livré `renders/compil-sites/` : V2 sans son + V2-musique (HORS git, fondu 0,3 s)
+  + COMPARAISON-V2 + couverture-V2. EN ATTENTE du retour.

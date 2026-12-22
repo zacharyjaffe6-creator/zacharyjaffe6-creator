@@ -28,6 +28,7 @@ import {FilmMessagesElzak, FilmMessagesElzakBrouillon, FILM_ME} from '../../proj
 import {FilmMessagesElzak2, FilmMessagesElzak2Brouillon} from '../../projects/messages-elzak/Film2';
 import {FilmMessagesElzak3, FilmMessagesElzak3Brouillon} from '../../projects/messages-elzak/Film3';
 import {FilmCompilSites, FILM_CS} from '../../projects/compil-sites/Film';
+import {FilmCompilSites2, FILM_CS2} from '../../projects/compil-sites/Film2';
 import {FilmWidgetsElzak, FilmWidgetsElzakBrouillon, FILM_WE} from '../../projects/widgets-elzak/Film';
 import {FilmSuisElzak, FilmSuisElzakBrouillon, FILM_SU} from '../../projects/suis-elzak/Film';
 import {FilmRideflow, FilmRideflowBrouillon, FILM_RF} from '../../projects/rideflow-elzak/Film';
@@ -76,6 +77,7 @@ export const Root: React.FC = () => (
     <Composition id="ME3-Film" component={FilmMessagesElzak3} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
     <Composition id="ME3-Brouillon" component={FilmMessagesElzak3Brouillon} durationInFrames={FILM_ME.duree} fps={FILM_ME.fps} width={FILM_ME.w} height={FILM_ME.h} />
     <Composition id="CS-Film" component={FilmCompilSites} durationInFrames={FILM_CS.duree} fps={FILM_CS.fps} width={FILM_CS.w} height={FILM_CS.h} />
+    <Composition id="CS-Film2" component={FilmCompilSites2} durationInFrames={FILM_CS2.duree} fps={FILM_CS2.fps} width={FILM_CS2.w} height={FILM_CS2.h} />
     <Composition id="WE-Film" component={FilmWidgetsElzak} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
     <Composition id="WE-Brouillon" component={FilmWidgetsElzakBrouillon} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
       <Composition id="SU-Film" component={FilmSuisElzak} durationInFrames={FILM_SU.duree} fps={FILM_SU.fps} width={FILM_SU.w} height={FILM_SU.h} />
