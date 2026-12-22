@@ -648,3 +648,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   modèle, disponible sur la clé). 2 prises v4 (≈ 440 caractères) : `voix/gabriel/Gabriel_v4_1` (texte nu, 13,2 s) et `Gabriel_v4_2`
   ([confident] … [warm] Elzak, 12,5 s) + `*_pubUS.wav` (mixage plus léger). Texte complet vérifié. RÈGLE : pour une voix de la bibliothèque,
   utiliser le modèle de son extrait (champ verified_languages → model_id). EN ATTENTE du choix de prise.
+- **22.12.2026 (66)** — Texte C (c'est une IA qui parle → « Elzak crée le logiciel… » au lieu de « On crée ») : `voix/gabriel/texte_C.txt`,
+  2 prises eleven_v4 (≈ 440 caractères) `Gabriel_C_v4_1` (13,6 s) et `Gabriel_C_v4_2` ([confident]/[warm], 13,2 s) + `*_pubUS.wav`.
+  Texte complet vérifié. EN ATTENTE du choix de prise.
