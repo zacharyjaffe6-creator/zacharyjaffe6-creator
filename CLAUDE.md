@@ -659,3 +659,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   avance. », ELZAK + robot, photo de Zachary + @zachary.cmj + « Commente DEVIS » + « Devis gratuit et sans engagement · elzak.ch ».
   Voix seule (aucune musique intégrée), posée à 0 s. Livré `renders/rideflow-elzak/` (hors git) : ELZAK-rideflow-V1.mp4 (CRF 16, faststart),
   COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+- **22.12.2026 (68)** — rideflow-elzak : Zachary fournit une capture de « On Your Own » (Lil Tecca, 129 BPM) → copie hors git
+  `references/ref-rideflow/musique/`. Version AVEC musique à sa demande (`projects/rideflow-elzak/son/apercu_musique.py`, HORS git) :
+  départ 4,01 s de la capture (meilleur accord attaques / coupes, temps fort le plus marqué sur l'image noire 14,67 s à 15 ms près),
+  musique −17 dB + creux 1–5 kHz sous la voix, remonte après, pleine sur la carte de fin, fondu ; voix identique à la V1 ; −13,3 LUFS,
+  −1 dBFS ; transcription : texte complet. Livré `renders/rideflow-elzak/ELZAK-rideflow-V1-musique.mp4` (faststart). EN ATTENTE du retour.
