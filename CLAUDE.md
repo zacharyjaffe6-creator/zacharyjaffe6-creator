@@ -639,3 +639,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   H07 Mr Laurent (necQJzI1X0vLpdnJteap), H08 Mundo (NpZ2930GPW8LmlmVmDe7), H09 JT Pro (MckrPTWwhRk9MdBsg8c4), H10 Victor punchy
   (qbcUCuBjo1M1zPB7flaB), F01 Atma luxe (vq479zipNPD44hpCdbIh), F02 Stephyra (QMNPncWXVcTVhJ9rDEQO), F03 Chloé impact
   (uyCFY7D8n0oaM5Smchqu), F04 Clémence (LFo5X4P9PhYaOLBA9Hyh), F05 LyLy (SoGCZRE4fXVje08PKSfa). Aucune génération payante. EN ATTENTE du choix.
+- **22.12.2026 (64)** — rideflow-elzak : voix choisie = **Gabriel** (« Confident French Ads », 1CRtnGIBWpqgmk46JFQu, celle qui dit « Ha, aucun
+  effort »). 3 prises du texte B (`projects/rideflow-elzak/voix/gabriel/`, ≈ 650 caractères) : 1 = multilingual_v2 stab 0.5 (14,2 s),
+  2 = multilingual_v2 stab 0.35 (15,4 s, plus posée), 3 = eleven_v3 stab 0.5 (13,4 s ; « en relances » / « en copier-coller » mal dits
+  à la transcription). Mixage « pub US » (`*_pubUS.wav` : graves +3 dB 100 Hz, −2,5 dB 320 Hz, présence +2,5 dB, air +3 dB, compresseur 4:1,
+  limiteur, −14 LUFS). EN ATTENTE du choix de prise.
