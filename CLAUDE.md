@@ -651,3 +651,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **22.12.2026 (66)** — Texte C (c'est une IA qui parle → « Elzak crée le logiciel… » au lieu de « On crée ») : `voix/gabriel/texte_C.txt`,
   2 prises eleven_v4 (≈ 440 caractères) `Gabriel_C_v4_1` (13,6 s) et `Gabriel_C_v4_2` ([confident]/[warm], 13,2 s) + `*_pubUS.wav`.
   Texte complet vérifié. EN ATTENTE du choix de prise.
+- **22.12.2026 (67)** — rideflow-elzak : voix retenue = **Gabriel_C_v4_2** (texte C « Elzak crée… », eleven_v4, 13,2 s). Reconstruction mesurée
+  de la réf. RideFlow au format 9:16 (1080x1920, 30 i/s, 561 images = 18,7 s) : titre, flèche, ligne, compteur (valeurs relevées image par
+  image), anneau, carte, coins du téléphone, défilement, épingle, iris, logo, carte de fin mesurés (`projects/rideflow-elzak/mesures/` →
+  `donnees.ts`), `analyse.md`, `compare.sh`. `Film.tsx` (comps RF-Film / RF-Brouillon) : « Ton TEMPS », agenda à la place du plan de ville,
+  « copier-coller (exemple) », « 753 tâches faites seules », carte « Relance automatique », téléphone « 12 h gagnées (exemple) », « Ton travail
+  avance. », ELZAK + robot, photo de Zachary + @zachary.cmj + « Commente DEVIS » + « Devis gratuit et sans engagement · elzak.ch ».
+  Voix seule (aucune musique intégrée), posée à 0 s. Livré `renders/rideflow-elzak/` (hors git) : ELZAK-rideflow-V1.mp4 (CRF 16, faststart),
+  COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
