@@ -728,3 +728,5 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   à écrire visibles, anneau sur la main (plus sur le visage), train qui arrive tout de suite. `Film4.tsx` (comp AG-Film4, 54,38 s), mix
   `son/mix_je.py` → `lab/public/agence-elzak/mix_je.wav`. Livré `renders/agence-elzak/ELZAK-agence-V4.mp4` + V4-musique (HORS git,
   `son/final_musique_v4.py`, mêmes niveaux que la V3b). EN ATTENTE du retour.
+- **23.12.2026 (81)** — **agence-elzak V4 VALIDÉE** par Zachary (« est parfaite la vidéo »). À publier : `renders/agence-elzak/ELZAK-agence-V4.mp4`
+  (sans musique) + musique de la réf. ajoutée dans Instagram.
