@@ -703,3 +703,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   vérifié (`mots_*.json`). Personnes / extraits de films : Zachary veut des extraits et photos du même genre (pas ceux de la réf.). Pexels : nouvelles
   clés API en pause ; Wikimedia limité → liste de 11 recherches Pexels envoyée, Zachary télécharge lui-même. Fondateurs → sa photo de profil.
   EN ATTENTE : ses fichiers Pexels + choix de prise.
+- **23.12.2026 (76)** — agence-elzak V1 : reconstruction plan par plan de la réf. (`projects/agence-elzak/Film.tsx`, comp **AG-Film**, 1080x1920,
+  30 i/s, 1624 images = 54,1 s ; « AE » déjà pris par arpit-elzak). Prise 2 de Gabriel retenue (posée à 2,80 s ; `son/mix.py` → `lab/public/agence-elzak/mix.wav`,
+  −14,6 LUFS, sans musique). Temps de la réf. ↔ notre temps par ancres mot à mot ; plan « vous et vos équipes » retiré (pas de fausse équipe) ;
+  photo de profil de Zachary pour « Nous » et « Elzak, c'est Zachary » ; logos d'applis Simple Icons dans « connectés à vos logiciels » (à confirmer).
+  Médias Pexels + découpes dans `lab/public/agence-elzak/` (HORS git). `analyse.md`, `qa/compare.py`. Livré `renders/agence-elzak/` : ELZAK-agence-V1.mp4
+  (CRF 16, faststart), COMPARAISON-ref-ELZAK.jpg, couverture-V1.jpg. EN ATTENTE du retour.
