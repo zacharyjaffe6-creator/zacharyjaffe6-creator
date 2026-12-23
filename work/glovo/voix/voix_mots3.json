@@ -1,0 +1,172 @@
+[
+ {
+  "mot": "Voici",
+  "debut": 0.25,
+  "phrase": "p1"
+ },
+ {
+  "mot": "Elzak.",
+  "debut": 1.09,
+  "phrase": "p1"
+ },
+ {
+  "mot": "Un",
+  "debut": 2.05,
+  "phrase": "p2"
+ },
+ {
+  "mot": "site,",
+  "debut": 2.14,
+  "phrase": "p2"
+ },
+ {
+  "mot": "un",
+  "debut": 2.63,
+  "phrase": "p2"
+ },
+ {
+  "mot": "CRM,",
+  "debut": 2.73,
+  "phrase": "p2"
+ },
+ {
+  "mot": "un",
+  "debut": 3.49,
+  "phrase": "p2"
+ },
+ {
+  "mot": "agent",
+  "debut": 3.65,
+  "phrase": "p2"
+ },
+ {
+  "mot": "IA ?",
+  "debut": 3.89,
+  "phrase": "p2"
+ },
+ {
+  "mot": "Choisis",
+  "debut": 4.69,
+  "phrase": "p3"
+ },
+ {
+  "mot": "ton",
+  "debut": 5.09,
+  "phrase": "p3"
+ },
+ {
+  "mot": "outil,",
+  "debut": 5.25,
+  "phrase": "p3"
+ },
+ {
+  "mot": "on",
+  "debut": 5.81,
+  "phrase": "p3"
+ },
+ {
+  "mot": "le",
+  "debut": 5.91,
+  "phrase": "p3"
+ },
+ {
+  "mot": "construit.",
+  "debut": 6.03,
+  "phrase": "p3"
+ },
+ {
+  "mot": "Un",
+  "debut": 7.07,
+  "phrase": "p4"
+ },
+ {
+  "mot": "logiciel",
+  "debut": 7.18,
+  "phrase": "p4"
+ },
+ {
+  "mot": "pensé",
+  "debut": 7.77,
+  "phrase": "p4"
+ },
+ {
+  "mot": "pour",
+  "debut": 8.15,
+  "phrase": "p4"
+ },
+ {
+  "mot": "toi.",
+  "debut": 8.38,
+  "phrase": "p4"
+ },
+ {
+  "mot": "Conçu",
+  "debut": 8.95,
+  "phrase": "p5"
+ },
+ {
+  "mot": "à",
+  "debut": 9.35,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Sion,",
+  "debut": 9.45,
+  "phrase": "p5"
+ },
+ {
+  "mot": "pour",
+  "debut": 10.01,
+  "phrase": "p5"
+ },
+ {
+  "mot": "les",
+  "debut": 10.16,
+  "phrase": "p5"
+ },
+ {
+  "mot": "PME",
+  "debut": 10.31,
+  "phrase": "p5"
+ },
+ {
+  "mot": "du",
+  "debut": 10.69,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Valais",
+  "debut": 10.87,
+  "phrase": "p5"
+ },
+ {
+  "mot": "et",
+  "debut": 11.39,
+  "phrase": "p5"
+ },
+ {
+  "mot": "de",
+  "debut": 11.51,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Suisse",
+  "debut": 11.65,
+  "phrase": "p5"
+ },
+ {
+  "mot": "romande.",
+  "debut": 11.95,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Commente",
+  "debut": 15.26,
+  "phrase": "p6"
+ },
+ {
+  "mot": "devis.",
+  "debut": 15.6,
+  "phrase": "p6"
+ }
+]

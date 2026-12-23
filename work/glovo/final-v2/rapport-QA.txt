@@ -1,0 +1,38 @@
+RAPPORT QA — « Choisis ton outil » V2 (fichier final, 16.12.2026)
+
+FORMAT : 1080x1920 · 60/1 i/s · h264 yuvj420p · 1050 images · 17.515 s · audio oui aac 48000 Hz
+MOUVEMENT : 1050 images ; séquences de ≥15 images figées : 1 ['14.73s']
+  (attendu : seulement le quasi-silence 14,80–15,18 s, voulu immobile)
+SAUTS (> 18/255 en moyenne d'une image à l'autre) : [('2.97s', np.float64(30.0)), ('2.98s', np.float64(29.6)), ('3.67s', np.float64(30.4)), ('3.68s', np.float64(26.5)), ('6.27s', np.float64(20.3)), ('6.28s', np.float64(26.2)), ('6.30s', np.float64(33.4)), ('6.32s', np.float64(40.1)), ('6.33s', np.float64(34.6)), ('6.35s', np.float64(32.1)), ('6.37s', np.float64(27.6)), ('6.38s', np.float64(22.9)), ('6.40s', np.float64(20.4)), ('7.13s', np.float64(22.9)), ('7.15s', np.float64(34.6)), ('7.17s', np.float64(40.9)), ('7.18s', np.float64(51.4)), ('7.20s', np.float64(53.2)), ('7.22s', np.float64(34.8)), ('7.23s', np.float64(24.3)), ('7.25s', np.float64(27.0)), ('7.27s', np.float64(45.6)), ('7.28s', np.float64(68.8)), ('7.30s', np.float64(60.3)), ('7.32s', np.float64(29.6)), ('8.77s', np.float64(18.1))]
+ZONES DE SÉCURITÉ (haut 230 px / bas 384 px, hors décor voulu) : [('4.65s', 0, 3497), ('8.25s', 0, 73), ('8.30s', 0, 7)]
+AUDIO : crête -0.99 dBFS · crête vraie -1.0 dBTP · échantillons écrêtés 0 · intensité intégrée -12.8 LUFS
+  impact image 70 (1.160s, tuile du logo) → attaque 1.167s · écart +0.42 image
+  impact image 247 (4.120s, plan large) → attaque 4.117s · écart -0.18 image
+  impact image 381 (6.350s, bascule 3D + texte) → attaque 6.351s · écart +0.06 image
+  impact image 526 (8.770s, éclats) → attaque 8.709s · écart -3.66 image
+  impact image 668 (11.130s, carte + texte) → attaque 11.134s · écart +0.24 image
+  impact image 911 (15.180s, HIT Commente DEVIS) → attaque 15.184s · écart +0.24 image
+SYNCHRO impacts : écart max 3.66 image (tolérance 1)
+SILENCE 14,83–15,16 s : -180.0 dBFS
+« DEVIS » : % de pixels violets par image {904: 0.0, 908: 3.72, 911: 5.12, 914: 5.14, 930: 5.17} (doit être ≈ plein à 911)
+LECTURE HUMAINE
+- Format : 1080x1920, 60 i/s, 1050 images (17,5 s), CRF 17, son AAC 48 kHz. Conforme.
+- Sons : mix identique à la V1 (mêmes 53 sons, mêmes instants). Impacts à moins d'une demi-image ; l'écart « −3,66 » à
+  8,77 s est le whoosh de 8,70 s attrapé par le détecteur (W + I de la carte des temps), pas un décalage.
+- Silence 14,83–15,16 s : −180 dB. Hit à 15,184 s. « DEVIS » visible à 99 % à l'image 911.
+- Image figée : seulement 14,73–15,18 s (quasi-silence voulu). Sauts : 2,97 s (coupe gros plan), 3,67 s (nouvel écart de
+  caméra avant le clic), 6,27–6,40 s (bascule 3D), 7,13–7,32 s (rayures). Tous voulus.
+- Zones de sécurité : 4,65 s et 8,25 s, 0,1 s chacune, objets en transition (captures aspirées, bouton qui monte).
+  Les captures en orbite de la fin passent dans le haut/bas : décor, aucun texte.
+
+LES 4 CORRECTIONS, VÉRIFIÉES SUR LE FICHIER FINAL
+1. Gros plan barre : images 216 à 223 (3,60–3,72 s) extraites une à une — « Un CRM ? » net sur chaque image (calque sans
+   flou de mouvement), arrêt net 3,60–3,64 s, texte + bouton violet + curseur nets au clic de 3,72 s.
+2. Liste : 5 vignettes différentes (Agrumi, fiche client, plan du garage, tableau des tâches, robot Super Agent), vrai
+   titre de chaque page elzak.ch, pastille + liseré de couleur propre, « exemple » sur les démos.
+3. Carte : couverture du sol OSM réelle (forêts, prairies, vignes, bâti, glaciers, roches, 64 000 cours d'eau) + relief
+   (AWS Terrain Tiles) ; trajet violet et épingle dominants ; attribution « © OpenStreetMap contributors · relief : AWS
+   Terrain Tiles ».
+4. Fin : logo construit comme au début (tuile 12,40, antenne 12,66, nom qui glisse), 8 vraies captures en orbite avec
+   profondeur de champ, rangement pendant le riser, même silence, hit 15,18 s sur « Commente DEVIS ».
+- Rien d'inventé : prestations et titres tirés d'elzak.ch ; devis sans prix ; démos marquées « exemple » / « démo ».
