@@ -721,3 +721,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **23.12.2026 (79)** — agence-elzak : « j'aimerais la musique de fond » → la musique de l'aperçu V3 était 16 dB sous la voix (inaudible). V3b
   (`son/final_musique_v3b.py`) : musique de la réf. ≈ 5,6 dB sous la voix (la réf. l'a presque au niveau de la voix), +3 dB entre les phrases ;
   texte complet à la transcription. Livré `renders/agence-elzak/ELZAK-agence-V3b-musique.mp4` (HORS git, faststart). EN ATTENTE du retour.
+- **23.12.2026 (80)** — agence-elzak V4 : voix au « je » (Zachary travaille seul) : nouveau texte `voix/texte_je.txt` (« Moi, c'est Elzak… je
+  construis… je le mets en service… »), Gabriel eleven_v4 ×2 (≈ 1 700 caractères, accord de Zachary), prise 2 retenue (`Gabriel_je_2.mp3`,
+  texte complet vérifié). Photo de profil retirée partout : « Moi, » en grand puis logo ; « Elzak, c'est Zachary » gardé en texte seul.
+  Extraits d'archives recadrés : « Non. » ne cache plus le visage, réveil montré directement (plus de plan flou du drap), mains à la machine
+  à écrire visibles, anneau sur la main (plus sur le visage), train qui arrive tout de suite. `Film4.tsx` (comp AG-Film4, 54,38 s), mix
+  `son/mix_je.py` → `lab/public/agence-elzak/mix_je.wav`. Livré `renders/agence-elzak/ELZAK-agence-V4.mp4` + V4-musique (HORS git,
+  `son/final_musique_v4.py`, mêmes niveaux que la V3b). EN ATTENTE du retour.
