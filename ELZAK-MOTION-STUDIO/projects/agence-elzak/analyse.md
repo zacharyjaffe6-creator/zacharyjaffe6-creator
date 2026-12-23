@@ -40,3 +40,12 @@ Extraits de films du domaine public (auteurs morts avant 1955, archive.org) à l
 « concentré » = Les forgerons (Lumière) ; « travail » = La sortie de l'usine Lumière (1895) ; « pas le temps » = réveil de Broken Blossoms ;
 « Prenez de l'avance » = la fusée dans l'œil de la Lune (Le Voyage dans la Lune, Méliès, 1902). Plans des acteurs « Yellow Man » (grimage raciste) évités.
 Fichiers : `Film2.tsx` (comp AG-Film2), mêmes ancres et même son (`son/mix.py`).
+
+## V3 (23.12.2026) — images en rapport avec le texte, logiciel calme, musique de la réf. (aperçu)
+Extraits (films d'entreprise Prelinger, archive.org, marqués domaine public ; Lumière 1895) choisis phrase par phrase :
+« Non ? » = visage qui fronce les sourcils (Sleep for Health, 1950) puis élève grave (Cheating, 1952) ; « vous ne savez pas » = élève tête dans la main
+devant son devoir (Cheating) ; « concentré » = employée qui écrit (Office Etiquette, 1950) ; « sur votre travail » = mains sur la machine à écrire
+(I Want to Be a Secretary, 1941) ; « pas le temps » = main sur le réveil (Sleep for Health) ; « Prenez de l'avance » = L'Arrivée d'un train (Lumière, 1895).
+Logiciel Elzak (31,34–36,48 réf.) : plus de glissement ni de flou ; une fenêtre fixe et nette, fondus enchaînés 0,2 s, poussée ×1,035 seulement.
+Musique : piste instrumentale de la réf. séparée de la voix (audio-separator, modèle UVR-MDX-NET-Inst_HQ_3 ; le modèle BS-Roformer a échoué),
+`son/final_musique_v3.py` (−15 dB + creux 1–4 kHz sous la voix) → aperçu HORS git. Fichiers : `Film3.tsx` (comp AG-Film3).

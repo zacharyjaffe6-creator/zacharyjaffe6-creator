@@ -714,3 +714,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   Méliès 1902 ; copies hors git `references/ref-0223/films/`, clips `lab/public/agence-elzak/f_*.mp4`). Mouvements mesurés sur toute la réf.
   (`projects/agence-elzak/mesures/`) : fond fixe, sorties 4 images / entrées 3 images, dérive caméra permanente, mots flou→net 2 images, textes ×1,25.
   `Film2.tsx` (comp AG-Film2). Livré `renders/agence-elzak/ELZAK-agence-V2.mp4` + COMPARAISON-V2 + couverture-V2. EN ATTENTE du retour.
+- **23.12.2026 (78)** — agence-elzak V3 : images en rapport avec chaque phrase (films d'entreprise Prelinger 1941–1952 + train Lumière 1895, archive.org ;
+  hôtes dn790000/dn790001.ca, dn801205.us ajoutés), logiciel Elzak affiché sans glissement ni flou (demande de Zachary), musique de la réf. séparée de la voix
+  (audio-separator UVR-MDX-NET-Inst_HQ_3, venv /home/user/voixfix) et mise sous la voix dans une version HORS git. `Film3.tsx` (comp AG-Film3),
+  `son/final_musique_v3.py`. Livré `renders/agence-elzak/ELZAK-agence-V3.mp4` + V3-musique (HORS git) + COMPARAISON-V3 + couverture-V3. EN ATTENTE du retour.
