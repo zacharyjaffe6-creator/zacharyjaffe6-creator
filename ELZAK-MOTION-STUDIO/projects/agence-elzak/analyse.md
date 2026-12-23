@@ -27,3 +27,16 @@ Vidéos/photos Pexels téléchargées par Zachary (licence Pexels), détourées 
 Agenda, WhatsApp, Notion) : Simple Icons CC0, repris de connect-elzak (à confirmer par Zachary, sinon icônes génériques).
 Son : `son/mix.py` = voix Gabriel prise 2 (eleven_v4, `voix/Gabriel_2.mp3`) posée à 2,80 s + souffles doux sur les transitions ; aucune musique.
 Contrôle : `qa/compare.py` (planche réf. | ELZAK aux mêmes instants de la réf.).
+
+## V2 (23.12.2026) — mouvements mesurés + films du domaine public
+Mesures (`mesures/mesure_tout.py` sur la bande 16:9, 30 i/s, `mesures/resume.py`) + planches image par image des transitions :
+- Fond fixe pendant les transitions ; seuls les objets partent (4 images, accélération ≈ p^2,5, trace floue pleine largeur) et arrivent
+  (3 images depuis la droite, ≈ 380 px en 1920, freinage, flou → net).
+- Caméra jamais immobile : dérive vers la gauche (dxΣ −40 à −90 px par plan à 720 de large) + poussée ×1,02 à ×1,09 par plan, plafonnée sur les plans longs.
+- Mots : flou → net en 2 images avec glissement de la droite ; italiques gris → encre en ≈ 4 images ; mots ≈ 1,25× (italique) / 1,15× (gras) plus grands que la V1.
+- Contrôle chiffré : images à caméra figée réf. 48 % · V1 78 % · V2 60 %.
+Extraits de films du domaine public (auteurs morts avant 1955, archive.org) à la place des vidéos libres dans les plans « films » de la réf. :
+« Non » = Broken Blossoms (D. W. Griffith, 1919 : gros plans de Lillian Gish et Donald Crisp) ; « vous ne savez pas » = idem ;
+« concentré » = Les forgerons (Lumière) ; « travail » = La sortie de l'usine Lumière (1895) ; « pas le temps » = réveil de Broken Blossoms ;
+« Prenez de l'avance » = la fusée dans l'œil de la Lune (Le Voyage dans la Lune, Méliès, 1902). Plans des acteurs « Yellow Man » (grimage raciste) évités.
+Fichiers : `Film2.tsx` (comp AG-Film2), mêmes ancres et même son (`son/mix.py`).

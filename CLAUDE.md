@@ -709,3 +709,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   photo de profil de Zachary pour « Nous » et « Elzak, c'est Zachary » ; logos d'applis Simple Icons dans « connectés à vos logiciels » (à confirmer).
   Médias Pexels + découpes dans `lab/public/agence-elzak/` (HORS git). `analyse.md`, `qa/compare.py`. Livré `renders/agence-elzak/` : ELZAK-agence-V1.mp4
   (CRF 16, faststart), COMPARAISON-ref-ELZAK.jpg, couverture-V1.jpg. EN ATTENTE du retour.
+- **23.12.2026 (77)** — agence-elzak V2 : Zachary trouve que la V1 a « perdu la qualité » et veut des extraits de films connus. Films sous droits
+  refusés (risque pub + visages d'acteurs) → choix de Zachary : **films du domaine public** (archive.org autorisé ; Broken Blossoms 1919, Lumière 1895,
+  Méliès 1902 ; copies hors git `references/ref-0223/films/`, clips `lab/public/agence-elzak/f_*.mp4`). Mouvements mesurés sur toute la réf.
+  (`projects/agence-elzak/mesures/`) : fond fixe, sorties 4 images / entrées 3 images, dérive caméra permanente, mots flou→net 2 images, textes ×1,25.
+  `Film2.tsx` (comp AG-Film2). Livré `renders/agence-elzak/ELZAK-agence-V2.mp4` + COMPARAISON-V2 + couverture-V2. EN ATTENTE du retour.
