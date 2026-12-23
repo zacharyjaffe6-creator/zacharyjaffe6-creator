@@ -718,3 +718,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   hôtes dn790000/dn790001.ca, dn801205.us ajoutés), logiciel Elzak affiché sans glissement ni flou (demande de Zachary), musique de la réf. séparée de la voix
   (audio-separator UVR-MDX-NET-Inst_HQ_3, venv /home/user/voixfix) et mise sous la voix dans une version HORS git. `Film3.tsx` (comp AG-Film3),
   `son/final_musique_v3.py`. Livré `renders/agence-elzak/ELZAK-agence-V3.mp4` + V3-musique (HORS git) + COMPARAISON-V3 + couverture-V3. EN ATTENTE du retour.
+- **23.12.2026 (79)** — agence-elzak : « j'aimerais la musique de fond » → la musique de l'aperçu V3 était 16 dB sous la voix (inaudible). V3b
+  (`son/final_musique_v3b.py`) : musique de la réf. ≈ 5,6 dB sous la voix (la réf. l'a presque au niveau de la voix), +3 dB entre les phrases ;
+  texte complet à la transcription. Livré `renders/agence-elzak/ELZAK-agence-V3b-musique.mp4` (HORS git, faststart). EN ATTENTE du retour.
