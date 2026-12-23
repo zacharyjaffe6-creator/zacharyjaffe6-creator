@@ -697,3 +697,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   9 moments (Halvard 0,7 / 27,65 ; Nightreel 8,3 / 17,0 ; Make It Yours 8,2 / 23,55 / 39,95 ; Cluley 5,55 / 15,15). Arrêt à 15,3 s comme la réf.
   `projects/compil-sites/Film2.tsx` (comp CS-Film2, 459 images). Livré `renders/compil-sites/` : V2 sans son + V2-musique (HORS git, fondu 0,3 s)
   + COMPARAISON-V2 + couverture-V2. EN ATTENTE du retour.
+- **23.12.2026 (75)** — Nouveau projet « agence-elzak » : refaire « exactement » la pub Blink (agence IA, @its.paulrob ; réf. `references/ref-0223/ref.mp4`,
+  hors git, 720x1280, 30 i/s, 57,2 s, voix off + musique). Voix choisie : Gabriel eleven_v4 (stab 0.5, sim 0.8), texte adapté d'elzak.ch
+  (`projects/agence-elzak/voix/texte.txt`, ≈ 850 caractères ×2) → `Gabriel_1.mp3` (48,4 s) / `Gabriel_2.mp3` ([confident], 48,1 s), texte complet
+  vérifié (`mots_*.json`). Personnes / extraits de films : Zachary veut des extraits et photos du même genre (pas ceux de la réf.). Pexels : nouvelles
+  clés API en pause ; Wikimedia limité → liste de 11 recherches Pexels envoyée, Zachary télécharge lui-même. Fondateurs → sa photo de profil.
+  EN ATTENTE : ses fichiers Pexels + choix de prise.
