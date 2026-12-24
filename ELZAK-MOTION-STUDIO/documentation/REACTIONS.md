@@ -30,3 +30,7 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 - Bruitages agressifs ; voix « sous l'eau » ; mots manquants dans la voix ; fin qui « coupe ».
 - Musique trop basse dans la version musique ; MP4 sans faststart (« ça charge mal »).
 - Plus de 5 hashtags dans une description Instagram.
+- uber-elzak V1 (24.12.2026) : « le texte veut rien dire ». RÈGLE TEXTE : une pub ELZAK doit dire (1) le problème concret de
+  l'entreprise qui regarde, (2) ce que fait Zachary et comment il aide, (3) un but précis à la fin (commenter DEVIS, devis gratuit,
+  réponse 24 h). Le spectateur doit se dire « il a raison, j'ai besoin de lui ». Copier le rythme des répliques de la réf., jamais leur
+  sens (« qu'est-ce qui fait avancer toute une équipe ? » = vide).
