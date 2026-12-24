@@ -13,6 +13,7 @@ L'utilisateur écrit en français (dictée vocale : « Elsa », « Elzac », « 
   (`-H "xi-api-key: proxy-injected"` sur api.elevenlabs.io), jamais dans le chat ni dans le code.
 - Git : branche `claude/elzak-motion-video-dttqf1` uniquement, pas de PR. Dossiers QA dans .gitignore.
 - Aucun identifiant de modèle IA dans les vidéos ou les commits.
+- Descriptions Instagram : **5 hashtags maximum** (règle de Zachary, 24.12.2026).
 
 ## Cerveau installé (studio/.agents/skills, lien dans studio/.claude/skills)
 remotion-* (officielles), cinetic (direction de film), motion-design (LottieFiles), gsap-*.
