@@ -1,0 +1,32 @@
+# Réactions de Zachary — ce qui a marché, ce qui n'a pas marché (à relire avant chaque vidéo)
+
+Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est bien », ne jamais refaire ce qui a été refusé.
+
+## Les meilleures réactions et la méthode qui les a données
+
+| Vidéo | Réaction | Comment on a travaillé |
+|---|---|---|
+| **agence-elzak V4** (23.12) | « est parfaite la vidéo » | Reconstruction **plan par plan** de la référence, chaque temps relevé image par image ; temps de la réf. ↔ notre temps par **ancres posées mot à mot** sur la voix ; mouvements **mesurés** (sorties 4 images, entrées 3 images, dérive caméra permanente, mots flou→net en 2 images) ; voix **Gabriel eleven_v4** (stab 0.5, sim 0.8, [confident]) d'un seul bloc, texte d'elzak.ch, **au « je »** (Zachary travaille seul) ; **images qui ont un rapport avec chaque phrase** (archives libres de droits) ; extraits **bien cadrés** (visage/objet entier, rien de caché par le texte, pas de coupe interne) ; **logiciel ELZAK affiché net, sans glissement ni flou** ; aucun visage « mystérieux » ; version musique HORS git avec la musique de la réf. **au niveau de la réf.** (≈ 5–6 dB sous la voix). |
+| agence-elzak V3 | « c'est bien mais… la musique » | Idem V3 → seul défaut : musique 16 dB sous la voix = inaudible. |
+| Test pilules (18.12) | « déjà beaucoup, beaucoup mieux » | Courbes de caméra **mesurées** sur un pro (montée 0,2 s, longue décélération, jamais immobile), contrôle chiffré avant envoi. |
+| Geste « mots qui entrent » | « c'est bien » | Mesuré sur la réf. (mots toutes les 0,066 s, italique → droit, dérive mesurée), contrôlé à 5 px près. |
+| Connect V2 styleframes | « je valide les 4 » | Storyboard validé puis 4 images fixes avant d'animer. |
+| Choisis ton outil : test de mouvement / styleframes V3 | « validé » / « je valide les 6 » | Vrais assets (captures réelles d'elzak.ch, vraie carte OSM), test de 3 s avant tout. |
+| Connais V2 | « c'est bien » | Cartes animées explicatives + vrai enregistrement d'elzak.ch. |
+| dev-zachary voix | « on peut garder comme ça » | Sa vraie voix nettoyée sans la déformer. |
+
+## Ce qui a été refusé (ne jamais refaire)
+
+- Résultat « trop libre » par rapport à la référence (dev-zachary : « CORRECTION CRITIQUE ») → reproduire la réf. fidèlement.
+- Tout redessiné à la main → « fait copie » (Choisis ton outil V2) → vrais assets.
+- Fond noir vide, cartes petites et plates, lueurs violettes amateur (Choisis ton outil V1).
+- Pub avec seulement des gestes et pas de vrai contenu → « enfantin / maquette » (pub-gestes).
+- Adapter une pub « qui n'a rien à voir » → partir de l'**histoire ELZAK**, ne prendre que le mouvement (messages V2).
+- Logo ELZAK traité comme celui de la marque copiée (tuile noire « Uber ») → **vrai logo et vraies couleurs** d'elzak.ch (#6A48EE → #2A1784, robot en couleur).
+- Copier le filigrane / la carte Instagram de fin du créateur.
+- Photo de profil sans explication (« mystérieux ») ; « on / nous » au lieu de « je ».
+- Extraits mal cadrés (« on comprend rien »), texte sur les visages.
+- Mouvement (glissement / flou) pendant l'affichage du logiciel ELZAK.
+- Bruitages agressifs ; voix « sous l'eau » ; mots manquants dans la voix ; fin qui « coupe ».
+- Musique trop basse dans la version musique ; MP4 sans faststart (« ça charge mal »).
+- Plus de 5 hashtags dans une description Instagram.

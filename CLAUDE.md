@@ -731,3 +731,11 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   `son/final_musique_v4.py`, mêmes niveaux que la V3b). EN ATTENTE du retour.
 - **23.12.2026 (81)** — **agence-elzak V4 VALIDÉE** par Zachary (« est parfaite la vidéo »). À publier : `renders/agence-elzak/ELZAK-agence-V4.mp4`
   (sans musique) + musique de la réf. ajoutée dans Instagram.
+- **24.12.2026 (82)** — Toutes les réactions de Zachary consignées dans `ELZAK-MOTION-STUDIO/documentation/REACTIONS.md` (meilleures + refus, et la
+  méthode de chaque réussite). Nouveau projet « uber-elzak » (pub Uber de @bezier_lab) refait avec la méthode d'agence V4 : même format 16:9
+  1920x1080, 30 i/s, 30 s, mêmes temps (`projects/uber-elzak/analyse.md`). Voix Gabriel eleven_v4 (texte validé, 2 prises ≈ 700 caractères,
+  prise 1 posée réplique par réplique aux instants de la réf., `son/placer_voix.py`), bruitages doux (`son/mix.py`, −14 LUFS). Archives du
+  domaine public (Lumière 1895, Prelinger), vrai logo, logiciel « exemple » sans prix, **vraie ville de Sion en 3D** (OSM, Three.js, `Ville.tsx`).
+  `Film.tsx` (comps UE-Film / UE-Muet). Livré `renders/uber-elzak/` : V1 (sans musique), V1-musique (instrumental de la réf. séparé
+  UVR-MDX-NET-Inst_HQ_3, HORS git, `son/final_musique.py`), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
+

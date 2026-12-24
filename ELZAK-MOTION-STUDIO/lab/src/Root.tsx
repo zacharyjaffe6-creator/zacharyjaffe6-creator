@@ -32,6 +32,8 @@ import {FilmCompilSites2, FILM_CS2} from '../../projects/compil-sites/Film2';
 import {FilmAgenceElzak, FILM_AG} from '../../projects/agence-elzak/Film';
 import {FilmAgenceElzak2, FILM_AG2} from '../../projects/agence-elzak/Film2';
 import {FilmAgenceElzak3, FILM_AG3} from '../../projects/agence-elzak/Film3';
+import {TestVille} from '../../projects/uber-elzak/TestVille';
+import {FilmUberElzak, FilmUberElzakMuet, FILM_UE} from '../../projects/uber-elzak/Film';
 import {FilmAgenceElzak4, FILM_AG4} from '../../projects/agence-elzak/Film4';
 import {FilmWidgetsElzak, FilmWidgetsElzakBrouillon, FILM_WE} from '../../projects/widgets-elzak/Film';
 import {FilmSuisElzak, FilmSuisElzakBrouillon, FILM_SU} from '../../projects/suis-elzak/Film';
@@ -85,6 +87,9 @@ export const Root: React.FC = () => (
     <Composition id="AG-Film" component={FilmAgenceElzak} durationInFrames={FILM_AG.duree} fps={FILM_AG.fps} width={FILM_AG.w} height={FILM_AG.h} />
     <Composition id="AG-Film2" component={FilmAgenceElzak2} durationInFrames={FILM_AG2.duree} fps={FILM_AG2.fps} width={FILM_AG2.w} height={FILM_AG2.h} />
     <Composition id="AG-Film3" component={FilmAgenceElzak3} durationInFrames={FILM_AG3.duree} fps={FILM_AG3.fps} width={FILM_AG3.w} height={FILM_AG3.h} />
+    <Composition id="UE-Film" component={FilmUberElzak} durationInFrames={FILM_UE.duree} fps={FILM_UE.fps} width={FILM_UE.w} height={FILM_UE.h} />
+    <Composition id="UE-Muet" component={FilmUberElzakMuet} durationInFrames={FILM_UE.duree} fps={FILM_UE.fps} width={FILM_UE.w} height={FILM_UE.h} />
+    <Composition id="UE-TestVille" component={TestVille} durationInFrames={225} fps={30} width={1920} height={1080} />
     <Composition id="AG-Film4" component={FilmAgenceElzak4} durationInFrames={FILM_AG4.duree} fps={FILM_AG4.fps} width={FILM_AG4.w} height={FILM_AG4.h} />
     <Composition id="WE-Film" component={FilmWidgetsElzak} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
     <Composition id="WE-Brouillon" component={FilmWidgetsElzakBrouillon} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
