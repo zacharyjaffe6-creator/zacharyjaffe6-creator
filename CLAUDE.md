@@ -752,3 +752,12 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (vérifié sur stills aux images de clic) ; archive « mains à la machine à écrire » sur « Et les relances » ; musique de l'aperçu +2,5 dB
   (`son/final_musique_C.py`, voix toujours compréhensible à la transcription). Livré `renders/uber-elzak/` : ELZAK-uber-V3.mp4 + V3-musique
   (HORS git) + couverture-V3. EN ATTENTE du retour.
+- **25.12.2026 (85)** — uber-elzak V4 : « la maquette de la ville ne sert à rien » → la ville devient « où je suis et comment on travaille ».
+  Phrase ajoutée (vérifiée sur elzak.ch, Zachary m'a laissé juger) : « Basé à Sion, je vous réponds moi-même. En visio… ou, en Valais, dans vos
+  locaux. » — Gabriel eleven_v4 ×2 (160 caractères, `voix/Gabriel_ville_{1,2}.mp3`, prise 1 retenue, texte complet à la transcription).
+  `son/placer_voix_D.py` → `voix_D.wav` (« Certaines demandes… » avancée dans le zoom du X, nouvelle phrase à 18,2 s, « Commentez DEVIS » à 23,45 s),
+  `son/mix_D.py` → `mix_D.wav`. `Ville2.tsx` : vrais noms « Avenue de la Gare » / « Rue de Lausanne » au sol, épingle « Sion · Valais · Suisse »,
+  voiture violette qui s'arrête devant le vrai bâtiment OSM n° 682 étiqueté « Tes locaux · exemple ». `Film4.tsx` (comps UE-Film4 / UE-Muet4) :
+  « Parfois en 2 jours. » en pastille pendant le zoom, carte « Zachary te répond lui-même », carte visio générique, plan des bulles retiré
+  (redondant), carte de fin dès 26,6 s. Livré `renders/uber-elzak/` : V4 + V4-musique (HORS git) + couverture-V4. EN ATTENTE du retour.
+

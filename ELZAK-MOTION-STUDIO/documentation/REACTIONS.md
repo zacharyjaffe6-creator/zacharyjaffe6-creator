@@ -37,3 +37,8 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 - uber-elzak V2 (25.12.2026) : « c'est bien », mais (1) animations trop rapides par rapport à la voix → chaque image reste tant que sa phrase
   est dite ; (2) curseur qui « clique » à côté du bouton → pointe du curseur mesurée DANS le bouton sur un still à l'image du clic ; (3) les
   archives doivent illustrer la phrase (machine à écrire sur « relances ») ; (4) musique de l'aperçu un tout petit peu plus forte (+2,5 dB).
+- uber-elzak V3 (25.12.2026) : « je sais pas à quoi elle sert, la maquette de la ville » → **chaque décor doit servir l'histoire** : pendant
+  qu'il est à l'écran, la voix doit parler de lui. La ville = « où je suis, comment on travaille » (phrase vérifiée sur elzak.ch :
+  « basé à Sion… en visio ou, en Valais, dans vos locaux ») + vrais noms de rues au sol, épingle Sion, carte visio, voiture qui s'arrête
+  devant « Tes locaux · exemple ». Zachary délègue le choix de la phrase (« si elle est qualitative, tu l'utilises ») : critères = vraie,
+  utile au client, courte.
