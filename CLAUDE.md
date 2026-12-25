@@ -746,3 +746,9 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   → `mix_B.wav`. `Film2.tsx` (comps UE-Film2 / UE-Muet2) : mêmes mouvements et temps que la V1, images qui suivent la voix (boîte mail « 12 · exemple »,
   « Moi, c'est Zachary. » avec le vrai logo, téléphone « 6 demandes reçues », projets XL / XS → le X devient le carrefour de Sion, « Commente DEVIS »
   sur la ville). Livré `renders/uber-elzak/` : ELZAK-uber-V2.mp4 + V2-musique (HORS git) + couverture-V2. EN ATTENTE du retour.
+- **25.12.2026 (84)** — uber-elzak V3 (`Film3.tsx`, comps UE-Film3 / UE-Muet3, mix `son/mix_C.py` → `mix_C.wav`) : retour V2 « c'est bien » +
+  4 corrections : images tenues sur la voix (« Personne n'a le temps » avancé sur la phrase, « Je relie tes outils » tenu 1,3 s, « Chaque client »
+  sur la voix, « Même pour une petite entreprise ? » tenu jusqu'à 14,2 s → plans 8–11 décalés de +0,55 s) ; curseur posé dans les boutons
+  (vérifié sur stills aux images de clic) ; archive « mains à la machine à écrire » sur « Et les relances » ; musique de l'aperçu +2,5 dB
+  (`son/final_musique_C.py`, voix toujours compréhensible à la transcription). Livré `renders/uber-elzak/` : ELZAK-uber-V3.mp4 + V3-musique
+  (HORS git) + couverture-V3. EN ATTENTE du retour.

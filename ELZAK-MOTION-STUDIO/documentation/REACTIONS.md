@@ -34,3 +34,6 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
   l'entreprise qui regarde, (2) ce que fait Zachary et comment il aide, (3) un but précis à la fin (commenter DEVIS, devis gratuit,
   réponse 24 h). Le spectateur doit se dire « il a raison, j'ai besoin de lui ». Copier le rythme des répliques de la réf., jamais leur
   sens (« qu'est-ce qui fait avancer toute une équipe ? » = vide).
+- uber-elzak V2 (25.12.2026) : « c'est bien », mais (1) animations trop rapides par rapport à la voix → chaque image reste tant que sa phrase
+  est dite ; (2) curseur qui « clique » à côté du bouton → pointe du curseur mesurée DANS le bouton sur un still à l'image du clic ; (3) les
+  archives doivent illustrer la phrase (machine à écrire sur « relances ») ; (4) musique de l'aperçu un tout petit peu plus forte (+2,5 dB).
