@@ -739,3 +739,10 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   `Film.tsx` (comps UE-Film / UE-Muet). Livré `renders/uber-elzak/` : V1 (sans musique), V1-musique (instrumental de la réf. séparé
   UVR-MDX-NET-Inst_HQ_3, HORS git, `son/final_musique.py`), COMPARAISON réf | ELZAK, couverture. EN ATTENTE du retour.
 
+- **25.12.2026 (83)** — uber-elzak V2 : V1 refusée (« le texte veut rien dire ») → recherche des meilleurs textes de pub tech (Basecamp, iPod,
+  Pennylane…) et 3 textes proposés ; **texte B choisi** (« Combien de devis dorment dans votre boîte mail ? … Moi, c'est Zachary. Je relie vos
+  outils… Il n'y a pas de projet trop petit… Commentez DEVIS : c'est gratuit et sans engagement. »), règle ajoutée dans REACTIONS.md. Voix Gabriel
+  eleven_v4 ×2 (≈ 820 caractères, `voix/Gabriel_B_{1,2}.mp3`, prise 1 retenue), posée par `son/placer_voix_B.py` → `voix_B.wav`, mix `son/mix_B.py`
+  → `mix_B.wav`. `Film2.tsx` (comps UE-Film2 / UE-Muet2) : mêmes mouvements et temps que la V1, images qui suivent la voix (boîte mail « 12 · exemple »,
+  « Moi, c'est Zachary. » avec le vrai logo, téléphone « 6 demandes reçues », projets XL / XS → le X devient le carrefour de Sion, « Commente DEVIS »
+  sur la ville). Livré `renders/uber-elzak/` : ELZAK-uber-V2.mp4 + V2-musique (HORS git) + couverture-V2. EN ATTENTE du retour.
