@@ -765,3 +765,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   direction A « nuit violette » + blocs de verre qui se transforment VALIDÉS. Démo Blender 6 s livrée (`projects/surmesure-elzak/v2/`, sortie hors git
   `renders/surmesure-elzak/ELZAK-surmesure-demo-verre-V2.mp4` + COMPARAISON). Contrôle et 6 défauts restants : `v2/CONTROLE-CINEMA.md`. Bibliothèque
   réutilisable : `ELZAK-MOTION-STUDIO/bibliotheque-3d/`. RÈGLE : aucune nouvelle production avant sa validation (mouvement, matières, direction). EN ATTENTE.
+- **26.12.2026 (87)** — surmesure-elzak démo V3 (6 s) montée et contrôlée : `projects/surmesure-elzak/v3/` (README, `CONTROLE-CINEMA.md`, `assemble.sh`), sortie hors git
+  `renders/surmesure-elzak/ELZAK-surmesure-demo-verre-V3.mp4` + COMPARAISON-V2-V3 + `images-V3/`. Les 6 défauts de la V2 traités, image 130 corrigée, débords 31–37
+  et 154–155 trouvés au dernier contrôle et corrigés (texte seul). Restent 4 défauts mineurs notés. V2 intacte. EN ATTENTE de la validation de Zachary ; aucune autre
+  scène ni rendu de 37 s avant.

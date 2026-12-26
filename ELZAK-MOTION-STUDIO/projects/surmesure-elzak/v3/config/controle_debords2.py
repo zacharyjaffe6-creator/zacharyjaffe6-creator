@@ -1,5 +1,5 @@
-"""Texte hors du bloc, version sensible au flou : pixels où le texte est nettement plus présent que le bloc lui-même (alpha texte > alpha silhouette + 60).
-Étalonnage : doit signaler l'ancien défaut des images 129–130 (demo3-texte). Depuis ELZAK-MOTION-STUDIO : python3 controle_debords2.py [dossiers]"""
+"""Texte hors du bloc (2e méthode) : pixels où le texte est nettement plus présent que le bloc lui-même (alpha texte > alpha silhouette + 60).
+Limite : ne signale PAS l’ancien défaut 129–130 (caché par le flou) → toujours regarder aussi les rotations agrandies. Depuis ELZAK-MOTION-STUDIO : python3 controle_debords2.py [dossiers]"""
 import sys, os, numpy as np
 from PIL import Image
 R = 'renders/surmesure-elzak/'
