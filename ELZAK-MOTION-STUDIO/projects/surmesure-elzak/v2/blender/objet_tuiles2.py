@@ -65,9 +65,9 @@ def pose(i, lay, f):
         poids[0] = 1 - g - c
     else:
         p, q = lay[L - 1], lay[L]; u = min(1.6, u); e = M.geste((u - 0.10) / 0.9); de = M.geste((u - 0.07) / 0.9) - M.geste((u - 0.13) / 0.9)
-        arc = 0.10 * math.sin(math.pi * e) * (1 if i % 2 else -1)
+        arc = 0.10 * math.sin(math.pi * e) * A.get('arcs', [0, 1, 1, -1, -1])[i]
         x, y = M.mix(p[0], q[0], e), M.mix(p[1], q[1], e) + arc * (i > 0)
-        z += couloir[i] * M.lisse(0.0, 0.26, u) * (1 - M.lisse(0.50, 1.02, u))
+        z += couloir[i] * M.lisse(0.02, 0.46, u) * (1 - M.lisse(0.50, 1.10, u)) - 0.045 * M.lisse(-0.02, 0.09, u) * (1 - M.lisse(0.09, 0.24, u)) * (i > 0)   # le bloc s'enfonce un peu avant de décoller : c'est ce qui donne le poids
         rx = (L - 1 + M.lisse(0.10, 0.62, u)) * math.pi
         ry = 0.9 * de * (q[0] - p[0]); rx += -0.9 * de * (q[1] - p[1])              # le bloc penche dans le sens de sa vitesse
         s = max(0.0, u - 0.72); rx += 0.055 * math.sin(s * 11) * math.exp(-s * 6) * (s > 0)   # se pose avec un très léger amorti
@@ -142,7 +142,7 @@ cam, cible = S.camera(A.get('focale', 70), A.get('fstop', 0.8), None, (0, 0, 0))
 for f in range(f0_ - 1, f1_ + 2):
     az, el, dist, cx, cz, foy = M.trajet(CAM, f); az = math.radians(az + M.respiration(f, 1.7, 0.35)); el = math.radians(el + M.respiration(f, 4.1, 0.25))
     cible.location = (cx, 0, cz); cam.location = (cx + dist * math.sin(az) * math.cos(el), -dist * math.cos(az) * math.cos(el), cz + dist * math.sin(el))
-    cam.data.dof.focus_object = None; cam.data.dof.focus_distance = dist - foy
+    cam.data.dof.focus_object = None; cam.data.dof.aperture_fstop = M.trajet(A['diaph'], f)[0]; cam.data.dof.keyframe_insert('aperture_fstop', frame=f); cam.data.dof.focus_distance = dist - foy
     # inertie : l'ensemble répond, très légèrement, au départ et à l'arrivée des blocs
     imp_ = sum(math.exp(-((f - a - 9) / 7) ** 2) - 0.6 * math.exp(-((f - b - 2) / 8) ** 2) for a, b in TR); pivot.rotation_euler = (math.radians(1.3 * imp_), 0, math.radians(-1.6 * imp_))
     pivot.location.z = M.respiration(f, 0.6, 0.025)
