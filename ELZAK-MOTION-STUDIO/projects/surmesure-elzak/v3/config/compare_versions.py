@@ -4,7 +4,7 @@ import sys, json, os, subprocess, numpy as np
 from PIL import Image
 from multiprocessing import Pool
 R = 'renders/surmesure-elzak/'; W, H = 1920, 1080; ver = sys.argv[1]
-VERRE, TEXTE, MP4 = {'V2': ('demo2-verre', 'demo2-texte', 'ELZAK-surmesure-demo-verre-V2.mp4'), 'V3': ('demo3-verre-final', 'demo3-texte', 'ELZAK-surmesure-demo-verre-V3.mp4')}[ver]
+VERRE, TEXTE, MP4 = {'V2': ('demo2-verre', 'demo2-texte', 'ELZAK-surmesure-demo-verre-V2.mp4'), 'V3': ('demo3-verre-final', 'demo3-texte-final', 'ELZAK-surmesure-demo-verre-V3.mp4')}[ver]
 def lum(a): return ((a / 255.0) ** 2.2) @ np.array([.2126, .7152, .0722], np.float32)
 def grad(g): return np.hypot(np.diff(g, axis=1)[:-1], np.diff(g, axis=0)[:, :-1])
 def une(f):

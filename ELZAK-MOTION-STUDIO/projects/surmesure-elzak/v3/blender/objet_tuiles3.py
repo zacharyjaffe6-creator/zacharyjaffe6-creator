@@ -85,10 +85,12 @@ for i, (t, kg, kw, kh, lay, rot, op, om, no) in enumerate(tuiles):
         qp = q; t.location = loc; t.rotation_quaternion = q; t.keyframe_insert('location', frame=f); t.keyframe_insert('rotation_quaternion', frame=f)
         for k, v in ((kg, g), (kw, (1 - g) * (w - B0)), (kh, (1 - g) * (h - B0))): k.value = v; k.keyframe_insert('value', frame=f)
         cw, ch = (1 - g) * w + g * RHO, (1 - g) * h + g * RHO; face = (1 - g) * EP / 2 + g * RHO + 0.002
+        co_, si_ = abs(R[2][2]), math.sqrt(max(0.0, 1 - R[2][2] ** 2)); rent = A.get('bord_rotation', 0) * (RHO + 0.5 * g) * (co_ + si_ - 1) / max(co_, 0.12)   # l'arête arrondie rentre quand le bloc tourne : le contenu rentre avec elle
+        ax_ = next((AXES[k][i] for k, (a_, b_) in reversed(list(enumerate(TR))) if f >= a_ + i * DEC), 'X'); rx, ry = (rent, 0) if ax_ == 'Y' else (0, rent)
         for L, (fp, inv, n) in enumerate(op):
             l = lay[L]; bas = (FN[L], i) in BAS
             fp.location = inv @ Vector(((l[2] - cw) / 2, (l[3] - ch) / 2 * (1 if bas else -1), face)); fp.keyframe_insert('location', frame=f)
-            for nom, v in (('cw', cw + 0.08 * M.lisse(0.8, 1, cw / l[2])), ('ch', ch + 0.08 * M.lisse(0.8, 1, ch / l[3])), ('opacite', opa[L])):
+            for nom, v in (('cw', cw + 0.08 * M.lisse(0.8, 1, cw / l[2]) * (rx <= 0 or 1 - M.lisse(0, 0.02, rx)) - rx), ('ch', ch + 0.08 * M.lisse(0.8, 1, ch / l[3]) * (ry <= 0 or 1 - M.lisse(0, 0.02, ry)) - ry), ('opacite', opa[L])):
                 n[nom].outputs[0].default_value = v; n[nom].outputs[0].keyframe_insert('default_value', frame=f)
             fp.hide_render = opa[L] <= 0; fp.keyframe_insert('hide_render', frame=f)
         # ombre de contact sur la plaque : nette et dense quand le bloc est posé, large et pâle quand il vole
@@ -194,6 +196,11 @@ if pas_:
         for o in list(sc.objects):
             if o.type == 'LIGHT' or o.name.startswith(('EZ_Cyclo', 'EZ_Panneau', 'EZ_Micro', 'EZ_Pous', 'EZ_Pastille', 'EZ_Ombre')): bpy.data.objects.remove(o)
             elif o.name.startswith(('EZ_Tuile', 'EZ_Plaque')): o.data.materials[0] = ho
+        if pas_ == 'silhouette':                                                   # contrôle : forme pleine des blocs, pour vérifier qu'aucun texte n'en sort
+            bl = bpy.data.materials.new('EZ_Plein'); bl.use_nodes = True; bl.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1
+            for o in list(sc.objects):
+                if o.name.startswith('EZ_Tuile'): o.data.materials[0] = bl
+                elif o.name.startswith('EZ_Txt'): o.animation_data_clear(); o.hide_render = True
         sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0; sc.cycles.use_denoising = False
 zones = A.get('samples_zones', [])                                                 # plus d'échantillons là où l'image bouge le plus
 def _spp(sc_, *_): sc_.cycles.samples = max([A['samples']] + [n for a, b, n in zones if a <= sc_.frame_current <= b]); sc_.cycles.adaptive_threshold = A.get('seuil', 0.04) * (0.35 if sc_.cycles.samples > 60 else 1)

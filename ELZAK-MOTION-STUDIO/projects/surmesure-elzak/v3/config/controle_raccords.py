@@ -30,7 +30,7 @@ elif m == 'eclats':
             if p > 1.0: print(f, '%.1f %%' % p, end=' | ')
 elif m == 'contraste':
     for f in range(1, 181):
-        t = f'{R}demo3-texte/f_{f:04d}.png'
+        t = f'{R}demo3-texte-final/f_{f:04d}.png'
         if not (os.path.exists(t) and os.path.exists(chemin(f))): continue
         T = np.asarray(Image.open(t).convert('RGBA')).astype(np.float32); G = np.asarray(Image.open(chemin(f)).convert('RGB')).astype(np.float32)
         k = (T[..., 3] > 235) & (T[..., :3].min(2) > 200)
