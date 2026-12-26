@@ -1,6 +1,6 @@
 {
  "_doc": "Démo 6 s, chorégraphie 3 : contenu solidaire des blocs, faces planes, ombres de contact, Full HD natif",
- "samples": 8,
+ "samples": 28,
  "seuil": 0.0,
  "res": [
   1920,
@@ -217,21 +217,5 @@
  "disposition": "projects/surmesure-elzak/v3/config/disposition3.json",
  "textures": "lab/public/surmesure-elzak/tuiles3",
  "texte_force": 1.0,
- "samples_zones": [
-  [
-   20,
-   38,
-   32
-  ],
-  [
-   70,
-   106,
-   32
-  ],
-  [
-   120,
-   156,
-   32
-  ]
- ]
+ "samples_zones": []
 }
