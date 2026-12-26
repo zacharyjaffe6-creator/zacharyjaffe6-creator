@@ -77,7 +77,8 @@
   "pastille_force": 0.55,
   "texte_force": 1.12,
   "poussiere_force": 0.45,
-  "pastille_lueur": "#7767EF"
+  "pastille_lueur": "#7767EF",
+  "cle_blocs": 0.05
  },
  "rebonds": 8,
  "objet": "objet_tuiles3.py",

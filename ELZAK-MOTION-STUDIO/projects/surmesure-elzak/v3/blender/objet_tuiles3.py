@@ -133,7 +133,14 @@ cle_ = S.zone('cle', (-3.6, -4.2, 4.6), 800 * k, 3.0, 3.0, D.get('cle_couleur', 
 cle2 = S.zone('cle_blocs', (-3.6, -4.2, 4.6), 800 * k * D.get('cle_blocs', 0.12), 3.0, 3.0, D.get('cle_couleur', '#FFFFFF')); S.exclure(cle2, [fond, plaque, past])   # même lampe, plus douce sur les blocs : l'éclat n'efface plus le texte
 cg = S.zone('contour_g', (-4.4, 1.8, 0.6), 380 * k, 0.2, 5.0)
 cd = S.zone('contour_d', (4.4, 1.8, 0.8), 460 * k, 0.2, 5.0, D.get('contour_couleur', '#A79CFF'))
-bande = S.zone('bande', (0.5, -2.6, 5.2), 240 * k, 5.0, 0.3); S.exclure(bande, [fond])
+bande = S.zone('bande', (0.5, -2.6, 5.2), 240 * k, 5.0, 0.3); S.exclure(bande, [fond, *TU])
+# une bande par bloc : elle baisse pendant le retournement de CE bloc, sinon sa face devient un miroir blanc qui efface le texte
+for i, T_ in enumerate(tuiles):
+    bi = S.zone(f'bande_{i}', (0.5, -2.6, 5.2), 240 * k, 5.0, 0.3); co = bpy.data.collections.new(f'bloc_{i}'); co.objects.link(T_[0]); bi.light_linking.receiver_collection = co
+    for f in range(f0_ - 1, f1_ + 2):
+        q = 1.0
+        for a, b in TR: u = (f - a - i * DEC) / (b - a); q *= 1 - (1 - A.get('bande_mini', 0.10)) * M.lisse(0.18, 0.36, u) * (1 - M.lisse(0.56, 0.80, u))
+        bi.data.energy = 240 * k * q; bi.data.keyframe_insert('energy', frame=f)
 S.exclure(cg, [fond]); S.exclure(cd, [fond])
 S.zone('fond_lueur', (0, 3.2, -0.6), D.get('halo', 260) * k, 3.0, 2.0, D.get('halo_couleur', '#5B4BF0'), (0, 6, 1.2))
 for n, (loc, w, h, coul, f) in enumerate(D.get('panneaux', [])):                    # panneaux émissifs flous vus et réfractés à travers le verre

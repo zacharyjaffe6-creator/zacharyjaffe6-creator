@@ -77,7 +77,8 @@
   "pastille_force": 0.55,
   "texte_force": 1.12,
   "poussiere_force": 0.45,
-  "pastille_lueur": "#7767EF"
+  "pastille_lueur": "#7767EF",
+  "cle_blocs": 0.05
  },
  "rebonds": 8,
  "objet": "objet_tuiles3.py",
@@ -215,31 +216,5 @@
  ],
  "disposition": "projects/surmesure-elzak/v3/config/disposition3.json",
  "textures": "lab/public/surmesure-elzak/tuiles3",
- "samples_zones": [
-  [
-   12,
-   13,
-   40
-  ],
-  [
-   14,
-   21,
-   100
-  ],
-  [
-   22,
-   26,
-   32
-  ],
-  [
-   74,
-   100,
-   18
-  ],
-  [
-   124,
-   150,
-   18
-  ]
- ]
+ "samples_zones": []
 }
