@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Contenus des tuiles de verre (fond transparent : le texte « flotte » dans le verre). Données d'exemple, aucun prix. */
+@font-face{font-family:Inter;src:url(../../v2/ui/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Hanken;src:url(../../v2/ui/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{font-family:Inter;color:#F6F5FA}
+#t{position:absolute;left:0;top:0;padding:0 30px;display:flex;align-items:center;gap:26px}
+.n{font-weight:600;font-size:33px;white-space:nowrap;line-height:1.1}.s{color:#D9D6E6;font-size:23px;margin-top:3px;white-space:nowrap}
+.pill{font-size:25px;font-weight:600;border-radius:40px;padding:8px 20px;background:rgba(140,128,255,.28);color:#DAD5FF;white-space:nowrap}
+.pill.ok{background:#5B4BF0;color:#fff}.pill.g{background:rgba(255,255,255,.1);color:#CFCDDA}
+.ic{width:66px;height:66px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex:none}
+h1{white-space:nowrap;font-family:Hanken;font-weight:700;font-size:66px;letter-spacing:-.02em}
+.big{font-family:Hanken;font-weight:700;font-size:84px;letter-spacing:-.03em;line-height:1}
+#t.col{padding:0 14px 0 14px;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:22px;gap:0}
+</style></head><body><div id="t"></div>
+<script>
+const svg=(d,s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#C9C2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const MAIL='M3 6h18v12H3z M3 7l9 6 9-6', DOC='M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5', USER='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6';
+const ligne=(ic,n,s,p,c='')=>`<div class="ic">${svg(ic)}</div><div style="flex:1;min-width:0;margin-top:-6px"><div class="n">${n}</div><div class="s">${s}</div></div><span class="pill ${c}">${p}</span>`;
+const tete=(t,s)=>`<h1>${t}</h1><div class="s" style="font-size:28px;margin-left:4px;margin-top:18px">${s}</div>`;
+const LI={Lundi:['08 h|Pose cuisine','13 h|Reprise','16 h|Contrôle'],Mardi:['09 h|M. Keller','11 h|Salon Lina','15 h|Atelier Rey','17 h|Devis'],Mercredi:['10 h|Garage','14 h|Livraison'],Jeudi:['09 h|Suivi','14 h|Point projet','16 h|Démo']};
+const bloc=(j,lbl,v)=>`<div style="font-weight:700;font-size:32px;white-space:nowrap;color:#fff">${j}</div><div style="margin-top:16px;width:100%;display:flex;flex-direction:column;gap:12px">${LI[j].map((x,i)=>`<div style="height:84px;white-space:nowrap;padding:10px 12px;border-radius:14px;color:#F6F5FA;background:${v&&!i?'#5B4BF0':'rgba(255,255,255,.1)'}"><div style="font-size:20px;font-weight:500;opacity:.85">${x.split('|')[0]}</div><div style="font-size:25px;font-weight:600;margin-top:4px">${x.split('|')[1]}</div></div>`).join('')}</div>`;
+const kpi=(v,l)=>`<div class="big">${v}</div><div class="s" style="font-size:26px;margin-top:12px">${l}</div>`;
+const C={
+ relances:[tete('Relances','Devis envoyés · suivi automatique'),
+  ligne(MAIL,'Devis n° 0412 · M. Keller','envoyé il y a 3 jours','Relance envoyée'),
+  ligne(MAIL,'Devis n° 0413 · Atelier Rey','envoyé il y a 5 jours','Relance envoyée'),
+  ligne(MAIL,'Devis n° 0414 · Garage du Rhône','envoyé hier','Programmée','g'),
+  ligne(MAIL,'Devis n° 0415 · Salon Lina','accepté','✓ Accepté','ok')],
+ planning:[tete('Planning','Semaine 52'), bloc('Lundi','Chantier',1), bloc('Mardi','Rendez-vous'), bloc('Mercredi','Livraison'), bloc('Jeudi','Visio',1)],
+ factures:[tete('Factures','Envoyées et suivies'),
+  ligne(DOC,'Facture n° 1201 · M. Keller','envoyée le 18.12','Payée','ok'),
+  ligne(DOC,'Facture n° 1202 · Atelier Rey','envoyée le 19.12','Rappel programmé'),
+  ligne(DOC,'Facture n° 1203 · Garage du Rhône','envoyée le 22.12','Envoyée','g'),
+  ligne(DOC,'Facture n° 1204 · Salon Lina','brouillon prêt','À valider','g')],
+ client:[tete('Espace client','Chaque client voit son dossier'), kpi('12','documents reçus'), kpi('4/6','étapes du projet'), kpi('Jeudi','prochain rendez-vous · visio'), kpi('2','nouveaux messages')],
+ tableau:[tete('Tableau de bord','Les chiffres qui comptent'), kpi('18','devis acceptés'), kpi('42','relances faites'), kpi('7','demandes'),
+  `<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:24px;font-weight:600;color:#D9D6E6;position:absolute;left:34px;top:20px">Devis acceptés · par semaine</div><div style="display:flex;align-items:flex-end;gap:24px;width:100%">${[40,62,48,80,66,92,74,100].map((h,i)=>`<div style="flex:1;text-align:center"><div style="height:${h*1.65}px;border-radius:12px;background:${i==7?'#5B4BF0':'rgba(255,255,255,.2)'}"></div><div style="font-size:20px;font-weight:600;margin-top:8px;color:${i==7?'#fff':'#CFCCDD'}">S${45+i}</div></div>`).join('')}</div></div>`],
+ fiche:[tete('Fiche client','Garage du Rhône'),
+  `<div class="ic" style="width:120px;height:120px;border-radius:32px">${svg(USER,60)}</div><div><div style="font-family:Hanken;font-weight:700;font-size:60px">Garage du Rhône</div><div class="s">Client depuis mars</div></div>`,
+  `<div class="n" style="flex:1">Dernier devis</div><span class="s">n° 0414 · programmé</span>`,
+  `<div class="n" style="flex:1">Dernière facture</div><span class="s">n° 1203 · envoyée</span>`,
+  `<div class="n" style="flex:1">Prochain rendez-vous</div><span class="s">Mardi 10 h</span>`]
+};
+const q=new URLSearchParams(location.search), f=q.get('f'), i=+q.get('i'), w=+q.get('w'), h=+q.get('h');
+const t=document.getElementById('t'); t.style.width=w+'px'; t.style.height=h+'px'; t.innerHTML=C[f][i];
+if((f=='planning'||f=='client'||f=='tableau')&&i>0&&!(f=='tableau'&&i==4)) t.classList.add('col');
+if(f=='planning'&&i>0){t.style.paddingLeft='18px';}
+if(f=='tableau'&&i>0&&i<4){t.style.paddingLeft='26px';t.style.paddingTop='30px';}
+if(f=='tableau'&&i==4){t.style.padding='16px 34px';}
+</script></body></html>
