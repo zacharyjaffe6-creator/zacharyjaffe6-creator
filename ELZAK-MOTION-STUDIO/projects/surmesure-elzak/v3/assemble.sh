@@ -7,6 +7,7 @@ i=1; while [ $i -le 180 ]; do
   n=$(printf 'f_%04d.png' $i); d=demo3-verre
   [ $i -ge 73 ] && [ $i -le 104 ] && d=demo3-verre-eclats
   [ $i -ge 13 ] && [ $i -le 24 ] && d=demo3-verre-ouverture
+  [ $i -ge 25 ] && [ $i -le 36 ] && d=demo3-verre-ouverture2
   [ -s $d/$n ] && [ -s demo3-texte/$n ] || { echo "image manquante : $d/$n ou demo3-texte/$n"; exit 1; }
   ln -sfn ../$d/$n $V/$n; i=$((i+1))
 done

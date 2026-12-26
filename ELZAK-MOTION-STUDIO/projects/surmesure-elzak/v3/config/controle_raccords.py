@@ -5,7 +5,7 @@
   python3 controle_raccords.py suite     : saut d'image à image (lumière) comparé à ses voisins"""
 import sys, os, numpy as np
 from PIL import Image
-R = 'renders/surmesure-elzak/'; REP = [('demo3-verre-eclats', range(73, 105)), ('demo3-verre-ouverture', range(13, 25))]
+R = 'renders/surmesure-elzak/'; REP = [('demo3-verre-eclats', range(73, 105)), ('demo3-verre-ouverture', range(13, 25)), ('demo3-verre-ouverture2', range(25, 37))]
 def chemin(f):
     for d, r in REP:
         if f in r: return f'{R}{d}/f_{f:04d}.png'
@@ -38,5 +38,5 @@ elif m == 'contraste':
         c = (lum(T[..., :3][k]) + .05) / (lum(G[k]) + .05); print(f, 'médian %.1f  pire 2 %% %.1f' % (np.median(c), np.percentile(c, 2)))
 elif m == 'suite':
     M = {f: lit(chemin(f), (480, 270)).mean() for f in range(1, 181) if os.path.exists(chemin(f))}
-    for f in (12, 13, 24, 25, 72, 73, 104, 105, 119, 120):
+    for f in (12, 13, 24, 25, 36, 37, 72, 73, 104, 105, 119, 120):
         if f in M and f + 1 in M and f - 1 in M: print(f, 'lumière %.2f | saut %+.2f | voisins %+.2f %+.2f' % (M[f], M[f] - M[f - 1], M.get(f - 1, 0) - M.get(f - 2, 0), M[f + 1] - M[f]))
