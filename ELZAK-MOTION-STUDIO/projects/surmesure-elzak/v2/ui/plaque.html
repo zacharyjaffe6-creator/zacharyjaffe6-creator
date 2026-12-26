@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Impression de la plaque arrière (fond transparent) : logo, menu, mention « Données d'exemple ». 3,5 x 2,25 unités = 1400 x 900 px. */
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0}html,body{background:transparent;width:1400px;height:900px;font-family:Inter;color:#EDEBF5;position:relative;overflow:hidden}
+.a{position:absolute}
+</style></head><body>
+<div class="a" style="left:40px;top:44px;display:flex;align-items:center;gap:16px"><div style="width:66px;height:66px;border-radius:18px;background:linear-gradient(150deg,#6A48EE,#2A1784);display:flex;align-items:center;justify-content:center"><img src="elzak-mark.svg" style="width:50px"></div><b style="font-size:32px;letter-spacing:.08em">ELZAK</b></div>
+<div id="nav"></div>
+<div class="a" style="right:52px;top:26px;font-size:22px;font-weight:600;color:#B9B6C6">Données d'exemple</div>
+<script>
+const N=['Relances','Planning','Factures','Espace client','Tableau de bord','Fiches clients'], Y=[0.38,0.14,-0.10,-0.34,-0.58,-0.82];
+document.getElementById('nav').innerHTML=N.map((n,k)=>`<div class="a" style="left:62px;top:${450-Y[k]*400-20}px;font-size:28px;font-weight:600;color:#F1EFFA;line-height:40px">${n}</div>`).join('');
+</script></body></html>

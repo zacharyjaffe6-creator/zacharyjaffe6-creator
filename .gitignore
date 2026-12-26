@@ -95,3 +95,7 @@ ELZAK-MOTION-STUDIO/projects/agence-elzak/voix/g*.wav
 ELZAK-MOTION-STUDIO/lab/public/agence-elzak/
 ELZAK-MOTION-STUDIO/projects/agence-elzak/qa/*.jpg
 ELZAK-MOTION-STUDIO/projects/agence-elzak/mesures/*.json
+
+# modules Python compilés + suites d images 3D (rendus Blender, refaisables)
+__pycache__/
+ELZAK-MOTION-STUDIO/lab/public/surmesure-elzak/demo-*/
