@@ -9,6 +9,7 @@ i=1; while [ $i -le 180 ]; do
   [ $i -ge 13 ] && [ $i -le 24 ] && d=demo3-verre-ouverture
   [ $i -ge 25 ] && [ $i -le 36 ] && d=demo3-verre-ouverture2
   { [ $i -ge 69 ] && [ $i -le 109 ]; } || { [ $i -ge 119 ] && [ $i -le 159 ]; } && t=demo3-texte-mouvement
+  { [ $i -ge 84 ] && [ $i -le 109 ]; } || { [ $i -ge 26 ] && [ $i -le 43 ]; } || { [ $i -ge 134 ] && [ $i -le 138 ]; } || { [ $i -ge 152 ] && [ $i -le 158 ]; } && t=demo3-texte-bord
   [ -s $d/$n ] && [ -s $t/$n ] || { echo "image manquante : $d/$n ou $t/$n"; exit 1; }
   ln -sfn ../$d/$n $V/$n; ln -sfn ../$t/$n $T/$n; i=$((i+1))
 done

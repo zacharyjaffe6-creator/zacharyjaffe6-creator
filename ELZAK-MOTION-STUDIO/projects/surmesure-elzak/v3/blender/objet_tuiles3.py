@@ -90,7 +90,7 @@ for i, (t, kg, kw, kh, lay, rot, op, om, no) in enumerate(tuiles):
         for L, (fp, inv, n) in enumerate(op):
             l = lay[L]; bas = (FN[L], i) in BAS
             fp.location = inv @ Vector(((l[2] - cw) / 2, (l[3] - ch) / 2 * (1 if bas else -1), face)); fp.keyframe_insert('location', frame=f)
-            for nom, v in (('cw', cw + 0.08 * M.lisse(0.8, 1, cw / l[2]) * (rx <= 0 or 1 - M.lisse(0, 0.02, rx)) - rx), ('ch', ch + 0.08 * M.lisse(0.8, 1, ch / l[3]) * (ry <= 0 or 1 - M.lisse(0, 0.02, ry)) - ry), ('opacite', opa[L])):
+            for nom, v in (('cw', cw + 0.08 * M.lisse(A.get('marge_debut', 0.8), 1, cw / l[2]) * (rx <= 0 or 1 - M.lisse(0, 0.02, rx)) - rx), ('ch', ch + 0.08 * M.lisse(A.get('marge_debut', 0.8), 1, ch / l[3]) * (ry <= 0 or 1 - M.lisse(0, 0.02, ry)) - ry), ('opacite', opa[L])):
                 n[nom].outputs[0].default_value = v; n[nom].outputs[0].keyframe_insert('default_value', frame=f)
             fp.hide_render = opa[L] <= 0; fp.keyframe_insert('hide_render', frame=f)
         # ombre de contact sur la plaque : nette et dense quand le bloc est posé, large et pâle quand il vole
