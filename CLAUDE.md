@@ -761,3 +761,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   « Parfois en 2 jours. » en pastille pendant le zoom, carte « Zachary te répond lui-même », carte visio générique, plan des bulles retiré
   (redondant), carte de fin dès 26,6 s. Livré `renders/uber-elzak/` : V4 + V4-musique (HORS git) + couverture-V4. EN ATTENTE du retour.
 
+- **26.12.2026 (86)** — Projet « surmesure-elzak » (adaptation de la pub Higgsfield × Bézier) : script, storyboard, temps et 2 prises de Gabriel VALIDÉS ;
+  direction A « nuit violette » + blocs de verre qui se transforment VALIDÉS. Démo Blender 6 s livrée (`projects/surmesure-elzak/v2/`, sortie hors git
+  `renders/surmesure-elzak/ELZAK-surmesure-demo-verre-V2.mp4` + COMPARAISON). Contrôle et 6 défauts restants : `v2/CONTROLE-CINEMA.md`. Bibliothèque
+  réutilisable : `ELZAK-MOTION-STUDIO/bibliotheque-3d/`. RÈGLE : aucune nouvelle production avant sa validation (mouvement, matières, direction). EN ATTENTE.
