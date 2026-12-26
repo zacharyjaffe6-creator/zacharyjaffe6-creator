@@ -21,7 +21,7 @@ def scene(A):
     c.caustics_reflective = False; c.caustics_refractive = False; c.transparent_max_bounces = 24; c.blur_glossy = 0.5
     c.sample_clamp_indirect = 8.0
     sc.render.resolution_x, sc.render.resolution_y = A.get('res', [1920, 1080]); sc.render.resolution_percentage = A.get('pct', 100)
-    sc.render.fps = 30; sc.frame_start, sc.frame_end = A.get('images', [1, 150])
+    sc.render.fps = 30; sc.frame_start, sc.frame_end = A.get('images', [1, 150]); sc.frame_step = A.get('pas', 1)
     sc.view_settings.view_transform = A.get('vue', 'Khronos PBR Neutral'); sc.view_settings.look = A.get('look', 'None')   # couleurs de marque exactes
     sc.view_settings.exposure = A.get('exposition', 0.0)
     tr = A.get('transparent', False); sc.render.film_transparent = tr

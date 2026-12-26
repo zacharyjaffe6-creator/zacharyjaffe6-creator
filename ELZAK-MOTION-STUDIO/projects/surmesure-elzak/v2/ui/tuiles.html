@@ -5,20 +5,21 @@
 *{box-sizing:border-box;margin:0}html,body{background:transparent}
 body{font-family:Inter;color:#F6F5FA}
 #t{position:absolute;left:0;top:0;padding:0 30px;display:flex;align-items:center;gap:26px}
-.n{font-weight:600;font-size:36px;white-space:nowrap;line-height:1.15}.s{color:#C4C1D4;font-size:26px;margin-top:4px;white-space:nowrap}
+.n{font-weight:600;font-size:33px;white-space:nowrap;line-height:1.1}.s{color:#CFCCDD;font-size:22px;margin-top:3px;white-space:nowrap}
 .pill{font-size:25px;font-weight:600;border-radius:40px;padding:8px 20px;background:rgba(140,128,255,.28);color:#DAD5FF;white-space:nowrap}
 .pill.ok{background:#5B4BF0;color:#fff}.pill.g{background:rgba(255,255,255,.1);color:#CFCDDA}
 .ic{width:66px;height:66px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex:none}
 h1{white-space:nowrap;font-family:Hanken;font-weight:700;font-size:66px;letter-spacing:-.02em}
 .big{font-family:Hanken;font-weight:700;font-size:84px;letter-spacing:-.03em;line-height:1}
-#t.col{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:26px;gap:0}
+#t.col{padding:0 16px 0 20px;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:26px;gap:0}
 </style></head><body><div id="t"></div>
 <script>
 const svg=(d,s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#C9C2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const MAIL='M3 6h18v12H3z M3 7l9 6 9-6', DOC='M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5', USER='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6';
-const ligne=(ic,n,s,p,c='')=>`<div class="ic">${svg(ic)}</div><div style="flex:1;min-width:0"><div class="n">${n}</div><div class="s">${s}</div></div><span class="pill ${c}">${p}</span>`;
+const ligne=(ic,n,s,p,c='')=>`<div class="ic">${svg(ic)}</div><div style="flex:1;min-width:0;margin-top:-6px"><div class="n">${n}</div><div class="s">${s}</div></div><span class="pill ${c}">${p}</span>`;
 const tete=(t,s)=>`<h1>${t}</h1><div class="s" style="font-size:28px;margin-left:4px;margin-top:18px">${s}</div>`;
-const bloc=(j,lbl,v)=>`<div class="s" style="font-size:27px">${j}</div><div style="margin-top:14px;font-weight:700;font-size:31px;white-space:nowrap;color:${v?'#fff':'#DAD7E6'}">${lbl}</div>`;
+const LI={Lundi:['08 h · Pose cuisine','13 h · Reprise'],Mardi:['09 h · M. Keller','11 h · Salon Lina','15 h · Atelier Rey'],Mercredi:['10 h · Garage'],Jeudi:['14 h · Point projet','16 h · Démo']};
+const bloc=(j,lbl,v)=>`<div class="s" style="font-size:27px">${j}</div><div style="margin-top:14px;font-weight:700;font-size:28px;white-space:nowrap;color:${v?'#fff':'#DAD7E6'}">${lbl}</div><div style="margin-top:22px;width:100%;display:flex;flex-direction:column;gap:12px">${LI[j].map((x,i)=>`<div style="font-size:19px;font-weight:600;white-space:nowrap;padding:12px 10px;border-radius:12px;color:#F1EFFA;background:${v&&!i?'#5B4BF0':'rgba(255,255,255,.1)'}">${x}</div>`).join('')}</div>`;
 const kpi=(v,l)=>`<div class="big">${v}</div><div class="s" style="font-size:26px;margin-top:12px">${l}</div>`;
 const C={
  relances:[tete('Relances','Devis envoyés · suivi automatique'),

@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 
-export const DEMO = {dossier: 'surmesure-elzak/demo-nuit', images: 150};
+export const DEMO = {dossier: 'surmesure-elzak/demo-nuit2', images: 180};
 
 export const ObjetVerre: React.FC<{dossier: string; images: number; image?: (f: number) => number}> = ({dossier, images, image}) => {
   const f = useCurrentFrame();

@@ -1,0 +1,151 @@
+{
+ "_doc": "Démo 5 s, chorégraphie 2 : galets, couloirs de profondeur, caméra d'opérateur",
+ "samples": 12,
+ "seuil": 0.06,
+ "res": [
+  1280,
+  720
+ ],
+ "pct": 100,
+ "images": [
+  1,
+  180
+ ],
+ "sortie": "renders/surmesure-elzak/demo2-verre/f_",
+ "naissance": [
+  14,
+  40
+ ],
+ "transitions": [
+  [
+   72,
+   99
+  ],
+  [
+   118,
+   145
+  ]
+ ],
+ "decalage": 2,
+ "micro_gouttes": 45,
+ "poussiere": 22,
+ "focale": 70,
+ "fstop": 0.8,
+ "direction": {
+  "fond": "#12111A",
+  "fond_rugosite": 0.22,
+  "hdri": 0.4,
+  "plaque_teinte": "#BDB7E2",
+  "plaque_rugosite": 0.3,
+  "lumiere": 1.2,
+  "halo": 0,
+  "panneaux": [
+   [
+    [
+     -2.6,
+     3.4,
+     1.7
+    ],
+    8,
+    6,
+    "#6250D0",
+    0.42
+   ],
+   [
+    [
+     2.8,
+     3.2,
+     1.3
+    ],
+    5,
+    5,
+    "#9A8FE0",
+    0.22
+   ],
+   [
+    [
+     0.6,
+     3.6,
+     3.2
+    ],
+    6,
+    3,
+    "#FFFFFF",
+    0.45
+   ]
+  ],
+  "pastille_force": 0.55,
+  "texte_force": 1.12,
+  "poussiere_force": 0.45,
+  "pastille_lueur": "#7767EF"
+ },
+ "rebonds": 8,
+ "objet": "objet_tuiles2.py",
+ "_camera2": "[image, azimut°, élévation°, distance, cible x, cible z, avance du foyer]",
+ "camera2": [
+  [
+   0,
+   -16,
+   3,
+   4.6,
+   0,
+   0,
+   0.2
+  ],
+  [
+   16,
+   -4,
+   8,
+   5.3,
+   0,
+   0,
+   0.25
+  ],
+  [
+   34,
+   13,
+   11,
+   8.8,
+   0,
+   0,
+   0.28
+  ],
+  [
+   58,
+   19,
+   11,
+   9.3,
+   0,
+   -0.03,
+   0.3
+  ],
+  [
+   90,
+   12,
+   8,
+   8.9,
+   0.05,
+   -0.03,
+   0.45
+  ],
+  [
+   130,
+   -4,
+   5,
+   9.1,
+   0.05,
+   0,
+   0.4
+  ],
+  [
+   182,
+   -15,
+   2,
+   8.0,
+   0.05,
+   0,
+   0.32
+  ]
+ ],
+ "passe": "beaute"
+}
