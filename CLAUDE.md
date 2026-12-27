@@ -769,3 +769,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   `renders/surmesure-elzak/ELZAK-surmesure-demo-verre-V3.mp4` + COMPARAISON-V2-V3 + `images-V3/`. Les 6 défauts de la V2 traités, image 130 corrigée, débords 31–37
   et 154–155 trouvés au dernier contrôle et corrigés (texte seul). Restent 4 défauts mineurs notés. V2 intacte. EN ATTENTE de la validation de Zachary ; aucune autre
   scène ni rendu de 37 s avant.
+- **27.12.2026 (88)** — surmesure-elzak V3 : Zachary « satisfait de la direction prise », contrôle visuel personnel avant validation comme référence. V3 inchangée, aucun rendu.
+  Exports `v3/exports_controle.sh` → `renders/surmesure-elzak/controle-V3/` (hors git : lecture, détail, ProRes, comparaison) ; rapport complété (guide des moments, blocs
+  vides précisés). RÈGLE : MP4 étiquetés bt709. Ensuite, après validation : autres scènes, même exigence, une identité visuelle propre à chacune. Pas de rendu complet.

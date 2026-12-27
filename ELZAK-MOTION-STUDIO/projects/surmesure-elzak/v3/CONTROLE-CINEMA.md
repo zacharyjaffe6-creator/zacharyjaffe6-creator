@@ -34,7 +34,25 @@ image par image et par la mesure, pas par une lecture en temps réel : le ressen
 1. Pendant les rotations, légères ondulations dans les reflets flous (images 76, 126, 129), une image à la fois.
 2. Léger grain dans les textes en plein mouvement (« Lundi », images 129–130) ; plus de calcul n'y changeait presque rien.
 3. Lumière qui monte d'un cran à l'image 130 (reflet de l'en-tête + bande de lumière qui entre) : éclairage validé, laissé tel quel.
-4. Le bloc « Jeudi » reste vide environ 0,2 s (images 89–94) pendant qu'il se retourne.
+4. Blocs vides pendant qu'ils se retournent (précisé le 27.12 : le premier rapport ne citait que « Jeudi »). Rotation 1 : les quatre blocs tour à tour,
+   4 à 5 images chacun (≈ 0,15 s) — Lundi 78–82, Mardi 83–86, Mercredi 87–90, Jeudi 91–94 ; en-tête 1 image (77). Rotation 2 : 1 à 2 images par bloc
+   (131, 135, 138–139, 143–144). Relevé à l'œil sur images agrandies.
+
+## Guide pour le contrôle visuel (temps dans la vidéo de lecture)
+| À regarder | Moment | Images |
+|---|---|---|
+| Rotation 1 | 2,4 à 3,6 s | 72–109 |
+| Rotation 2 | 4,0 à 5,2 s | 122–157 |
+| Reflets : ondulations (défaut 1) | 2,5 s · 4,2 s | 76 · 126, 129 |
+| Grain dans les textes en mouvement (défaut 2) | 4,3 s | 129–130 |
+| Lumière qui monte (défaut 3) | 4,3 s (plus léger à 2,6 s) | 130 (80) |
+| Blocs vides (défaut 4) | 2,6 à 3,1 s | 78–94 |
+
+## Exports de contrôle (27.12, aucun rendu : mêmes images)
+`exports_controle.sh` → `renders/surmesure-elzak/controle-V3/` (hors git) : 1 lecture (H.264), 2 détail (H.264 très peu compressé), 3 archive ProRes 422 HQ sans grain
+ajouté, 4 comparaison V2/V3 avec numéro d'image et rotations ralenties 3 fois. Couleurs : le MP4 V3 du 26.12 n'avait pas d'étiquette de norme (violet
+légèrement décalé dans certains lecteurs) ; les exports sont en bt709 étiqueté, violet mesuré à 2 niveaux près de la source. `assemble.sh` inchangé.
+RÈGLE pour la suite : étiqueter bt709 tous les MP4.
 
 ## Limite du contrôle
 `controle_debords*.py` ne voit pas un débord caché par le flou de mouvement : l'ancien défaut de l'image 130 n'était pas signalé. Les images de
