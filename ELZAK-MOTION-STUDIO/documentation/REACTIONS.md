@@ -47,3 +47,4 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
   qualité passent avant la vitesse de calcul ; aucun contenu ne sort de son bloc ; raccords entre passes vérifiés un par un.
 - surmesure-elzak V3 (27.12.2026) : **direction artistique et qualité visuelle validées**, V3 = référence technique. Attente pour la suite : une vraie publicité finie (voix, musique dans l'esprit
   de la réf., bruitages), pas une démonstration ; « ne prends pas une musique générique ». Plan présenté avant les rendus.
+- surmesure-elzak musique (27.12.2026) : « Je ne veux absolument pas une musique originale inspirée de la référence » → la musique exacte de la réf. est une exigence créative ; volume seul ajusté sous la voix.

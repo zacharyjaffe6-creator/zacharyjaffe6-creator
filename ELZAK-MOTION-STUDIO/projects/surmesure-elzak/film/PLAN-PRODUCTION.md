@@ -35,11 +35,13 @@ Le projet validé compte 14 moments (16 plans ici) et non trois scènes : ils so
 uniquement. Transcription réplique par réplique : 12 sur 15 exactes, « en Valais » → « valet » (homophone), « Et l'IA ? » → « Elia », « Elzak. » isolé → rien (0,46 s, trop court pour
 l'outil). Parade sans toucher la voix : « Et l'IA ? » et « Elzak » écrits en grand à l'image où ils sont dits, musique retirée à ces deux endroits.
 
-## Musique
-Référence (`references/ref-1225/ref.mp4`) : aucun droit trouvé → jamais intégrée, analyse seulement. Mesures sur l'instrumental isolé : 123 BPM, Sol mineur ; départ très dépouillé (0–4 s),
-première montée à 4 s, accent à 6,6 s ; creux à 16 s ; plus dense et brillante de 19 à 31 s, accents 25,3 et 28,3 s ; presque silence à 32 s ; retour grave à 34 s, coup final 36,9 s.
-Création originale : même tempo, même courbe d'intensité, mélodie et tonalité différentes. Accents posés sur NOS événements : 1,75 (goutte) · 6,60 · 11,28 · 17,1 (« là ») · 18,80 · 23,14 ·
-villes 24,08–27,24 · 28,72 ; retrait 30,66–32,04 ; montée 32,7–34,8 ; résolution 34,86. La musique baisse sous chaque réplique.
+## Musique (corrigé le 27.12 : décision de Zachary)
+**Exactement la musique de la référence.** Création originale et génération ElevenLabs REFUSÉES. Piste extraite de `ref.mp4` (AAC stéréo 44,1 kHz, 247 kb/s, copie sans réencodage),
+voix anglaise retirée par `son/musique_reference.py` : audio d'origine inchangé 45 % du temps, version séparée seulement sous la voix. Sans décalage, mêmes temps que la réf.
+Mixage `son/mix_musique_ref.py` : volume seulement, voix 8 dB au-dessus de la musique à chaque réplique. Les bruitages de la réf. mêlés à la musique restent dedans.
+Fin : la carte ELZAK tient jusqu'à 38,7 s (au lieu de 37,0) pour garder la fin du morceau, dont l'accent de 36,9 s.
+Repères mesurés : 123 BPM ; montée à 4 s ; accents 6,6 · 25,3 · 28,3 · 31,2 s ; creux à 32 s ; retour grave à 34 s ; accent final 36,9 s.
+**Droits : aucun accord à ce jour → tous les fichiers avec cette musique restent PRIVÉS (`DROITS-MUSIQUE.md`).** Export sans musique prévu à côté.
 
 ## Bruitages
 Quatre sons déjà payés + sons courts créés par nous (verre, papier, poussière, déclic). Discrets : ni impact lourd ni souffle agressif (REACTIONS.md).
@@ -49,5 +51,5 @@ Plans 3D : 2–4 (≈ 160 images), 5 (≈ 50), 9 (≈ 130), 15 (≈ 85) = ≈ 42
 caméra) : mêmes modules, mêmes réglages, nouveau rendu. Blocs vides : décalage resserré, contenu présent plus tôt.
 
 ## Ordre de travail (chaque étape = nouveaux fichiers, contrôle avant la suivante)
-1. Musique originale + mixage avec la voix. 2. Maquette animée des 16 plans, basse qualité. 3. Une image finie par plan. 4. Scène 1, puis 2, puis 3, en qualité finale.
+1. Musique de la réf. + voix (fait, aperçu privé). 2. Maquette animée des 16 plans, basse qualité. 3. Une image finie par plan. 4. Scène 1, puis 2, puis 3, en qualité finale.
 5. Montage, bruitages, mixage. 6. Contrôle intégral. 7. Exports : master ProRes 422 HQ ; Instagram H.264 1920x1080 bt709 ; couverture ; description (5 hashtags max).

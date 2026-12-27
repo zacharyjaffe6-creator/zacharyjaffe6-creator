@@ -776,3 +776,8 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   bruitages, master + Instagram), plan à présenter AVANT les rendus : `projects/surmesure-elzak/film/PLAN-PRODUCTION.md` (14 moments regroupés en 3 scènes), prise 1 posée sans traitement
   (`film/son/placer_voix.py`), maquette de synchro `renders/surmesure-elzak/film/MAQUETTE-synchro-voix.mp4` (hors git). Musique de la réf. : aucun droit → création originale. EN ATTENTE :
   validation du plan + choix de la musique (ElevenLabs payant ou création gratuite).
+- **27.12.2026 (90)** — surmesure-elzak : musique = **EXACTEMENT celle de la réf. Higgsfield × Bézier** (exigence de Zachary ; création originale et génération ElevenLabs refusées). Piste extraite et
+  séparée de la voix anglaise (`film/son/musique_reference.py`, `mix_musique_ref.py`, volume seulement), fichiers HORS git : `references/ref-1225/musique/`, aperçu privé
+  `renders/surmesure-elzak/film/APERCU-PRIVE-maquette-musique-reference.mp4` (38,7 s). Morceau non identifié, AUCUN droit trouvé : ne rien publier avec cette musique sans accord écrit
+  (`film/DROITS-MUSIQUE.md`, message prêt pour @bezier_lab). Le modèle BS-Roformer ne sépare rien sur cette machine (piste voix vide) : utiliser UVR-MDX-NET-Inst_HQ_3 et vérifier.
+  EN ATTENTE : validation du plan et de l'aperçu, réponse du créateur sur les droits.
