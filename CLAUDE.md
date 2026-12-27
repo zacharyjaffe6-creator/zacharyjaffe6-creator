@@ -781,3 +781,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   `renders/surmesure-elzak/film/APERCU-PRIVE-maquette-musique-reference.mp4` (38,7 s). Morceau non identifié, AUCUN droit trouvé : ne rien publier avec cette musique sans accord écrit
   (`film/DROITS-MUSIQUE.md`, message prêt pour @bezier_lab). Le modèle BS-Roformer ne sépare rien sur cette machine (piste voix vide) : utiliser UVR-MDX-NET-Inst_HQ_3 et vérifier.
   EN ATTENTE : validation du plan et de l'aperçu, réponse du créateur sur les droits.
+- **27.12.2026 (91)** — surmesure-elzak : **plan en 3 scènes et durée 38,7 s VALIDÉS**, formats 1920x1080 + 1080x1920. Maquette animée complète faite (aucun rendu 3D définitif) : `projects/surmesure-elzak/film/anim/`
+  (`README.md` = ce qui est provisoire ; comps SM-Film-H / SM-Film-V ; `rendre.sh H|V`), voix prise 1 intacte + musique exacte de la réf. Livrée hors git :
+  `renders/surmesure-elzak/film/PRIVE-maquette-animee-16x9.mp4` et `-9x16.mp4`. Villes = vraies vues du ciel Sentinel-2 (8.8.2025), Valère = photo Pexels 9151599, objets Poly Haven CC0. Droits : toujours AUCUN accord ;
+  une pub en ligne demande aussi un numéro SUISA (`film/DROITS-MUSIQUE.md`). RIEN À PUBLIER. EN ATTENTE : verdict sur la maquette avant les 9–11 h de rendu final.

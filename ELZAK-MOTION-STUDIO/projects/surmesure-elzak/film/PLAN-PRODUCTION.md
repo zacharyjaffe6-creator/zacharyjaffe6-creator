@@ -1,4 +1,4 @@
-# Plan de production — film complet (27.12.2026) — PROPOSÉ, à valider avant tout rendu
+# Plan de production — film complet (27.12.2026) — VALIDÉ le 27.12.2026 (3 scènes, 38,7 s, 16:9 + 9:16) avant tout rendu
 Script, temps, prise 1, direction : inchangés (`../analyse.md`, `../v2/DIRECTION-SCENES.md`). V3 intacte = référence technique. 1920x1080, 30 i/s, 37 s = 1110 images.
 Le projet validé compte 14 moments (16 plans ici) et non trois scènes : ils sont regroupés en trois scènes, sans rien retirer.
 

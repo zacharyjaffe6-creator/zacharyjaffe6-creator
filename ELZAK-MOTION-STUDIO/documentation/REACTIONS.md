@@ -48,3 +48,6 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 - surmesure-elzak V3 (27.12.2026) : **direction artistique et qualité visuelle validées**, V3 = référence technique. Attente pour la suite : une vraie publicité finie (voix, musique dans l'esprit
   de la réf., bruitages), pas une démonstration ; « ne prends pas une musique générique ». Plan présenté avant les rendus.
 - surmesure-elzak musique (27.12.2026) : « Je ne veux absolument pas une musique originale inspirée de la référence » → la musique exacte de la réf. est une exigence créative ; volume seul ajusté sous la voix.
+
+- **27.12.2026 — surmesure-elzak, plan du film** : « Je valide le plan en trois scènes et la durée de 38,7 secondes. » Il veut juger une maquette complète (rythme, synchro voix / musique, transitions,
+  cohérence des 3 directions, montée vers le logo) AVANT le long rendu final. Musique : le morceau exact de la référence, jamais remplacé ni modifié ; pas de publication sans autorisations claires.
