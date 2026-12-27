@@ -99,3 +99,4 @@ ELZAK-MOTION-STUDIO/projects/agence-elzak/mesures/*.json
 # modules Python compilés + suites d images 3D (rendus Blender, refaisables)
 __pycache__/
 ELZAK-MOTION-STUDIO/lab/public/surmesure-elzak/demo-*/
+ELZAK-MOTION-STUDIO/lab/public/surmesure-elzak/film/
