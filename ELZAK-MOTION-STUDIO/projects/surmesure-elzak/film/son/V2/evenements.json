@@ -1,0 +1,680 @@
+[
+{
+"t": 0,
+"son": "air de studio",
+"niveau": -44,
+"piste": "ambiance"
+},
+{
+"t": 1.0,
+"son": "chœur de verres frottés",
+"niveau": -29,
+"piste": "ambiance"
+},
+{
+"t": 0.9,
+"son": "profondeur sous le verre",
+"niveau": -36,
+"piste": "ambiance"
+},
+{
+"t": 8.2,
+"son": "scie au loin",
+"niveau": -30,
+"piste": "ambiance"
+},
+{
+"t": 8.1,
+"son": "air chaud de l’atelier",
+"niveau": -31,
+"piste": "ambiance"
+},
+{
+"t": 8.3,
+"son": "verre grave, fil conducteur",
+"niveau": -33,
+"piste": "ambiance"
+},
+{
+"t": 11.3,
+"son": "grand vide",
+"niveau": -33,
+"piste": "ambiance"
+},
+{
+"t": 15.4,
+"son": "petite mécanique",
+"niveau": -40,
+"piste": "ambiance"
+},
+{
+"t": 18.3,
+"son": "chœur de verres, large",
+"niveau": -26,
+"piste": "ambiance"
+},
+{
+"t": 18.3,
+"son": "air",
+"niveau": -36,
+"piste": "ambiance"
+},
+{
+"t": 23.7,
+"son": "vent d’altitude",
+"niveau": -30,
+"piste": "ambiance"
+},
+{
+"t": 27.2,
+"son": "pièce calme",
+"niveau": -40,
+"piste": "ambiance"
+},
+{
+"t": 28.6,
+"son": "vent sur la colline",
+"niveau": -29,
+"piste": "ambiance"
+},
+{
+"t": 28.95,
+"son": "oiseaux du soir",
+"niveau": -36,
+"piste": "ambiance"
+},
+{
+"t": 34.75,
+"son": "chœur qui se pose",
+"niveau": -30,
+"piste": "ambiance"
+},
+{
+"t": 1.26,
+"son": "verre à l’envers : la lettre se resserre",
+"niveau": -23,
+"piste": "verre"
+},
+{
+"t": 1.27,
+"son": "signature 1/3",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 1.62,
+"son": "bloc de verre qui se pose",
+"niveau": -33,
+"piste": "verre"
+},
+{
+"t": 1.78,
+"son": "bloc de verre qui se pose",
+"niveau": -32,
+"piste": "verre"
+},
+{
+"t": 1.9,
+"son": "bloc de verre qui se pose",
+"niveau": -31,
+"piste": "verre"
+},
+{
+"t": 2.06,
+"son": "bloc de verre qui se pose",
+"niveau": -33,
+"piste": "verre"
+},
+{
+"t": 2.3,
+"son": "bloc de verre qui se pose",
+"niveau": -32,
+"piste": "verre"
+},
+{
+"t": 3.44,
+"son": "bloc de verre qui se pose",
+"niveau": -31,
+"piste": "verre"
+},
+{
+"t": 3.56,
+"son": "bloc de verre qui se pose",
+"niveau": -33,
+"piste": "verre"
+},
+{
+"t": 3.7,
+"son": "bloc de verre qui se pose",
+"niveau": -32,
+"piste": "verre"
+},
+{
+"t": 3.84,
+"son": "bloc de verre qui se pose",
+"niveau": -31,
+"piste": "verre"
+},
+{
+"t": 3.99,
+"son": "bloc de verre qui se pose",
+"niveau": -33,
+"piste": "verre"
+},
+{
+"t": 4.12,
+"son": "bloc de verre qui se pose",
+"niveau": -32,
+"piste": "verre"
+},
+{
+"t": 4.7,
+"son": "verre qui glisse avec la caméra",
+"niveau": -28,
+"piste": "verre"
+},
+{
+"t": 8.3,
+"son": "la tablette",
+"niveau": -27,
+"piste": "verre"
+},
+{
+"t": 11.84,
+"son": "l’anneau se ferme : le verre monte",
+"niveau": -23,
+"piste": "verre"
+},
+{
+"t": 12.58,
+"son": "anneau fermé",
+"niveau": -24,
+"piste": "verre"
+},
+{
+"t": 12.6,
+"son": "il tourne autour de toi",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 15.78,
+"son": "le fil se tend",
+"niveau": -27,
+"piste": "verre"
+},
+{
+"t": 16.42,
+"son": "étape",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 16.82,
+"son": "étape",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 17.52,
+"son": "tout s’enchaîne seul",
+"niveau": -21,
+"piste": "verre"
+},
+{
+"t": 17.82,
+"son": "tout s’enchaîne seul",
+"niveau": -21,
+"piste": "verre"
+},
+{
+"t": 18.12,
+"son": "tout s’enchaîne seul",
+"niveau": -21,
+"piste": "verre"
+},
+{
+"t": 18.42,
+"son": "tout s’enchaîne seul",
+"niveau": -21,
+"piste": "verre"
+},
+{
+"t": 27.4,
+"son": "l’appel : note 1",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 27.64,
+"son": "l’appel : note 2",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 33.05,
+"son": "le verre se remplit",
+"niveau": -24,
+"piste": "verre"
+},
+{
+"t": 34.74,
+"son": "aspiration avant le logo",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 34.75,
+"son": "le logo touche le verre",
+"niveau": -29,
+"piste": "verre"
+},
+{
+"t": 35.41,
+"son": "SIGNATURE 1/3 : le verre répond à « Elzak »",
+"niveau": -22,
+"piste": "verre"
+},
+{
+"t": 35.65,
+"son": "SIGNATURE 2/3 : le verre répond à « Elzak »",
+"niveau": -22,
+"piste": "verre"
+},
+{
+"t": 35.9,
+"son": "SIGNATURE 3/3 : le verre répond à « Elzak »",
+"niveau": -21,
+"piste": "verre"
+},
+{
+"t": 34.75,
+"son": "bol chantant",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 36.9,
+"son": "dernier reflet",
+"niveau": -24,
+"piste": "verre"
+},
+{
+"t": 1.22,
+"son": "vraie goutte",
+"niveau": -20,
+"piste": "matiere"
+},
+{
+"t": 3.1,
+"son": "frappe",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 3.93,
+"son": "clic",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 5.2,
+"son": "la caméra traverse le verre",
+"niveau": -23,
+"piste": "matiere"
+},
+{
+"t": 6.6,
+"son": "tout se range en un point",
+"niveau": -22,
+"piste": "matiere"
+},
+{
+"t": 6.7,
+"son": "vraie clé à cliquet",
+"niveau": -20,
+"piste": "matiere"
+},
+{
+"t": 6.6,
+"son": "l’objet entre",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 7.09,
+"son": "l’objet entre",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 7.58,
+"son": "l’objet entre",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 8.26,
+"son": "l’objet entre",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 7.17,
+"son": "vrai cuir du fauteuil",
+"niveau": -21,
+"piste": "matiere"
+},
+{
+"t": 7.12,
+"son": "il se pose",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 7.66,
+"son": "vrai papier du carnet",
+"niveau": -20,
+"piste": "matiere"
+},
+{
+"t": 9.12,
+"son": "ciseau sur le bois",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 10.1,
+"son": "ciseau sur le bois",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 8.62,
+"son": "la poussière se rassemble",
+"niveau": -37,
+"piste": "matiere"
+},
+{
+"t": 11.16,
+"son": "le noir aspire l’atelier",
+"niveau": -22,
+"piste": "matiere"
+},
+{
+"t": 13.0,
+"son": "les lettres partent",
+"niveau": -28,
+"piste": "matiere"
+},
+{
+"t": 15.4,
+"son": "l’anneau rejoint le fil",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 17.2,
+"son": "« là » : clic net",
+"niveau": -20,
+"piste": "matiere"
+},
+{
+"t": 18.62,
+"son": "le studio s’ouvre",
+"niveau": -23,
+"piste": "matiere"
+},
+{
+"t": 19.15,
+"son": "cuir qui flotte",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 19.95,
+"son": "acier au loin",
+"niveau": -31,
+"piste": "matiere"
+},
+{
+"t": 20.4,
+"son": "réveil",
+"niveau": -31,
+"piste": "matiere"
+},
+{
+"t": 21.05,
+"son": "pages au ralenti",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 21.75,
+"son": "clé",
+"niveau": -32,
+"piste": "matiere"
+},
+{
+"t": 22.75,
+"son": "on entre dans l’écran",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 23.16,
+"son": "photo posée",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 23.215,
+"son": "photo posée",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 23.27,
+"son": "photo posée",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 23.325,
+"son": "photo posée",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 23.38,
+"son": "photo posée",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 24.12,
+"son": "on plonge",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 25.29,
+"son": "ville suivante",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 25.78,
+"son": "ville suivante",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 26.27,
+"son": "ville suivante",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 26.76,
+"son": "ville suivante",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 25.33,
+"son": "Lausanne : le lac",
+"niveau": -28,
+"piste": "matiere"
+},
+{
+"t": 25.8,
+"son": "Genève : la ville",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 26.3,
+"son": "Fribourg : une cloche",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 26.85,
+"son": "Neuchâtel : le bord du lac",
+"niveau": -33,
+"piste": "matiere"
+},
+{
+"t": 27.24,
+"son": "la vue se range dans la fenêtre",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 28.62,
+"son": "vraie vieille porte",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 29.05,
+"son": "on passe la porte",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 29.5,
+"son": "cloche au loin, le jour tombe",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 32.36,
+"son": "frappe",
+"niveau": -30,
+"piste": "matiere"
+},
+{
+"t": 33.05,
+"son": "clic",
+"niveau": -22,
+"piste": "matiere"
+},
+{
+"t": 33.86,
+"son": "la goutte devient le robot",
+"niveau": -19,
+"piste": "matiere"
+},
+{
+"t": 1.27,
+"son": "la goutte s’ouvre",
+"niveau": -23,
+"piste": "grave"
+},
+{
+"t": 6.62,
+"son": "poids de la clé",
+"niveau": -18,
+"piste": "grave"
+},
+{
+"t": 11.2,
+"son": "noir",
+"niveau": -18,
+"piste": "grave"
+},
+{
+"t": 17.2,
+"son": "« là »",
+"niveau": -21,
+"piste": "grave"
+},
+{
+"t": 18.6,
+"son": "souffle grave",
+"niveau": -19,
+"piste": "grave"
+},
+{
+"t": 28.78,
+"son": "bois lourd",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 30.86,
+"son": "le point bat",
+"niveau": -21,
+"piste": "grave"
+},
+{
+"t": 31.03,
+"son": "écho du battement",
+"niveau": -27,
+"piste": "grave"
+},
+{
+"t": 31.91,
+"son": "le point bat",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 32.08,
+"son": "écho du battement",
+"niveau": -27,
+"piste": "grave"
+},
+{
+"t": 32.96,
+"son": "le point bat",
+"niveau": -18,
+"piste": "grave"
+},
+{
+"t": 33.13,
+"son": "écho du battement",
+"niveau": -27,
+"piste": "grave"
+},
+{
+"t": 33.88,
+"son": "robot",
+"niveau": -18,
+"piste": "grave"
+},
+{
+"t": 34.75,
+"son": "ELZAK : poids",
+"niveau": -23,
+"piste": "grave"
+},
+{
+"t": 36.88,
+"son": "accord final",
+"niveau": -23,
+"piste": "grave"
+}
+]

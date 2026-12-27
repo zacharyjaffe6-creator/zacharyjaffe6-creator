@@ -785,3 +785,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   (`README.md` = ce qui est provisoire ; comps SM-Film-H / SM-Film-V ; `rendre.sh H|V`), voix prise 1 intacte + musique exacte de la réf. Livrée hors git :
   `renders/surmesure-elzak/film/PRIVE-maquette-animee-16x9.mp4` et `-9x16.mp4`. Villes = vraies vues du ciel Sentinel-2 (8.8.2025), Valère = photo Pexels 9151599, objets Poly Haven CC0. Droits : toujours AUCUN accord ;
   une pub en ligne demande aussi un numéro SUISA (`film/DROITS-MUSIQUE.md`). RIEN À PUBLIER. EN ATTENTE : verdict sur la maquette avant les 9–11 h de rendu final.
+- **27.12.2026 (92)** — surmesure-elzak : maquette NON validée à cause du son (« trop séquencée »). Direction sonore V2 proposée (`projects/surmesure-elzak/film/DIRECTION-SONORE.md`, `son/V2/bande_son.py`) : 7 phrases sur 15 gardées aux
+  mêmes instants (prise 1 intacte), même morceau plus présent (volume seul), 113 sons calés sur les gestes (vrais enregistrements CC0 + calculés, `CREDITS-SONS.md`), signature de 3 notes de cristal. Images identiques. Livré hors git :
+  `PRIVE-COMPARAISON-son-avant-apres.mp4`, `PRIVE-maquette-son-V2-16x9.mp4` / `-9x16.mp4`. Droits musique toujours non obtenus : RIEN À PUBLIER. EN ATTENTE du verdict sur le son ; rendu définitif NON lancé.

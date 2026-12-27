@@ -51,3 +51,8 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 
 - **27.12.2026 — surmesure-elzak, plan du film** : « Je valide le plan en trois scènes et la durée de 38,7 secondes. » Il veut juger une maquette complète (rythme, synchro voix / musique, transitions,
   cohérence des 3 directions, montée vers le logo) AVANT le long rendu final. Musique : le morceau exact de la référence, jamais remplacé ni modifié ; pas de publication sans autorisations claires.
+
+## 27.12.2026 — surmesure-elzak : maquette refusée pour le son
+« beaucoup trop séquencée. Gabriel parle, puis reparle… » ; « on ressente quelque chose ».
+Leçons : la voix ne commente jamais chaque animation (ce qui est écrit à l'écran ne se dit pas) ; prévoir de longs passages sans voix ; une ambiance sonore par scène, qui commence avant l'image ;
+la musique reste présente sous la voix (≈ 4–5 dB dessous, baisse lente) ; une petite signature sonore dans la tonalité du morceau. Comparer avant / après à volume égal.
