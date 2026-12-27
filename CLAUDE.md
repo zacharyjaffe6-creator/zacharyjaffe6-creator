@@ -772,3 +772,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **27.12.2026 (88)** — surmesure-elzak V3 : Zachary « satisfait de la direction prise », contrôle visuel personnel avant validation comme référence. V3 inchangée, aucun rendu.
   Exports `v3/exports_controle.sh` → `renders/surmesure-elzak/controle-V3/` (hors git : lecture, détail, ProRes, comparaison) ; rapport complété (guide des moments, blocs
   vides précisés). RÈGLE : MP4 étiquetés bt709. Ensuite, après validation : autres scènes, même exigence, une identité visuelle propre à chacune. Pas de rendu complet.
+- **27.12.2026 (89)** — surmesure-elzak : **direction artistique et qualité visuelle de la V3 VALIDÉES** (référence technique). Passage au film complet (37 s, 1920x1080, 30 i/s, voix + musique +
+  bruitages, master + Instagram), plan à présenter AVANT les rendus : `projects/surmesure-elzak/film/PLAN-PRODUCTION.md` (14 moments regroupés en 3 scènes), prise 1 posée sans traitement
+  (`film/son/placer_voix.py`), maquette de synchro `renders/surmesure-elzak/film/MAQUETTE-synchro-voix.mp4` (hors git). Musique de la réf. : aucun droit → création originale. EN ATTENTE :
+  validation du plan + choix de la musique (ElevenLabs payant ou création gratuite).

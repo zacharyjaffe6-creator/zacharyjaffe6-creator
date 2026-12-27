@@ -45,3 +45,5 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 - surmesure-elzak démo V3 (26.12.2026) : direction, matières, lumière (et sa correction) et mouvement validés ; satisfait de la « qualité des textes, de leur
   intégration dans les blocs et de la netteté des arêtes ». Demandes : transformations naturelles, peu de blocs vides, poids, lisibilité. RÈGLE : la cohérence et la
   qualité passent avant la vitesse de calcul ; aucun contenu ne sort de son bloc ; raccords entre passes vérifiés un par un.
+- surmesure-elzak V3 (27.12.2026) : **direction artistique et qualité visuelle validées**, V3 = référence technique. Attente pour la suite : une vraie publicité finie (voix, musique dans l'esprit
+  de la réf., bruitages), pas une démonstration ; « ne prends pas une musique générique ». Plan présenté avant les rendus.

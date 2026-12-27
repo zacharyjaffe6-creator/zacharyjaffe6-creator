@@ -1,0 +1,92 @@
+[
+ {
+  "texte": "Un logiciel standard ?",
+  "debut": 0.0,
+  "fin": 1.06,
+  "image": 1
+ },
+ {
+  "texte": "Non. Le mien.",
+  "debut": 1.26,
+  "fin": 2.286,
+  "image": 39
+ },
+ {
+  "texte": "Ajoute mes relances.",
+  "debut": 3.1,
+  "fin": 3.92,
+  "image": 94
+ },
+ {
+  "texte": "Continue.",
+  "debut": 4.74,
+  "fin": 5.113,
+  "image": 143
+ },
+ {
+  "texte": "Change de métier.",
+  "debut": 6.6,
+  "fin": 7.317,
+  "image": 199
+ },
+ {
+  "texte": "Sur tablette.",
+  "debut": 8.28,
+  "fin": 8.898,
+  "image": 249
+ },
+ {
+  "texte": "Maintenant, automatise.",
+  "debut": 11.28,
+  "fin": 12.568,
+  "image": 339
+ },
+ {
+  "texte": "Encore un peu… là.",
+  "debut": 15.78,
+  "fin": 17.369,
+  "image": 474
+ },
+ {
+  "texte": "Où ?",
+  "debut": 23.14,
+  "fin": 23.299,
+  "image": 695
+ },
+ {
+  "texte": "Partout en Suisse romande.",
+  "debut": 24.08,
+  "fin": 25.134,
+  "image": 723
+ },
+ {
+  "texte": "En visio.",
+  "debut": 27.24,
+  "fin": 27.723,
+  "image": 818
+ },
+ {
+  "texte": "Ou sur place, en Valais.",
+  "debut": 28.72,
+  "fin": 29.808,
+  "image": 863
+ },
+ {
+  "texte": "Et l'IA ?",
+  "debut": 30.66,
+  "fin": 31.099,
+  "image": 921
+ },
+ {
+  "texte": "Surprends-moi.",
+  "debut": 32.04,
+  "fin": 32.679,
+  "image": 962
+ },
+ {
+  "texte": "Elzak.",
+  "debut": 34.86,
+  "fin": 35.321,
+  "image": 1047
+ }
+]
