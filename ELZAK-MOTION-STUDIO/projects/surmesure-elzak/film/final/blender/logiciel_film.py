@@ -160,6 +160,7 @@ for n, (loc, w, h, coul, f) in enumerate(D.get('panneaux', [])):                
     t = nt.nodes.new('ShaderNodeBsdfTransparent'); x = nt.nodes.new('ShaderNodeMixShader'); o = nt.nodes.new('ShaderNodeOutputMaterial')
     nt.links.new(rp.outputs[0], x.inputs[0]); nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0])
     p.data.materials.append(m)
+if A['res'][1] > A['res'][0]: bpy.data.objects['EZ_Panneau2'].visible_camera = False        # vertical : lueur blanche hors cadre, toujours réfractée par le verre
 S.monde(D.get('hdri', 0.2))
 
 # la bande de lumière glisse, et accélère avec chaque transformation : les reflets courent sur les arêtes au moment où les blocs bougent

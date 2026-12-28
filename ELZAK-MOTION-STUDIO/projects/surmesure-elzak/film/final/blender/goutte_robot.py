@@ -39,6 +39,7 @@ rect('contour', 12.45, 15.45, 39.1, 35.1, 14.5, .17, .02, MARINE); rect('visage'
 yeux = vide('yeux', rob)
 for x in (25, 39): boule('oeil', x, 33, 3.4, .13, OEIL, .5)
 E.studio_nuit(-1.9)
+if V: bpy.data.objects['EZ_Lueur2'].visible_camera = False                                        # en vertical, la lueur blanche entrait dans le cadre ; le verre la réfracte toujours
 F = range(sc.frame_start - 1, sc.frame_end + 2)
 for f in F:
     t = T(f); n = g(t, 33.08, .62); o = M.lisse(33.62, 34.12, t); d = max(0, t - 33.1)

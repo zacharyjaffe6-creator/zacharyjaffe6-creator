@@ -1,0 +1,30 @@
+{
+ "res": [
+  1080,
+  1920
+ ],
+ "samples": 8,
+ "seuil": 0.02,
+ "rebonds": 5,
+ "vue": "Khronos PBR Neutral",
+ "look": "None",
+ "plan": "tablette",
+ "decal": 554,
+ "images": [
+  1,
+  142
+ ],
+ "fstop": 2.4,
+ "fin_ech": 0.6,
+ "fin_pos": [
+  0,
+  0,
+  -0.4
+ ],
+ "sortie": "renders/surmesure-elzak/final/essai_v/f_2_",
+ "pct": 25,
+ "samples_zones": [],
+ "fixes": [
+  75
+ ]
+}

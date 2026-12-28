@@ -51,7 +51,7 @@ if A['plan'] == 'metier':
     cam_ = lambda t: ((0.0, -7.6, 0.55 - 0.10 * (t - 6.5)), (0, 0, 0.02 if not V else 0.1)); foy = 7.5; foc = 52
 else:
     fond = S.cyclo(clair, 0.6, -3.2); fond.rotation_euler.x = 0; fond.location.y = -1.0
-    LT = 2.5 if not V else 1.72; HT = LT * 800 / 1200; mg = 0.022 * LT; ep = 0.026 * LT
+    LT = 2.5 if not V else 2.12; HT = LT * 800 / 1200; mg = 0.022 * LT; ep = 0.026 * LT
     piv = bpy.data.objects.new('tab', None); sc.collection.objects.link(piv); corps = bpy.data.objects.new('corps', None); sc.collection.objects.link(corps); corps.parent = piv; corps.rotation_euler.x = rad(90)
     def mat(n, c, r, m=0.0, coat=0.0):
         x = bpy.data.materials.new(n); x.use_nodes = True; b = x.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = S.srgb(c); b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = m; b.inputs['Coat Weight'].default_value = coat; return x
@@ -63,8 +63,8 @@ else:
     zf = ep / 2 + 0.0032 * LT; coins = [Vector((sx * LT / 2, sy * HT / 2, zf)) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     #    modèle, base, position (x, y vers le fond, z), taille, tangage
     L = [('BarberShopChair_01', (0, 0, -48), (-1.95, .3, .42), 1.3), ('metal_toolbox', (14, 0, 25), (1.72, -.6, -.76), 1.15), ('alarm_clock_01', (8, 6, -25), (1.98, .6, .88), .86), ('binder_notebook', (62, 12, 20), (-1.62, -.7, -.84), 1.0), ('adjustable_wrench', (8, -66, -24), (-.62, .8, 1.22), 1.25)]
-    if V: L = [(n, b, p, s) for (n, b, _, s), p in zip(L, [(-.72, .5, 1.62), (.70, -.35, -1.62), (.78, .6, 1.42), (-.74, -.5, -1.50), (.05, 1.0, 2.05)])]
-    O = [(objet(n, b), Vector(p), s * (0.82 if V else 1), i) for i, (n, b, p, s) in enumerate(L)]
+    if V: L = [(n, b, p, s) for (n, b, _, s), p in zip(L, [(-.66, .5, 1.42), (.62, -.35, -1.50), (.80, .6, 1.36), (-.66, -.5, -1.38), (.05, 1.0, 2.12)])]
+    O = [(objet(n, b), Vector(p), s * (1.0 if V else 1), i) for i, (n, b, p, s) in enumerate(L)]
     CO = {}
     for f in F:
         t = T(f); e = g(t, 18.62, 1.0); fin = g(t, 22.66, 0.62); u = lin(t, 18.8, 22.8)

@@ -1,0 +1,24 @@
+{
+ "res": [
+  1080,
+  1920
+ ],
+ "samples": 8,
+ "seuil": 0.02,
+ "rebonds": 5,
+ "vue": "Khronos PBR Neutral",
+ "look": "None",
+ "plan": "metier",
+ "decal": 194,
+ "images": [
+  1,
+  57
+ ],
+ "fstop": 4,
+ "sortie": "renders/surmesure-elzak/final/essai_v/f_1_",
+ "pct": 25,
+ "samples_zones": [],
+ "fixes": [
+  24
+ ]
+}
