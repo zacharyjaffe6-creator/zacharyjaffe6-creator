@@ -1,0 +1,470 @@
+[
+{
+"t": 2.8,
+"son": "chœur de verres",
+"niveau": -31,
+"piste": "ambiance"
+},
+{
+"t": 12.9,
+"son": "verres",
+"niveau": -31,
+"piste": "ambiance"
+},
+{
+"t": 22.9,
+"son": "air chaud",
+"niveau": -32,
+"piste": "ambiance"
+},
+{
+"t": 24.8,
+"son": "vent",
+"niveau": -33,
+"piste": "ambiance"
+},
+{
+"t": 27.8,
+"son": "air du dehors",
+"niveau": -32,
+"piste": "ambiance"
+},
+{
+"t": 32.3,
+"son": "chœur final",
+"niveau": -32,
+"piste": "ambiance"
+},
+{
+"t": 2.88,
+"son": "verre",
+"niveau": -27,
+"piste": "verre"
+},
+{
+"t": 7.0,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 7.25,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 7.5,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 7.75,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 8.0,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 8.75,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 8.95,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 9.15,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 9.62,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 9.82,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 10.02,
+"son": "bloc de verre",
+"niveau": -34,
+"piste": "verre"
+},
+{
+"t": 19.06,
+"son": "anneau fermé",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 19.88,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 20.97,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 22.12,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 22.32,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 22.68,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 22.95,
+"son": "étape",
+"niveau": -26,
+"piste": "verre"
+},
+{
+"t": 27.04,
+"son": "appel 1",
+"niveau": -28,
+"piste": "verre"
+},
+{
+"t": 27.26,
+"son": "appel 2",
+"niveau": -28,
+"piste": "verre"
+},
+{
+"t": 30.1,
+"son": "le verre se remplit",
+"niveau": -29,
+"piste": "verre"
+},
+{
+"t": 32.32,
+"son": "SIGNATURE 1/3",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 32.52,
+"son": "SIGNATURE 2/3",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 32.72,
+"son": "SIGNATURE 3/3",
+"niveau": -25,
+"piste": "verre"
+},
+{
+"t": 37.5,
+"son": "dernier reflet",
+"niveau": -27,
+"piste": "verre"
+},
+{
+"t": 0.98,
+"son": "choc mat",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 1.62,
+"son": "choc mat",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 2.14,
+"son": "choc mat",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 2.8,
+"son": "écrasé en goutte",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 2.82,
+"son": "goutte",
+"niveau": -21,
+"piste": "matiere"
+},
+{
+"t": 5.85,
+"son": "frappe",
+"niveau": -30,
+"piste": "matiere"
+},
+{
+"t": 6.76,
+"son": "clic",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 10.92,
+"son": "tout se range en un point",
+"niveau": -23,
+"piste": "matiere"
+},
+{
+"t": 11.02,
+"son": "vraie clé à cliquet",
+"niveau": -23,
+"piste": "matiere"
+},
+{
+"t": 11.72,
+"son": "objet suivant",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 12.22,
+"son": "objet suivant",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 13.05,
+"son": "objet suivant",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 11.84,
+"son": "cuir",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 12.34,
+"son": "papier",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 13.1,
+"son": "le studio s’ouvre",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 16.86,
+"son": "noir",
+"niveau": -24,
+"piste": "matiere"
+},
+{
+"t": 17.12,
+"son": "recopier",
+"niveau": -28.0,
+"piste": "matiere"
+},
+{
+"t": 17.44,
+"son": "recopier",
+"niveau": -27.7,
+"piste": "matiere"
+},
+{
+"t": 17.72,
+"son": "recopier",
+"niveau": -27.4,
+"piste": "matiere"
+},
+{
+"t": 17.92,
+"son": "recopier",
+"niveau": -27.1,
+"piste": "matiere"
+},
+{
+"t": 18.08,
+"son": "recopier",
+"niveau": -26.8,
+"piste": "matiere"
+},
+{
+"t": 18.22,
+"son": "recopier",
+"niveau": -26.5,
+"piste": "matiere"
+},
+{
+"t": 18.34,
+"son": "recopier",
+"niveau": -26.2,
+"piste": "matiere"
+},
+{
+"t": 18.45,
+"son": "recopier",
+"niveau": -25.9,
+"piste": "matiere"
+},
+{
+"t": 18.55,
+"son": "recopier",
+"niveau": -25.6,
+"piste": "matiere"
+},
+{
+"t": 18.86,
+"son": "tout se referme",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 22.85,
+"son": "poussière",
+"niveau": -36,
+"piste": "matiere"
+},
+{
+"t": 24.0,
+"son": "ciseau sur le bois",
+"niveau": -29,
+"piste": "matiere"
+},
+{
+"t": 25.0,
+"son": "on plonge sur Sion",
+"niveau": -25,
+"piste": "matiere"
+},
+{
+"t": 26.95,
+"son": "fenêtre",
+"niveau": -27,
+"piste": "matiere"
+},
+{
+"t": 27.9,
+"son": "vraie porte",
+"niveau": -28,
+"piste": "matiere"
+},
+{
+"t": 28.4,
+"son": "on passe la porte",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 30.28,
+"son": "goutte",
+"niveau": -21,
+"piste": "matiere"
+},
+{
+"t": 31.58,
+"son": "VALIDER",
+"niveau": -21,
+"piste": "matiere"
+},
+{
+"t": 32.3,
+"son": "vers le logo",
+"niveau": -26,
+"piste": "matiere"
+},
+{
+"t": 0.98,
+"son": "le cadre change de forme",
+"niveau": -22,
+"piste": "grave"
+},
+{
+"t": 1.62,
+"son": "le cadre change de forme",
+"niveau": -22,
+"piste": "grave"
+},
+{
+"t": 2.14,
+"son": "le cadre change de forme",
+"niveau": -22,
+"piste": "grave"
+},
+{
+"t": 2.86,
+"son": "le verre s’ouvre",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 10.97,
+"son": "clé",
+"niveau": -19,
+"piste": "grave"
+},
+{
+"t": 18.98,
+"son": "TERMINÉ",
+"niveau": -18,
+"piste": "grave"
+},
+{
+"t": 25.05,
+"son": "vallée",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 29.66,
+"son": "et l’IA",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 30.9,
+"son": "robot",
+"niveau": -20,
+"piste": "grave"
+},
+{
+"t": 32.3,
+"son": "ELZAK",
+"niveau": -17,
+"piste": "grave"
+},
+{
+"t": 34.88,
+"son": "COMMENTEZ DEVIS",
+"niveau": -20,
+"piste": "grave"
+}
+]

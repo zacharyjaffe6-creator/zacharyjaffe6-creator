@@ -1,0 +1,212 @@
+[
+ {
+  "mot": "Voici",
+  "debut": 0.12,
+  "fin": 0.468,
+  "phrase": "p1"
+ },
+ {
+  "mot": "Elzak.",
+  "debut": 1.296,
+  "fin": 2.051,
+  "phrase": "p1"
+ },
+ {
+  "mot": "Un",
+  "debut": 2.64,
+  "fin": 2.756,
+  "phrase": "p2"
+ },
+ {
+  "mot": "site,",
+  "debut": 2.826,
+  "fin": 3.162,
+  "phrase": "p2"
+ },
+ {
+  "mot": "un",
+  "debut": 3.197,
+  "fin": 3.244,
+  "phrase": "p2"
+ },
+ {
+  "mot": "CRM,",
+  "debut": 3.29,
+  "fin": 3.743,
+  "phrase": "p2"
+ },
+ {
+  "mot": "un",
+  "debut": 3.766,
+  "fin": 3.813,
+  "phrase": "p2"
+ },
+ {
+  "mot": "agent",
+  "debut": 3.894,
+  "fin": 4.114,
+  "phrase": "p2"
+ },
+ {
+  "mot": "IA",
+  "debut": 4.138,
+  "fin": 4.312,
+  "phrase": "p2"
+ },
+ {
+  "mot": "?",
+  "debut": 4.358,
+  "fin": 4.637,
+  "phrase": "p2"
+ },
+ {
+  "mot": "Choisis",
+  "debut": 4.93,
+  "fin": 5.313,
+  "phrase": "p3"
+ },
+ {
+  "mot": "ton",
+  "debut": 5.336,
+  "fin": 5.464,
+  "phrase": "p3"
+ },
+ {
+  "mot": "outil,",
+  "debut": 5.534,
+  "fin": 5.963,
+  "phrase": "p3"
+ },
+ {
+  "mot": "on",
+  "debut": 6.137,
+  "fin": 6.254,
+  "phrase": "p3"
+ },
+ {
+  "mot": "le",
+  "debut": 6.3,
+  "fin": 6.37,
+  "phrase": "p3"
+ },
+ {
+  "mot": "construit.",
+  "debut": 6.416,
+  "fin": 7.159,
+  "phrase": "p3"
+ },
+ {
+  "mot": "Un",
+  "debut": 7.4,
+  "fin": 7.528,
+  "phrase": "p4"
+ },
+ {
+  "mot": "logiciel",
+  "debut": 7.563,
+  "fin": 7.992,
+  "phrase": "p4"
+ },
+ {
+  "mot": "pensé",
+  "debut": 8.062,
+  "fin": 8.294,
+  "phrase": "p4"
+ },
+ {
+  "mot": "pour",
+  "debut": 8.34,
+  "fin": 8.48,
+  "phrase": "p4"
+ },
+ {
+  "mot": "toi.",
+  "debut": 8.538,
+  "fin": 9.025,
+  "phrase": "p4"
+ },
+ {
+  "mot": "Conçu",
+  "debut": 9.05,
+  "fin": 9.387,
+  "phrase": "p5"
+ },
+ {
+  "mot": "à",
+  "debut": 9.456,
+  "fin": 9.48,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Sion,",
+  "debut": 9.538,
+  "fin": 9.816,
+  "phrase": "p5"
+ },
+ {
+  "mot": "pour",
+  "debut": 9.863,
+  "fin": 9.99,
+  "phrase": "p5"
+ },
+ {
+  "mot": "les",
+  "debut": 10.037,
+  "fin": 10.118,
+  "phrase": "p5"
+ },
+ {
+  "mot": "PME",
+  "debut": 10.141,
+  "fin": 10.455,
+  "phrase": "p5"
+ },
+ {
+  "mot": "du",
+  "debut": 10.478,
+  "fin": 10.594,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Valais",
+  "debut": 10.641,
+  "fin": 10.942,
+  "phrase": "p5"
+ },
+ {
+  "mot": "et",
+  "debut": 11.059,
+  "fin": 11.209,
+  "phrase": "p5"
+ },
+ {
+  "mot": "de",
+  "debut": 11.268,
+  "fin": 11.326,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Suisse",
+  "debut": 11.384,
+  "fin": 11.616,
+  "phrase": "p5"
+ },
+ {
+  "mot": "romande.",
+  "debut": 11.651,
+  "fin": 12.301,
+  "phrase": "p5"
+ },
+ {
+  "mot": "Commente",
+  "debut": 15.26,
+  "fin": 15.771,
+  "phrase": "p6"
+ },
+ {
+  "mot": "devis.",
+  "debut": 15.829,
+  "fin": 16.607,
+  "phrase": "p6"
+ }
+]

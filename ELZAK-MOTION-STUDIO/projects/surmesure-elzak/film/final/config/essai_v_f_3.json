@@ -1,0 +1,23 @@
+{
+ "plan": "robot",
+ "decal": 986,
+ "images": [
+  1,
+  67
+ ],
+ "res": [
+  1080,
+  1920
+ ],
+ "samples": 8,
+ "seuil": 0.014,
+ "rebonds": 8,
+ "sortie": "renders/surmesure-elzak/final/essai_v/f_3_",
+ "dist": 11.5,
+ "depart_z": 0.58,
+ "pct": 25,
+ "samples_zones": [],
+ "fixes": [
+  50
+ ]
+}

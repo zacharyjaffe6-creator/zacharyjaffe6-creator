@@ -1,0 +1,39 @@
+# Mix « uber-elzak » : voix Gabriel posée aux instants de la réf. (placer_voix.py → voix.wav) + bruitages DOUX (règle de Zachary :
+# pas d'impacts graves ni de riser ; souffles filtrés sur les grands gestes, pops discrets sur les clics, coches, bulles, frappe).
+# 4 sons ElevenLabs déjà payés (assets/audio). Aucune musique. Sortie : lab/public/uber-elzak/mix.wav (−14 LUFS visé, crête −1 dBFS).
+import numpy as np, soundfile as sf, os, json, subprocess
+from scipy.signal import butter, sosfiltfilt
+R = 48000; DUREE = 30.0
+ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.abspath(os.path.join(ICI, '../../..'))
+S = {}
+for n in ['whoosh', 'pop']:
+    x, sr = sf.read(os.path.join(RAC, 'assets/audio', f'sfx_{n}.wav'), always_2d=True); assert sr == R; S[n] = x
+S['whoosh'] = sosfiltfilt(butter(4, 5000, 'low', fs=R, output='sos'), S['whoosh'], axis=0)
+S['whoosh'] = sosfiltfilt(butter(2, 180, 'high', fs=R, output='sos'), S['whoosh'], axis=0)
+S['pop'] = sosfiltfilt(butter(4, 6000, 'low', fs=R, output='sos'), S['pop'], axis=0)
+PIC = {n: int(np.argmax(np.abs(S[n]).sum(1))) / R for n in S}
+sfx = np.zeros((int(DUREE * R), 2)); cues = []
+def place(n, t, g, pic=True):
+    i = int(round((t - (PIC[n] if pic else 0)) * R)); x = S[n] * g
+    a, b = max(0, i), min(len(sfx), i + len(x))
+    if b > a: sfx[a:b] += x[a - i:b - i]
+    cues.append({'son': n, 't': round(t, 3), 'gain': g})
+# souffles : carte qui arrive, point qui file, logo, carte d'archive, téléphone, feuilles, sorties, tache, zoom, X → ville, rétractation
+for t, g in [(0.85, .22), (1.95, .30), (2.95, .24), (4.25, .26), (5.85, .26), (6.95, .30), (7.35, .24), (7.95, .24), (8.85, .22),
+             (10.7, .20), (12.3, .30), (13.65, .22), (15.85, .30), (16.65, .28), (18.2, .2), (20.0, .2), (23.6, .26), (24.2, .2), (26.5, .2)]:
+    place('whoosh', t, g)
+# pops : mots, clics, coches, bulles, fin
+for t, g in [(0.05, .10), (1.3, .12), (2.2, .16), (3.62, .16), (4.66, .12), (5.45, .2), (7.62, .18), (9.05, .1), (9.15, .1), (9.25, .1),
+             (9.35, .1), (9.45, .1), (9.55, .1), (12.66, .1), (13.06, .1), (14.45, .18), (15.25, .2), (21.6, .14), (24.45, .16), (24.92, .16),
+             (25.55, .14), (26.9, .16), (27.5, .2)]:
+    place('pop', t, g, pic=False)
+for k in range(16):  # frappe « Relances clients »
+    place('pop', 10.95 + k * 0.85 / 16, 0.04, pic=False)
+voix, sr = sf.read(os.path.join(RAC, 'lab/public/uber-elzak/voix.wav'), always_2d=True); assert sr == R
+out = voix[:len(sfx)] + sfx * 0.5
+tmp = os.path.join(ICI, '_tmp.wav'); sf.write(tmp, out.astype(np.float32), R, subtype='FLOAT')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11', '-ar', str(R), '-c:a', 'pcm_s24le',
+                os.path.join(RAC, 'lab/public/uber-elzak/mix.wav')], check=True)
+os.remove(tmp)
+json.dump({'cues': cues}, open(os.path.join(ICI, 'cues.json'), 'w'), indent=1)
+print(len(cues), 'sons placés')

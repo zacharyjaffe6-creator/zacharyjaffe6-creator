@@ -1,0 +1,23 @@
+RAPPORT QA — « Choisis ton outil » V3 (voix + sous-titres, fichier final, 16.12.2026)
+
+FORMAT : 1080x1920 · 60 i/s · h264 · 1050 images · 17,515 s · CRF 17 · son AAC 48 kHz. Conforme.
+IMAGE : une seule séquence figée, 14,73–15,18 s (quasi-silence voulu). Sauts : 2,97 s (gros plan), 6,27–6,40 s (bascule 3D),
+  7,13–7,32 s (rayures) — tous voulus. Zones de sécurité : 4,65 s et 8,25 s, 0,1 s chacune, objets en transition ;
+  tous les sous-titres sont entre 250 et 700 px (zone sûre).
+SON : −14,1 LUFS intégrés · crête vraie −1,2 dBTP · 0 échantillon écrêté · silence 14,83–15,16 s à −180 dB ·
+  hit à 15,184 s · « DEVIS » visible à 99 % à l'image 911.
+  Les 53 bruitages sont placés aux mêmes instants que la V2 (même code de placement). Le détecteur automatique signale
+  1,16 / 6,35 / 11,13 s à 2–4 images : il attrape les syllabes de la voix (« Elzak », « construit », « Valais »), pas un
+  décalage des impacts. 4,12 · 8,77 · 15,18 s mesurés à moins d'une demi-image.
+VOIX : Anna P, même voix que Dev-Cherche / Impact / Tech (modèle v3 d'ElevenLabs, mêmes réglages, même traitement « pub » :
+  graves nettoyés, présence, compression). Prise unique dite d'un souffle et posée d'UN SEUL BLOC de 0,25 à 12,42 s
+  (aucun découpage, aucune accélération). Seule coupe : « Commente devis. » placé après le silence, à 15,26 s.
+  Transcription automatique du MP4 : « Voici Elzak. Un site, un CRM, un agent IA, choisis ton outil, on le construit.
+  Un logiciel pensé pour toi, conçu à Sion, pour les PME du Valais et de Suisse romande. Commente devis. » — texte complet.
+SOUS-TITRES : chaque mot apparaît 0,06 s avant d'être dit ; écart médian mesuré voix/sous-titre +0,09 s (dans la
+  précision de la transcription). Un mot violet par phrase : CRM, construit, toi, Valais.
+TEXTE RACCOURCI : « Un logiciel pensé pour toi. » (au lieu de « Un seul logiciel, pensé pour ton entreprise. ») ;
+  « Choisis ton outil, on le construit. » (sans « sur mesure »). Le texte incliné devient « On le construit. ».
+MUSIQUE : non intégrée (« Let Him Cook » sans licence commerciale) → à ajouter dans Instagram, départ 0:18,3 (voir
+  description). Un aperçu AVEC musique a été fait pour juger le rendu, à ne pas publier (hors git).
+RIEN D'INVENTÉ : prestations et titres tirés d'elzak.ch ; devis sans prix ; démos marquées « exemple » / « démo ».

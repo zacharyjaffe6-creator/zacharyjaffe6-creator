@@ -1,0 +1,9 @@
+node_modules
+lab/node_modules
+renders/*
+!renders/.gitkeep
+tests/out/
+tools/hyperframes/node_modules
+references/*
+!references/.gitkeep
+projects/*/ref/

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Hanken;src:url(hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1000px;background:#0B0B10;font-family:Inter;color:#F4F4F6;overflow:hidden}
+.app{position:absolute;inset:0;display:flex}
+.side{width:300px;background:#111118;border-right:1px solid #22222C;padding:44px 30px}
+.logo{display:flex;align-items:center;gap:16px;margin-bottom:60px}
+.logo .t{width:64px;height:64px;border-radius:16px;background:linear-gradient(150deg,#6A48EE,#2A1784);display:flex;align-items:center;justify-content:center}
+.logo .t img{width:48px}
+.logo b{font-weight:700;font-size:30px;letter-spacing:.08em}
+.nav{font-size:27px;font-weight:500;color:#8B8A96;padding:18px 20px;border-radius:14px;margin-bottom:6px}
+.nav.on{background:#5B4BF0;color:#fff}
+.main{flex:1;padding:50px 60px;position:relative}
+h1{font-family:Hanken;font-weight:700;font-size:62px;letter-spacing:-.02em}
+.sub{font-size:26px;color:#8B8A96;margin-top:8px}
+.ex{position:absolute;right:60px;top:58px;font-size:22px;font-weight:600;color:#B9B6C6;background:#1C1C26;border-radius:30px;padding:10px 22px}
+.row{display:flex;align-items:center;gap:24px;background:#15151D;border:1px solid #23232E;border-radius:22px;padding:26px 30px;margin-top:18px;font-size:30px}
+.row .n{font-weight:600;flex:1}.row .s{color:#8B8A96;font-size:25px}
+.pill{font-size:23px;font-weight:600;border-radius:30px;padding:9px 20px;background:#23232E;color:#B9B6C6}
+.pill.v{background:rgba(91,75,240,.22);color:#B3A9FF}.pill.ok{background:#5B4BF0;color:#fff}
+.ic{width:56px;height:56px;border-radius:16px;background:#1F1F2A;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;gap:18px;margin-top:34px}
+.kpi{background:#15151D;border:1px solid #23232E;border-radius:24px;padding:32px}
+.kpi .v{font-family:Hanken;font-weight:700;font-size:92px;letter-spacing:-.03em}.kpi .l{font-size:25px;color:#8B8A96;margin-top:4px}
+.bar{height:14px;border-radius:7px;background:#5B4BF0}
+</style></head><body><div class="app" id="app"></div>
+<script>
+const NAV=['Relances','Planning','Factures','Espace client','Tableau de bord','Fiches clients'];
+const svg=(d)=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B3A9FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const MAIL='M3 6h18v12H3z M3 7l9 6 9-6', CAL='M4 5h16v15H4z M4 9h16 M9 3v4 M15 3v4', DOC='M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5', USER='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6';
+const E={
+relances:[0,'Relances','Devis envoyés · suivi automatique',`
+${[['Devis n° 0412 · M. Keller','envoyé il y a 3 jours','Relance envoyée','v'],['Devis n° 0413 · Atelier Rey','envoyé il y a 5 jours','Relance envoyée','v'],['Devis n° 0414 · Garage du Rhône','envoyé hier','Programmée',''],['Devis n° 0415 · Salon Lina','accepté','✓ Accepté','ok']].map(r=>`<div class="row"><div class="ic">${svg(MAIL)}</div><div style="flex:1"><div class="n">${r[0]}</div><div class="s">${r[1]}</div></div><span class="pill ${r[3]}">${r[2]}</span></div>`).join('')}`],
+planning:[1,'Planning','Semaine 52 · équipe',`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px">${['Lun','Mar','Mer','Jeu','Ven'].map((j,i)=>`<div><div style="font-size:26px;color:#8B8A96;margin-bottom:14px">${j}</div>${[0,1,2].map(k=>((i+k)%3)?`<div style="height:${110+((i*3+k)%3)*40}px;border-radius:18px;background:${(i+k)%4==1?'#5B4BF0':'#1C1C27'};margin-bottom:14px;padding:16px;font-size:22px;font-weight:600;color:${(i+k)%4==1?'#fff':'#B9B6C6'}">${['Rendez-vous','Chantier','Livraison','Visio'][(i+k)%4]}</div>`:'').join('')}</div>`).join('')}</div>`],
+factures:[2,'Factures','Envoyées et suivies',`
+${[['Facture n° 1201 · M. Keller','envoyée le 18.12','Payée','ok'],['Facture n° 1202 · Atelier Rey','envoyée le 19.12','Rappel programmé','v'],['Facture n° 1203 · Garage du Rhône','envoyée le 22.12','Envoyée',''],['Facture n° 1204 · Salon Lina','brouillon prêt','À valider','']].map(r=>`<div class="row"><div class="ic">${svg(DOC)}</div><div style="flex:1"><div class="n">${r[0]}</div><div class="s">${r[1]}</div></div><span class="pill ${r[3]}">${r[2]}</span></div>`).join('')}`],
+client:[3,'Espace client','Chaque client voit son dossier',`<div class="grid" style="grid-template-columns:1fr 1fr">${[['Documents reçus','12 fichiers'],['Étape du projet','Mise en service'],['Prochain rendez-vous','Jeudi · visio'],['Messages','2 nouveaux']].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div style="font-family:Hanken;font-weight:700;font-size:54px;margin-top:14px">${k[1]}</div></div>`).join('')}</div><div class="kpi" style="margin-top:18px"><div class="l">Avancement</div><div style="display:flex;gap:12px;margin-top:18px">${[1,1,1,1,0,0].map(x=>`<div class="bar" style="flex:1;opacity:${x?1:.18}"></div>`).join('')}</div></div>`],
+tableau:[4,'Tableau de bord','Les chiffres qui comptent',`<div class="grid" style="grid-template-columns:1fr 1fr 1fr">${[['18','Devis acceptés'],['42','Relances envoyées'],['7','Demandes en cours']].map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('')}</div><div class="kpi" style="margin-top:18px;height:330px;display:flex;align-items:flex-end;gap:22px">${[40,62,48,80,66,92,74,100].map((h,i)=>`<div style="flex:1;height:${h*2.4}px;border-radius:14px;background:${i==7?'#5B4BF0':'#2A2A38'}"></div>`).join('')}</div>`],
+fiche:[5,'Fiche client','Garage du Rhône',`<div style="display:flex;gap:30px;margin-top:34px"><div class="kpi" style="flex:1"><div style="display:flex;align-items:center;gap:24px"><div class="ic" style="width:110px;height:110px;border-radius:30px">${svg(USER).replace(/30/g,'56')}</div><div><div style="font-family:Hanken;font-weight:700;font-size:50px">Garage du Rhône</div><div class="s" style="font-size:26px;color:#8B8A96;margin-top:6px">Client depuis mars</div></div></div>${[['Dernier devis','n° 0414 · programmé'],['Dernière facture','n° 1203 · envoyée'],['Prochain rendez-vous','Mardi 10 h']].map(r=>`<div class="row" style="margin-top:22px"><div class="n">${r[0]}</div><span class="s">${r[1]}</span></div>`).join('')}</div></div>`]
+};
+const k=new URLSearchParams(location.search).get('e')||'relances'; const [i,t,s,c]=E[k];
+document.getElementById('app').innerHTML=`<div class="side"><div class="logo"><div class="t"><img src="elzak-mark.svg"></div><b>ELZAK</b></div>${NAV.map((n,j)=>`<div class="nav ${j==i?'on':''}">${n}</div>`).join('')}</div><div class="main"><h1>${t}</h1><div class="sub">${s}</div><div class="ex">Données d'exemple</div>${c}</div>`;
+</script></body></html>
