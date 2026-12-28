@@ -40,6 +40,7 @@ import {FilmUberElzak4, FilmUberElzak4Muet, FILM_UE4} from '../../projects/uber-
 import {FilmUberElzak5, FilmUberElzak5Muet, FILM_UE5} from '../../projects/uber-elzak/Film5';
 import {DemoVerre, DEMO as DEMO_VERRE} from '../../projects/surmesure-elzak/v2/ObjetVerre';
 import {Film as FilmSurMesure, FILM_SM} from '../../projects/surmesure-elzak/film/anim/Film';
+import {Film as FilmSurMesureFinal} from '../../projects/surmesure-elzak/film/final/Film';
 import {DemoVerre3, DEMO3 as DEMO_VERRE3} from '../../projects/surmesure-elzak/v3/ObjetVerre3';
 import {FilmAgenceElzak4, FILM_AG4} from '../../projects/agence-elzak/Film4';
 import {FilmWidgetsElzak, FilmWidgetsElzakBrouillon, FILM_WE} from '../../projects/widgets-elzak/Film';
@@ -107,6 +108,8 @@ export const Root: React.FC = () => (
     <Composition id="SM-Demo-Verre-V3" component={DemoVerre3} durationInFrames={DEMO_VERRE3.images} fps={30} width={1920} height={1080} />
     <Composition id="SM-Film-H" component={FilmSurMesure} durationInFrames={FILM_SM.duree} fps={FILM_SM.fps} width={1920} height={1080} />
     <Composition id="SM-Film-V" component={FilmSurMesure} durationInFrames={FILM_SM.duree} fps={FILM_SM.fps} width={1080} height={1920} />
+    <Composition id="SM-Final-H" component={FilmSurMesureFinal} durationInFrames={FILM_SM.duree} fps={FILM_SM.fps} width={1920} height={1080} />
+    <Composition id="SM-Final-V" component={FilmSurMesureFinal} durationInFrames={FILM_SM.duree} fps={FILM_SM.fps} width={1080} height={1920} />
     <Composition id="UE-TestVille" component={TestVille} durationInFrames={225} fps={30} width={1920} height={1080} />
     <Composition id="AG-Film4" component={FilmAgenceElzak4} durationInFrames={FILM_AG4.duree} fps={FILM_AG4.fps} width={FILM_AG4.w} height={FILM_AG4.h} />
     <Composition id="WE-Film" component={FilmWidgetsElzak} durationInFrames={FILM_WE.duree} fps={FILM_WE.fps} width={FILM_WE.w} height={FILM_WE.h} />
