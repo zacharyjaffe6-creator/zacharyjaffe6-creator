@@ -806,3 +806,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   prêts (`config/*_v.json`). Zachary veut voir les tâches avec leur durée. Calcul définitif 16:9 en cours ; EN ATTENTE de son avis sur le brouillon.
 - **28.12.2026 (98)** — surmesure-elzak : brouillon REFUSÉ pour le texte (« vrai texte publicitaire », « combler les blancs, trop de malaise »). Calcul définitif EN PAUSE (images faites gardées). Nouveau texte
   proposé : `projects/surmesure-elzak/film/texte-v2/` (idée : le logiciel qui s'adapte à vous ; voix continue). EN ATTENTE : son accord sur le texte + génération payante de Gabriel (2 prises).
+- **28.12.2026 (99)** — surmesure-elzak : texte V2 accepté (« travaille »), 2 prises de Gabriel générées (≈ 1 300 caractères), prise 1 retenue. Film remonté sur cette voix continue : `film/final/Film2.tsx`, `temps_v2.json`,
+  son `film/son/V3/` ; brouillon `film/final/brouillon2.sh` → `renders/surmesure-elzak/final/PRIVE-BROUILLON-texte-V2-16x9.mp4` (PRIVÉ, musique de la réf.). Calcul définitif EN PAUSE : à refaire aux nouveaux
+  temps après son accord. EN ATTENTE du verdict sur ce brouillon.
