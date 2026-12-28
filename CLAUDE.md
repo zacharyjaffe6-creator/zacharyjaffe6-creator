@@ -791,3 +791,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **28.12.2026 (93)** — Question de Zachary : la pub `ELZAK-pub-16x9-v2.mp4` (54,4 s, version 16:9 d'agence-elzak V4 AVEC la musique de la réf. Blink) est-elle conforme pour une pub payante YouTube ? Réponse : PAS en l'état. À corriger :
   (1) musique de la réf. sans droits → retirer / licence ; (2) logos WhatsApp, Gmail, Google Agenda, Sheets, Notion → icônes génériques (WhatsApp demande un accord pour la pub) ; (3) « Déjà dix réalisations » = concepts de marques
   fictives sur elzak.ch → le dire à l'écran et à la voix ; (4) « K » du logo final coupé. EN ATTENTE de son accord pour une V3 ; aucune vidéo modifiée.
+- **28.12.2026 (94)** — Même question pour `ELZAK-uber-V4-musique.mp4` (c'était CETTE vidéo que Zachary voulait dire) : bloquée seulement par la musique de la réf. (instrumental de la pub Uber de @bezier_lab, sans droits).
+  Images sans logo tiers, promesses vérifiées sur elzak.ch, archives domaine public, OSM crédité. Version sans musique `ELZAK-uber-V4.mp4` envoyée. Réserves : mise en scène reprise de @bezier_lab ; « Commente DEVIS » = Instagram,
+  à remplacer par elzak.ch pour YouTube ; mélange tu (écran) / vous (voix). EN ATTENTE : version YouTube (musique sous licence + fin elzak.ch).
