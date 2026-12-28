@@ -1,11 +1,11 @@
 // FILM FINAL « Sur mesure » (38,7 s, 30 i/s), 16:9 et 9:16. Mêmes temps que la maquette validée (../anim/Film.tsx, intacte) ;
 // verre, objets, tablette et robot = vrais calculs Blender (dossier blender/), textes et interfaces nets posés au montage.
-import React from 'react';
-import {AbsoluteFill, Audio, Img, staticFile} from 'remotion';
+import React, {useEffect, useRef, useState} from 'react';
+import {AbsoluteFill, Audio, continueRender, delayRender, Img, staticFile} from 'remotion';
 import COINS_H from './coins_h.json';
 import COINS_V from './coins_v.json';
 import LG from '../anim/largeurs.json';
-import {accel, BLANC, Centre, cl, cles, Curseur, D, doux, ENCRE, geste, GROT, INTER, LAV, lin, Logiciel, mix, Mot, NUIT, Photo, Polices, Poussiere, SERIF, Tuile, useT, VIOLET} from '../anim/outils';
+import {accel, BLANC, Centre, cl, cles, Curseur, D, doux, ENCRE, geste, GROT, INTER, LAV, lin, Logiciel, mix, Mot, NUIT, Photo, Polices, SERIF, Tuile, useT, VIOLET} from '../anim/outils';
 export const FILM_SM = {fps: 30, duree: 1161};
 const titre = (s: number, c = ENCRE): React.CSSProperties => ({fontFamily: GROT, fontWeight: 700, fontSize: s, letterSpacing: '-.035em', lineHeight: 0.98, color: c, whiteSpace: 'nowrap'});
 const SER: React.CSSProperties = {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, letterSpacing: '-.01em', color: VIOLET};
@@ -44,13 +44,26 @@ const P234: React.FC = () => {
 };
 
 // ---------- scène 2 ----------
+/** l'atelier se dessine en 45 000 grains : tourbillon qui se pose de gauche à droite, traînées pendant le vol, grains clairs qui brillent */
+const PoussiereFine: React.FC<{k: number; opacite: number}> = ({k, opacite}) => {
+  const {w, h, V, f} = useT(), c = useRef<HTMLCanvasElement>(null), [g, setG] = useState<number[][] | null>(null), [d] = useState(() => delayRender('grains'));
+  useEffect(() => {fetch(staticFile(`${D}final/grains_${V ? 'v' : 'h'}.json`)).then((r) => r.json()).then(setG);}, [V]);
+  useEffect(() => {const x = c.current?.getContext('2d'); if (!x || !g) return; x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter';
+    g.forEach(([gx, gy, r, v, b], i) => {const s = Math.sin(i * 12.9898) * 43758.5453, a = s - Math.floor(s), u = (a * 7919) % 1, pos = (kk: number) => {const p = cl(kk * 1.7 - 0.7 * (0.55 * gx / w + 0.45 * a)), e = 1 - Math.pow(1 - p, 3), q = 1 - e;
+      return [gx + q * (380 + 820 * a) * Math.cos(6.28 * u + q * 2.6), gy + q * (240 - 820 * u) + q * 60 * Math.sin(f * 0.06 + i), p, q];};
+      const [X, Y, p, q] = pos(k); if (p <= 0) return; const lum = (r + v + b) / 765, t = 0.9 + 1.5 * u * (0.5 + lum) + q * 1.3; x.globalAlpha = cl(p * 5) * (0.42 + 0.4 * (1 - q)); x.fillStyle = `rgb(${r},${v},${b})`;
+      if (q > 0.02) {const [X0, Y0] = pos(k - 0.012); x.strokeStyle = x.fillStyle; x.lineWidth = t; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X, Y + 0.4); x.stroke();} else x.fillRect(X, Y, t, t);
+      if (lum > 0.62 && u > 0.86) {x.globalAlpha *= 0.16; x.beginPath(); x.arc(X, Y, 5 + 7 * a, 0, 7); x.fill();}});
+    continueRender(d);}, [g, k, f, w, h, d]);
+  return <canvas ref={c} width={w} height={h} style={{position: 'absolute', inset: 0, opacity: opacite}} />;
+};
 const OBJ: [string, number, number][] = [['Garage', 6.62, 7.08], ['Salon', 7.14, 7.58], ['Fiduciaire', 7.64, 8.24]];
 const P56: React.FC = () => {
   const {T, w, h, V} = useT(), s = V ? 178 : 190, tab = geste(T, 8.26, 0.55), nuit = doux(lin(T, 8.62, 9.5)), k = lin(T, 8.72, 10.35), ph = doux(lin(T, 10.0, 10.75)), z = 1.0 + 0.12 * lin(T, 8.6, 11.4);
   const cx = V ? w / 2 : w * 0.715;
   return <AbsoluteFill style={{background: BLANC}}>
     <AbsoluteFill style={{background: '#0D0907', opacity: nuit}} />
-    {T > 8.6 && <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '62% 42%'}}><Photo src={`atelier_${V ? 'v' : 'h'}.jpg`} style={{opacity: ph}} /><Poussiere k={k} opacite={1 - 0.85 * ph} /></AbsoluteFill>}
+    {T > 8.6 && <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '62% 42%'}}><Photo src={`atelier_${V ? 'v' : 'h'}.jpg`} style={{opacity: ph}} /><PoussiereFine k={k} opacite={1 - 0.85 * ph} /></AbsoluteFill>}
     {T < 9.55 && <AbsoluteFill style={{opacity: 1 - doux(lin(T, 8.5, 9.2))}}><Suite nom="metier" i={T * 30 - 194} n={57} /></AbsoluteFill>}
     {OBJ.map(([m, t0, t1]) => T > t0 - 0.06 && T < t1 + 0.1 ? <div key={m} style={{...titre(V ? 66 : 56, '#6B6A73'), position: 'absolute', left: cx - 400, width: 800, textAlign: 'center', top: V ? h * 0.79 : h * 0.885, fontWeight: 600, letterSpacing: '-.02em'}}><Mot T={T} t={t0} out={t1 - 0.12} dy={24}>{m}</Mot></div> : null)}
     <div style={{position: 'absolute', left: V ? 0 : mix(110, w / 2 - 560, tab), width: V ? w : undefined, textAlign: V ? 'center' : 'left', top: V ? 300 : mix(h / 2 - 190, 110, tab), ...titre(s, nuit > 0.5 ? '#FFF6EC' : ENCRE), opacity: 1 - accel(lin(T, 10.95, 11.25))}}>

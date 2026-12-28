@@ -797,3 +797,7 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **28.12.2026 (95)** — uber-elzak V5 pour pub YouTube (`Film5.tsx`, `Ville3.tsx`, comp UE-Film5, `son/mix_E.py`) : fin « Votre devis · Gratuit et sans engagement » puis « Demandez votre devis sur elzak.ch » (plus de « Commente DEVIS », ni à la voix ni à l'écran),
   « vous » partout. V4 intacte, aucune génération payante. Zachary affirme que la musique est autorisée pour la publicité (preuve non vue) → version avec musique livrée à sa demande : `renders/uber-elzak/ELZAK-uber-V5-YouTube-musique.mp4`
   (HORS git) + `ELZAK-uber-V5-YouTube.mp4` sans musique. EN ATTENTE du retour.
+- **28.12.2026 (96)** — Zachary : « on avait dit qu'on allait créer la vidéo pour Elzak en entier » → production du FILM FINAL surmesure-elzak lancée (images indépendantes du son ; son V2 par défaut,
+  verdict toujours attendu). Nouveaux fichiers `projects/surmesure-elzak/film/final/` (README) : verre recalculé aux temps du film (goutte → plaque sur « le mien », 5 perles → blocs sur « relances »),
+  objets et tablette dans un vrai studio 3D, goutte → robot d'elzak.ch en relief, atelier en 45 000 grains. `file_calcul.sh h` (relançable, ≈ 9 h) → `assemble.sh h` → comp SM-Final-H ; puis 9:16
+  (réglages `*_v.json` à écrire). Aucune génération payante. Musique de la réf. : toujours aucun droit prouvé → PRIVÉ, version sans musique à livrer aussi.
