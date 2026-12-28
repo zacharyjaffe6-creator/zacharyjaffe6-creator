@@ -804,3 +804,5 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
 - **28.12.2026 (97)** — surmesure-elzak : BROUILLON du film final entier envoyé (`renders/surmesure-elzak/final/PRIVE-BROUILLON-film-entier-16x9.mp4`, 38,7 s, scènes 3D en 640 px : `brouillon.sh` →
   `assemble_brouillon.sh` → SM-Final-H, son V2 avec musique de la réf., PRIVÉ). Corrigé ensuite : carnet qui couvrait « Change de », « Sur » superposé à « métier », mention Copernicus ajoutée. Cadrages 9:16
   prêts (`config/*_v.json`). Zachary veut voir les tâches avec leur durée. Calcul définitif 16:9 en cours ; EN ATTENTE de son avis sur le brouillon.
+- **28.12.2026 (98)** — surmesure-elzak : brouillon REFUSÉ pour le texte (« vrai texte publicitaire », « combler les blancs, trop de malaise »). Calcul définitif EN PAUSE (images faites gardées). Nouveau texte
+  proposé : `projects/surmesure-elzak/film/texte-v2/` (idée : le logiciel qui s'adapte à vous ; voix continue). EN ATTENTE : son accord sur le texte + génération payante de Gabriel (2 prises).

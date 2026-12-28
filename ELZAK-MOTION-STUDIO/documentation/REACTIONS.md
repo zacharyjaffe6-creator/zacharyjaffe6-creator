@@ -56,3 +56,8 @@ Tenu à jour à chaque retour. But : refaire ce qui a donné « parfait / c'est 
 « beaucoup trop séquencée. Gabriel parle, puis reparle… » ; « on ressente quelque chose ».
 Leçons : la voix ne commente jamais chaque animation (ce qui est écrit à l'écran ne se dit pas) ; prévoir de longs passages sans voix ; une ambiance sonore par scène, qui commence avant l'image ;
 la musique reste présente sous la voix (≈ 4–5 dB dessous, baisse lente) ; une petite signature sonore dans la tonalité du morceau. Comparer avant / après à volume égal.
+
+## 28.12.2026 — surmesure-elzak : brouillon du film entier refusé pour le TEXTE
+« ça va pas du tout, il faut faire un vrai texte publicitaire… et qu'on comble les blancs parce qu'il y a trop de malaise ».
+RÈGLES (remplacent la leçon du 27.12 « longs passages sans voix ») : la voix raconte une histoire continue (problème → solution → preuve par le quotidien → qui → signature → appel) ; aucun blanc de plus de
+≈ 0,6 s sans voix, sauf un effet voulu ; jamais de mots isolés qui commentent l'image ; la musique ne s'arrête pas. « Séquencée » (27.12) voulait dire phrases hachées, PAS trop de voix.
