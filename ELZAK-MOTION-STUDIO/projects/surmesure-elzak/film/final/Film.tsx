@@ -67,7 +67,7 @@ const P56: React.FC = () => {
     {T < 9.55 && <AbsoluteFill style={{opacity: 1 - doux(lin(T, 8.5, 9.2))}}><Suite nom="metier" i={T * 30 - 194} n={57} /></AbsoluteFill>}
     {OBJ.map(([m, t0, t1]) => T > t0 - 0.06 && T < t1 + 0.1 ? <div key={m} style={{...titre(V ? 66 : 56, '#6B6A73'), position: 'absolute', left: cx - 400, width: 800, textAlign: 'center', top: V ? h * 0.79 : h * 0.885, fontWeight: 600, letterSpacing: '-.02em'}}><Mot T={T} t={t0} out={t1 - 0.12} dy={24}>{m}</Mot></div> : null)}
     <div style={{position: 'absolute', left: V ? 0 : mix(110, w / 2 - 560, tab), width: V ? w : undefined, textAlign: V ? 'center' : 'left', top: V ? 300 : mix(h / 2 - 190, 110, tab), ...titre(s, nuit > 0.5 ? '#FFF6EC' : ENCRE), opacity: 1 - accel(lin(T, 10.95, 11.25))}}>
-      {T < 8.5 ? <div style={{opacity: 1 - cl((T - 8.26) / 0.16), filter: T > 8.26 ? `blur(${(T - 8.26) * 90}px)` : undefined}}><Mot T={T} t={6.62}>Change</Mot> <Mot T={T} t={6.86}>de</Mot><br /><Mot T={T} t={6.95}>métier.</Mot></div> : null}
+      {T < 8.5 ? <div style={{opacity: 1 - cl((T - 8.0) / 0.2), filter: T > 8 ? `blur(${(T - 8) * 80}px)` : undefined, transform: `translateX(${-accel(lin(T, 7.98, 8.24)) * 160}px)`}}><Mot T={T} t={6.62}>Change</Mot> <Mot T={T} t={6.86}>de</Mot><br /><Mot T={T} t={6.95}>métier.</Mot></div> : null}
       {T >= 8.26 && <div style={{position: 'absolute', left: 0, right: 0, top: 0, fontSize: V ? 186 : 210}}><Mot T={T} t={8.32}>Sur</Mot> <Mot T={T} t={8.44} style={{...SER, fontSize: V ? 218 : 246, color: nuit > 0.35 ? '#B9AFFF' : VIOLET}}>tablette.</Mot></div>}
     </div></AbsoluteFill>;
 };
@@ -165,7 +165,7 @@ export const FilmMuet: React.FC = () => {
   return <AbsoluteFill style={{background: NUIT, overflow: 'hidden'}}><Polices />
     {v(-1, 1.3) && <P1 />}{v(6.55, 11.8) && <P56 />}{v(1.3, 6.9) && <div style={{display: 'contents'}}><P234f /></div>}
     {v(15.05, 19.3) && <P8 />}{v(11.12, 15.76) && <P7 />}{v(18.5, 23.14) && <P9 />}
-    {v(23.14, 25.5) && <P1011 />}{v(24.12, 27.2) && [0, 1, 2, 3, 4].map((i) => <Ville key={i} T={T} i={i} />)}{v(27.2, 32.0) && <P12131 />}{v(32.0, 40) && <P1516 />}
+    {v(23.14, 25.5) && <P1011 />}{v(24.12, 27.2) && [0, 1, 2, 3, 4].map((i) => <Ville key={i} T={T} i={i} />)}{v(24.4, 27.1) && <div style={{position: 'absolute', left: 0, right: 0, bottom: 26, textAlign: 'center', fontFamily: INTER, fontSize: 22, color: 'rgba(255,255,255,.8)'}}>Contient des données Copernicus Sentinel modifiées 2025</div>}{v(27.2, 32.0) && <P12131 />}{v(32.0, 40) && <P1516 />}
   </AbsoluteFill>;
 };
 /** fin de la scène 1 : le fond clair de la nuit qui se range laisse voir la scène 2 déjà en mouvement */

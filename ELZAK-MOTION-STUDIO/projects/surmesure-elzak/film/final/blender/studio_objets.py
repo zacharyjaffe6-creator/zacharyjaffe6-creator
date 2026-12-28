@@ -37,7 +37,7 @@ F = range(sc.frame_start - 1, sc.frame_end + 2); anim = []
 clair = A.get('fond', '#F1EFF6')
 if A['plan'] == 'metier':
     fond = S.cyclo(clair, 0.55, -1.02)
-    O = [(objet('adjustable_wrench', (8, -20, -24)), 2.45, 0), (objet('BarberShopChair_01', (0, 0, -48)), 2.6, 1), (objet('binder_notebook', (70, 0, 12)), 2.6, 2)]
+    O = [(objet('adjustable_wrench', (8, -20, -24)), 2.45, 0), (objet('BarberShopChair_01', (0, 0, -48)), 2.6, 1), (objet('binder_notebook', (70, 0, 12)), 2.2, 2)]
     P0 = Vector((0, 0, 0.42)) if V else Vector((1.12, 0, 0.0)); SW = [6.50, 7.10, 7.60, 8.30]
     def tour(t): return 26 * (t - 6.5) + sum(200 * M.lisse(-0.21, 0.21, t - s) for s in SW)                       # une seule rotation continue, qui s'emballe à chaque changement
     for f in F:
@@ -45,7 +45,7 @@ if A['plan'] == 'metier':
         for o, e, i in O:
             a, b = SW[i], SW[i + 1]; k = 1.0
             k *= M.mix(0.0 if i == 0 else 0.72, 1, M.lisse(0, 0.24, t - a)) * M.mix(1, 0.0 if i == 2 else 0.72, M.lisse(-0.22, 0.02, t - b))
-            poser(o, f, P0 + Vector((0, 0, 0.035 * math.sin(t * 2.1) + 0.10 * (1 - M.lisse(0, 0.35, t - a)))), (0, 0, rad(tour(t) - tour((a + b) / 2))), e * k)
+            poser(o, f, P0 + Vector((0.12 * (i == 2) * (not V), 0, 0.035 * math.sin(t * 2.1) + 0.10 * (1 - M.lisse(0, 0.35, t - a)))), (0, 0, rad(tour(t) - tour((a + b) / 2))), e * k)
             cacher(o, f, not (a <= t < b))
         anim += [x[0] for x in O]
     cam_ = lambda t: ((0.0, -7.6, 0.55 - 0.10 * (t - 6.5)), (0, 0, 0.02 if not V else 0.1)); foy = 7.5; foc = 52

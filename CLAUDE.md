@@ -801,3 +801,6 @@ flux référence → vidéo, 9 skills `elzak-*`). Guide : `ELZAK-MOTION-STUDIO/E
   verdict toujours attendu). Nouveaux fichiers `projects/surmesure-elzak/film/final/` (README) : verre recalculé aux temps du film (goutte → plaque sur « le mien », 5 perles → blocs sur « relances »),
   objets et tablette dans un vrai studio 3D, goutte → robot d'elzak.ch en relief, atelier en 45 000 grains. `file_calcul.sh h` (relançable, ≈ 9 h) → `assemble.sh h` → comp SM-Final-H ; puis 9:16
   (réglages `*_v.json` à écrire). Aucune génération payante. Musique de la réf. : toujours aucun droit prouvé → PRIVÉ, version sans musique à livrer aussi.
+- **28.12.2026 (97)** — surmesure-elzak : BROUILLON du film final entier envoyé (`renders/surmesure-elzak/final/PRIVE-BROUILLON-film-entier-16x9.mp4`, 38,7 s, scènes 3D en 640 px : `brouillon.sh` →
+  `assemble_brouillon.sh` → SM-Final-H, son V2 avec musique de la réf., PRIVÉ). Corrigé ensuite : carnet qui couvrait « Change de », « Sur » superposé à « métier », mention Copernicus ajoutée. Cadrages 9:16
+  prêts (`config/*_v.json`). Zachary veut voir les tâches avec leur durée. Calcul définitif 16:9 en cours ; EN ATTENTE de son avis sur le brouillon.
